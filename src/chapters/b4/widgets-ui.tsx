@@ -32,11 +32,14 @@ export function WButton({
   onClick,
   disabled,
   primary = false,
+  label,
   children,
 }: {
   onClick: () => void;
   disabled?: boolean;
   primary?: boolean;
+  /** nom lu par les lecteurs d'écran, si le texte visible est un symbole */
+  label?: string;
   children: ReactNode;
 }) {
   return (
@@ -44,6 +47,7 @@ export function WButton({
       type="button"
       onClick={onClick}
       disabled={disabled}
+      aria-label={label}
       className={cn(
         "rounded-lg px-3 py-1.5 text-[13px] font-semibold transition-colors disabled:opacity-40",
         primary ? "bg-primary text-primary-foreground" : "border hover:bg-muted",
@@ -51,6 +55,31 @@ export function WButton({
     >
       {children}
     </button>
+  );
+}
+
+/**
+ * Une même figure en deux tailles : large sur ordinateur, compacte sur
+ * téléphone. Une figure large réduite à 320 px rendrait ses textes illisibles.
+ */
+export function TwoSizes({ wide, compact }: { wide: ReactNode; compact: ReactNode }) {
+  return (
+    <>
+      <div className="hidden sm:block">{wide}</div>
+      <div className="sm:hidden">{compact}</div>
+    </>
+  );
+}
+
+/** « Recommencer » : en toutes lettres sur grand écran, ↺ sur téléphone (les boutons tiennent sur une ligne). */
+export function ResetButton({ onClick }: { onClick: () => void }) {
+  return (
+    <WButton onClick={onClick} label="Recommencer">
+      <span aria-hidden className="sm:hidden">
+        ↺
+      </span>
+      <span className="hidden sm:inline">Recommencer</span>
+    </WButton>
   );
 }
 
@@ -77,7 +106,7 @@ export function StepNav({ step, last, onStep }: { step: number; last: number; on
       <WButton onClick={() => onStep(Math.min(last, step + 1))} disabled={step === last} primary>
         Étape suivante ▶
       </WButton>
-      <WButton onClick={() => onStep(0)}>Recommencer</WButton>
+      <ResetButton onClick={() => onStep(0)} />
     </div>
   );
 }

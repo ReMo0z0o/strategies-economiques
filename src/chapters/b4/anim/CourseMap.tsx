@@ -63,8 +63,8 @@ const CELLS: Record<CellId, { code: string; solution: string; isNew: boolean; te
     isNew: true,
     text: (
       <p>
-        Les joueurs agissent <strong>l'un après l'autre</strong> et ne sont pas sûrs des payoffs des autres. On parle de
-        jeu bayésien <em>séquentiel</em> (ou <em>dynamique</em>). L'exemple du cours : une compagnie aérienne qui ne sait
+        Les joueurs agissent <strong>l'un après l'autre</strong>, et au moins l'un d'eux n'est <strong>pas sûr</strong>{" "}
+        des payoffs de l'autre. On parle de jeu bayésien <em>séquentiel</em> (ou <em>dynamique</em>). L'exemple du cours : une compagnie aérienne qui ne sait
         pas combien chaque voyageur est prêt à payer.
       </p>
     ),

@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 import { InteractiveCard } from "@/components/course/Interactive";
 import { fmt } from "@/chapters/shared/plot";
 import { P_SELFISH } from "../games";
-import { WButton } from "../widgets-ui";
+import { ResetButton, WButton } from "../widgets-ui";
 
 const BAG = 10;
 const SELFISH_TOKENS = Math.round(P_SELFISH * BAG);
@@ -110,7 +110,7 @@ export function NatureDraw() {
           Tirer un jeton
         </WButton>
         <WButton onClick={() => draw(100)}>Tirer 100 fois</WButton>
-        <WButton onClick={reset}>Recommencer</WButton>
+        <ResetButton onClick={reset} />
       </div>
     </InteractiveCard>
   );

@@ -397,6 +397,8 @@ function SubName({ name }: { name: string }) {
   );
 }
 
+export type InfoLabelPos = "right" | "middle";
+
 export interface GameTreeSvgProps {
   game: GTGame;
   layout?: TreeLayoutOpts;
@@ -419,8 +421,13 @@ export interface GameTreeSvgProps {
   emphasizeEdges?: boolean;
   /** libellé d'ensemble d'information (ex. « Firme 2 ») */
   infoLabels?: Record<string, string>;
+  /**
+   * Place de ce libellé : à droite du dernier nœud (défaut) ou au milieu, posé
+   * sur le pointillé. Une seule valeur pour tout l'arbre, ou une par ensemble.
+   */
+  infoLabelPos?: InfoLabelPos | Record<string, InfoLabelPos>;
   /** encadrés supplémentaires autour de sous-arbres (ex. sous-jeux simultanés) */
-  boxes?: Array<{ root: string; label: string; color?: string }>;
+  boxes?: Array<{ root: string; label: string; color?: string; /** marge autour du sous-arbre (défaut : 14) */ pad?: number }>;
   /** afficher le nom du joueur à côté de CHAQUE nœud (par défaut : une fois par niveau) */
   labelAll?: boolean;
   ariaLabel: string;
@@ -460,6 +467,7 @@ export function GameTreeSvg({
   pick,
   ringLeaves = [],
   infoLabels = {},
+  infoLabelPos = "right",
   boxes = [],
   labelAll = false,
   emphasizeEdges = false,
@@ -471,6 +479,8 @@ export function GameTreeSvg({
   const all = useMemo(() => preorder(game.root), [game]);
   const nPay = game.players.length;
   const comb = layout?.orientation === "comb";
+  const posOf = (key: string): InfoLabelPos =>
+    typeof infoLabelPos === "string" ? infoLabelPos : (infoLabelPos[key] ?? "right");
 
   // nœuds cachés : descendants des sous-jeux remplacés par leur valeur
   const hidden = new Set<string>();
@@ -550,8 +560,9 @@ export function GameTreeSvg({
       nodeLabels.set(n.id, { main: { x: p.x, y: p.y - 13, anchor: "middle", text: txt } });
     } else {
       const onLeft = p.x <= parent.x;
+      const off = ringLeaves.includes(n.id) ? 16 : 11; // laisse la place au cercle
       nodeLabels.set(n.id, {
-        main: { x: onLeft ? p.x - 11 : p.x + 11, y: p.y + 4, anchor: onLeft ? "end" : "start", text: pname },
+        main: { x: onLeft ? p.x - off : p.x + off, y: p.y + 4, anchor: onLeft ? "end" : "start", text: pname },
         sub: n.name ? { x: onLeft ? p.x + 10 : p.x - 10, y: p.y - 6, anchor: onLeft ? "start" : "end", text: n.name, size: 12 } : undefined,
       });
     }
@@ -577,7 +588,7 @@ export function GameTreeSvg({
     if (l.sub) grow(extent(l.sub));
   });
   infoGroups.forEach((ns, key) => {
-    if (ns.length < 2 || !infoLabels[key]) return;
+    if (ns.length < 2 || !infoLabels[key] || posOf(key) === "middle") return;
     const b = ns.map((n) => pos.get(n.id)!).sort((u, v) => u.x - v.x)[ns.length - 1];
     grow(extent({ x: b.x + 12, y: 0, anchor: "start", text: infoLabels[key] }));
   });
@@ -607,9 +618,9 @@ export function GameTreeSvg({
     const bottom = Math.max(...pts.map((n) => bottomOf(n))) + 22;
     return { x: Math.min(...xs) - pad, y: top, w: Math.max(...xs) - Math.min(...xs) + 2 * pad, h: bottom - top };
   };
-  for (const b of [...boxes.map((x) => x.root), ...(focus ? [focus] : [])]) {
+  for (const { root: b, pad } of [...boxes, ...(focus ? [{ root: focus, pad: undefined }] : [])]) {
     if (hidden.has(b) || !findNode(game.root, b)) continue;
-    const r = subBox(b);
+    const r = subBox(b, pad);
     grow([r.x - 2, r.x + r.w + 2]);
     maxY = Math.max(maxY, r.y + r.h + 2);
   }
@@ -652,7 +663,7 @@ export function GameTreeSvg({
       {/* encadrés (sous-jeux) */}
       {boxes.map((b, i) => {
         if (hidden.has(b.root) || !findNode(game.root, b.root)) return null;
-        const r = subBox(b.root);
+        const r = subBox(b.root, b.pad);
         const col = b.color ?? C.sky;
         return (
           <g key={`box${i}`}>
@@ -687,7 +698,15 @@ export function GameTreeSvg({
           <g key={`is-${key}`}>
             <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={C.ink} strokeWidth={1.6} strokeDasharray="6 5" />
             {infoLabels[key] ? (
-              <text x={b.x + 12} y={b.y + 4} fontSize={FONT} fontWeight={700} fill={game.players[ns[0].player]?.color ?? C.ink} {...halo}>
+              <text
+                x={posOf(key) === "middle" ? (a.x + b.x) / 2 : b.x + (ringLeaves.includes(ns[ns.length - 1].id) ? 16 : 12)}
+                y={posOf(key) === "middle" ? b.y - 7 : b.y + 4}
+                textAnchor={posOf(key) === "middle" ? "middle" : "start"}
+                fontSize={FONT}
+                fontWeight={700}
+                fill={game.players[ns[0].player]?.color ?? C.ink}
+                {...halo}
+              >
                 {infoLabels[key]}
               </text>
             ) : null}

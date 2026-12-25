@@ -7,10 +7,10 @@
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { InteractiveCard } from "@/components/course/Interactive";
-import { M } from "@/components/course/Math";
 import { fmt } from "@/chapters/shared/plot";
 import { BOS_T1, BOS_T2, MAN, RULES, WOMAN, manExpected, womanExpected } from "../games";
 import { SayBox } from "../widgets-ui";
+import { M } from "../ui";
 
 const P = 0.5;
 const CELLS = MAN.map((_, r) => RULES.map((rule) => [manExpected(r, rule, P), womanExpected(r, rule, P)] as const));
@@ -41,48 +41,48 @@ export function RuleMatrix() {
       subtitle="Une colonne par règle d'action de la Femme. Dans les cases : des payoffs attendus, avec la croyance 50/50."
       footer={
         <>
-          allume les deux boutons : une seule case a ses deux payoffs soulignés, (Viande, Rouge si T1 et Blanc si T2). C'est
+          allume les deux boutons : une seule case a ses deux payoffs soulignés, (Viande, Rouge si T1 et Blanc si T2). C'est
           l'ENB du slide 11, retrouvé avec la méthode de B1.
         </>
       }
     >
       <div className="overflow-x-auto">
-        <table className="mx-auto border-collapse text-[14px]">
+        <table className="mx-auto border-collapse text-[13px] sm:text-[14px]">
           <thead>
             <tr>
-              <th className="p-1 text-left align-bottom text-[12px] font-bold text-rose-700">Homme ↓</th>
+              <th className="whitespace-nowrap p-1 text-left align-bottom text-[12px] font-bold text-rose-700">Homme ↓</th>
               <th colSpan={4} className="p-1 text-center text-[12px] font-bold text-sky-700">
                 Règle d'action de la Femme →
               </th>
             </tr>
-            <tr>
-              <th />
-              {RULES.map((u, j) => (
-                <th key={j} className="px-1 py-1 text-center text-[12.5px] font-semibold leading-tight text-sky-700">
-                  T1 : {WOMAN[u[0]]}
-                  <br />
-                  T2 : {WOMAN[u[1]]}
-                </th>
-              ))}
-            </tr>
+            {[0, 1].map((t) => (
+              <tr key={t} className="text-[12.5px] font-semibold leading-tight text-sky-700">
+                <th className="whitespace-nowrap px-1 text-right font-semibold">si T{t + 1} :</th>
+                {RULES.map((u, j) => (
+                  <th key={j} className={cn("px-0.5 text-center font-semibold", j === c && "bg-sky-50", t === 0 ? "pt-1" : "pb-1")}>
+                    {WOMAN[u[t]]}
+                  </th>
+                ))}
+              </tr>
+            ))}
           </thead>
           <tbody>
             {MAN.map((m, i) => (
               <tr key={m}>
-                <th className="px-1.5 py-1 text-right font-semibold text-rose-700">{m}</th>
+                <th className="px-1 py-1 text-right font-semibold text-rose-700 sm:px-1.5">{m}</th>
                 {RULES.map((_, j) => {
                   const manBR = showMan && near(CELLS[i][j][0], bestMan[j]);
                   const womanBR = showWoman && near(CELLS[i][j][1], bestWoman[i]);
                   const isEnb = both && manBR && womanBR;
                   const on = i === r && j === c;
                   return (
-                    <td key={j} className="p-0.5">
+                    <td key={j} className="p-px sm:p-0.5">
                       <button
                         type="button"
                         onClick={() => setSel([i, j])}
-                        aria-label={`Détail du calcul pour ${m}, ${WOMAN[RULES[j][0]]} si T1, ${WOMAN[RULES[j][1]]} si T2`}
+                        aria-label={`Détail du calcul pour ${m}, ${WOMAN[RULES[j][0]]} si T1, ${WOMAN[RULES[j][1]]} si T2`}
                         className={cn(
-                          "w-full min-w-[4rem] whitespace-nowrap rounded-lg border-2 px-1.5 py-2 text-center tabular-nums transition-all",
+                          "w-full whitespace-nowrap rounded-lg border-2 px-0.5 py-2 text-center tabular-nums transition-all sm:min-w-[4.5rem] sm:px-1.5",
                           isEnb
                             ? "border-emerald-500 bg-emerald-50 shadow-[0_0_0_3px_rgba(16,185,129,0.18)]"
                             : on
@@ -117,7 +117,7 @@ export function RuleMatrix() {
       <SayBox
         kicker={
           <>
-            D'où vient la case ({MAN[r]} ; {WOMAN[rule[0]]} si T1, {WOMAN[rule[1]]} si T2) ? (clique sur une autre case)
+            D'où vient la case ({MAN[r]} ; {WOMAN[rule[0]]} si T1, {WOMAN[rule[1]]} si T2) ? (clique sur une autre case)
           </>
         }
       >

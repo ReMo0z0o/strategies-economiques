@@ -5,11 +5,11 @@
  */
 import { useState, type ReactNode } from "react";
 import { InteractiveCard, SliderControl } from "@/components/course/Interactive";
-import { M } from "@/components/course/Math";
 import { GameTreeSvg, leaf, node, type GTGame } from "@/chapters/shared/gametree";
 import { fmt, pct } from "@/chapters/shared/plot";
 import { POOLING, SCREEN, averageProfit, margin, surplus, travelerChoice, type Menu, type Seat, type Traveler } from "../games";
 import { SayBox, StepNav } from "../widgets-ui";
+import { M } from "../ui";
 
 const PB = POOLING.find((m) => m.id === "P_B")!.menu;
 
@@ -39,8 +39,8 @@ function build(compact: boolean): GTGame {
     );
   return {
     players: [
-      { name: compact ? "Cie" : "Compagnie", color: "#be123c" },
-      { name: "Voyageur", color: "#0369a1" },
+      { name: "Compagnie", color: "#be123c" },
+      { name: compact ? "Voy." : "Voyageur", color: "#0369a1" },
       { name: "Nature", color: "#047857" },
     ],
     root: node("N", 2, [
@@ -73,6 +73,7 @@ export function ScreeningTree() {
     chosen,
     dimOthers: step > 0,
     infoLabels: { C: "Compagnie" },
+    infoLabelPos: "middle" as const,
     ringLeaves: step === 1 ? ["VBS", "VBB", "VTS", "VTB"] : step === 2 ? ["CB", "CT"] : [],
     ariaLabel:
       "Forme étendue partielle du jeu de screening : la Nature tire Affaires ou Touriste, la compagnie propose le menu 500/200 ou le menu P_B à 700 sans connaître le type, le voyageur choisit.",
@@ -106,7 +107,7 @@ export function ScreeningTree() {
     </div>,
     <div key={2}>
       <p>
-        La compagnie ignore le type : elle fait la moyenne des deux mondes, avec les poids λ et 1 − λ. Ici λ = {pct(lambda)} :
+        La compagnie ignore le type : elle fait la moyenne des deux mondes, avec les poids λ et 1 − λ. Ici λ = {pct(lambda)} :
       </p>
       <div className="mt-1.5 grid gap-1 overflow-x-auto text-center">
         <span>
@@ -129,7 +130,7 @@ export function ScreeningTree() {
       subtitle={
         <>
           Payoffs : <span className="font-semibold text-rose-700">compagnie</span> au-dessus,{" "}
-          <span className="font-semibold text-sky-700">voyageur</span> en dessous. P = Premium, E = Économie.
+          <span className="font-semibold text-sky-700">voyageur</span> en dessous. P = Premium, E = Économie.
         </>
       }
       controls={
@@ -140,7 +141,7 @@ export function ScreeningTree() {
       footer={
         <>
           c'est la backward induction de B2.1, avec une seule nouveauté : la compagnie ne sait pas dans quel monde elle est,
-          donc elle compare des <strong>moyennes</strong>. On retrouve 100 + 250 λ et 550 λ.
+          donc elle compare des <strong>moyennes</strong>. On retrouve 100 + 250 λ et 550 λ.
         </>
       }
     >
@@ -148,7 +149,7 @@ export function ScreeningTree() {
         <GameTreeSvg game={WIDE} layout={{ leafGap: 74, levelGap: 84 }} maxW={700} {...props} />
       </div>
       <div className="sm:hidden">
-        <GameTreeSvg game={COMPACT} layout={{ leafGap: 48, levelGap: 78 }} maxW={460} {...props} infoLabels={{ C: "Cie" }} />
+        <GameTreeSvg game={COMPACT} layout={{ leafGap: 43, levelGap: 78 }} maxW={460} {...props} />
       </div>
       <SayBox
         kicker={

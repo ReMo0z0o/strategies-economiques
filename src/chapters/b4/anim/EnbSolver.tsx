@@ -6,10 +6,10 @@
  */
 import { useState, type ReactNode } from "react";
 import { ChoiceChips, InteractiveCard } from "@/components/course/Interactive";
-import { M } from "@/components/course/Math";
 import { fmt } from "@/chapters/shared/plot";
 import { BOS_T1, BOS_T2, MAN, WOMAN, bestRule, manExpected, type Matrix } from "../games";
 import { BayesMatrix, Pill, SayBox, StepNav, type CellMark } from "../widgets-ui";
+import { M } from "../ui";
 
 const P = 0.5;
 const MATS: readonly Matrix[] = [BOS_T1, BOS_T2];
@@ -51,7 +51,7 @@ export function EnbSolver() {
 
   const ruleText = (
     <span className="font-semibold text-sky-700">
-      ({WOMAN[rule[0]]} si T1, {WOMAN[rule[1]]} si T2)
+      ({WOMAN[rule[0]]} si T1, {WOMAN[rule[1]]} si T2)
     </span>
   );
   const expectedTex = (m: number) =>

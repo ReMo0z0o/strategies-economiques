@@ -9,12 +9,12 @@
 
 import { Section } from "@/components/course/ChapterShell";
 import { Callout } from "@/components/course/Callout";
-import { M, MB, FormulaBox } from "@/components/course/Math";
+import { MB, FormulaBox } from "@/components/course/Math";
 import { Quiz } from "@/components/course/Quiz";
 import { PayoffMatrix } from "@/components/course/PayoffMatrix";
 import { TheoryRef } from "@/components/course/TheoryRef";
 import { PD_ACTIONS, PD_ALTRUIST, PD_SELFISH, type Matrix } from "./games";
-import { CardGrid, H4, Hl, HorsSlides, J1, J2, JN, Lead, MatrixPair, Must, Profile, Slide, Steps, Tbl, Ul } from "./ui";
+import { CardGrid, H4, Hl, HorsSlides, J1, J2, JN, Lead, M, MatrixPair, Must, Profile, Slide, Steps, Tbl, Ul } from "./ui";
 import { CourseMap } from "./anim/CourseMap";
 import { TypesStory } from "./anim/TypesStory";
 import { NatureDraw } from "./anim/NatureDraw";
@@ -441,17 +441,17 @@ export function PartBases() {
           }
           options={[
             {
+              text: <>Le prisonnier 2 uniquement. Le prisonnier 1 n'a que sa croyance (0,8 et 0,2).</>,
+              correct: true,
+              explain: <>Oui : chacun connaît son propre type, les autres n'ont que des probabilités.</>,
+            },
+            {
               text: <>Personne : c'est le hasard.</>,
               explain: (
                 <>
                   Le tirage est aléatoire, mais son <em>résultat</em> est connu de quelqu'un : le prisonnier 2 lui-même.
                 </>
               ),
-            },
-            {
-              text: <>Le prisonnier 2 uniquement. Le prisonnier 1 n'a que sa croyance (0,8 et 0,2).</>,
-              correct: true,
-              explain: <>Oui : chacun connaît son propre type, les autres n'ont que des probabilités.</>,
             },
             {
               text: <>Les deux joueurs, puisque les probabilités sont connues de tous.</>,
@@ -705,6 +705,15 @@ export function PartBases() {
               explain: <>Non : il n'y a eu aucune compensation. Les probabilités n'ont tout simplement pas servi.</>,
             },
             {
+              text: <>Parce que le prisonnier 2 connaît son propre type.</>,
+              explain: (
+                <>
+                  C'est vrai, mais cela n'aide pas le prisonnier 1. Ce qui rend sa croyance inutile, c'est qu'il a une action
+                  dominante.
+                </>
+              ),
+            },
+            {
               text: (
                 <>
                   Parce que Confesser est dominante pour lui dans les deux matrices : le type de l'autre ne change rien à son
@@ -715,15 +724,6 @@ export function PartBases() {
               explain: (
                 <>
                   Oui : une action meilleure dans <em>tous</em> les cas gagne avec n'importe quelles probabilités.
-                </>
-              ),
-            },
-            {
-              text: <>Parce que le prisonnier 2 connaît son propre type.</>,
-              explain: (
-                <>
-                  C'est vrai, mais cela n'aide pas le prisonnier 1. Ce qui rend sa croyance inutile, c'est qu'il a une action
-                  dominante.
                 </>
               ),
             },
@@ -782,7 +782,7 @@ export function PartBases() {
               <span key="2">
                 une <strong>règle d'action</strong> : un plan d'action complet pour <strong>chacun de mes types possibles</strong>
               </span>,
-              "« Rouge si T1, Blanc si T2 »",
+              "« Rouge si T1, Blanc si T2 »",
             ],
           ]}
         />
@@ -825,8 +825,8 @@ export function PartBases() {
             Viande, Poisson.
           </li>
           <li>
-            La <J2>Femme</J2> a deux types possibles : ses stratégies sont des règles. Elle en a <strong>4</strong> : Rouge si T1
-            et Rouge si T2 ; Rouge si T1 et Blanc si T2 ; Blanc si T1 et Rouge si T2 ; Blanc si T1 et Blanc si T2.
+            La <J2>Femme</J2> a deux types possibles : ses stratégies sont des règles. Elle en a <strong>4</strong> : Rouge si T1
+            et Rouge si T2 ; Rouge si T1 et Blanc si T2 ; Blanc si T1 et Rouge si T2 ; Blanc si T1 et Blanc si T2.
           </li>
         </Ul>
 
@@ -904,7 +904,7 @@ export function PartBases() {
               possible, choisie « comme si » le joueur ne connaissait pas encore son type.
             </li>
             <li>
-              « Rouge » n'est pas une stratégie de la Femme. « Rouge si T1, Blanc si T2 » en est une.
+              « Rouge » n'est pas une stratégie de la Femme. « Rouge si T1, Blanc si T2 » en est une.
             </li>
             <li>L'Homme a 2 stratégies, la Femme en a 4.</li>
           </Ul>

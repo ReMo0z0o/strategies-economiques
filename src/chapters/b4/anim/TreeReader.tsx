@@ -132,11 +132,12 @@ export function TreeReader() {
     boxes:
       step === 1
         ? [
-            { root: "H1", label: "Monde T1", color: GREEN },
-            { root: "H2", label: "Monde T2", color: GREEN },
+            { root: "H1", label: "Monde T1", color: GREEN, pad: 1 },
+            { root: "H2", label: "Monde T2", color: GREEN, pad: 1 },
           ]
         : [],
     infoLabels: INFO_LABELS,
+    infoLabelPos: { H: "right", F1: "middle", F2: "middle" } as const,
     ariaLabel:
       "Forme étendue de la bataille des sexes bayésienne : la Nature tire T1 ou T2, l'Homme choisit Viande ou Poisson sans connaître le tirage, la Femme choisit Rouge ou Blanc en connaissant son type mais pas le plat.",
   };
@@ -147,7 +148,7 @@ export function TreeReader() {
         <>
           Payoffs : <span className="font-semibold text-rose-700">Homme</span> au-dessus,{" "}
           <span className="font-semibold text-sky-700">Femme</span> en dessous.
-          <span className="sm:hidden"> V = Viande, P = Poisson, R = Rouge, B = Blanc.</span>
+          <span className="sm:hidden"> V = Viande, P = Poisson, R = Rouge, B = Blanc.</span>
         </>
       }
       footer={
@@ -161,7 +162,7 @@ export function TreeReader() {
         <GameTreeSvg game={WIDE} layout={{ leafGap: 74, levelGap: 84 }} maxW={680} {...props} />
       </div>
       <div className="sm:hidden">
-        <GameTreeSvg game={COMPACT} layout={{ leafGap: 46, levelGap: 78 }} maxW={460} {...props} />
+        <GameTreeSvg game={COMPACT} layout={{ leafGap: 41, levelGap: 78 }} maxW={460} {...props} />
       </div>
       {enb ? (
         <div className="mt-2 flex justify-center">

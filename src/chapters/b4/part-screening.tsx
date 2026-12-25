@@ -8,10 +8,10 @@
 
 import { Section } from "@/components/course/ChapterShell";
 import { Callout } from "@/components/course/Callout";
-import { M, MB, FormulaBox } from "@/components/course/Math";
+import { MB, FormulaBox } from "@/components/course/Math";
 import { Quiz } from "@/components/course/Quiz";
 import { TheoryRef } from "@/components/course/TheoryRef";
-import { CardGrid, Derivation, H4, Hl, HorsSlides, J1, J2, JN, Lead, Must, Slide, Steps, Tbl, Ul } from "./ui";
+import { CardGrid, Derivation, H4, Hl, HorsSlides, J1, J2, JN, Lead, M, Must, Slide, Steps, Tbl, Ul } from "./ui";
 import { MenuBuilder } from "./anim/MenuBuilder";
 import { MenuBattle } from "./anim/MenuBattle";
 import { ScreeningTree } from "./anim/ScreeningTree";
@@ -156,7 +156,7 @@ export function PartScreening() {
             why: "une part λ rapporte 550, une part 1 − λ rapporte 100",
           },
           { tex: "\\Pi_{\\text{perf}} = 550\\,\\lambda + 100 - 100\\,\\lambda", why: "on développe" },
-          { tex: "\\Pi_{\\text{perf}} = 100 + 450\\,\\lambda", why: "550 λ − 100 λ = 450 λ" },
+          { tex: "\\Pi_{\\text{perf}} = 100 + 450\\,\\lambda", why: "550 λ − 100 λ = 450 λ" },
         ]}
       />
       <Callout variant="attention" title="« Juste en dessous » de 700">
@@ -294,7 +294,7 @@ export function PartScreening() {
         }
         options={[
           {
-            text: <>(700, 200)</>,
+            text: <>(700, 200)</>,
             explain: (
               <>
                 L'écart est de 500, bien plus que 300 : le voyageur Affaires préfère l'Économie. <em>IC Affaires</em> n'est pas
@@ -303,7 +303,7 @@ export function PartScreening() {
             ),
           },
           {
-            text: <>(450, 190)</>,
+            text: <>(450, 190)</>,
             correct: true,
             explain: (
               <>
@@ -312,7 +312,7 @@ export function PartScreening() {
             ),
           },
           {
-            text: <>(210, 200)</>,
+            text: <>(210, 200)</>,
             explain: (
               <>
                 L'écart n'est que de 10 : même le Touriste passe en Premium (surplus de 220 − 210 = 10, contre 0).{" "}
@@ -379,7 +379,7 @@ export function PartScreening() {
         caption="Premium à 500 €, Économie à 200 €. En pratique « juste en dessous » : 499 € et 199 €."
       />
       <Tbl
-        head={["Contrainte", "Au menu (500, 200)", "Saturée ?"]}
+        head={["Contrainte", "Au menu (500, 200)", "Saturée ?"]}
         rows={[
           [<strong key="1">IR Touriste</strong>, <M key="2" tex="200 = 200" />, <strong key="3">oui, elle bloque x</strong>],
           [<strong key="1">IC Affaires</strong>, <M key="2" tex="300 = 300" />, <strong key="3">oui, elle bloque l'écart</strong>],
@@ -431,7 +431,7 @@ export function PartScreening() {
             <M key="2" tex="100 + 450\,\lambda" />,
             <M key="3" tex="100 + 250\,\lambda" />,
             <span key="4" className="font-bold text-rose-700">
-              elle perd 200 λ
+              elle perd 200 λ
             </span>,
           ],
         ]}
@@ -441,7 +441,7 @@ export function PartScreening() {
         profitent. Leurs 200 € s'appellent souvent la <em>rente d'information</em> (terme du TP4, hors slides).
       </p>
       <p>
-        Si λ est grand, la perte 200 λ est grande aussi. La compagnie a alors intérêt à essayer <strong>d'autres menus</strong>{" "}
+        Si λ est grand, la perte 200 λ est grande aussi. La compagnie a alors intérêt à essayer <strong>d'autres menus</strong>{" "}
         (slide 30).
       </p>
       <Quiz
@@ -453,17 +453,17 @@ export function PartScreening() {
         }
         options={[
           {
-            text: <>La compagnie : elle gagne plus qu'avec la discrimination parfaite.</>,
-            explain: (
-              <>
-                C'est l'inverse : elle perd 200 λ par rapport à la discrimination parfaite. C'est elle qui supporte le coût.
-              </>
-            ),
-          },
-          {
             text: <>Les voyageurs Affaires : ils gardent un surplus de 700 − 500 = 200.</>,
             correct: true,
             explain: <>Oui : si la compagnie voyait leur type, ils paieraient 700 € et n'auraient aucun surplus.</>,
+          },
+          {
+            text: <>La compagnie : elle gagne plus qu'avec la discrimination parfaite.</>,
+            explain: (
+              <>
+                C'est l'inverse : elle perd 200 λ par rapport à la discrimination parfaite. C'est elle qui supporte le coût.
+              </>
+            ),
           },
           {
             text: <>Les touristes : ils paient l'Économie moins cher.</>,
@@ -507,7 +507,7 @@ export function PartScreening() {
             "Affaires seulement",
             "700",
             "700 − 150 = 550",
-            <strong key="6">550 λ</strong>,
+            <strong key="6">550 λ</strong>,
           ],
           [<strong key="1">E_all</strong>, "Économie", "tous", "200", "200 − 100 = 100", <strong key="6">100</strong>],
           [
@@ -516,10 +516,10 @@ export function PartScreening() {
             "Affaires seulement",
             "400",
             "400 − 100 = 300",
-            <strong key="6">300 λ</strong>,
+            <strong key="6">300 λ</strong>,
           ],
         ]}
-        caption="Lis les noms ainsi : la lettre dit le billet (P ou E), l'indice dit qui l'achète (all = tous, B = Affaires seulement)."
+        caption="Lis les noms ainsi : la lettre dit le billet (P ou E), l'indice dit qui l'achète (all = tous, B = Affaires seulement)."
       />
 
       {/* ------------------------------ 9 ------------------------------ */}
@@ -577,18 +577,22 @@ export function PartScreening() {
         kicker="Teste-toi"
         question={
           <p>
-            Sur une ligne, un voyageur sur deux est un voyageur Affaires (<M tex="\lambda = 0{,}5" />). Quel est le meilleur menu
+            Sur une ligne, un voyageur sur deux est un voyageur Affaires <M tex="(\lambda = 0{,}5)" />. Quel est le meilleur menu
             pour la compagnie ?
           </p>
         }
         options={[
           {
-            text: <>Le screening (500, 200).</>,
+            text: <>Le screening (500, 200).</>,
             explain: (
               <>
                 Il rapporte <M tex="100 + 250 \times 0{,}5 = 225" />. Il existe mieux.
               </>
             ),
+          },
+          {
+            text: <>E_all : l'Économie pour tous, à 200 €.</>,
+            explain: <>Il ne rapporte que 100. Le screening le bat dès qu'il y a un voyageur Affaires.</>,
           },
           {
             text: <>P_B : le Premium seul, à 700 €.</>,
@@ -598,10 +602,6 @@ export function PartScreening() {
                 Oui : <M tex="550 \times 0{,}5 = 275" />, plus que les 225 du screening. Et <M tex="0{,}5 > 1/3" />.
               </>
             ),
-          },
-          {
-            text: <>E_all : l'Économie pour tous, à 200 €.</>,
-            explain: <>Il ne rapporte que 100. Le screening le bat dès qu'il y a un voyageur Affaires.</>,
           },
         ]}
         explanation={
@@ -683,7 +683,7 @@ export function PartScreening() {
             Affaires</em> saturée), avec un profit de <M tex="100 + 250\,\lambda" />.
           </li>
           <li>
-            Le comparer à la discrimination parfaite (<M tex="100 + 450\,\lambda" />) et à P_B (<M tex="550\,\lambda" />) : on
+            Le comparer à la discrimination parfaite <M tex="(100 + 450\,\lambda)" /> et à P_B <M tex="(550\,\lambda)" /> : on
             bascule sur P_B quand <M tex="\lambda > 1/3" />.
           </li>
           <li>Dire qui paie l'asymétrie d'information (la firme) et qui en profite (les voyageurs Affaires).</li>

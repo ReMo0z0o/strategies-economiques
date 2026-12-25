@@ -38,9 +38,9 @@ export function fmt(v: number, d = 2): string {
   return s.replace(".", ",").replace(/^-/, "−");
 }
 
-/** Pourcentage arrondi : 0.256 → « 26 % ». */
+/** Pourcentage arrondi : 0.256 → « 26 % » (espace insécable). */
 export function pct(v: number, d = 0): string {
-  return `${fmt(v * 100, d)} %`;
+  return `${fmt(v * 100, d)}\u00a0%`;
 }
 
 /* ------------------------------------------------------------------ */

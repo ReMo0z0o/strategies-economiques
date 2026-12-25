@@ -7,13 +7,13 @@
 import { Link } from "@tanstack/react-router";
 import { Section } from "@/components/course/ChapterShell";
 import { Callout } from "@/components/course/Callout";
-import { M, MB } from "@/components/course/Math";
+import { MB } from "@/components/course/Math";
 import { Quiz } from "@/components/course/Quiz";
 import { PayoffMatrix } from "@/components/course/PayoffMatrix";
 import { ExerciseBlock } from "@/components/course/StepSolution";
 import { TpRef } from "@/components/course/TpRef";
 import { useCourse } from "@/components/course/CourseContext";
-import { H4, HorsSlides, J1, J2, Lead, MatrixPair, Tbl, Ul } from "./ui";
+import { H4, HorsSlides, J1, J2, Lead, M, MatrixPair, Tbl, Ul } from "./ui";
 import { MasteryChecklist } from "./anim/MasteryChecklist";
 
 export function PartPratique() {
@@ -84,7 +84,7 @@ export function PartPratique() {
             [
               <strong key="1">Le dîner</strong>,
               <span key="2">
-                (<J1>Viande</J1>, <J2>(Rouge si T1, Blanc si T2)</J2>)
+                (<J1>Viande</J1>, <J2>(Rouge si T1, Blanc si T2)</J2>)
               </span>,
               <span key="3">
                 l'Homme compare <M tex="1" /> et <M tex="0{,}5" />
@@ -93,7 +93,7 @@ export function PartPratique() {
             [
               <strong key="1">L'avion</strong>,
               <span key="2">
-                screening (500, 200) si <M tex="\lambda < 1/3" />, P_B à 700 si <M tex="\lambda > 1/3" />
+                screening (500, 200) si <M tex="\lambda < 1/3" />, P_B à 700 si <M tex="\lambda > 1/3" />
               </span>,
               <span key="3">
                 <M tex="100 + 250\,\lambda" /> contre <M tex="550\,\lambda" />
@@ -105,8 +105,8 @@ export function PartPratique() {
         <Callout variant="attention" title="Les sept pièges classiques">
           <Ul>
             <li>
-              Écrire <strong>une seule action</strong> pour un joueur qui a deux types. Il faut toute la règle : « Rouge si T1,
-              Blanc si T2 ».
+              Écrire <strong>une seule action</strong> pour un joueur qui a deux types. Il faut toute la règle : « Rouge si T1,
+              Blanc si T2 ».
             </li>
             <li>
               Confondre <strong>incomplète</strong> (je ne connais pas tes payoffs) et <strong>imparfaite</strong> (je ne vois pas
@@ -139,12 +139,12 @@ export function PartPratique() {
             <>Je sais écrire la matrice du prisonnier altruiste et trouver l'ENB du jeu. (§ 3)</>,
             <>Je sais écrire toutes les stratégies d'un joueur à deux types, et les compter. (§ 4)</>,
             <>Je sais résoudre la bataille des sexes bayésienne en entier, avec les deux candidats. (§ 5)</>,
-            <>Je sais expliquer pourquoi (Poisson, (Blanc si T1, Rouge si T2)) n'est pas un ENB. (§ 5)</>,
+            <>Je sais expliquer pourquoi (Poisson, (Blanc si T1, Rouge si T2)) n'est pas un ENB. (§ 5)</>,
             <>Je sais donner la définition de l'ENB et celle d'une meilleure réponse dans un jeu bayésien. (§ 6)</>,
             <>Je sais dessiner l'arbre du slide 14 et justifier chaque pointillé. (§ 7)</>,
             <>Je sais poser les quatre contraintes IC et IR d'un menu à deux billets. (§ 8)</>,
             <>Je sais trouver le menu optimal et dire quelles contraintes sont saturées. (§ 8)</>,
-            <>Je sais retrouver le seuil λ = 1/3 et l'expliquer avec des mots. (§ 8)</>,
+            <>Je sais retrouver le seuil λ = 1/3 et l'expliquer avec des mots. (§ 8)</>,
             <>Je sais dire qui paie le coût de l'asymétrie d'information, et qui en profite. (§ 8)</>,
           ]}
         />
@@ -248,10 +248,10 @@ export function PartPratique() {
               </p>
               <Ul>
                 <li>
-                  <strong>a)</strong> Le profil (Viande, (Rouge si T1, Blanc si T2)) est-il encore un ENB ?
+                  <strong>a)</strong> Le profil (Viande, (Rouge si T1, Blanc si T2)) est-il encore un ENB ?
                 </li>
                 <li>
-                  <strong>b)</strong> Et le profil (Poisson, (Blanc si T1, Rouge si T2)) ?
+                  <strong>b)</strong> Et le profil (Poisson, (Blanc si T1, Rouge si T2)) ?
                 </li>
                 <li>
                   <strong>c)</strong> Que peux-tu en conclure ?
@@ -266,7 +266,7 @@ export function PartPratique() {
                 <>
                   <p>
                     La règle de la Femme ne change pas : elle connaît son type, la croyance de l'Homme ne la concerne pas. Face à
-                    Viande, elle joue toujours (Rouge si T1, Blanc si T2). L'Homme compare :
+                    Viande, elle joue toujours (Rouge si T1, Blanc si T2). L'Homme compare :
                   </p>
                   <MB tex="\begin{aligned} E[\text{Viande}] &= \tfrac{1}{4} \times 2 + \tfrac{3}{4} \times 0 = 0{,}5 \\ E[\text{Poisson}] &= \tfrac{1}{4} \times 0 + \tfrac{3}{4} \times 1 = 0{,}75 \end{aligned}" />
                   <p>
@@ -280,7 +280,7 @@ export function PartPratique() {
               title: "b) Le candidat Poisson",
               content: (
                 <>
-                  <p>Face à Poisson, la Femme joue (Blanc si T1, Rouge si T2). L'Homme compare :</p>
+                  <p>Face à Poisson, la Femme joue (Blanc si T1, Rouge si T2). L'Homme compare :</p>
                   <MB tex="\begin{aligned} E[\text{Viande}] &= \tfrac{1}{4} \times 0 + \tfrac{3}{4} \times 2 = 1{,}5 \\ E[\text{Poisson}] &= \tfrac{1}{4} \times 1 + \tfrac{3}{4} \times 0 = 0{,}25 \end{aligned}" />
                   <p>
                     <M tex="1{,}5 > 0{,}25" /> : l'Homme préfère Viande. <strong>Ce n'est pas un ENB non plus.</strong>
@@ -421,8 +421,7 @@ export function PartPratique() {
                   <p>
                     <strong>Oui.</strong> L'entreprise 1 n'a pas d'action dominante : face à A elle préfère A (
                     <M tex="3 > 0" />
-                    ), face à D elle préfère D (<M tex="2 > 1" />
-                    ). Elle a besoin des probabilités pour trancher.
+                    ), face à D elle préfère D <M tex="(2 > 1)" />. Elle a besoin des probabilités pour trancher.
                   </p>
                   <p className="mt-2">
                     Pour aller plus loin : si p est la probabilité que 2 soit combative, <M tex="E[A] = 3p + (1-p) = 1 + 2p" /> et{" "}
@@ -555,7 +554,7 @@ export function PartPratique() {
                   <MB tex="400\,\lambda > 100 + 200\,\lambda \iff 200\,\lambda > 100 \iff \lambda > \tfrac{1}{2}" />
                   <p>
                     Si plus d'un voyageur sur deux est un voyageur Affaires, la compagnie abandonne les voyageurs Loisir. Sinon, elle
-                    propose le menu (400, 150).
+                    propose le menu (400, 150).
                   </p>
                 </>
               ),
@@ -580,13 +579,13 @@ export function PartPratique() {
           question={<p>Dans un jeu bayésien, le « type » d'un joueur, c'est…</p>}
           options={[
             {
-              text: <>l'action qu'il va jouer.</>,
-              explain: <>Non : l'action est ce qu'il choisit. Le type est ce qu'il <em>est</em> (ses payoffs), avant de choisir.</>,
-            },
-            {
               text: <>sa fonction de payoffs.</>,
               correct: true,
               explain: <>Oui (slide 16). Un type = une matrice possible.</>,
+            },
+            {
+              text: <>l'action qu'il va jouer.</>,
+              explain: <>Non : l'action est ce qu'il choisit. Le type est ce qu'il <em>est</em> (ses payoffs), avant de choisir.</>,
             },
             {
               text: <>la probabilité que l'autre lui attribue.</>,
@@ -634,7 +633,7 @@ export function PartPratique() {
               explain: <>Il manque ce que ferait T2 : « Rouge » n'est pas une stratégie de la Femme.</>,
             },
             {
-              text: <>(Viande, (Rouge si T1, Blanc si T2))</>,
+              text: <>(Viande, (Rouge si T1, Blanc si T2))</>,
               correct: true,
               explain: <>Oui : une action pour l'Homme, une règle complète pour la Femme (slide 11).</>,
             },
@@ -679,14 +678,6 @@ export function PartPratique() {
           question={<p>Au menu de screening optimal de la compagnie aérienne, quelles contraintes sont saturées ?</p>}
           options={[
             {
-              text: <>Les deux IR : chacun paie sa DAP.</>,
-              explain: <>Ce serait la discrimination parfaite (700, 200). Mais alors le voyageur Affaires prendrait l'Économie.</>,
-            },
-            {
-              text: <>IC du Touriste et IR du voyageur Affaires.</>,
-              explain: <>C'est l'inverse : ces deux-là ne sont pas saturées (slide 30).</>,
-            },
-            {
               text: <>IR du Touriste et IC du voyageur Affaires.</>,
               correct: true,
               explain: (
@@ -694,6 +685,14 @@ export function PartPratique() {
                   Oui : <M tex="x = 200" /> et <M tex="y - x = 300" />.
                 </>
               ),
+            },
+            {
+              text: <>Les deux IR : chacun paie sa DAP.</>,
+              explain: <>Ce serait la discrimination parfaite (700, 200). Mais alors le voyageur Affaires prendrait l'Économie.</>,
+            },
+            {
+              text: <>IC du Touriste et IR du voyageur Affaires.</>,
+              explain: <>C'est l'inverse : ces deux-là ne sont pas saturées (slide 30).</>,
             },
           ]}
           explanation={
@@ -709,7 +708,7 @@ export function PartPratique() {
           kicker="QCM final · 6/6"
           question={
             <p>
-              Un voyageur sur quatre est un voyageur Affaires (<M tex="\lambda = 1/4" />). Que choisit la compagnie, et pour quel
+              Un voyageur sur quatre est un voyageur Affaires <M tex="(\lambda = 1/4)" />. Que choisit la compagnie, et pour quel
               profit moyen ?
             </p>
           }
@@ -718,13 +717,12 @@ export function PartPratique() {
               text: <>P_B, le Premium seul à 700 € : 137,5 €.</>,
               explain: (
                 <>
-                  Le calcul est juste (<M tex="550/4 = 137{,}5" />
-                  ), mais le screening rapporte plus.
+                  Le calcul est juste <M tex="(550/4 = 137{,}5)" />, mais le screening rapporte plus.
                 </>
               ),
             },
             {
-              text: <>Le screening (500, 200) : 162,5 €.</>,
+              text: <>Le screening (500, 200) : 162,5 €.</>,
               correct: true,
               explain: (
                 <>

@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 import { InteractiveCard } from "@/components/course/Interactive";
 import { fmt } from "@/chapters/shared/plot";
 import { PD_ACTIONS, PD_ALTRUIST, PD_SELFISH, type Matrix } from "../games";
-import { BayesMatrix, Pill, SayBox, WButton, type CellMark } from "../widgets-ui";
+import { BayesMatrix, Pill, ResetButton, SayBox, WButton, type CellMark } from "../widgets-ui";
 
 interface Question {
   group: 0 | 1 | 2;
@@ -205,7 +205,7 @@ export function PrisonerSolver() {
             {i === QUESTIONS.length - 1 ? "Voir l'équilibre ▶" : "Question suivante ▶"}
           </WButton>
         ) : null}
-        <WButton onClick={reset}>Recommencer</WButton>
+        <ResetButton onClick={reset} />
       </div>
     </InteractiveCard>
   );

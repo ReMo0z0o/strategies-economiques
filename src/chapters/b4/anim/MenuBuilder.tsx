@@ -10,13 +10,14 @@
 import { useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { InteractiveCard, SliderControl } from "@/components/course/Interactive";
-import { C, Frame, Label, PlotSvg, fmt, makePlot, pct, polyPath } from "@/chapters/shared/plot";
+import { C, Frame, Label, PlotSvg, fmt, makePlot, pct, polyPath, type Plot } from "@/chapters/shared/plot";
 import { DAP, SCREEN, averageProfit, margin, surplus, travelerChoice, type Choice, type Menu, type Traveler } from "../games";
-import { Pill, SayBox } from "../widgets-ui";
+import { Pill, SayBox, TwoSizes } from "../widgets-ui";
 
 const COL_B = "#7c3aed";
 const COL_T = "#c2410c";
-const plot = makePlot({ x: [0, 450], y: [0, 800], w: 520, h: 360, pL: 50, pR: 14, pT: 26, pB: 44 });
+const WIDE = makePlot({ x: [0, 450], y: [0, 800], w: 520, h: 360, pL: 50, pR: 14, pT: 26, pB: 44 });
+const COMPACT = makePlot({ x: [0, 450], y: [0, 800], w: 320, h: 330, pL: 36, pR: 10, pT: 26, pB: 44 });
 
 /** écarts de prix acceptés : ce que chaque type paierait en plus pour passer en Premium */
 const GAP_T = DAP.T.P - DAP.T.E;
@@ -70,12 +71,12 @@ const SCENARIOS: Array<{ id: string; label: string; y: number; x: number; text: 
   },
   {
     id: "y700",
-    label: "⑥ y = 700 quand même",
+    label: "⑥ y = 700 quand même",
     y: 700,
     x: 400,
     text: (
       <>
-        Pour garder y = 700, l'écart de 300 impose x = 400. Mais à 400 €, le Touriste ne part plus : on ne vend qu'aux
+        Pour garder y = 700, l'écart de 300 impose x = 400. Mais à 400 €, le Touriste ne part plus : on ne vend qu'aux
         voyageurs Affaires.
       </>
     ),
@@ -129,8 +130,8 @@ export function MenuBuilder() {
   const scenario = SCENARIOS.find((s) => s.y === y && s.x === x);
 
   const constraints: Array<{ ok: boolean; label: string }> = [
-    { ok: x <= DAP.T.E, label: "IR Touriste : x ≤ 200" },
-    { ok: y <= DAP.B.P, label: "IR Affaires : y ≤ 700" },
+    { ok: x <= DAP.T.E, label: "IR Touriste : x ≤ 200" },
+    { ok: y <= DAP.B.P, label: "IR Affaires : y ≤ 700" },
     { ok: y - x >= GAP_T, label: "IC Touriste : écart ≥ 20" },
     { ok: y - x <= GAP_B, label: "IC Affaires : écart ≤ 300" },
   ];
@@ -143,17 +144,58 @@ export function MenuBuilder() {
       en rouge.
     </>
   );
-  const line = (x1: number, y1: number, x2: number, y2: number, color: string, dashed = false) => (
-    <line
-      x1={plot.X(x1)}
-      y1={plot.Y(y1)}
-      x2={plot.X(x2)}
-      y2={plot.Y(y2)}
-      stroke={color}
-      strokeWidth={2}
-      strokeDasharray={dashed ? "7 5" : undefined}
-    />
-  );
+  const draw = (plot: Plot, compact: boolean) => {
+    const line = (x1: number, y1: number, x2: number, y2: number, color: string, dashed = false) => (
+      <line
+        x1={plot.X(x1)}
+        y1={plot.Y(y1)}
+        x2={plot.X(x2)}
+        y2={plot.Y(y2)}
+        stroke={color}
+        strokeWidth={2}
+        strokeDasharray={dashed ? "7 5" : undefined}
+      />
+    );
+    return (
+      <PlotSvg p={plot} label="Plan des prix : x en abscisse, y en ordonnée. La zone verte respecte les quatre contraintes ; son coin supérieur droit est (200, 500)." maxW={620}>
+        <path
+          d={polyPath(plot, [
+            [0, GAP_T],
+            [0, GAP_B],
+            [DAP.T.E, DAP.T.E + GAP_B],
+            [DAP.T.E, DAP.T.E + GAP_T],
+          ])}
+          fill={C.green}
+          opacity={0.18}
+        />
+        <Frame p={plot} xticks={[0, 100, 200, 300, 400]} yticks={[0, 200, 400, 500, 700]} xlabel="x : prix Économie (€)" ylabel="y : prix Premium (€)" />
+        {line(DAP.T.E, 0, DAP.T.E, 800, COL_T)}
+        {line(0, DAP.B.P, 450, DAP.B.P, COL_B)}
+        {line(0, GAP_B, 450, 450 + GAP_B, COL_B, true)}
+        {line(0, GAP_T, 450, 450 + GAP_T, COL_T, true)}
+        <Label p={plot} x={200} y={60} color={COL_T} size={12.5}>
+          {compact ? "x ≤ 200" : "Touriste : x ≤ 200"}
+        </Label>
+        <Label p={plot} x={6} y={700} color={COL_B} size={12.5}>
+          {compact ? "y ≤ 700" : "Affaires : y ≤ 700"}
+        </Label>
+        <Label p={plot} x={compact ? 322 : 285} y={compact ? 600 : 585} color={COL_B} dx={8} dy={compact ? 18 : 12} size={12.5}>
+          {compact ? "écart ≤ 300" : "Affaires : écart ≤ 300"}
+        </Label>
+        <Label p={plot} x={compact ? 322 : 285} y={compact ? 340 : 305} color={COL_T} dx={8} dy={compact ? 18 : 14} size={12.5}>
+          {compact ? "écart ≥ 20" : "Touriste : écart ≥ 20"}
+        </Label>
+        <Label p={plot} x={100} y={210} color="#047857" anchor="middle" dx={0} dy={4} size={12.5}>
+          types séparés
+        </Label>
+        <circle cx={plot.X(SCREEN.x!)} cy={plot.Y(SCREEN.y!)} r={9} fill="none" stroke={C.gold} strokeWidth={2.4} />
+        <circle cx={plot.X(x)} cy={plot.Y(Math.min(y, 800))} r={6} fill={C.ink} stroke="#fff" strokeWidth={2} />
+        <Label p={plot} x={x} y={y} anchor={x > 300 ? "end" : "start"} dx={x > 300 ? -12 : 12} dy={y > 720 ? 18 : -10} size={13} weight={800}>
+          ton menu
+        </Label>
+      </PlotSvg>
+    );
+  };
 
   return (
     <InteractiveCard
@@ -169,7 +211,7 @@ export function MenuBuilder() {
       footer={
         <>
           la zone verte contient tous les menus qui séparent les deux types. Dans cette zone, monter x ou y augmente
-          toujours le profit : le meilleur menu est donc le coin en haut à droite, (y, x) = (500, 200), quel que soit λ.
+          toujours le profit : le meilleur menu est donc le coin en haut à droite, (y, x) = (500, 200), quel que soit λ.
         </>
       }
     >
@@ -193,43 +235,11 @@ export function MenuBuilder() {
         ))}
       </div>
 
-      <PlotSvg p={plot} label="Plan des prix : x en abscisse, y en ordonnée. La zone verte respecte les quatre contraintes ; son coin supérieur droit est (200, 500)." maxW={620}>
-        <path
-          d={polyPath(plot, [
-            [0, GAP_T],
-            [0, GAP_B],
-            [DAP.T.E, DAP.T.E + GAP_B],
-            [DAP.T.E, DAP.T.E + GAP_T],
-          ])}
-          fill={C.green}
-          opacity={0.18}
-        />
-        <Frame p={plot} xticks={[0, 100, 200, 300, 400]} yticks={[0, 200, 400, 500, 700]} xlabel="x : prix Économie (€)" ylabel="y : prix Premium (€)" />
-        {line(DAP.T.E, 0, DAP.T.E, 800, COL_T)}
-        {line(0, DAP.B.P, 450, DAP.B.P, COL_B)}
-        {line(0, GAP_B, 450, 450 + GAP_B, COL_B, true)}
-        {line(0, GAP_T, 450, 450 + GAP_T, COL_T, true)}
-        <Label p={plot} x={200} y={60} color={COL_T} size={12.5}>
-          Touriste : x ≤ 200
-        </Label>
-        <Label p={plot} x={6} y={700} color={COL_B} size={12.5}>
-          Affaires : y ≤ 700
-        </Label>
-        <Label p={plot} x={285} y={585} color={COL_B} dx={8} dy={12} size={12.5}>
-          Affaires : écart ≤ 300
-        </Label>
-        <Label p={plot} x={285} y={305} color={COL_T} dx={8} dy={14} size={12.5}>
-          Touriste : écart ≥ 20
-        </Label>
-        <Label p={plot} x={100} y={255} color="#047857" anchor="middle" dx={0} dy={4} size={12.5}>
-          types séparés
-        </Label>
-        <circle cx={plot.X(SCREEN.x!)} cy={plot.Y(SCREEN.y!)} r={9} fill="none" stroke={C.gold} strokeWidth={2.4} />
-        <circle cx={plot.X(x)} cy={plot.Y(Math.min(y, 800))} r={6} fill={C.ink} stroke="#fff" strokeWidth={2} />
-        <Label p={plot} x={x} y={y} anchor={x > 300 ? "end" : "start"} dx={x > 300 ? -12 : 12} dy={y > 720 ? 18 : -10} size={13} weight={800}>
-          ton menu
-        </Label>
-      </PlotSvg>
+      <TwoSizes wide={draw(WIDE, false)} compact={draw(COMPACT, true)} />
+      <p className="mt-1 text-center text-[12.5px] font-semibold sm:hidden">
+        <span style={{ color: COL_B }}>violet : voyageur Affaires</span> ·{" "}
+        <span style={{ color: COL_T }}>orange : Touriste</span>
+      </p>
 
       <div className="mt-3 grid gap-3 sm:grid-cols-2">
         <TravelerCard t="B" menu={menu} />
@@ -247,7 +257,7 @@ export function MenuBuilder() {
       <SayBox
         kicker={
           <span className="flex flex-wrap items-center gap-2">
-            Menu (y, x) = ({y}, {x}) · écart {y - x} €
+            Menu (y, x) = ({y}, {x}) · écart {y - x} €
             <Pill tone={separated ? "ok" : "ko"}>{separated ? "types séparés ✓" : "types non séparés ✗"}</Pill>
           </span>
         }

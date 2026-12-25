@@ -9,9 +9,9 @@
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { InteractiveCard, SliderControl } from "@/components/course/Interactive";
-import { M } from "@/components/course/Math";
 import { RULES, WOMAN, type Rule } from "../games";
-import { SayBox, WButton } from "../widgets-ui";
+import { ResetButton, SayBox, WButton } from "../widgets-ui";
+import { M } from "../ui";
 
 const ruleKey = (r: Rule) => `${r[0]}${r[1]}`;
 const TYPES = ["T1", "T2"] as const;
@@ -40,8 +40,8 @@ export function RuleBuilder() {
       subtitle="Elle écrit ses consignes avant de savoir qui elle est : une enveloppe par type. Trouve les 4 stratégies possibles."
       footer={
         <>
-          remplir une seule enveloppe ne suffit jamais. « Rouge » n'est pas une stratégie de la Femme ; « Rouge si T1, Blanc
-          si T2 » en est une. Même « Rouge si T1, Rouge si T2 » s'écrit en entier.
+          remplir une seule enveloppe ne suffit jamais. « Rouge » n'est pas une stratégie de la Femme ; « Rouge si T1, Blanc
+          si T2 » en est une. Même « Rouge si T1, Rouge si T2 » s'écrit en entier.
         </>
       }
     >
@@ -82,7 +82,7 @@ export function RuleBuilder() {
             <p>
               Ta stratégie :{" "}
               <span className="font-bold text-sky-700">
-                « {WOMAN[pick[0]!]} si T1, {WOMAN[pick[1]!]} si T2 »
+                « {WOMAN[pick[0]!]} si T1, {WOMAN[pick[1]!]} si T2 »
               </span>
               . C'est une <strong>règle d'action</strong> complète.
             </p>
@@ -118,9 +118,9 @@ export function RuleBuilder() {
             >
               {ok ? (
                 <>
-                  {WOMAN[r[0]]} si T1,
+                  {WOMAN[r[0]]} si T1,
                   <br />
-                  {WOMAN[r[1]]} si T2
+                  {WOMAN[r[1]]} si T2
                 </>
               ) : (
                 <>
@@ -136,7 +136,7 @@ export function RuleBuilder() {
         <WButton onClick={() => setOpened(Math.random() < 0.5 ? 0 : 1)} disabled={!complete} primary>
           La Nature tire le type
         </WButton>
-        <WButton onClick={reset}>Recommencer</WButton>
+        <ResetButton onClick={reset} />
       </div>
     </InteractiveCard>
   );
@@ -185,7 +185,11 @@ export function RuleCounter() {
         ))}
       </div>
       <p className="mt-3 text-center text-[16px]">
-        <M tex={`${Array.from({ length: k }, () => n).join(" \\times ")}${k > 1 ? ` = ${n}^{${k}}` : ""} = `} />{" "}
+        {k > 1 ? (
+          <>
+            <M tex={`${Array.from({ length: k }, () => n).join(" \\times ")} = ${n}^{${k}} = `} />{" "}
+          </>
+        ) : null}
         <strong className="tabular-nums">
           {total} stratégie{total > 1 ? "s" : ""}
         </strong>

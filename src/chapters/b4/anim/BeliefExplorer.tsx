@@ -8,13 +8,14 @@
  */
 import { useState } from "react";
 import { ChoiceChips, InteractiveCard, SliderControl } from "@/components/course/Interactive";
-import { M } from "@/components/course/Math";
-import { C, Dot, Frame, Label, PlotSvg, fmt, makePlot } from "@/chapters/shared/plot";
+import { C, Dot, Frame, Label, PlotSvg, fmt, makePlot, type Plot } from "@/chapters/shared/plot";
 import { MAN, WOMAN, bestRule, manExpected } from "../games";
-import { Pill, SayBox } from "../widgets-ui";
+import { Pill, SayBox, TwoSizes } from "../widgets-ui";
+import { M } from "../ui";
 
 const COLORS = ["#4f46e5", "#b45309"] as const; // Viande, Poisson
-const plot = makePlot({ x: [0, 1], y: [0, 2.1], w: 520, h: 300, pL: 46, pR: 18, pT: 24, pB: 44 });
+const WIDE = makePlot({ x: [0, 1], y: [0, 2.1], w: 520, h: 300, pL: 46, pR: 18, pT: 24, pB: 44 });
+const COMPACT = makePlot({ x: [0, 1], y: [0, 2.1], w: 320, h: 260, pL: 34, pR: 14, pT: 24, pB: 44 });
 
 export function BeliefExplorer() {
   const [p, setP] = useState(0.5);
@@ -30,10 +31,73 @@ export function BeliefExplorer() {
   const isEnb = equal || (e[0] > e[1] ? 0 : 1) === man;
   const thTex = man === 0 ? "\\tfrac{1}{3}" : "\\tfrac{2}{3}";
 
+  // chaque nom est posé du côté vide de sa droite
+  const names: Array<{ q: number; anchor: "start" | "end" }> =
+    man === 0
+      ? [
+          { q: 0.72, anchor: "end" },
+          { q: 0.6, anchor: "start" },
+        ]
+      : [
+          { q: 0.28, anchor: "start" },
+          { q: 0.4, anchor: "end" },
+        ];
+  const draw = (plot: Plot) => (
+    <PlotSvg
+      p={plot}
+      label={`Payoff attendu de l'Homme selon p, face à la règle ${WOMAN[rule[0]]} si T1, ${WOMAN[rule[1]]} si T2. Le candidat est un ENB à partir de p = ${man === 0 ? "1/3" : "2/3"}.`}
+    >
+      <rect
+        x={plot.X(threshold)}
+        y={plot.pT}
+        width={plot.X(1) - plot.X(threshold)}
+        height={plot.h - plot.pB - plot.pT}
+        fill={C.green}
+        opacity={0.1}
+      />
+      <Frame p={plot} xticks={[0, 0.25, 0.5, 0.75, 1]} yticks={[0, 0.5, 1, 1.5, 2]} xlabel="p = probabilité de T1" ylabel="payoff attendu de l'Homme" />
+      {[0, 1].map((m) => (
+        <line
+          key={m}
+          x1={plot.X(0)}
+          y1={plot.Y(at(m, 0))}
+          x2={plot.X(1)}
+          y2={plot.Y(at(m, 1))}
+          stroke={COLORS[m]}
+          strokeWidth={2.6}
+          strokeLinecap="round"
+        />
+      ))}
+      <line x1={plot.X(p)} y1={plot.pT} x2={plot.X(p)} y2={plot.h - plot.pB} stroke={C.ink} strokeWidth={1.4} strokeDasharray="5 4" />
+      {[0, 1].map((m) => (
+        <Dot key={m} p={plot} x={p} y={e[m]} fill={COLORS[m]} r={5.5} />
+      ))}
+      {[0, 1].map((m) => (
+        <Label
+          key={m}
+          p={plot}
+          x={names[m].q}
+          y={at(m, names[m].q)}
+          color={COLORS[m]}
+          anchor={names[m].anchor}
+          dx={names[m].anchor === "end" ? -8 : 8}
+          dy={-6}
+          size={13}
+          weight={700}
+        >
+          {MAN[m]}
+        </Label>
+      ))}
+      <text x={plot.X((1 + threshold) / 2)} y={plot.pT + 16} textAnchor="middle" fontSize={12.5} fontWeight={700} fill="#047857">
+        ENB ici
+      </text>
+    </PlotSvg>
+  );
+
   return (
     <InteractiveCard
       title="Et si la croyance de l'Homme changeait ? (hors slides)"
-      subtitle="p = probabilité que la Femme soit T1. Le deck prend p = 0,5."
+      subtitle="p = probabilité que la Femme soit T1. Le deck prend p = 0,5."
       controls={
         <>
           <ChoiceChips
@@ -51,50 +115,16 @@ export function BeliefExplorer() {
       footer={
         <>
           la règle de la Femme ne bouge pas quand p change (elle connaît son type). Seules les moyennes de l'Homme bougent.
-          Viande tient dès que p ≥ 1/3 ; Poisson ne tient que si p ≥ 2/3. En dessous de 1/3, aucun des deux ne tient.
+          La zone verte montre où le candidat est un ENB : Viande tient dès que p ≥ 1/3, Poisson seulement si p ≥ 2/3. En
+          dessous de 1/3, aucun des deux ne tient.
         </>
       }
     >
-      <PlotSvg p={plot} label={`Payoff attendu de l'Homme selon p, face à la règle ${WOMAN[rule[0]]} si T1, ${WOMAN[rule[1]]} si T2`}>
-        <rect
-          x={plot.X(threshold)}
-          y={plot.pT}
-          width={plot.X(1) - plot.X(threshold)}
-          height={plot.h - plot.pB - plot.pT}
-          fill={C.green}
-          opacity={0.1}
-        />
-        <Frame p={plot} xticks={[0, 0.25, 0.5, 0.75, 1]} yticks={[0, 0.5, 1, 1.5, 2]} xlabel="p = probabilité de T1" ylabel="payoff attendu de l'Homme" />
-        {[0, 1].map((m) => (
-          <line
-            key={m}
-            x1={plot.X(0)}
-            y1={plot.Y(at(m, 0))}
-            x2={plot.X(1)}
-            y2={plot.Y(at(m, 1))}
-            stroke={COLORS[m]}
-            strokeWidth={2.6}
-            strokeLinecap="round"
-          />
-        ))}
-        <line x1={plot.X(p)} y1={plot.pT} x2={plot.X(p)} y2={plot.h - plot.pB} stroke={C.ink} strokeWidth={1.4} strokeDasharray="5 4" />
-        {[0, 1].map((m) => (
-          <Dot key={m} p={plot} x={p} y={e[m]} fill={COLORS[m]} r={5.5} />
-        ))}
-        <Label p={plot} x={man === 0 ? 0.78 : 0.2} y={at(0, man === 0 ? 0.78 : 0.2)} color={COLORS[0]} anchor={man === 0 ? "end" : "start"} dx={man === 0 ? -8 : 8} dy={-4} size={13}>
-          Viande
-        </Label>
-        <Label p={plot} x={man === 0 ? 0.86 : 0.14} y={at(1, man === 0 ? 0.86 : 0.14)} color={COLORS[1]} anchor={man === 0 ? "end" : "start"} dx={man === 0 ? -6 : 6} dy={-8} size={13}>
-          Poisson
-        </Label>
-        <text x={plot.X((1 + threshold) / 2)} y={plot.h - plot.pB - 8} textAnchor="middle" fontSize={12.5} fontWeight={700} fill="#047857">
-          zone ENB : p ≥ {man === 0 ? "1/3" : "2/3"}
-        </text>
-      </PlotSvg>
+      <TwoSizes wide={draw(WIDE)} compact={draw(COMPACT)} />
       <SayBox
         kicker={
           <span className="flex flex-wrap items-center gap-2">
-            Règle de la Femme : ({WOMAN[rule[0]]} si T1, {WOMAN[rule[1]]} si T2)
+            Règle de la Femme : ({WOMAN[rule[0]]} si T1, {WOMAN[rule[1]]} si T2)
             <Pill tone={isEnb ? "ok" : "ko"}>{isEnb ? "ENB ✓" : "pas un ENB ✗"}</Pill>
           </span>
         }

@@ -7,12 +7,12 @@
 
 import { Section } from "@/components/course/ChapterShell";
 import { Callout } from "@/components/course/Callout";
-import { M, MB, FormulaBox } from "@/components/course/Math";
+import { MB, FormulaBox } from "@/components/course/Math";
 import { Quiz } from "@/components/course/Quiz";
 import { PayoffMatrix } from "@/components/course/PayoffMatrix";
 import { TheoryRef } from "@/components/course/TheoryRef";
 import { BOS_T1, BOS_T2, MAN, WOMAN, type Matrix } from "./games";
-import { CardGrid, H4, Hl, HorsSlides, J1, J2, JN, Lead, MatrixPair, Must, Profile, Slide, Steps, Tbl, Ul } from "./ui";
+import { CardGrid, H4, Hl, HorsSlides, J1, J2, JN, Lead, M, MatrixPair, Must, Profile, Slide, Steps, Tbl, Ul } from "./ui";
 import { EnbSolver } from "./anim/EnbSolver";
 import { BeliefExplorer } from "./anim/BeliefExplorer";
 import { RuleMatrix } from "./anim/RuleMatrix";
@@ -139,7 +139,7 @@ export function PartEnb() {
               <p>
                 <strong>La meilleure réponse de la Femme à Viande.</strong> Si elle est T1, Rouge lui donne 1 et Blanc 0 :{" "}
                 elle choisit Rouge. Si elle est T2, Rouge lui donne 0 et Blanc 2 : elle choisit Blanc. Sa règle est donc{" "}
-                <J2>(Rouge si T1, Blanc si T2)</J2>.
+                <J2>(Rouge si T1, Blanc si T2)</J2>.
               </p>
             </div>,
             <div key="2">
@@ -163,7 +163,7 @@ export function PartEnb() {
         <Callout variant="retiens" title="Un équilibre de Nash bayésien trouvé (slide 11)">
           <Profile>
             ( <span className="text-rose-700">Viande</span> ,{" "}
-            <span className="text-sky-700">(Rouge si T1, Blanc si T2)</span> )
+            <span className="text-sky-700">(Rouge si T1, Blanc si T2)</span> )
           </Profile>
           <p className="text-[14px]">
             Petite coquille dans le slide 11 : il écrit « (Man, (Red if T1 and White if T2)) ». Il faut lire « Meat »
@@ -187,8 +187,8 @@ export function PartEnb() {
           items={[
             <div key="1">
               <p>
-                <strong>La meilleure réponse de la Femme à Poisson.</strong> Si elle est T1 : Blanc (<M tex="2 > 0" />). Si elle
-                est T2 : Rouge (<M tex="1 > 0" />). Sa règle est donc <J2>(Blanc si T1, Rouge si T2)</J2>.
+                <strong>La meilleure réponse de la Femme à Poisson.</strong> Si elle est T1 : Blanc <M tex="(2 > 0)" />. Si elle
+                est T2 : Rouge <M tex="(1 > 0)" />. Sa règle est donc <J2>(Blanc si T1, Rouge si T2)</J2>.
               </p>
             </div>,
             <div key="2">
@@ -200,7 +200,7 @@ export function PartEnb() {
             <div key="3">
               <p>
                 <strong>La comparaison.</strong> Comme <M tex="1 > 0{,}5" />, la meilleure réponse de l'Homme est{" "}
-                <strong>Viande, pas Poisson</strong>. Le candidat est rejeté : (Poisson, (Blanc si T1, Rouge si T2)){" "}
+                <strong>Viande, pas Poisson</strong>. Le candidat est rejeté : (Poisson, (Blanc si T1, Rouge si T2)){" "}
                 <strong>n'est pas</strong> un équilibre de Nash bayésien.
               </p>
             </div>,
@@ -232,7 +232,7 @@ export function PartEnb() {
           kicker="Teste-toi"
           question={
             <p>
-              Supposons que la Femme soit T1 avec une probabilité de 0,9. Le profil (Viande, (Rouge si T1, Blanc si T2)) est-il
+              Supposons que la Femme soit T1 avec une probabilité de 0,9. Le profil (Viande, (Rouge si T1, Blanc si T2)) est-il
               encore un ENB ?
             </p>
           }
@@ -262,7 +262,7 @@ export function PartEnb() {
           ]}
           explanation={
             <p>
-              La règle de la Femme reste (Rouge si T1, Blanc si T2). L'Homme compare <M tex="0{,}9 \times 2 = 1{,}8" /> et{" "}
+              La règle de la Femme reste (Rouge si T1, Blanc si T2). L'Homme compare <M tex="0{,}9 \times 2 = 1{,}8" /> et{" "}
               <M tex="0{,}1 \times 1 = 0{,}1" /> : il garde Viande. L'équilibre tient même mieux qu'avec 50/50.
             </p>
           }
@@ -275,10 +275,10 @@ export function PartEnb() {
               puis vérifier avec les <strong>payoffs attendus</strong> de l'Homme.
             </li>
             <li>
-              Candidat Viande : <M tex="1 > 0{,}5" />, donc (Viande, (Rouge si T1, Blanc si T2)) est un ENB.
+              Candidat Viande : <M tex="1 > 0{,}5" />, donc (Viande, (Rouge si T1, Blanc si T2)) est un ENB.
             </li>
             <li>
-              Candidat Poisson : <M tex="1 > 0{,}5" /> en faveur de Viande, donc (Poisson, (Blanc si T1, Rouge si T2)) n'est pas
+              Candidat Poisson : <M tex="1 > 0{,}5" /> en faveur de Viande, donc (Poisson, (Blanc si T1, Rouge si T2)) n'est pas
               un ENB.
             </li>
             <li>Pendant le test, la règle de l'autre joueur reste fixe.</li>
@@ -336,7 +336,7 @@ export function PartEnb() {
             [
               <strong key="1">« étant donné la règle d'action de 2 »</strong>,
               "dans chaque matrice, cette règle dit quelle colonne regarder",
-              "Rouge si T1, Blanc si T2",
+              "Rouge si T1, Blanc si T2",
             ],
           ]}
         />
@@ -390,7 +390,7 @@ export function PartEnb() {
         </p>
         <RuleMatrix />
         <p className="text-[14.5px] text-muted-foreground">
-          Cette matrice contient toutes les stratégies pures : (Viande, (Rouge si T1, Blanc si T2)) est donc le{" "}
+          Cette matrice contient toutes les stratégies pures : (Viande, (Rouge si T1, Blanc si T2)) est donc le{" "}
           <strong>seul</strong> ENB en stratégies pures. Le deck ne traite pas les stratégies mixtes dans les jeux bayésiens.
         </p>
 
@@ -567,6 +567,11 @@ export function PartEnb() {
           }
           options={[
             {
+              text: <>Parce que l'Homme ignore le type tiré par la Nature, alors que la Femme le connaît.</>,
+              correct: true,
+              explain: <>Oui : l'Homme ne distingue pas les deux mondes, la Femme les distingue.</>,
+            },
+            {
               text: <>Parce que l'Homme joue avant la Femme.</>,
               explain: (
                 <>
@@ -574,11 +579,6 @@ export function PartEnb() {
                   de ce que le joueur <strong>sait</strong>.
                 </>
               ),
-            },
-            {
-              text: <>Parce que l'Homme ignore le type tiré par la Nature, alors que la Femme le connaît.</>,
-              correct: true,
-              explain: <>Oui : l'Homme ne distingue pas les deux mondes, la Femme les distingue.</>,
             },
             {
               text: <>Parce que l'Homme a moins d'actions que la Femme.</>,

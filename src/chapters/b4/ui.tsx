@@ -6,7 +6,7 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { Callout } from "@/components/course/Callout";
-import { MB } from "@/components/course/Math";
+import { M as InlineMath, MB } from "@/components/course/Math";
 
 /* ------------------------------------------------------------------ */
 /* Texte                                                               */
@@ -30,6 +30,27 @@ export function Ul({ children }: { children: ReactNode }) {
 /** Surlignage des phrases-clés. */
 export function Hl({ children }: { children: ReactNode }) {
   return <mark className="rounded bg-amber-100 px-1 py-0.5 text-inherit">{children}</mark>;
+}
+
+/** Longueur visible d'une formule : une commande TeX compte pour un signe. */
+function visibleLength(tex: string): number {
+  return tex
+    .replace(/\\[,;:! ]/g, "")
+    .replace(/\\[a-zA-Z]+/g, "x")
+    .replace(/[{}\s]/g, "").length;
+}
+
+/**
+ * Formule dans le texte. Une formule courte ne se coupe jamais en fin de
+ * ligne ; une longue garde le droit de passer à la ligne (téléphone).
+ */
+export function M({ tex }: { tex: string }) {
+  if (visibleLength(tex) > 23) return <InlineMath tex={tex} />;
+  return (
+    <span className="whitespace-nowrap">
+      <InlineMath tex={tex} />
+    </span>
+  );
 }
 
 /** Pastille de renvoi au slide (repère pour réviser avec le deck). */
@@ -105,8 +126,8 @@ export function Derivation({ rows }: { rows: Array<{ tex: string; why: ReactNode
     <div className="my-4 divide-y overflow-hidden rounded-xl border bg-card">
       {rows.map((r, i) => (
         <div key={i} className="grid items-center gap-x-5 px-4 py-2 sm:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
-          <div className="min-w-0 overflow-x-auto [&_.katex-display]:my-1.5">
-            <MB tex={r.tex} />
+          <div className="min-w-0 overflow-x-auto [&_.katex-display]:my-1">
+            <MB tex={r.tex} className="my-1" />
           </div>
           <div className="pb-1 text-[13.5px] leading-snug text-muted-foreground sm:pb-0">{r.why}</div>
         </div>
