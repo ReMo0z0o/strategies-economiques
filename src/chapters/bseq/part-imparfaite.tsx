@@ -835,6 +835,7 @@ function SectionMarchePublic() {
           game={PROC}
           layout={PROC_LAYOUT}
           infoLabels={{ f2: "Firme 2" }}
+          infoLabelPos="middle"
           boxes={[
             { root: "u", label: "Sous-jeu suivant U" },
             { root: "d", label: "Sous-jeu suivant D (simultané)", color: "#a16207" },

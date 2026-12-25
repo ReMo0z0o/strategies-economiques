@@ -34,7 +34,7 @@ export const mockExams: MockExam[] = [
       "Préférences, Pareto & comportemental (A1)",
       "Incertitude & assurance (A3)",
       "Jeux simultanés & stratégies mixtes (B1)",
-      "Contrat principal-agent (B2)",
+      "Contrat principal-agent (B2.2)",
       "Jeux répétés (B3)",
     ],
   },
@@ -47,11 +47,11 @@ export const mockExams: MockExam[] = [
     totalPoints: 200,
     questionCount: 5,
     description:
-      "L'accent sur la dynamique : self-contrôle et commitment, investissement risqué, un grand jeu séquentiel en forme extensive, collusion répétée et concepts transversaux.",
+      "L'accent sur la dynamique : self-contrôle et commitment, investissement risqué, un grand jeu séquentiel en forme étendue, collusion répétée et concepts transversaux.",
     coverage: [
       "Décision inter-temporelle & self-contrôle (A2)",
       "Investissement risqué (A3)",
-      "Jeu séquentiel & ENPS (B1/B3)",
+      "Jeu séquentiel & ENPS (B1/B2.1)",
       "Collusion en jeu répété (B3)",
       "Concepts : biais, commitment, information incomplète (A1/A2/B4)",
     ],
@@ -71,7 +71,7 @@ export const mockExams: MockExam[] = [
       "Loteries & prime de risque (A3)",
       "Jeu bayésien (B4)",
       "Stratégies mixtes (B1)",
-      "Stackelberg & ENPS (B1/B3)",
+      "Stackelberg & ENPS (B1/B2.1)",
     ],
   },
   {

@@ -2,7 +2,7 @@
  * Examen blanc n° 2 · Partie 1 — Résolution guidée.
  *
  * Cinq questions décortiquées pas à pas : self-contrôle (A2), investissement
- * risqué (A3), jeu séquentiel & ENPS (B1/B3/B4), collusion en jeu répété (B3)
+ * risqué (A3), jeu séquentiel & ENPS (B1/B2.1), collusion en jeu répété (B3)
  * et concepts transversaux (A1/A2/B4). Chaque valeur numérique est alignée
  * sur le corrigé officiel (exams/p1-blanc-2/corrige-body.html).
  */
@@ -25,7 +25,7 @@ const HL = "#059669"; // emerald-600 — choix optimal / branche retenue
 const RB = "#e11d48"; // rose-600   — moi de la période 1 / perte / zone perdue
 
 /* ================================================================== */
-/* Composant local · GameTree — arbre de jeu en forme extensive        */
+/* Composant local · GameTree — arbre de jeu (forme étendue)           */
 /* ================================================================== */
 
 interface Pt {
@@ -1646,9 +1646,9 @@ export default function ExamSolution() {
         title="Question 3 — Le jeu d'implantation commerciale (50 pts)"
         difficulty={3}
         refs={[
-          { chapter: "b4", section: "s7" },
+          { chapter: "bseq", section: "s3" },
           { chapter: "b1", section: "s5" },
-          { chapter: "b3", section: "sec-fini" },
+          { chapter: "bseq", section: "s4" },
         ]}
         statement={
           <>
@@ -1663,10 +1663,10 @@ export default function ExamSolution() {
               y a donc trois joueurs : la commune (C), l'enseigne A et l'enseigne B.
             </p>
             <ArbreImplantation
-              ariaLabel="Forme extensive du jeu d'implantation : la commune choisit E ou O, puis l'enseigne A choisit I ou N, puis l'enseigne B choisit I ou N ; huit issues avec payoffs"
+              ariaLabel="Forme étendue du jeu d'implantation : la commune choisit E ou O, puis l'enseigne A choisit I ou N, puis l'enseigne B choisit I ou N ; huit issues avec payoffs"
               caption={
                 <>
-                  Forme extensive du jeu d'implantation. Payoffs empilés <M tex="(C\,;\ A\,;\ B)" />{" "}
+                  Forme étendue (ou « extensive ») du jeu d'implantation. Payoffs empilés <M tex="(C\,;\ A\,;\ B)" />{" "}
                   : <LegendeJoueurs />. Actions : E = aménager la zone Est, O = aménager la zone
                   Ouest ; I = investir, N = ne pas investir.
                 </>
@@ -1698,7 +1698,7 @@ export default function ExamSolution() {
           {
             title: "Décoder l'énoncé : un jeu séquentiel se résout en remontant l'arbre",
             refs: [
-              { chapter: "b4", section: "s7" },
+              { chapter: "bseq", section: "s2" },
               { chapter: "b1", section: "s1" },
             ],
             content: (
@@ -1707,7 +1707,7 @@ export default function ExamSolution() {
                   <strong>Type de question :</strong> un{" "}
                   <strong>jeu séquentiel à information parfaite</strong> — chaque joueur observe
                   tout ce qui s'est joué avant lui (« après avoir observé la décision de A… »).
-                  Trois indices dans l'énoncé : la <em>forme extensive</em> (l'arbre), l'ordre des
+                  Trois indices dans l'énoncé : la <em>forme étendue</em> (l'arbre), l'ordre des
                   coups (C, puis A, puis B), et la demande explicite d'un{" "}
                   <em>ENPS par backward induction</em>.
                 </p>
@@ -1738,7 +1738,7 @@ export default function ExamSolution() {
           {
             title: "3.1 · Écrire une stratégie de B : un quadruplet, pas une action",
             refs: [
-              { chapter: "b4", section: "s7" },
+              { chapter: "bseq", section: "s4" },
               { chapter: "b1", section: "s2" },
             ],
             content: (
@@ -1769,7 +1769,10 @@ export default function ExamSolution() {
           },
           {
             title: "3.2 · Lister l'ensemble des stratégies de A : 2 × 2 = 4 paires",
-            refs: [{ chapter: "b1", section: "s2" }],
+            refs: [
+              { chapter: "bseq", section: "s4" },
+              { chapter: "b1", section: "s2" },
+            ],
             content: (
               <>
                 <p>
@@ -1791,7 +1794,7 @@ export default function ExamSolution() {
           },
           {
             title: "3.3 · Résoudre d'abord les 4 nœuds de B (le dernier à jouer)",
-            refs: [{ chapter: "b3", section: "sec-fini" }],
+            refs: [{ chapter: "bseq", section: "s4" }],
             content: (
               <>
                 <p>
@@ -1843,7 +1846,7 @@ export default function ExamSolution() {
           },
           {
             title: "3.3 · Remonter aux 2 nœuds de A, qui anticipe les réponses de B",
-            refs: [{ chapter: "b3", section: "sec-fini" }],
+            refs: [{ chapter: "bseq", section: "s4" }],
             content: (
               <>
                 <p>
@@ -1876,7 +1879,7 @@ export default function ExamSolution() {
           {
             title: "3.3 · Trancher à la racine et écrire l'ENPS complet",
             refs: [
-              { chapter: "b3", section: "sec-fini" },
+              { chapter: "bseq", section: "s4" },
               { chapter: "b1", section: "s5" },
             ],
             content: (
@@ -1951,8 +1954,9 @@ export default function ExamSolution() {
           {
             title: "3.5 · Construire un équilibre de Nash NON parfait : la menace non crédible",
             refs: [
+              { chapter: "bseq", section: "s1" },
+              { chapter: "bseq", section: "s3" },
               { chapter: "b1", section: "s5" },
-              { chapter: "b3", section: "sec-fini" },
             ],
             content: (
               <>

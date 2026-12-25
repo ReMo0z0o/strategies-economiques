@@ -2392,9 +2392,9 @@ export default function ExamSolution() {
         title="Question 5 — Stackelberg, forme normale réduite et ENPS (30 pts)"
         difficulty={2}
         refs={[
-          { chapter: "b4", section: "s7" },
+          { chapter: "bseq", section: "s3" },
           { chapter: "b1", section: "s5" },
-          { chapter: "b3", section: "sec-fini" },
+          { chapter: "bseq", section: "s4" },
         ]}
         statement={
           <>
@@ -2428,8 +2428,8 @@ export default function ExamSolution() {
           {
             title: "Décoder l'énoncé : séquentiel → backward induction",
             refs: [
-              { chapter: "b4", section: "s7" },
-              { chapter: "b3", section: "sec-fini" },
+              { chapter: "bseq", section: "s2" },
+              { chapter: "bseq", section: "s4" },
             ],
             content: (
               <>
@@ -2475,7 +2475,7 @@ export default function ExamSolution() {
             title: "5.1 — Résoudre le problème du follower : la fonction de réaction",
             refs: [
               { chapter: "b1", section: "s5" },
-              { chapter: "b4", section: "s7" },
+              { chapter: "bseq", section: "s4" },
             ],
             content: (
               <>
@@ -2514,7 +2514,7 @@ export default function ExamSolution() {
           },
           {
             title: "5.1 — Le leader anticipe la réaction et maximise",
-            refs: [{ chapter: "b3", section: "sec-fini" }],
+            refs: [{ chapter: "bseq", section: "s4" }],
             content: (
               <>
                 <p>
@@ -2683,8 +2683,8 @@ export default function ExamSolution() {
           {
             title: "5.3 — ENPS : éliminer l'équilibre fondé sur une menace non crédible",
             refs: [
-              { chapter: "b3", section: "sec-fini" },
-              { chapter: "b4", section: "s7" },
+              { chapter: "bseq", section: "s1" },
+              { chapter: "bseq", section: "s3" },
             ],
             content: (
               <>

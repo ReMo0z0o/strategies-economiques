@@ -337,9 +337,9 @@ const strategiesChaptersData: ChapterData[] = [
     code: "B4",
     slug: "b4",
     title: "Jeux bayésiens",
-    tagline: "Jouer sans connaître l'adversaire : types, croyances et équilibre bayésien.",
+    tagline: "Jouer sans connaître les payoffs de l'autre : types, croyances et équilibre de Nash bayésien.",
     description:
-      "Information incomplète : types et croyances, la Nature, dilemme du prisonnier et bataille des sexes bayésiens, équilibre de Nash bayésien, forme extensive et screening.",
+      "Information incomplète : types, croyances et Nature, dilemme du prisonnier et bataille des sexes bayésiens, équilibre de Nash bayésien (ENB), forme étendue et screening d'une compagnie aérienne.",
     color: {
       gradient: "from-indigo-500 to-blue-700",
       badge: "bg-indigo-100 text-indigo-800",
@@ -354,10 +354,10 @@ const strategiesChaptersData: ChapterData[] = [
       { id: "s4", title: "Les stratégies deviennent des règles d'action" },
       { id: "s5", title: "La bataille des sexes bayésienne" },
       { id: "s6", title: "L'équilibre de Nash bayésien (ENB)" },
-      { id: "s7", title: "La forme extensive : dessiner l'incertitude" },
+      { id: "s7", title: "La forme étendue : dessiner l'incertitude" },
       { id: "s8", title: "Le screening : faire parler l'information" },
       { id: "s9", title: "À maîtriser absolument" },
-      { id: "s10", title: "Exercices corrigés" },
+      { id: "s10", title: "Exercices corrigés & QCM final" },
     ],
     tpSessions: [4],
   },
@@ -407,7 +407,7 @@ const strategiesTpData: TpSessionData[] = [
     scope: "tp3",
     title: "Jeux séquentiels & duopole",
     subtitle:
-      "Forme extensive, sous-jeux, équilibre de Nash parfait en sous-jeux (ENPS), duopole de Cournot et cartel de l'OPEP.",
+      "Forme étendue, sous-jeux, équilibre de Nash parfait en sous-jeux (ENPS), duopole de Cournot et cartel de l'OPEP.",
     exerciseCount: 4,
     chapters: ["b1", "bseq", "b3"],
     topics: [

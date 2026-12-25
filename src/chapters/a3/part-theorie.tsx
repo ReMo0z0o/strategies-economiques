@@ -174,8 +174,8 @@ export function PartTheorie() {
             assemblera les trois dans une seule grande formule.
           </p>
           <p className="flex flex-wrap gap-1.5">
-            <TheoryRef chapter="a1" label="A1 · Préférences et choix" />
-            <TheoryRef chapter="a2" label="A2 · Décision inter-temporelle" />
+            <TheoryRef chapter="a1" label="Préférences et choix" />
+            <TheoryRef chapter="a2" label="Décision inter-temporelle" />
           </p>
         </Callout>
 

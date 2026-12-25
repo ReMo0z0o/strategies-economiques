@@ -8,9 +8,9 @@
  * Exercice 1 : duopole à la Cournot avec coût privé de la firme 2 →
  *   équilibre de Nash bayésien (chapitre B4).
  * Exercice 2 : Dropbox — tarification de deux produits, discrimination et
- *   screening par un menu de prix incitatif (chapitres B4/B2).
+ *   screening par un menu de prix incitatif (chapitres B4/B2.2).
  * Exercice 3 : contrat principal-agent w(π) = a + bπ, effort inobservable,
- *   agents neutres au risque (chapitre B2).
+ *   agents neutres au risque (chapitre B2.2).
  */
 import { useState, type ReactNode } from "react";
 import { TpShell } from "@/components/course/TpShell";
@@ -536,7 +536,7 @@ export default function TpSession() {
           <p>
             Cette séance clôt la <strong>Partie B</strong> en réunissant ses deux dernières briques :
             l'<strong>information incomplète</strong> (chapitre B4, jeux bayésiens) et les{" "}
-            <strong>incitations sous information cachée</strong> (chapitre B2, théorie des contrats).
+            <strong>incitations sous information cachée</strong> (chapitre B2.2, théorie des contrats).
             Tu vas d'abord résoudre un duopole où une firme ignore le coût de sa rivale — l'occasion
             d'apprendre à traiter chaque <em>type</em> comme un joueur distinct et à calculer un
             équilibre de Nash bayésien — puis à concevoir, avec Dropbox, un menu de prix qui fait{" "}
