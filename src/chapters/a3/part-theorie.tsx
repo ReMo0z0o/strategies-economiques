@@ -282,7 +282,7 @@ export function PartTheorie() {
               3 M€. Presque tout le monde « laisse » donc 2 millions de VMA sur la table pour
               éviter le risque. Conclusion du cours :{" "}
               <strong>la VMA n'est pas la seule chose qui compte</strong>. Il nous faut une
-              meilleure théorie → § 3 et § 4.
+              meilleure théorie → § 3 et § 4.
             </>
           }
         />

@@ -18,9 +18,10 @@
  * qu'avec l'élimination des stratégies STRICTEMENT dominées il redevient un PSS.
  * Matrices lues sur les PNG : slides 12, 14, 20, 27, 31, 33, 34, 54.
  */
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from "react";
 import { ChoiceChips, InteractiveCard } from "@/components/course/Interactive";
 import { M } from "@/chapters/shared/inline-math";
+import { useCompact } from "@/chapters/shared/use-compact";
 import { C } from "@/chapters/shared/plot";
 import { cn } from "@/lib/utils";
 
@@ -77,7 +78,7 @@ const INV: readonly [Player, Player] = [
 const BANK_NOTE = (
   <>
     <M tex="m" /> = montant placé, <M tex="r" /> = intérêt (<M tex="r>0" />), <M tex="g" /> =
-    garantie publique ; celui qui a laissé son argent dans une banque en faillite reçoit{" "}
+    garantie publique ; celui qui a laissé son argent dans une banque en faillite reçoit{" "}
     <M tex="\min(g,m)" />.
   </>
 );
@@ -86,7 +87,7 @@ const GAMES: Record<GameId, Game> = {
   dp: {
     chip: "Prisonnier",
     title: "Dilemme du prisonnier",
-    slide: "slide 14",
+    slide: "slide 14",
     family: "dp",
     players: [P1, P2],
     rows: ["Nier", "Confesser"],
@@ -101,7 +102,7 @@ const GAMES: Record<GameId, Game> = {
   rdv: {
     chip: "Rendez-vous",
     title: "Jeu du rendez-vous",
-    slide: "slide 12",
+    slide: "slide 12",
     family: "rdv",
     players: [
       { short: "Vous", the: "Vous", wins: "vous gagnez" },
@@ -117,9 +118,9 @@ const GAMES: Record<GameId, Game> = {
     ],
   },
   g3: {
-    chip: "3 × 3 (slide 20)",
+    chip: "3 × 3 (slide 20)",
     title: "Jeu à trois stratégies",
-    slide: "slides 20, 24-25",
+    slide: "slides 20, 24-25",
     family: "g3",
     players: [P1, P2],
     rows: ["H", "M", "B"],
@@ -133,8 +134,8 @@ const GAMES: Record<GameId, Game> = {
     ],
     note: (
       <>
-        Les deux éliminations utilisent le « ≥ » de la définition du cours (slide 18) : face à H,
-        m et d rapportent toutes deux 0 à P2 (0 ≥ 0). Avec une dominance stricte (&gt;), on ne
+        Les deux éliminations utilisent le « ≥ » de la définition du cours (slide 18) : face à H,
+        m et d rapportent toutes deux 0 à P2 (0 ≥ 0). Avec une dominance stricte (&gt;), on ne
         pourrait rien éliminer dans ce jeu.
       </>
     ),
@@ -142,7 +143,7 @@ const GAMES: Record<GameId, Game> = {
   bds: {
     chip: "Bataille des sexes",
     title: "Bataille des sexes",
-    slide: "slide 27",
+    slide: "slide 27",
     family: "bds",
     players: [
       { short: "Homme", the: "l'Homme", wins: "l'Homme gagne" },
@@ -160,7 +161,7 @@ const GAMES: Record<GameId, Game> = {
   cerf: {
     chip: "Chasse au cerf",
     title: "Chasse au cerf",
-    slide: "slide 31",
+    slide: "slide 31",
     family: "cerf",
     players: [
       { short: "Chasseur 1", the: "le chasseur 1", wins: "le chasseur 1 gagne" },
@@ -178,7 +179,7 @@ const GAMES: Record<GameId, Game> = {
   poule: {
     chip: "Poule mouillée",
     title: "Poule mouillée",
-    slide: "slide 34",
+    slide: "slide 34",
     family: "poule",
     players: [
       { short: "Conducteur 1", the: "le conducteur 1", wins: "le conducteur 1 gagne" },
@@ -196,7 +197,7 @@ const GAMES: Record<GameId, Game> = {
   mp: {
     chip: "Matching pennies",
     title: "Matching pennies",
-    slide: "slide 54",
+    slide: "slide 54",
     family: "mp",
     players: [
       { short: "Joueur 1", the: "le joueur 1", wins: "le joueur 1 gagne" },
@@ -212,9 +213,9 @@ const GAMES: Record<GameId, Game> = {
     ],
   },
   bank0: {
-    chip: "Banque, g = 0",
-    title: "Panique bancaire sans garantie (g = 0)",
-    slide: "slide 33",
+    chip: "Banque, g = 0",
+    title: "Panique bancaire sans garantie (g = 0)",
+    slide: "slide 33",
     family: "bank",
     players: INV,
     rows: ["Laisser", "Retirer"],
@@ -229,9 +230,9 @@ const GAMES: Record<GameId, Game> = {
     note: BANK_NOTE,
   },
   bankg: {
-    chip: "Banque, g ≥ m",
-    title: "Panique bancaire avec garantie g ≥ m",
-    slide: "slide 33",
+    chip: "Banque, g ≥ m",
+    title: "Panique bancaire avec garantie g ≥ m",
+    slide: "slide 33",
     family: "bank",
     players: INV,
     rows: ["Laisser", "Retirer"],
@@ -414,6 +415,40 @@ const SLOTS: Record<ZoneId, readonly Slot[]> = {
   ],
   S: [[230, 343, "right"]],
 };
+/** Téléphone : boîtes emboîtées sur toute la largeur, les profils éliminés sur deux lignes en haut. */
+const BOX_W = 320;
+const BOX_H = 334;
+const BOX = {
+  O: { x: 4, y: 30, width: 312, height: 300, rx: 30 },
+  P: { x: 20, y: 98, width: 280, height: 198, rx: 26 },
+  E: { x: 46, y: 154, width: 228, height: 128, rx: 24 },
+  D: { x: 86, y: 211, width: 148, height: 57, rx: 22 },
+} as const;
+const BOX_SLOTS: Record<ZoneId, readonly Slot[]> = {
+  D: [[137, 252, "right"]],
+  E: [
+    [82, 196, "right"],
+    [188, 196, "right"],
+  ],
+  P: [
+    [40, 139, "right"],
+    [106, 139, "right"],
+    [172, 139, "right"],
+    [238, 139, "right"],
+  ],
+  O: [
+    [40, 52, "right"],
+    [104, 52, "right"],
+    [168, 52, "right"],
+    [232, 52, "right"],
+    [14, 80, "right"],
+    [74, 80, "right"],
+    [134, 80, "right"],
+    [194, 80, "right"],
+    [254, 80, "right"],
+  ],
+  S: [[138, 313, "right"]],
+};
 const ZONE_COLOR: Record<ZoneId, string> = {
   O: C.soft,
   P: C.sky,
@@ -481,8 +516,8 @@ function listProfiles(g: Game, keys: Key[]): string {
 /** « face à Nier : 3 > 2 ; face à Confesser : 1 > 0 » (≥ en cas d'égalité, comme au slide 20) */
 function cmpText(g: Game, i: 0 | 1, cmps: Cmp[]): string {
   return cmps
-    .map(({ o, a, b }) => `face à ${sName(g, i === 0 ? 1 : 0, o)} : ${num(g, a)} ${a > b ? ">" : "≥"} ${num(g, b)}`)
-    .join(" ; ");
+    .map(({ o, a, b }) => `face à ${sName(g, i === 0 ? 1 : 0, o)} : ${num(g, a)} ${a > b ? ">" : "≥"} ${num(g, b)}`)
+    .join(" ; ");
 }
 
 function StepText({ g, a, step, strict }: { g: Game; a: Analysis; step: Step; strict: boolean }) {
@@ -505,21 +540,21 @@ function StepText({ g, a, step, strict }: { g: Game; a: Analysis; step: Step; st
       <>
         <p>
           <strong>② PSS (H1 + H2).</strong> Un joueur rationnel ne joue pas une stratégie dominée
-          (H1) ; s'il sait que l'autre est rationnel (H2.1, H2.2…), il raisonne dans le jeu réduit
+          (H1) ; s'il sait que l'autre est rationnel (H2.1, H2.2…), il raisonne dans le jeu réduit
           et on recommence.
-          {strict ? " (Ici : élimination des stratégies strictement dominées.)" : null}
+          {strict ? " (Ici : élimination des stratégies strictement dominées.)" : null}
         </p>
         <ul className="mt-1.5 space-y-1">
           {a.rounds.length === 0 ? (
             <li>
-              Aucune stratégie n'est dominée : on n'élimine rien, les {nR * nC} profils sont des PSS.
+              Aucune stratégie n'est dominée : on n'élimine rien, les {nR * nC} profils sont des PSS.
             </li>
           ) : (
             a.rounds.map((elims, k) =>
               elims.map((e) => (
                 <li key={`${k}-${e.player}-${e.s}`}>
                   <span className="font-semibold">{k === 0 ? "Par H1" : `Itération ${k} (H2.${k})`}</span>
-                  {" : "}
+                  {" : "}
                   {k === 0 ? "" : "dans le jeu réduit, "}
                   {sName(g, e.player, e.s)} est dominée par {sName(g, e.player, e.by)} pour{" "}
                   {g.players[e.player].the} ({cmpText(g, e.player, e.cmps)}).
@@ -529,7 +564,7 @@ function StepText({ g, a, step, strict }: { g: Game; a: Analysis; step: Step; st
           )}
           {a.rounds.length > 0 ? (
             <li>
-              Plus aucune stratégie dominée : le processus s'arrête. PSS :{" "}
+              Plus aucune stratégie dominée : le processus s'arrête. PSS :{" "}
               <strong>{listProfiles(g, survivors)}</strong>.
             </li>
           ) : null}
@@ -543,7 +578,7 @@ function StepText({ g, a, step, strict }: { g: Game; a: Analysis; step: Step; st
       <>
         <p>
           <strong>③ EN (H1 + H3).</strong> Chacun anticipe correctement ce que fait l'autre (H3) et
-          y répond au mieux (H1) : on garde les profils faits de meilleures réponses mutuelles.
+          y répond au mieux (H1) : on garde les profils faits de meilleures réponses mutuelles.
         </p>
         <ul className="mt-1.5 space-y-1">
           {checked.map(([r, c]) => (
@@ -553,8 +588,8 @@ function StepText({ g, a, step, strict }: { g: Game; a: Analysis; step: Step; st
           ))}
           {a.en.size === 0 ? (
             <li>
-              Aucun profil n'est fait de meilleures réponses mutuelles : pas d'EN en stratégies pures
-              (slide 54).
+              Aucun profil n'est fait de meilleures réponses mutuelles : pas d'EN en stratégies pures
+              (slide 54).
             </li>
           ) : null}
         </ul>
@@ -565,7 +600,7 @@ function StepText({ g, a, step, strict }: { g: Game; a: Analysis; step: Step; st
   return (
     <>
       <p>
-        <strong>④ ESD (H1).</strong> Il faut que CHAQUE joueur ait une stratégie dominante : la
+        <strong>④ ESD (H1).</strong> Il faut que CHAQUE joueur ait une stratégie dominante : la
         meilleure quoi que fasse l'autre.
       </p>
       <ul className="mt-1.5 space-y-1">
@@ -580,7 +615,7 @@ function StepText({ g, a, step, strict }: { g: Game; a: Analysis; step: Step; st
               → <strong>{listProfiles(g, [...a.esd])}</strong> est un ESD.
             </>
           ) : (
-            <>→ Il manque une stratégie dominante : pas d'ESD (slide 13).</>
+            <>→ Il manque une stratégie dominante : pas d'ESD (slide 13).</>
           )}
         </li>
       </ul>
@@ -608,15 +643,15 @@ function EnLine({ g, a, r, c }: { g: Game; a: Analysis; r: number; c: number }) 
   if (a.special.has(k)) {
     return (
       <span>
-        <span className="font-bold text-amber-700 dark:text-amber-400">⚠ {p}</span> est un EN : {why}…
-        mais il a été éliminé à l'étape ② ! Voir la note ¹ ci-dessous.
+        <span className="font-bold text-amber-700 dark:text-amber-400">⚠ {p}</span> est un EN : {why}…
+        mais il a été éliminé à l'étape ② ! Voir la note ¹ ci-dessous.
       </span>
     );
   }
   if (a.en.has(k)) {
     return (
       <span>
-        <span className="font-bold text-emerald-700 dark:text-emerald-400">✓ {p}</span> : {why} → EN.
+        <span className="font-bold text-emerald-700 dark:text-emerald-400">✓ {p}</span> : {why} → EN.
       </span>
     );
   }
@@ -626,7 +661,7 @@ function EnLine({ g, a, r, c }: { g: Game; a: Analysis; r: number; c: number }) 
   if (best1 !== r) {
     return (
       <span>
-        <span className="font-bold text-sky-700 dark:text-sky-400">✗ {p}</span> : face à {g.cols[c]},{" "}
+        <span className="font-bold text-sky-700 dark:text-sky-400">✗ {p}</span> : face à {g.cols[c]},{" "}
         {g.players[0].wins} {num(g, g.pay[best1][c][0])} avec {g.rows[best1]} au lieu de{" "}
         {num(g, g.pay[r][c][0])} → pas un EN.
       </span>
@@ -636,7 +671,7 @@ function EnLine({ g, a, r, c }: { g: Game; a: Analysis; r: number; c: number }) 
   for (const c2 of range(g.cols.length)) if (g.pay[r][c2][1] > g.pay[r][best2][1]) best2 = c2;
   return (
     <span>
-      <span className="font-bold text-sky-700 dark:text-sky-400">✗ {p}</span> : face à {g.rows[r]},{" "}
+      <span className="font-bold text-sky-700 dark:text-sky-400">✗ {p}</span> : face à {g.rows[r]},{" "}
       {g.players[1].wins} {num(g, g.pay[r][best2][1])} avec {g.cols[best2]} au lieu de{" "}
       {num(g, g.pay[r][c][1])} → pas un EN.
     </span>
@@ -652,7 +687,7 @@ function DominantLine({ g, a, i }: { g: Game; a: Analysis; i: 0 | 1 }) {
     const others = own.filter((s) => s !== d);
     return (
       <span>
-        Pour {who} : <strong>{sName(g, i, d)}</strong> est dominante
+        Pour {who} : <strong>{sName(g, i, d)}</strong> est dominante
         {others.length === 1 ? <> ({cmpText(g, i, compareTo(g, i, others[0], d, opp))})</> : null}.
       </span>
     );
@@ -664,7 +699,7 @@ function DominantLine({ g, a, i }: { g: Game; a: Analysis; i: 0 | 1 }) {
   });
   return (
     <span>
-      Pour {who} : pas de stratégie dominante, la meilleure réponse dépend de l'autre ({bests.join(", ")}).
+      Pour {who} : pas de stratégie dominante, la meilleure réponse dépend de l'autre ({bests.join(", ")}).
     </span>
   );
 }
@@ -738,7 +773,7 @@ function ZoneMatrix({ g, a, step }: { g: Game; a: Analysis; step: Step }) {
                       )}
                     >
                       <span className="font-semibold text-rose-700 dark:text-rose-400">{num(g, g.pay[r][c][0])}</span>
-                      <span className="text-muted-foreground"> ; </span>
+                      <span className="text-muted-foreground"> ; </span>
                       <span className="font-semibold text-sky-700 dark:text-sky-400">{num(g, g.pay[r][c][1])}</span>
                     </div>
                   </td>
@@ -761,6 +796,7 @@ export function SolutionVenn() {
   const [step, setStep] = useState<Step>(3);
   const [playing, setPlaying] = useState(false);
   const [strictBank, setStrictBank] = useState(false);
+  const compact = useCompact();
 
   const g = GAMES[gameId];
   const strict = gameId === "bankg" && strictBank;
@@ -808,7 +844,7 @@ export function SolutionVenn() {
   const dots = a.profiles.map(([r, c], idx) => {
     const k = key(r, c);
     const z = zoneAt(a, k, step);
-    const list = SLOTS[z];
+    const list = (compact ? BOX_SLOTS : SLOTS)[z];
     const slotIdx = z === "O" ? idx : z === "P" ? pOrder.indexOf(k) : z === "E" ? eOrder.indexOf(k) : 0;
     const [x, y, place] = list[Math.max(0, slotIdx) % list.length];
     return { k, r, c, z, x, y, place };
@@ -837,7 +873,7 @@ export function SolutionVenn() {
     },
   ];
   if (a.special.size > 0 && step >= 2) {
-    legendRows.push({ z: "S", title: "EN éliminé par le « ≥ » (note ¹)", keys: zoneKeys("S") });
+    legendRows.push({ z: "S", title: "EN éliminé par le « ≥ » (note ¹)", keys: zoneKeys("S") });
   }
 
   const ellipseStyle = (z: "P" | "E" | "D", base: number) => ({
@@ -845,13 +881,19 @@ export function SolutionVenn() {
     fillOpacity: focus === z ? base * 1.9 : base,
     stroke: ZONE_COLOR[z],
   });
+  /** une zone : ellipse sur ordinateur, boîte arrondie sur téléphone */
+  const zone = (z: "O" | "P" | "E" | "D", style: CSSProperties, strokeWidth: number) => {
+    const props = { style, strokeWidth, className: "transition-all duration-500" };
+    return compact ? <rect {...BOX[z]} {...props} /> : <ellipse {...ELL[z]} {...props} />;
+  };
+  const midX = compact ? BOX_W / 2 : VB_W / 2;
 
   return (
     <InteractiveCard
-      title="Les trois solutions sur un même dessin : ESD ⊂ EN ⊂ PSS"
+      title="Les trois solutions sur un même dessin : ESD ⊂ EN ⊂ PSS"
       subtitle={
         <>
-          Slide 37 : « un ESD est un EN, un EN est un PSS¹ ». Choisis un jeu : chaque profil (une case
+          Slide 37 : « un ESD est un EN, un EN est un PSS¹ ». Choisis un jeu : chaque profil (une case
           de la matrice) est rangé dans sa zone, calculée à partir de la matrice du slide.
         </>
       }
@@ -886,12 +928,12 @@ export function SolutionVenn() {
       }
       footer={
         <>
-          un point n'entre jamais dans l'ESD sans être dans l'EN : une stratégie dominante est une
+          un point n'entre jamais dans l'ESD sans être dans l'EN : une stratégie dominante est une
           meilleure réponse à tout. Un EN survit à l'élimination, car une stratégie jouée dans un EN
           est une meilleure réponse, donc jamais <em>strictement</em> dominée (la seule exception
-          vient du « ≥ » : note ¹). Paradoxe apparent : le plus petit ensemble, l'ESD, ne demande que
-          l'hypothèse la plus faible (H1). C'est le jeu qui fait le travail, pas les hypothèses : il
-          faut que chaque joueur ait une stratégie dominante, ce qui est rare (slide 18). Sinon, il
+          vient du « ≥ » : note ¹). Paradoxe apparent : le plus petit ensemble, l'ESD, ne demande que
+          l'hypothèse la plus faible (H1). C'est le jeu qui fait le travail, pas les hypothèses : il
+          faut que chaque joueur ait une stratégie dominante, ce qui est rare (slide 18). Sinon, il
           faut ajouter H2 (PSS) ou H3 (EN) pour prédire quelque chose.
         </>
       }
@@ -900,61 +942,33 @@ export function SolutionVenn() {
         {g.title} <span className="font-normal text-muted-foreground">({g.slide})</span>
       </div>
       <svg
-        viewBox={`0 0 ${VB_W} ${VB_H}`}
+        viewBox={compact ? `0 0 ${BOX_W} ${BOX_H}` : `0 0 ${VB_W} ${VB_H}`}
         className="mx-auto block h-auto w-full"
         style={{ maxWidth: 600 }}
         role="img"
-        aria-label={`Diagramme de Venn : tous les profils contiennent les PSS, qui contiennent les EN, qui contiennent les ESD. Jeu : ${g.title}. ESD : ${listProfiles(g, [...a.esd])} ; EN : ${listProfiles(g, [...a.en])} ; PSS : ${listProfiles(g, [...a.pss])}.`}
+        aria-label={`Diagramme de Venn : tous les profils contiennent les PSS, qui contiennent les EN, qui contiennent les ESD. Jeu : ${g.title}. ESD : ${listProfiles(g, [...a.esd])} ; EN : ${listProfiles(g, [...a.en])} ; PSS : ${listProfiles(g, [...a.pss])}.`}
       >
-        <text x={260} y={20} textAnchor="middle" fontSize={13} fontWeight={600} style={{ fill: C.ink }}>
+        <text x={midX} y={20} textAnchor="middle" fontSize={13} fontWeight={600} style={{ fill: C.ink }}>
           Tous les profils de stratégies d'un jeu
         </text>
-        <ellipse
-          cx={ELL.O.cx}
-          cy={ELL.O.cy}
-          rx={ELL.O.rx}
-          ry={ELL.O.ry}
-          style={{ fill: C.soft, fillOpacity: focus === "O" ? 0.09 : 0.04, stroke: C.soft }}
-          strokeWidth={focus === "O" ? 2.8 : 1.6}
-          className="transition-all duration-500"
-        />
-        <ellipse
-          cx={ELL.P.cx}
-          cy={ELL.P.cy}
-          rx={ELL.P.rx}
-          ry={ELL.P.ry}
-          style={ellipseStyle("P", 0.06)}
-          strokeWidth={focus === "P" ? 3.2 : 1.8}
-          className="transition-all duration-500"
-        />
-        <ellipse
-          cx={ELL.E.cx}
-          cy={ELL.E.cy}
-          rx={ELL.E.rx}
-          ry={ELL.E.ry}
-          style={ellipseStyle("E", 0.08)}
-          strokeWidth={focus === "E" ? 3.2 : 1.8}
-          className="transition-all duration-500"
-        />
-        <ellipse
-          cx={ELL.D.cx}
-          cy={ELL.D.cy}
-          rx={ELL.D.rx}
-          ry={ELL.D.ry}
-          style={ellipseStyle("D", 0.1)}
-          strokeWidth={focus === "D" ? 3.2 : 1.8}
-          className="transition-all duration-500"
-        />
+        {zone(
+          "O",
+          { fill: C.soft, fillOpacity: focus === "O" ? 0.09 : 0.04, stroke: C.soft },
+          focus === "O" ? 2.8 : 1.6,
+        )}
+        {zone("P", ellipseStyle("P", 0.06), focus === "P" ? 3.2 : 1.8)}
+        {zone("E", ellipseStyle("E", 0.08), focus === "E" ? 3.2 : 1.8)}
+        {zone("D", ellipseStyle("D", 0.1), focus === "D" ? 3.2 : 1.8)}
         {(
           [
-            ["PSS (H1 + H2)", 102, "P"],
-            ["EN (H1 + H3)", 164, "E"],
+            ["PSS (H1 + H2)", compact ? 117 : 102, "P"],
+            ["EN (H1 + H3)", compact ? 173 : 164, "E"],
             ["ESD (H1)", 230, "D"],
           ] as const
         ).map(([t, y, z]) => (
           <text
             key={t}
-            x={260}
+            x={midX}
             y={y}
             textAnchor="middle"
             fontSize={13}
@@ -1001,8 +1015,8 @@ export function SolutionVenn() {
         })}
       </svg>
       <p className="mt-1 text-center text-[12.5px] text-muted-foreground">
-        ¹ « Pour être précis, un EN est un PSS si on définit les PSS sur base de l'élimination des
-        stratégies <em>strictement</em> dominées » (slide 37). Exemple : la banque avec g ≥ m.
+        ¹ « Pour être précis, un EN est un PSS si on définit les PSS sur base de l'élimination des
+        stratégies <em>strictement</em> dominées » (slide 37). Exemple : la banque avec g ≥ m.
       </p>
 
       <ul className="mx-auto mt-3 grid max-w-xl gap-1 text-[13.5px]">
@@ -1014,7 +1028,7 @@ export function SolutionVenn() {
               aria-hidden
             />
             <span className="min-w-0">
-              <span className="font-semibold">{row.title} :</span>{" "}
+              <span className="font-semibold">{row.title} :</span>{" "}
               {row.keys === null ? (
                 <span className="text-muted-foreground">(on le saura à l'{row.later})</span>
               ) : (
@@ -1041,16 +1055,16 @@ export function SolutionVenn() {
       {gameId === "bankg" && step >= 1 ? (
         <div className="mt-3 rounded-xl border border-amber-300 bg-amber-50/70 px-4 py-3 text-[14px] leading-relaxed dark:border-amber-800 dark:bg-amber-950/30">
           <p>
-            <strong>Note ¹ du slide 37, en direct.</strong> Avec la définition du cours (≥), Retirer
-            est dominée par Laisser (face à Laisser : <M tex="m(1+r)>m" /> ; face à Retirer :{" "}
+            <strong>Note ¹ du slide 37, en direct.</strong> Avec la définition du cours (≥), Retirer
+            est dominée par Laisser (face à Laisser : <M tex="m(1+r)>m" /> ; face à Retirer :{" "}
             <M tex="m\geq m" />
-            ). On l'élimine, et (R, R) sort des PSS. Pourtant (R, R) est un EN : face à Retirer,
+            ). On l'élimine, et (R, R) sort des PSS. Pourtant (R, R) est un EN : face à Retirer,
             Retirer rapporte <M tex="m" />, autant que Laisser. Si l'on n'élimine que les stratégies{" "}
             <em>strictement</em> dominées, Retirer reste{" "}
             <span className="whitespace-nowrap">
               (<M tex="m=m" /> n'est
             </span>{" "}
-            pas une inégalité stricte) et (R, R) redevient un PSS.
+            pas une inégalité stricte) et (R, R) redevient un PSS.
           </p>
           <button
             type="button"

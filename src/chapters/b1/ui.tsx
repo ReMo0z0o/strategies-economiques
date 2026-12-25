@@ -108,11 +108,11 @@ export function SymbolicMatrix({
   return (
     <figure className="my-6">
       <div className="overflow-x-auto">
-        <div className="inline-block rounded-2xl border bg-card px-2 py-3 shadow-sm sm:p-4">
+        <div className="inline-block rounded-2xl border bg-card px-2 py-3 shadow-sm max-[23.75rem]:px-1 sm:p-4">
           <div className="mb-2 text-center text-xs font-bold uppercase tracking-wider text-sky-700">
             {colPlayer}
           </div>
-          <div className="flex items-center gap-1 sm:gap-2">
+          <div className="flex items-center gap-1 max-[23.75rem]:gap-0.5 sm:gap-2">
             <div
               className="shrink-0 text-xs font-bold uppercase tracking-wider text-rose-700"
               style={{ writingMode: "vertical-rl", transform: "rotate(180deg)" }}
@@ -126,7 +126,7 @@ export function SymbolicMatrix({
                   {cols.map((c, j) => (
                     <th
                       key={j}
-                      className="px-0.5 py-1.5 text-center text-sm font-semibold text-sky-700 sm:min-w-[6.5rem] sm:p-1.5"
+                      className="px-0.5 py-1.5 text-center text-sm font-semibold text-sky-700 max-[23.75rem]:text-[13px] sm:min-w-[6.5rem] sm:p-1.5"
                     >
                       {c}
                     </th>
@@ -136,12 +136,12 @@ export function SymbolicMatrix({
               <tbody>
                 {rows.map((rLabel, r) => (
                   <tr key={r}>
-                    <th className="py-1.5 pr-1.5 text-right text-sm font-semibold text-rose-700 sm:p-1.5 sm:pr-2">
+                    <th className="py-1.5 pr-1.5 text-right text-sm font-semibold text-rose-700 max-[23.75rem]:pr-1 max-[23.75rem]:text-[13px] sm:p-1.5 sm:pr-2">
                       {rLabel}
                     </th>
                     {cols.map((_, c) => (
                       <td key={c} className="p-0.5 sm:p-1">
-                        <div className="flex items-center justify-center gap-1 whitespace-nowrap rounded-lg border-2 border-border bg-background px-1.5 py-2.5 text-[14.5px] sm:gap-1.5 sm:px-3">
+                        <div className="flex items-center justify-center gap-1 whitespace-nowrap rounded-lg border-2 border-border bg-background px-1.5 py-2.5 text-[14.5px] max-sm:px-1 max-[23.75rem]:gap-0.5 max-[23.75rem]:px-0.5 max-[23.75rem]:text-[13px] sm:gap-1.5 sm:px-3">
                           <span className="font-semibold text-rose-700">{cells[r][c][0]}</span>
                           <span className="text-muted-foreground">;</span>
                           <span className="font-semibold text-sky-700">{cells[r][c][1]}</span>

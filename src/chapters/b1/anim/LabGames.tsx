@@ -19,6 +19,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { ChoiceChips, InteractiveCard, SliderControl } from "@/components/course/Interactive";
 import { MB } from "@/components/course/Math";
 import { M } from "@/chapters/shared/inline-math";
+import { useCompact } from "@/chapters/shared/use-compact";
 import { C, Frame, curvePath, fmt, makePlot } from "@/chapters/shared/plot";
 import { cn } from "@/lib/utils";
 
@@ -29,7 +30,7 @@ const TABS: Array<{ value: Tab; label: string }> = [
   { value: "xy", label: "Jeu X/Y" },
   { value: "dp", label: "Dilemme du prisonnier" },
   { value: "hb", label: "Haut/Bas" },
-  { value: "g3", label: "Jeu 3 × 3" },
+  { value: "g3", label: "Jeu 3 × 3" },
   { value: "bds", label: "Bataille des sexes" },
 ];
 
@@ -132,7 +133,7 @@ function LabMatrix({
                         )}
                       >
                         <span className="font-semibold text-rose-700 dark:text-rose-400">{pay[r][c][0]}</span>
-                        <span className="text-muted-foreground"> ; </span>
+                        <span className="text-muted-foreground"> ; </span>
                         <span className="font-semibold text-sky-700 dark:text-sky-400">{pay[r][c][1]}</span>
                       </div>
                     </td>
@@ -185,13 +186,13 @@ function TheoryBar({
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 text-[13.5px]">
         <span className="font-semibold">{label}</span>
         <span className="tabular-nums text-muted-foreground">
-          théorie : <strong className="text-foreground">{theory} %</strong> · labo :{" "}
-          <strong className="text-foreground">{observed} %</strong>
+          théorie : <strong className="text-foreground">{theory} %</strong> · labo :{" "}
+          <strong className="text-foreground">{observed} %</strong>
         </span>
       </div>
-      <div className="relative mt-1 h-5 overflow-hidden rounded-full border bg-background">
+      <div className="relative mt-1 h-5 overflow-hidden rounded-md border bg-background">
         <div
-          className="h-full rounded-full transition-[width] duration-700 ease-out motion-reduce:transition-none"
+          className="h-full rounded-r-md transition-[width] duration-700 ease-out motion-reduce:transition-none"
           style={{ width: filled ? `${observed}%` : "0%", background: color }}
         />
         <div
@@ -236,10 +237,10 @@ function TabXY() {
   return (
     <>
       <div className="flex flex-wrap gap-2">
-        <HypBadge h="H1" slide="slide 38" />
+        <HypBadge h="H1" slide="slide 38" />
       </div>
       <Statement>
-        <strong>H1 : les joueurs sont rationnels</strong> ⇒ ils utilisent leur stratégie dominante
+        <strong>H1 : les joueurs sont rationnels</strong> ⇒ ils utilisent leur stratégie dominante
         lorsqu'ils en ont une.
       </Statement>
       <Panel>
@@ -254,18 +255,18 @@ function TabXY() {
           ]}
           rowTone={{ 1: "good" }}
           rowNotes={{ 1: "dominante" }}
-          caption="Matrice du slide 38."
+          caption="Matrice du slide 38."
         />
         <div className="min-w-0">
           <p className="text-[14px] leading-relaxed">
-            Pour P1, <strong>Y est dominante</strong> : face à X, Y rapporte 3 &gt; 1 ; face à Y, Y
-            rapporte 2 &gt; 0. Quoi que fasse P2, Y est le meilleur choix.
+            Pour P1, <strong>Y est dominante</strong> : face à X, Y rapporte 3 &gt; 1 ; face à Y, Y
+            rapporte 2 &gt; 0. Quoi que fasse P2, Y est le meilleur choix.
           </p>
           <TheoryBar label="P1 qui ont joué Y" observed={87} theory={100} color={C.green} />
         </div>
       </Panel>
-      <Verdict tone="mixed" title="Verdict : H1 décrit bien la grande majorité… mais pas tout le monde.">
-        87 % des étudiants ont joué leur stratégie dominante, mais 13 % ne l'ont pas fait (slide 38).
+      <Verdict tone="mixed" title="Verdict : H1 décrit bien la grande majorité… mais pas tout le monde.">
+        87 % des étudiants ont joué leur stratégie dominante, mais 13 % ne l'ont pas fait (slide 38).
       </Verdict>
     </>
   );
@@ -279,11 +280,11 @@ function TabDP() {
   return (
     <>
       <div className="flex flex-wrap gap-2">
-        <HypBadge h="H1" slide="slide 39" />
+        <HypBadge h="H1" slide="slide 39" />
       </div>
       <Statement>
         <strong>H1</strong> ⇒ dans le dilemme du prisonnier, tous les joueurs utilisent leur stratégie
-        dominante : <strong>trahir</strong>.
+        dominante : <strong>trahir</strong>.
       </Statement>
       <Panel>
         <LabMatrix
@@ -298,29 +299,29 @@ function TabDP() {
           rowTone={{ 1: "good" }}
           rowNotes={{ 1: "dominante" }}
           colNotes={{ 1: "dominante" }}
-          caption="Matrice du cours (slide 17 ; mêmes payoffs que Nier/Confesser au slide 14). Le slide 39 ne redonne pas la matrice jouée en labo."
+          caption="Matrice du cours (slide 17 ; mêmes payoffs que Nier/Confesser au slide 14). Le slide 39 ne redonne pas la matrice jouée en labo."
         />
         <div className="min-w-0">
           <TheoryBar label="Étudiants qui ont trahi" observed={96} theory={100} color={C.green} />
           <div className="mt-3 grid gap-2.5 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2">
             <div className="rounded-xl border bg-card px-3 py-2.5 text-[13.5px] leading-relaxed">
               <div className="font-bold">Raisonnement individuel (H1)</div>
-              Si l'autre coopère, trahir rapporte 3 &gt; 2. S'il trahit, trahir rapporte 1 &gt; 0.
+              Si l'autre coopère, trahir rapporte 3 &gt; 2. S'il trahit, trahir rapporte 1 &gt; 0.
               Quoi que fasse l'autre, <strong>trahir rapporte plus</strong>.
             </div>
             <div className="rounded-xl border bg-card px-3 py-2.5 text-[13.5px] leading-relaxed">
-              <div className="font-bold">Raisonnement « kantien » (J. Roemer)</div>
-              On juge une stratégie par ce qu'elle rapporterait <em>si tout le monde l'adoptait</em> :
-              tous coopèrent → 2 chacun ; tous trahissent → 1 chacun. Donc on coopère.
+              <div className="font-bold">Raisonnement « kantien » (J. Roemer)</div>
+              On juge une stratégie par ce qu'elle rapporterait <em>si tout le monde l'adoptait</em> :
+              tous coopèrent → 2 chacun ; tous trahissent → 1 chacun. Donc on coopère.
             </div>
           </div>
         </div>
       </Panel>
-      <Verdict tone="mixed" title="Verdict : H1 tient pour 96 %, pas pour 100 %.">
+      <Verdict tone="mixed" title="Verdict : H1 tient pour 96 %, pas pour 100 %.">
         Le raisonnement kantien est rationnel du point de vue du groupe, mais pas au niveau
-        individuel : un joueur maximise toujours son payoff en trahissant. La rationalité
-        individuelle n'est donc pas le seul principe qui guide les décisions : des considérations
-        d'ordre moral peuvent aussi influencer les comportements (slide 39).
+        individuel : un joueur maximise toujours son payoff en trahissant. La rationalité
+        individuelle n'est donc pas le seul principe qui guide les décisions : des considérations
+        d'ordre moral peuvent aussi influencer les comportements (slide 39).
       </Verdict>
     </>
   );
@@ -370,7 +371,16 @@ function Txt({
 }
 
 function BeliefChart({ q }: { q: number }) {
-  const p = makePlot({ w: 520, h: 300, pL: 44, pR: 18, pT: 18, pB: 44, x: [0, 1], y: [0, 5] });
+  const compact = useCompact();
+  const p = makePlot(
+    compact
+      ? { w: 280, h: 270, pL: 20, pR: 22, pT: 26, pB: 44, x: [0, 1], y: [0, 5] }
+      : { w: 520, h: 300, pL: 44, pR: 18, pT: 18, pB: 44, x: [0, 1], y: [0, 5] },
+  );
+  /** abscisses où l'on écrit les équations des deux droites */
+  const eqHaut = compact ? 0.6 : 0.66;
+  const eqBas = compact ? 0.76 : 0.66;
+  const eqHidden = compact ? q > 0.48 && q < 0.92 : Math.abs(q - 0.66) <= 0.14;
   const xs = p.X(Q_STAR);
   const yStar = eHaut(Q_STAR);
   const h = eHaut(q);
@@ -384,7 +394,7 @@ function BeliefChart({ q }: { q: number }) {
       className="mx-auto block h-auto w-full"
       style={{ maxWidth: 600 }}
       role="img"
-      aria-label={`Payoffs espérés de P1 selon la part q des P2 qui jouent Droite : Haut = 3(1 − q), Bas = 1 + 4q ; égaux en q = 2/7. Curseur : q = ${fmt(q * 100, 1)} %, Haut ${fmt(h, 2)}, Bas ${fmt(b, 2)}.`}
+      aria-label={`Payoffs espérés de P1 selon la part q des P2 qui jouent Droite : Haut = 3(1 − q), Bas = 1 + 4q ; égaux en q = 2/7. Curseur : q = ${fmt(q * 100, 1)} %, Haut ${fmt(h, 2)}, Bas ${fmt(b, 2)}.`}
     >
       {/* zones de meilleure réponse */}
       <rect x={p.X(0)} y={p.pT} width={xs - p.X(0)} height={p.h - p.pB - p.pT} style={{ fill: C.blue, fillOpacity: 0.06 }} />
@@ -393,39 +403,61 @@ function BeliefChart({ q }: { q: number }) {
         p={p}
         xticks={[0, 0.25, 0.5, 0.75, 1]}
         yticks={[0, 1, 2, 3, 4, 5]}
-        xfmt={(t) => `${fmt(t * 100, 0)} %`}
+        xfmt={(t) => `${fmt(t * 100, 0)} %`}
         xlabel="part des P2 qui jouent Droite (q)"
         ylabel="payoff espéré de P1"
       />
-      <Txt x={p.X(0.02)} y={p.Y(4.62)} color={C.blue} size={12.5}>
-        Haut meilleur
-      </Txt>
+      {compact ? (
+        <>
+          <Txt x={p.X(0.02)} y={p.Y(4.62)} color={C.blue}>
+            Haut
+          </Txt>
+          <Txt x={p.X(0.02)} y={p.Y(4.62) + 15} color={C.blue}>
+            meilleur
+          </Txt>
+        </>
+      ) : (
+        <Txt x={p.X(0.02)} y={p.Y(4.62)} color={C.blue} size={12.5}>
+          Haut meilleur
+        </Txt>
+      )}
       <Txt x={xs + 8} y={p.Y(4.62)} color={C.gold} size={12.5}>
         Bas meilleur
       </Txt>
       {/* repère observé (slide 42) */}
       <line x1={p.X(Q_LAB)} y1={p.Y(0)} x2={p.X(Q_LAB)} y2={p.Y(4.1)} style={{ stroke: C.soft }} strokeWidth={1.4} strokeDasharray="2 4" />
-      <Txt x={p.X(Q_LAB) + 4} y={p.Y(3.75)} color={C.soft} size={12}>
-        labo : 12 %
+      <Txt x={p.X(Q_LAB) + 4} y={p.Y(3.75)} color={C.soft} size={compact ? 12.5 : 12}>
+        labo : 12 %
       </Txt>
       {/* seuil 2/7 */}
       <line x1={xs} y1={p.Y(0)} x2={xs} y2={p.Y(yStar)} style={{ stroke: C.ink }} strokeWidth={1.3} strokeDasharray="5 4" />
-      <Txt x={xs + 5} y={p.Y(0.45)} size={12.5}>
-        seuil : q = 2/7 ≈ 28,6 %
-      </Txt>
+      {compact ? (
+        <>
+          <Txt x={xs + 5} y={p.Y(0.72)} size={12.5}>
+            seuil : q = 2/7
+          </Txt>
+          <Txt x={xs + 5} y={p.Y(0.72) + 15} size={12.5}>
+            ≈ 28,6 %
+          </Txt>
+        </>
+      ) : (
+        <Txt x={xs + 5} y={p.Y(0.45)} size={12.5}>
+          seuil : q = 2/7 ≈ 28,6 %
+        </Txt>
+      )}
       {/* droites */}
       <path d={curvePath(p, eHaut, 0, 1, 2)} fill="none" style={{ stroke: C.blue }} strokeWidth={3} />
       <path d={curvePath(p, eBas, 0, 1, 2)} fill="none" style={{ stroke: C.gold }} strokeWidth={3} />
-      {Math.abs(q - 0.66) > 0.14 ? (
+      {eqHidden ? null : (
         <>
-          <Txt x={p.X(0.66) + 8} y={p.Y(eHaut(0.66)) - 8} color={C.blue}>
-            Haut = 3(1 − q)
+          <Txt x={p.X(eqHaut) + 8} y={p.Y(eHaut(eqHaut)) - 8} color={C.blue}>
+            Haut = 3(1 − q)
           </Txt>
-          <Txt x={p.X(0.66) - 10} y={p.Y(eBas(0.66)) - 8} color={C.gold} anchor="end">
-            Bas = 1 + 4q
+          <Txt x={p.X(eqBas) - 10} y={p.Y(eBas(eqBas)) - 8} color={C.gold} anchor="end">
+            Bas = 1 + 4q
           </Txt>
         </>
-      ) : null}
+      )}
       <circle cx={xs} cy={p.Y(yStar)} r={4.5} style={{ fill: C.ink, stroke: HALO }} strokeWidth={1.5} />
       {/* curseur */}
       <line x1={p.X(q)} y1={p.pT + 4} x2={p.X(q)} y2={p.Y(0)} style={{ stroke: C.violet }} strokeWidth={1.6} />
@@ -433,7 +465,7 @@ function BeliefChart({ q }: { q: number }) {
       <circle cx={p.X(q)} cy={p.Y(b)} r={6} style={{ fill: C.gold, stroke: HALO }} strokeWidth={2} />
       <Txt
         x={p.X(q) + (flip ? -10 : 10)}
-        y={p.Y(h) + (tie ? -10 : hAbove ? -8 : 17)}
+        y={Math.min(p.Y(h) + (tie ? -10 : hAbove ? -8 : 17), p.Y(0) - 7)}
         color={C.blue}
         anchor={flip ? "end" : "start"}
         size={13}
@@ -466,17 +498,17 @@ function TabHB() {
   const exact = [1 - q, q, h, b].every((v) => Math.abs(Math.round(v * 1000) - v * 1000) < 1e-6);
   const eq = exact ? "=" : "\\approx";
   const presets: Array<{ v: string; label: string; q: number }> = [
-    { v: "0", label: "q = 0 % (P2 rationnels)", q: 0 },
-    { v: "12", label: "q = 12 % (labo)", q: 12 },
-    { v: "seuil", label: "q = 2/7 (seuil)", q: (100 * 2) / 7 },
-    { v: "50", label: "q = 50 %", q: 50 },
+    { v: "0", label: "q = 0 % (P2 rationnels)", q: 0 },
+    { v: "12", label: "q = 12 % (labo)", q: 12 },
+    { v: "seuil", label: "q = 2/7 (seuil)", q: (100 * 2) / 7 },
+    { v: "50", label: "q = 50 %", q: 50 },
   ];
   const active = presets.find((pr) => Math.abs(pr.q - qPct) < 1e-6)?.v ?? "";
   return (
     <>
       <div className="flex flex-wrap gap-2">
-        <HypBadge h="H1" slide="slide 40" />
-        <HypBadge h="H2.1" slide="slide 42" />
+        <HypBadge h="H1" slide="slide 40" />
+        <HypBadge h="H2.1" slide="slide 42" />
       </div>
       <Panel>
         <LabMatrix
@@ -492,17 +524,16 @@ function TabHB() {
           colNotes={{ 1: "dominée · 12 %" }}
           rowNotes={{ 1: "hors PSS · 29 %" }}
           rowTone={{ 1: "info" }}
-          caption="Matrice des slides 40 et 42."
+          caption="Matrice des slides 40 et 42."
         />
         <div className="min-w-0 text-[14px] leading-relaxed">
           <p>
-            <strong>① H1 pour P2 (slide 40).</strong> Droite est dominée par Gauche : face à Haut, 3
-            &gt; 2 ; face à Bas, 2 &gt; 1. Un P2 rationnel ne joue jamais Droite.
+            <strong>① H1 pour P2 (slide 40).</strong> Droite est dominée par Gauche : face à Haut, 3 &gt; 2 ; face à Bas, 2 &gt; 1. Un P2 rationnel ne joue jamais Droite.
           </p>
           <TheoryBar label="P2 qui ont joué Droite" observed={12} theory={0} color={C.red} />
           <p className="mt-3">
-            <strong>② H2.1 pour P1 (slide 42).</strong> Si P1 croit P2 rationnel, il raisonne dans le
-            jeu réduit (colonne Gauche) : Haut rapporte 3, Bas 1. Bas est éliminée à l'itération 1 :
+            <strong>② H2.1 pour P1 (slide 42).</strong> Si P1 croit P2 rationnel, il raisonne dans le
+            jeu réduit (colonne Gauche) : Haut rapporte 3, Bas 1. Bas est éliminée à l'itération 1 :
             elle n'entre pas dans un PSS.
           </p>
           <TheoryBar label="P1 qui ont joué Bas" observed={29} theory={0} color={C.gold} />
@@ -511,7 +542,7 @@ function TabHB() {
 
       <div className="mt-5 rounded-xl border bg-card px-3 py-3 sm:px-4">
         <div className="text-[14.5px] font-bold">
-          Et si P1 doute de la rationalité de P2 ? Déplace la croyance q
+          Et si P1 doute de la rationalité de P2 ? Déplace la croyance q
         </div>
         <p className="mt-1 text-[13.5px] text-muted-foreground">
           q = part des P2 qui jouent Droite. Chaque droite donne le payoff moyen que P1 peut
@@ -525,7 +556,7 @@ function TabHB() {
             min={0}
             max={100}
             step={0.5}
-            format={(v) => `${fmt(v, 1)} %`}
+            format={(v) => `${fmt(v, 1)} %`}
           />
           <ChoiceChips<string>
             value={active}
@@ -543,19 +574,19 @@ function TabHB() {
           <div className="min-w-0 rounded-lg bg-indigo-500/8 px-3 py-2">
             <span className="font-semibold" style={{ color: C.blue }}>
               Haut
-            </span>{" "}
+            </span>{"\u00a0"}
             : <M tex={`3\\times${tex(1 - q)}+0\\times${tex(q)}${eq}${tex(h)}`} />
           </div>
           <div className="min-w-0 rounded-lg bg-amber-500/10 px-3 py-2">
             <span className="font-semibold" style={{ color: C.gold }}>
               Bas
-            </span>{" "}
+            </span>{"\u00a0"}
             : <M tex={`1\\times${tex(1 - q)}+5\\times${tex(q)}${eq}${tex(b)}`} />
           </div>
         </div>
         <p className="mt-2 text-[14px]">
-          Meilleure réponse de P1 : <strong>{best}</strong>
-          {qPct === 12 ? " (ce sont exactement les payoffs moyens du slide 42 : 2,64 pour Haut, 1,48 pour Bas)." : "."}
+          Meilleure réponse de P1 : <strong>{best}</strong>
+          {qPct === 12 ? " (ce sont exactement les payoffs moyens du slide 42 : 2,64 pour Haut, 1,48 pour Bas)." : "."}
         </p>
       </div>
 
@@ -563,26 +594,26 @@ function TabHB() {
         <div className="font-bold">Le calcul pas à pas</div>
         <p className="mt-1">
           Si une part <M tex="q" /> des P2 joue Droite (et <M tex="1-q" /> joue Gauche), P1 gagne en
-          moyenne :
+          moyenne :
         </p>
         <MB tex="E[\text{Haut}]=3\,(1-q)+0\cdot q=3-3q" />
         <MB tex="E[\text{Bas}]=1\cdot(1-q)+5\,q=1+4q" />
-        <p>Bas rapporte plus que Haut si et seulement si :</p>
+        <p>Bas rapporte plus que Haut si et seulement si :</p>
         <MB tex="1+4q>3-3q\iff 7q>2\iff q>\tfrac{2}{7}\approx 28{,}6\,\%" />
         <p>
-          Avec les 12 % observés : <M tex="3\times 0{,}88=2{,}64" /> pour Haut et{" "}
+          Avec les 12 % observés : <M tex="3\times 0{,}88=2{,}64" /> pour Haut et{" "}
           <M tex="1\times 0{,}88+5\times 0{,}12=1{,}48" /> pour Bas.
         </p>
       </div>
 
-      <Verdict tone="ko" title="Verdict : 12 % violent H1 (P2) et 29 % ne respectent pas H2.1 (P1).">
-        Pas étonnant : puisque 12 % des P2 jouent la dominée, les P1 ne croient pas forcément que
-        les P2 l'évitent (slide 42). Mais même face à ces 12 %, Bas rapportait moins (1,48 contre
-        2,64). Bas n'aurait été une meilleure réponse que si plus de 2/7 ≈ 28,6 % des P2 avaient joué
+      <Verdict tone="ko" title="Verdict : 12 % violent H1 (P2) et 29 % ne respectent pas H2.1 (P1).">
+        Pas étonnant : puisque 12 % des P2 jouent la dominée, les P1 ne croient pas forcément que
+        les P2 l'évitent (slide 42). Mais même face à ces 12 %, Bas rapportait moins (1,48 contre
+        2,64). Bas n'aurait été une meilleure réponse que si plus de 2/7 ≈ 28,6 % des P2 avaient joué
         Droite.
       </Verdict>
       <p className="mt-2 text-[12.5px] text-muted-foreground">
-        Ne confonds pas : 29 % est la part des P1 qui ont joué Bas (slide 42) ; 2/7 ≈ 28,6 % est le
+        Ne confonds pas : 29 % est la part des P1 qui ont joué Bas (slide 42) ; 2/7 ≈ 28,6 % est le
         seuil de croyance calculé ci-dessus (il n'est pas sur le slide). Les deux nombres sont
         proches par hasard.
       </p>
@@ -598,7 +629,7 @@ function TabG3() {
   return (
     <>
       <div className="flex flex-wrap gap-2">
-        <HypBadge h="H1" slide="slide 41" />
+        <HypBadge h="H1" slide="slide 41" />
       </div>
       <Statement>
         <strong>H1</strong> ⇒ les joueurs n'utilisent pas de stratégie dominée.
@@ -616,22 +647,22 @@ function TabG3() {
           ]}
           rowTone={{ 0: "bad" }}
           rowNotes={{ 0: "dominée par B", 2: "domine H" }}
-          caption="Matrice du slide 41 (les stratégies de P2 s'appellent aussi H, M, B)."
+          caption="Matrice du slide 41 (les stratégies de P2 s'appellent aussi H, M, B)."
         />
         <div className="min-w-0 text-[14px] leading-relaxed">
           <p>
-            Pour P1, <strong>H est dominée par B</strong> : face à H, 2 ≥ 2 ; face à M, 1 ≥ 1 ;
-            face à B, 2 &gt; 1. Il faut le « ≥ » de la définition du cours : deux égalités, une
+            Pour P1, <strong>H est dominée par B</strong> : face à H, 2 ≥ 2 ; face à M, 1 ≥ 1 ;
+            face à B, 2 &gt; 1. Il faut le « ≥ » de la définition du cours : deux égalités, une
             seule inégalité stricte.
           </p>
-          <TheoryBar label="P1 qui ont joué H (jeu 3 × 3)" observed={0} theory={0} color={C.red} />
-          <TheoryBar label="Rappel : P2 qui ont joué Droite (jeu Haut/Bas)" observed={12} theory={0} color={C.red} />
+          <TheoryBar label="P1 qui ont joué H (jeu 3 × 3)" observed={0} theory={0} color={C.red} />
+          <TheoryBar label="Rappel : P2 qui ont joué Droite (jeu Haut/Bas)" observed={12} theory={0} color={C.red} />
         </div>
       </Panel>
-      <Verdict tone="ok" title="Verdict : H1 parfaitement respectée ici (0 %).">
-        Surprise : un jeu à trois stratégies est plus difficile à analyser, et pourtant moins
+      <Verdict tone="ok" title="Verdict : H1 parfaitement respectée ici (0 %).">
+        Surprise : un jeu à trois stratégies est plus difficile à analyser, et pourtant moins
         d'étudiants y ont joué une stratégie dominée que dans le jeu à deux stratégies. Une
-        explication possible (slide 41) : les étudiants ont peut-être appris à éviter les stratégies
+        explication possible (slide 41) : les étudiants ont peut-être appris à éviter les stratégies
         dominées en analysant les résultats du jeu précédent.
       </Verdict>
     </>
@@ -662,16 +693,16 @@ function SplitBar({ who, left, right, lName, rName }: { who: string; left: numbe
     <div>
       <div className="mb-0.5 flex flex-wrap items-baseline justify-between gap-x-2 text-[13px]">
         <span>
-          <span className="font-semibold text-foreground">{who} : </span>
+          <span className="font-semibold text-foreground">{who} : </span>
           <span className="font-semibold" style={{ color: ROSE }}>
-            {lName} {left} %
+            {lName} {left} %
           </span>
         </span>
         <span className="font-semibold" style={{ color: TEAL }}>
-          {rName} {right} %
+          {rName} {right} %
         </span>
       </div>
-      <div className="flex h-4 overflow-hidden rounded-full border" role="img" aria-label={`${who} : ${lName} ${left} %, ${rName} ${right} %`}>
+      <div className="flex h-4 overflow-hidden rounded-full border" role="img" aria-label={`${who} : ${lName} ${left} %, ${rName} ${right} %`}>
         <div
           className="h-full transition-[width] duration-700 ease-out motion-reduce:transition-none"
           style={{ width: `${left}%`, background: ROSE }}
@@ -686,7 +717,7 @@ function PayPair({ who, a, b, aName, bName }: { who: string; a: number; b: numbe
   const max = 4;
   return (
     <div className="min-w-0">
-      <div className="text-[13px] font-semibold">{who} : payoff moyen obtenu avec…</div>
+      <div className="text-[13px] font-semibold">{who} : payoff moyen obtenu avec…</div>
       {[
         [aName, a, ROSE],
         [bName, b, TEAL],
@@ -720,23 +751,23 @@ function TabBDS() {
   }, [playing, round]);
   const d = BDS[round];
   const rowsT: Array<[string, (x: (typeof BDS)[number]) => string, boolean]> = [
-    ["% Viande", (x) => `${x.v} %`, false],
-    ["% Poisson", (x) => `${x.p} %`, false],
+    ["% Viande", (x) => `${x.v} %`, false],
+    ["% Poisson", (x) => `${x.p} %`, false],
     ["Payoff Viande", (x) => fmt(x.payV, 2), false],
     ["Payoff Poisson", (x) => fmt(x.payP, 2), false],
-    ["% Rouge", (x) => `${x.r} %`, true],
-    ["% Blanc", (x) => `${x.b} %`, false],
+    ["% Rouge", (x) => `${x.r} %`, true],
+    ["% Blanc", (x) => `${x.b} %`, false],
     ["Payoff Rouge", (x) => fmt(x.payR, 2), false],
     ["Payoff Blanc", (x) => fmt(x.payB, 2), false],
   ];
   return (
     <>
       <div className="flex flex-wrap gap-2">
-        <HypBadge h="H3" slide="slides 43-45" />
+        <HypBadge h="H3" slide="slides 43-45" />
       </div>
       <Statement>
-        <strong>H3 : les joueurs anticipent correctement les stratégies de leurs adversaires</strong>{" "}
-        ⇒ ils se coordonnent sur un EN. Ici, deux EN : (V, R) et (P, B).
+        <strong>H3 : les joueurs anticipent correctement les stratégies de leurs adversaires</strong>{" "}
+        ⇒ ils se coordonnent sur un EN. Ici, deux EN : (V, R) et (P, B).
       </Statement>
       <Panel>
         <LabMatrix
@@ -752,7 +783,7 @@ function TabBDS() {
             [0, 0],
             [1, 1],
           ]}
-          caption="Matrice du slide 43 ; cases dorées = les deux EN."
+          caption="Matrice du slide 43 ; cases dorées = les deux EN."
         />
         <div className="min-w-0">
           <div className="flex flex-wrap items-end gap-2">
@@ -790,7 +821,7 @@ function TabBDS() {
       <div className="mt-4 overflow-x-auto">
         <table className="mx-auto w-full max-w-xl border-collapse text-[13px] tabular-nums">
           <caption className="mb-1.5 text-[12.5px] text-muted-foreground">
-            Résultats en laboratoire (26 étudiants), slide 45
+            Résultats en laboratoire (26 étudiants), slide 45
           </caption>
           <thead>
             <tr className="border-b">
@@ -825,23 +856,22 @@ function TabBDS() {
 
       <div className="mt-3 rounded-xl border border-dashed bg-muted/50 px-4 py-3 text-[14px] leading-relaxed">
         <p>
-          <strong>Lire les « payoffs » du tableau.</strong> C'est ce qu'a gagné en moyenne un joueur
+          <strong>Lire les « payoffs » du tableau.</strong> C'est ce qu'a gagné en moyenne un joueur
           avec cette stratégie, face aux choix de l'autre camp. Un homme qui joue Viande gagne 4 si
-          la femme joue Rouge, 0 sinon : son payoff moyen vaut donc environ 4 × (% Rouge). Au round 1
-          : <M tex="4\times 0{,}31\approx 1{,}23" /> (les % sont arrondis). De même, Blanc ≈ 4 × (%
-          Poisson) : <M tex="4\times 0{,}79\approx 3{,}14" />.
+          la femme joue Rouge, 0 sinon : son payoff moyen vaut donc environ 4 × (% Rouge). Au round 1 : <M tex="4\times 0{,}31\approx 1{,}23" /> (les % sont arrondis). De même, Blanc ≈ 4 × (%
+          Poisson) : <M tex="4\times 0{,}79\approx 3{,}14" />.
         </p>
         <p className="mt-1.5">
-          <strong>Round 1 (slide 43).</strong> 21 % de Viande et 31 % de Rouge : les joueurs ne se
+          <strong>Round 1 (slide 43).</strong> 21 % de Viande et 31 % de Rouge : les joueurs ne se
           sont pas coordonnés sur un des deux équilibres (en stratégies pures). L'Homme gagnait un peu
-          plus avec Poisson (1,38 contre 1,23) ; la Femme gagnait beaucoup plus avec Blanc (3,14
+          plus avec Poisson (1,38 contre 1,23) ; la Femme gagnait beaucoup plus avec Blanc (3,14
           contre 0,43).
         </p>
       </div>
-      <Verdict tone="mixed" title="Verdict : H3 échoue au round 1, puis la répétition rapproche de l'EN.">
-        Au round 4, 92 % de Poisson et 92 % de Blanc : on observe une convergence vers l'équilibre
-        (P, B) (slide 45). Quand un jeu est répété, on s'attend à ce que les joueurs finissent par se
-        coordonner sur un équilibre (slide 44).
+      <Verdict tone="mixed" title="Verdict : H3 échoue au round 1, puis la répétition rapproche de l'EN.">
+        Au round 4, 92 % de Poisson et 92 % de Blanc : on observe une convergence vers l'équilibre
+        (P, B) (slide 45). Quand un jeu est répété, on s'attend à ce que les joueurs finissent par se
+        coordonner sur un équilibre (slide 44).
       </Verdict>
     </>
   );
@@ -855,8 +885,8 @@ export function LabGames() {
   const [tab, setTab] = useState<Tab>("xy");
   return (
     <InteractiveCard
-      title="Les jeux du labo : la théorie face aux étudiants"
-      subtitle="Slides 38-46. Choisis un jeu : quelle hypothèse est testée, ce que prédit la théorie, ce qu'ont fait les étudiants."
+      title="Les jeux du labo : la théorie face aux étudiants"
+      subtitle="Slides 38‑46. Choisis un jeu : quelle hypothèse est testée, ce que prédit la théorie, ce qu'ont fait les étudiants."
       controls={
         <ChoiceChips<Tab>
           className="sm:col-span-2 lg:col-span-3"
@@ -868,11 +898,11 @@ export function LabGames() {
       }
       footer={
         <>
-          chaque hypothèse se teste à part : H1 (joue-t-on sa stratégie dominante ? évite-t-on les
-          dominées ?), H2.1 (croit-on les autres rationnels ?), H3 (se coordonne-t-on sur un EN ?).
-          Deux facteurs rapprochent les comportements de la théorie (slide 46) : l'expérience des
+          chaque hypothèse se teste à part : H1 (joue‑t‑on sa stratégie dominante ? évite‑t‑on les
+          dominées ?), H2.1 (croit-on les autres rationnels ?), H3 (se coordonne‑t‑on sur un EN ?).
+          Deux facteurs rapprochent les comportements de la théorie (slide 46) : l'expérience des
           joueurs, qui apprennent à jouer de manière rationnelle (c'est peut-être ce qu'on voit au
-          jeu 3 × 3 et dans la bataille des sexes répétée), et les enjeux : des payoffs élevés rendent
+          jeu 3 × 3 et dans la bataille des sexes répétée), et les enjeux : des payoffs élevés rendent
           coûteuses les stratégies qui ne sont pas des meilleures réponses. C'est pourquoi on
           s'attend à ce que les comportements de marché des firmes et des traders soient proches
           de ce que prédit la théorie.
