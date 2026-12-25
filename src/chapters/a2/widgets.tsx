@@ -6,7 +6,8 @@
 import { useState, type ReactNode } from "react";
 import { CheckCheck, ChevronRight, Vote } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { M } from "@/components/course/Math";
+import { M } from "@/chapters/shared/inline-math";
+import { useCompact } from "@/chapters/shared/use-compact";
 import { InteractiveCard, SliderControl, ChoiceChips } from "@/components/course/Interactive";
 
 /* ------------------------------------------------------------------ */
@@ -16,11 +17,11 @@ import { InteractiveCard, SliderControl, ChoiceChips } from "@/components/course
 /** Format français : 2 décimales, virgule. */
 export function fmtFr(x: number, d = 2): string {
   if (!Number.isFinite(x)) return "—";
-  return x.toFixed(d).replace(".", ",");
+  return x.toFixed(d).replace(".", ",").replace("-", "−");
 }
 
 function pctFr(r: number): string {
-  return `${Math.round(r * 100)} %`;
+  return `${Math.round(r * 100)} %`;
 }
 
 /* Cadre de tracé identique au manuel source (viewBox 480×380). */
@@ -92,7 +93,7 @@ function HaloText({
   children,
   color = "var(--color-foreground)",
   anchor = "start",
-  size = 12,
+  size,
   weight = 600,
   italic = false,
 }: {
@@ -105,12 +106,13 @@ function HaloText({
   weight?: number;
   italic?: boolean;
 }) {
+  const compact = useCompact();
   return (
     <text
       x={x}
       y={y}
       textAnchor={anchor}
-      fontSize={size}
+      fontSize={size ?? (compact ? 12.5 : 12)}
       fontWeight={weight}
       fontStyle={italic ? "italic" : undefined}
       fill={color}
@@ -227,7 +229,79 @@ const REPLACEMENT_DATA: Array<[string, number]> = [
   ["PB", 101],
 ];
 
+const replacementColor = (v: number) => (v < 50 ? "#e11d48" : v < 67 ? "#059669" : "#4f46e5");
+
+/** Téléphone : barres horizontales, avec la place d'écrire les pays en entier. */
+const COUNTRY: Record<string, string> = {
+  RU: "Royaume-Uni",
+  POL: "Pologne",
+  JPN: "Japon",
+  AUS: "Australie",
+  CH: "Suisse",
+  USA: "États-Unis",
+  ALL: "Allemagne",
+  GR: "Grèce",
+  SUE: "Suède",
+  BEL: "Belgique",
+  FR: "France",
+  DK: "Danemark",
+  ESP: "Espagne",
+  AT: "Autriche",
+  IT: "Italie",
+  PB: "Pays-Bas",
+};
+
+function ReplacementBarsNarrow() {
+  const x0 = 88;
+  const top = 24;
+  const rowH = 19;
+  const unit = 1.94; // 101 % ≈ 196
+  const H = top + REPLACEMENT_DATA.length * rowH + 2;
+  return (
+    <svg
+      viewBox={`0 0 320 ${H}`}
+      className="mx-auto block h-auto w-full max-w-[420px]"
+      role="img"
+      aria-label="Taux de remplacement des pensions par pays"
+    >
+      {[50, 67].map((t) => (
+        <g key={t}>
+          <line
+            x1={x0 + t * unit}
+            y1={top - 6}
+            x2={x0 + t * unit}
+            y2={H}
+            stroke="var(--color-muted-foreground)"
+            strokeOpacity={0.55}
+            strokeWidth={1}
+            strokeDasharray="3 3"
+          />
+          <text x={x0 + t * unit} y={top - 10} fontSize={12.5} fill="var(--color-muted-foreground)" textAnchor="middle">
+            {t} %
+          </text>
+        </g>
+      ))}
+      {REPLACEMENT_DATA.map(([code, v], i) => {
+        const y = top + i * rowH;
+        return (
+          <g key={code}>
+            <text x={x0 - 7} y={y + 13.5} fontSize={12.5} fill="var(--color-foreground)" textAnchor="end">
+              {COUNTRY[code]}
+            </text>
+            <rect x={x0} y={y + 3} width={v * unit} height={rowH - 6} rx={2} fill={replacementColor(v)} />
+            <text x={x0 + v * unit + 5} y={y + 13.5} fontSize={12.5} fontWeight={600} fill="var(--color-foreground)">
+              {v}
+            </text>
+          </g>
+        );
+      })}
+      <line x1={x0} y1={top - 2} x2={x0} y2={H} stroke="var(--color-foreground)" strokeWidth={1.3} />
+    </svg>
+  );
+}
+
 export function ReplacementChart() {
+  const compact = useCompact();
   const base = 222;
   const top = 40;
   const left = 18;
@@ -236,14 +310,13 @@ export function ReplacementChart() {
   const n = REPLACEMENT_DATA.length;
   const slot = (right - left) / n;
   const bw = Math.min(18, slot - 5);
-  const color = (v: number) => (v < 50 ? "#e11d48" : v < 67 ? "#059669" : "#4f46e5");
 
   return (
     <figure className="my-6 rounded-2xl border bg-card p-4 sm:p-5">
       <figcaption className="mb-2 text-center text-[13.5px] font-semibold text-muted-foreground">
         Taux de remplacement net, salarié médian (OCDE 2017)
       </figcaption>
-      <svg
+      {compact ? <ReplacementBarsNarrow /> : <svg
         viewBox="0 0 480 250"
         className="mx-auto block h-auto w-full max-w-[520px]"
         role="img"
@@ -263,7 +336,7 @@ export function ReplacementChart() {
                 strokeDasharray="3 3"
               />
               <text x={right} y={y - 3} fontSize={9.5} fill="var(--color-muted-foreground)" textAnchor="end">
-                {t} %
+                {t} %
               </text>
             </g>
           );
@@ -275,7 +348,7 @@ export function ReplacementChart() {
           const y = base - h;
           return (
             <g key={code}>
-              <rect x={cx} y={y} width={bw} height={h} rx={2} fill={color(v)} />
+              <rect x={cx} y={y} width={bw} height={h} rx={2} fill={replacementColor(v)} />
               <text
                 x={cx + bw / 2}
                 y={y - 4}
@@ -298,12 +371,12 @@ export function ReplacementChart() {
             </g>
           );
         })}
-      </svg>
+      </svg>}
       <div className="mt-1 flex flex-wrap justify-center gap-x-4 gap-y-1 text-[12.5px] text-muted-foreground">
         {[
-          { c: "#e11d48", t: "moins de 50 %" },
-          { c: "#059669", t: "de 50 à 67 %" },
-          { c: "#4f46e5", t: "plus de 67 %" },
+          { c: "#e11d48", t: "moins de 50 %" },
+          { c: "#059669", t: "de 50 à 67 %" },
+          { c: "#4f46e5", t: "plus de 67 %" },
         ].map((k) => (
           <span key={k.t} className="inline-flex items-center gap-1.5">
             <span className="inline-block h-2.5 w-2.5 rounded-sm" style={{ background: k.c }} />
@@ -316,7 +389,7 @@ export function ReplacementChart() {
         obligatoire, <em>hors épargne volontaire</em>) rapporté aux revenus de la vie active.
       </p>
       <p className="mt-1 text-center text-[13px] text-muted-foreground">
-        De 29 % (Royaume-Uni) à 101 % (Pays-Bas). Plus la barre est courte, plus l'épargne privée
+        De 29 % (Royaume-Uni) à 101 % (Pays-Bas). Plus la barre est courte, plus l'épargne privée
         volontaire doit compenser.
       </p>
     </figure>
@@ -344,7 +417,9 @@ export function BudgetPlayground() {
   const c1 = m1 + (1 + r) * s; // = fv − (1+r)c0
   const atOmega = Math.abs(s) < 1e-9;
 
-  const fr = makeFrame(13.5, 26, { L: 60, R: 476, T: 44, B: 352 });
+  const compact = useCompact();
+  const W = compact ? 320 : 520;
+  const fr = makeFrame(13.5, 26, compact ? { L: 48, R: 304, T: 36, B: 268 } : { L: 60, R: 476, T: 44, B: 352 });
   const GREEN = "#059669";
   const ROSE = "#e11d48";
   const tone = atOmega ? "var(--color-foreground)" : s > 0 ? GREEN : ROSE;
@@ -358,15 +433,15 @@ export function BudgetPlayground() {
   const saveAt = P(0.65 * m0);
   const borrowAt = P((m0 + pv) / 2);
   const pick = P(c0);
-  const pvX = Math.max(78, Math.min(fr.X(pv), 520 - 78));
+  const pvX = Math.max(78, Math.min(fr.X(pv), W - 78));
 
   return (
     <InteractiveCard
       title="Joue avec le taux d'intérêt"
       subtitle={
         <>
-          Dotation ω = (8 ; 4) : tu gagnes plus pendant ta vie active (8) qu'à la retraite (4).
-          Monte <M tex="r" /> et regarde la droite de budget pivoter ; déplace ton choix{" "}
+          Dotation ω = (8 ; 4) : tu gagnes plus pendant ta vie active (8) qu'à la retraite (4).
+          Monte <M tex="r" /> et regarde la droite de budget pivoter ; déplace ton choix{" "}
           <M tex="c_0" /> le long de la droite.
         </>
       }
@@ -383,7 +458,7 @@ export function BudgetPlayground() {
             min={0}
             max={150}
             step={5}
-            format={(v) => `${v} %`}
+            format={(v) => `${v} %`}
           />
           <SliderControl
             label={<>c₀ choisi (consommation pendant la vie active)</>}
@@ -408,10 +483,10 @@ export function BudgetPlayground() {
       <div className="grid items-center gap-5 md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
         <div>
           <svg
-            viewBox="0 0 520 412"
+            viewBox={compact ? "0 0 320 324" : "0 0 520 412"}
             className="mx-auto block h-auto w-full max-w-[520px]"
             role="img"
-            aria-label="Droite de budget inter-temporelle : ensemble accessible, dotation, épargne et emprunt"
+            aria-label="Droite de budget inter-temporelle : ensemble accessible, dotation, épargne et emprunt"
           >
             {/* ensemble accessible (triangle grisé) */}
             <polygon
@@ -449,10 +524,10 @@ export function BudgetPlayground() {
               ω
             </HaloText>
             <HaloText x={om.x} y={fr.B + 16} anchor="middle" color="var(--color-muted-foreground)">
-              m₀ = 8
+              m₀ = 8
             </HaloText>
             <HaloText x={fr.L - 6} y={om.y + 4} anchor="end" color="var(--color-muted-foreground)">
-              m₁ = 4
+              m₁ = 4
             </HaloText>
             {/* programme choisi */}
             <circle cx={pick.x} cy={pick.y} r={6} fill="var(--color-card)" stroke={tone} strokeWidth={2.5} />
@@ -468,24 +543,43 @@ export function BudgetPlayground() {
             </HaloText>
             {/* libellés de la droite */}
             <HaloText x={slopeAt.x + 10} y={slopeAt.y - 8} italic color="var(--color-foreground)">
-              pente −(1+r) = −{fmtFr(1 + r)}
+              pente −(1+r) = −{fmtFr(1 + r)}
             </HaloText>
-            <HaloText x={saveAt.x + 10} y={saveAt.y - 8} color={GREEN}>
-              épargne (c₀ &lt; m₀)
-            </HaloText>
-            <HaloText x={borrowAt.x + 10} y={borrowAt.y - 8} color={ROSE}>
-              emprunt (c₀ &gt; m₀)
-            </HaloText>
+            {compact ? (
+              <>
+                <HaloText x={saveAt.x + 10} y={saveAt.y - 22} color={GREEN}>
+                  épargne
+                </HaloText>
+                <HaloText x={saveAt.x + 10} y={saveAt.y - 8} color={GREEN}>
+                  (c₀ &lt; m₀)
+                </HaloText>
+                <HaloText x={borrowAt.x + 10} y={borrowAt.y - 22} color={ROSE}>
+                  emprunt
+                </HaloText>
+                <HaloText x={borrowAt.x + 10} y={borrowAt.y - 8} color={ROSE}>
+                  (c₀ &gt; m₀)
+                </HaloText>
+              </>
+            ) : (
+              <>
+                <HaloText x={saveAt.x + 10} y={saveAt.y - 8} color={GREEN}>
+                  épargne (c₀ &lt; m₀)
+                </HaloText>
+                <HaloText x={borrowAt.x + 10} y={borrowAt.y - 8} color={ROSE}>
+                  emprunt (c₀ &gt; m₀)
+                </HaloText>
+              </>
+            )}
           </svg>
           <p className="mt-1 text-center text-[12.5px] text-muted-foreground">
-            Zone grisée : programmes accessibles (contrainte de budget respectée). Rond blanc : ton
-            programme (c₀ ; c₁). Les deux axes n'ont pas la même échelle.
+            Zone grisée : programmes accessibles (contrainte de budget respectée). Rond blanc : ton
+            programme (c₀ ; c₁). Les deux axes n'ont pas la même échelle.
           </p>
         </div>
         <div>
           <Readout
             rows={[
-              { label: <>Dotation ω</>, value: "(8 ; 4)" },
+              { label: <>Dotation ω</>, value: "(8 ; 4)" },
               {
                 label: (
                   <>
@@ -503,34 +597,34 @@ export function BudgetPlayground() {
                 value: fmtFr(fv),
               },
               { label: "Pente −(1+r)", value: `−${fmtFr(1 + r)}` },
-              { label: <>Ton choix (c₀ ; c₁)</>, value: `(${fmtFr(c0)} ; ${fmtFr(c1)})` },
+              { label: <>Ton choix (c₀ ; c₁)</>, value: `(${fmtFr(c0)} ; ${fmtFr(c1)})` },
             ]}
           />
           {atOmega ? (
             <Verdict tone="neutral">
-              Tu consommes exactement ta dotation : ni épargne ni emprunt (tu es au point ω).
+              Tu consommes exactement ta dotation : ni épargne ni emprunt (tu es au point ω).
             </Verdict>
           ) : s > 0 ? (
             <Verdict tone="smooth">
               Tu épargnes <M tex="m_0-c_0" /> = {fmtFr(s)} ⇒ tu récupères (1+r) × {fmtFr(s)} ={" "}
-              {fmtFr((1 + r) * s)} demain : <M tex="c_1" /> = m₁ + {fmtFr((1 + r) * s)} = {fmtFr(c1)}.
+              {fmtFr((1 + r) * s)} demain : <M tex="c_1" /> = m₁ + {fmtFr((1 + r) * s)} = {fmtFr(c1)}.
             </Verdict>
           ) : (
             <Verdict tone="now">
               Tu empruntes <M tex="c_0-m_0" /> = {fmtFr(-s)} ⇒ tu rembourses (1+r) × {fmtFr(-s)} ={" "}
-              {fmtFr(-(1 + r) * s)} demain : <M tex="c_1" /> = m₁ − {fmtFr(-(1 + r) * s)} ={" "}
+              {fmtFr(-(1 + r) * s)} demain : <M tex="c_1" /> = m₁ − {fmtFr(-(1 + r) * s)} ={" "}
               {fmtFr(c1)}.
             </Verdict>
           )}
           {r < 0.001 ? (
             <Verdict tone="neutral">
-              À <M tex="r=0" />, la pente vaut −1 : 1 € aujourd'hui = 1 € demain. Valeur présente et
+              À <M tex="r=0" />, la pente vaut −1 : 1 € aujourd'hui = 1 € demain. Valeur présente et
               valeur future sont égales (12).
             </Verdict>
           ) : (
             <Verdict tone="later">
-              La droite a pivoté autour de ω : 1 € épargné aujourd'hui rapporte {fmtFr(1 + r)} € à la
-              retraite, et 1 € emprunté coûte {fmtFr(1 + r)} € à rembourser.
+              La droite a pivoté autour de ω : 1 € épargné aujourd'hui rapporte {fmtFr(1 + r)} € à la
+              retraite, et 1 € emprunté coûte {fmtFr(1 + r)} € à rembourser.
             </Verdict>
           )}
         </div>
@@ -577,7 +671,8 @@ export function EulerPlayground() {
   const sav = m0 - c0; // épargne (> 0) ou emprunt (< 0)
   const ref = eulerOpt(m0, m1, delta, R_STAR); // référence s = 0 (r = r*)
 
-  const fr = makeFrame(13, 22, { L: 56, R: 480, T: 40, B: 360 });
+  const compact = useCompact();
+  const fr = makeFrame(13, 22, compact ? { L: 36, R: 304, T: 34, B: 262 } : { L: 56, R: 480, T: 40, B: 360 });
 
   // courbe d'indifférence passant par l'optimum : c1 = ((U* − √c0)/δ)²
   const pts: string[] = [];
@@ -625,10 +720,10 @@ export function EulerPlayground() {
     <InteractiveCard
       title={
         <>
-          Le choix optimal en direct — <M tex="u(c)=\sqrt{c}" />, dotation ω = (8 ; 4)
+          Le choix optimal en direct — <M tex="u(c)=\sqrt{c}" />, dotation ω = (8 ; 4)
         </>
       }
-      subtitle="Bouge la patience δ et le taux r (ou le subside s) : le point optimal c* glisse le long du budget."
+      subtitle="Bouge la patience δ et le taux r (ou le subside s) : le point optimal c* glisse le long du budget."
       controls={
         <>
           <ChoiceChips
@@ -643,12 +738,12 @@ export function EulerPlayground() {
             }}
             options={[
               { value: "taux", label: "Taux r libre" },
-              { value: "subside", label: "Subside s (r* = 10 %)" },
+              { value: "subside", label: "Subside s (r* = 10 %)" },
             ]}
           />
           {mode === "taux" && (
             <ChoiceChips
-              label="Exemples du slide 18"
+              label="Exemples du slide 18"
               value={active}
               onChange={(k) => {
                 if (k === "aucun") return;
@@ -656,9 +751,9 @@ export function EulerPlayground() {
                 setRPct(EULER_PRESETS[k].rPct);
               }}
               options={[
-                { value: "lissage", label: "Lissage (r = 0, δ = 1)" },
-                { value: "impatience", label: "Impatience (r = 0, δ = 0,6)" },
-                { value: "patience", label: "Patience (r = 50 %, δ = 1)" },
+                { value: "lissage", label: "Lissage (r = 0, δ = 1)" },
+                { value: "impatience", label: "Impatience (r = 0, δ = 0,6)" },
+                { value: "patience", label: "Patience (r = 50 %, δ = 1)" },
               ]}
             />
           )}
@@ -679,7 +774,7 @@ export function EulerPlayground() {
               min={0}
               max={100}
               step={5}
-              format={(v) => `${v} %`}
+              format={(v) => `${v} %`}
             />
           ) : (
             <SliderControl
@@ -698,11 +793,11 @@ export function EulerPlayground() {
         <>
           la <span className="font-semibold text-rose-600">droite rouge</span> est le budget, la{" "}
           <span className="font-semibold text-indigo-600">courbe bleue</span> est la courbe
-          d'indifférence qui passe par l'optimum : elles sont toujours <strong>tangentes</strong> en{" "}
+          d'indifférence qui passe par l'optimum : elles sont toujours <strong>tangentes</strong> en{" "}
           <M tex="c^*" /> — c'est l'équation d'Euler en version graphique. Tout se joue sur le
-          produit <M tex="\delta(1+r)" /> : égal à 1 → lissage, inférieur à 1 → plus de présent,
-          supérieur à 1 → plus de futur. La flèche part de ω : vers la gauche, tu épargnes ; vers la
-          droite, tu empruntes. En mode subside, <M tex="r=r^*(1+s)" /> : un subside{" "}
+          produit <M tex="\delta(1+r)" /> : égal à 1 → lissage, inférieur à 1 → plus de présent,
+          supérieur à 1 → plus de futur. La flèche part de ω : vers la gauche, tu épargnes ; vers la
+          droite, tu empruntes. En mode subside, <M tex="r=r^*(1+s)" /> : un subside{" "}
           <M tex="s>0" /> rend la droite plus pentue et, ici, <M tex="c_0^*" /> baisse (l'épargne
           monte).
         </>
@@ -710,10 +805,10 @@ export function EulerPlayground() {
     >
       <div className="grid items-center gap-5 md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
         <svg
-          viewBox="0 0 520 400"
+          viewBox={compact ? "0 0 320 288" : "0 0 520 400"}
           className="mx-auto block h-auto w-full max-w-[520px]"
           role="img"
-          aria-label="Optimum inter-temporel : tangence entre courbe d'indifférence et budget, flèche de la dotation vers l'optimum"
+          aria-label="Optimum inter-temporel : tangence entre courbe d'indifférence et budget, flèche de la dotation vers l'optimum"
         >
           <PlotAxes fr={fr} xLabel="c₀" yLabel="c₁" />
           {/* budget */}
@@ -739,10 +834,14 @@ export function EulerPlayground() {
                 points={`${tipX},${tipY} ${baseX - uy * 5},${baseY + ux * 5} ${baseX + uy * 5},${baseY - ux * 5}`}
                 fill={arrowColor}
               />
-              <HaloText x={midX - 12} y={midY + 26} anchor="end" color={arrowColor}>
-                {sav > 0
-                  ? `épargne = m₀ − c₀* = ${fmtFr(sav)}`
-                  : `emprunt = c₀* − m₀ = ${fmtFr(-sav)}`}
+              <HaloText x={midX - (compact ? 8 : 12)} y={midY + (compact ? 20 : 26)} anchor="end" color={arrowColor}>
+                {compact
+                  ? sav > 0
+                    ? `épargne ${fmtFr(sav)}`
+                    : `emprunt ${fmtFr(-sav)}`
+                  : sav > 0
+                    ? `épargne = m₀ − c₀* = ${fmtFr(sav)}`
+                    : `emprunt = c₀* − m₀ = ${fmtFr(-sav)}`}
               </HaloText>
             </g>
           )}
@@ -788,26 +887,26 @@ export function EulerPlayground() {
           />
           {regime === "smooth" ? (
             <Verdict tone="smooth">
-              Lissage parfait : <M tex={exact ? "\\delta(1+r)=1" : "\\delta(1+r)\\approx 1"} />, donc{" "}
+              Lissage parfait : <M tex={exact ? "\\delta(1+r)=1" : "\\delta(1+r)\\approx 1"} />, donc{" "}
               <M tex="c_0^* = c_1^*" />.
             </Verdict>
           ) : regime === "now" ? (
             <Verdict tone="now">
-              Impatience : <M tex="\delta(1+r)<1" /> → on consomme plus tôt (
+              Impatience : <M tex="\delta(1+r)<1" /> → on consomme plus tôt (
               <M tex="c_0^* > c_1^*" />
               ).
             </Verdict>
           ) : (
             <Verdict tone="later">
-              Patience : <M tex="\delta(1+r)>1" /> → attendre paie, on garde plus pour la retraite (
+              Patience : <M tex="\delta(1+r)>1" /> → attendre paie, on garde plus pour la retraite (
               <M tex="c_0^* < c_1^*" />
               ).
             </Verdict>
           )}
           {mode === "subside" && (
             <Verdict tone="neutral">
-              Sans subside (s = 0, r = 10 %) : épargne {fmtFr(m0 - ref.c0)}. Avec s ={" "}
-              {Math.round(sub * 100)} % (r = {pctFr(r)}) : {sav >= 0 ? "épargne" : "emprunt"}{" "}
+              Sans subside (s = 0, r = 10 %) : épargne {fmtFr(m0 - ref.c0)}. Avec s ={" "}
+              {Math.round(sub * 100)} % (r = {pctFr(r)}) : {sav >= 0 ? "épargne" : "emprunt"}{" "}
               {fmtFr(Math.abs(sav))}.
             </Verdict>
           )}
@@ -875,29 +974,29 @@ export function GoodClassifier() {
     tone = "neutral";
     if (type === "investissement") {
       verdict = does
-        ? "Aucun conflit : il veut faire l'effort de loin, et il le fait aussi sur le moment. Idéal."
-        : "Cohérent (mais dommage) : ni de loin ni sur le moment il ne s'y met.";
+        ? "Aucun conflit : il veut faire l'effort de loin, et il le fait aussi sur le moment. Idéal."
+        : "Cohérent (mais dommage) : ni de loin ni sur le moment il ne s'y met.";
     } else if (type === "tentation") {
       verdict = does
-        ? "Cohérent : il assume cette tentation de loin comme sur le moment."
-        : "Aucun conflit : il résiste à la tentation, exactement comme prévu de loin.";
+        ? "Cohérent : il assume cette tentation de loin comme sur le moment."
+        : "Aucun conflit : il résiste à la tentation, exactement comme prévu de loin.";
     } else {
       verdict =
-        "Décision cohérente : l'intention de loin et l'action sur le moment vont dans le même sens.";
+        "Décision cohérente : l'intention de loin et l'action sur le moment vont dans le même sens.";
     }
   } else if (wants && !does) {
     tone = "now";
     verdict =
       type === "investissement" ? (
         <>
-          Conflit ! De loin il <strong>veut</strong> le faire (ex-ante positif), mais sur le moment il{" "}
+          Conflit ! De loin il <strong>veut</strong> le faire (ex‑ante positif), mais sur le moment il{" "}
           <strong>lâche</strong>. Bien d'investissement <strong>sous-consommé</strong> — le jogging,
           l'épargne…
         </>
       ) : (
         <>
-          Conflit entre l'intention et l'action : de loin il <strong>veut</strong> consommer le bien
-          (ex-ante positif), mais sur le moment il ne le fait pas (critère du moment nul ou négatif).
+          Conflit entre l'intention et l'action : de loin il <strong>veut</strong> consommer le bien
+          (ex‑ante positif), mais sur le moment il ne le fait pas (critère du moment nul ou négatif).
         </>
       );
   } else {
@@ -905,13 +1004,13 @@ export function GoodClassifier() {
     verdict =
       type === "tentation" ? (
         <>
-          Conflit ! De loin il ne voulait <strong>pas</strong> (ex-ante négatif ou nul), mais sur le
+          Conflit ! De loin il ne voulait <strong>pas</strong> (ex‑ante négatif ou nul), mais sur le
           moment il <strong>craque</strong>. Bien de tentation <strong>sur-consommé</strong> — les
           chips, l'alcool…
         </>
       ) : (
         <>
-          Conflit entre l'intention et l'action : de loin il ne voulait <strong>pas</strong>{" "}
+          Conflit entre l'intention et l'action : de loin il ne voulait <strong>pas</strong>{" "}
           consommer le bien, mais sur le moment il le fait.
         </>
       );
@@ -920,21 +1019,21 @@ export function GoodClassifier() {
   // Prévision (β̂) contre réalité (β) — slides 27-29
   const awareness =
     beta >= 1 - 1e-9
-      ? "Pas de problème de self-contrôle (β = 1)"
+      ? "Pas de problème de self-contrôle (β = 1)"
       : Math.abs(bh - beta) < 1e-9
-        ? "Sophistiqué (β̂ = β)"
+        ? <>Sophistiqué (<M tex="\hat\beta = \beta" />)</>
         : bh >= 1 - 1e-9
-          ? "Naïf (β̂ = 1)"
-          : "Partiellement conscient (β < β̂ < 1)";
+          ? <>Naïf (<M tex="\hat\beta = 1" />)</>
+          : <>Partiellement conscient (<M tex="\beta < \hat\beta < 1" />)</>;
   const lucid = believes === does;
   const plan = (yes: boolean) => (yes ? "consommera le bien" : "ne le consommera pas");
 
   return (
     <InteractiveCard
-      title="Testeur de biens : investissement ou tentation ?"
+      title="Testeur de biens : investissement ou tentation ?"
       subtitle={
         <>
-          Compare le critère ex-ante <M tex="b_1+\delta b_2" /> (ce qu'il veut à l'avance), sa
+          Compare le critère ex‑ante <M tex="b_1+\delta b_2" /> (ce qu'il veut à l'avance), sa
           prévision <M tex="b_1+\hat\beta\delta b_2" /> (ce qu'il croit qu'il fera) et le critère du
           moment <M tex="b_1+\beta\delta b_2" /> (ce qu'il fait vraiment).
         </>
@@ -946,9 +1045,9 @@ export function GoodClassifier() {
             value={preset}
             onChange={applyPreset}
             options={[
-              { value: "jogging", label: "🏃 Jogging (slide 26)" },
-              { value: "chips", label: "🍟 Chips (slide 26)" },
-              { value: "exo", label: "📘 Exercice (slide 29)" },
+              { value: "jogging", label: "🏃 Jogging (slide 26)" },
+              { value: "chips", label: "🍟 Chips (slide 26)" },
+              { value: "exo", label: "📘 Exercice (slide 29)" },
             ]}
           />
           <SliderControl
@@ -964,7 +1063,7 @@ export function GoodClassifier() {
             format={(v) => fmtFr(v)}
           />
           <SliderControl
-            label={<>β̂ : ce qu'il croit de lui-même (entre β et 1)</>}
+            label={<><M tex="\hat\beta" /> : ce qu'il croit de lui-même (entre β et 1)</>}
             value={bh}
             onChange={setBetaHat}
             min={beta}
@@ -982,32 +1081,32 @@ export function GoodClassifier() {
             format={(v) => fmtFr(v)}
           />
           <SliderControl
-            label={<>Bénéfice période 1 — b₁</>}
+            label={<>Bénéfice période 1 — b₁</>}
             value={b1}
             onChange={custom(setB1)}
             min={-6}
             max={8}
             step={1}
-            format={(v) => (v > 0 ? `+${v}` : String(v))}
+            format={(v) => (v > 0 ? `+${v}` : String(v).replace("-", "−"))}
           />
           <SliderControl
-            label={<>Bénéfice période 2 — b₂</>}
+            label={<>Bénéfice période 2 — b₂</>}
             value={b2}
             onChange={custom(setB2)}
             min={-6}
             max={8}
             step={1}
-            format={(v) => (v > 0 ? `+${v}` : String(v))}
+            format={(v) => (v > 0 ? `+${v}` : String(v).replace("-", "−"))}
           />
         </>
       }
       footer={
         <>
-          le conflit apparaît dès que les critères ex-ante et du moment n'ont{" "}
-          <strong>pas le même signe</strong> : l'unique différence entre eux est le β qui rabote le
-          bénéfice futur b₂ au moment d'agir. Mets β = 1 : le conflit disparaît toujours — c'est le
-          retour au rationnel. Pour la prévision, β̂ remplace β : sophistiqué (β̂ = β), il prévoit
-          juste ; naïf (β̂ = 1), il croit qu'il fera ce qu'il veut ex-ante.
+          le conflit apparaît dès que les critères ex‑ante et du moment n'ont{" "}
+          <strong>pas le même signe</strong> : l'unique différence entre eux est le β qui rabote le
+          bénéfice futur b₂ au moment d'agir. Mets β = 1 : le conflit disparaît toujours — c'est le
+          retour au rationnel. Pour la prévision, <M tex="\hat\beta" /> remplace β : sophistiqué (<M tex="\hat\beta = \beta" />), il prévoit
+          juste ; naïf (<M tex="\hat\beta = 1" />), il croit qu'il fera ce qu'il veut ex‑ante.
         </>
       }
     >
@@ -1018,7 +1117,7 @@ export function GoodClassifier() {
             {
               label: (
                 <>
-                  Ex-ante (ce qu'il veut) : <M tex="b_1+\delta b_2" />
+                  Ex‑ante (ce qu'il veut) : <M tex="b_1+\delta b_2" />
                 </>
               ),
               value: fmtFr(exAnte),
@@ -1026,7 +1125,7 @@ export function GoodClassifier() {
             {
               label: (
                 <>
-                  Ce qu'il croit qu'il fera : <M tex="b_1+\hat\beta\delta b_2" />
+                  Ce qu'il croit qu'il fera : <M tex="b_1+\hat\beta\delta b_2" />
                 </>
               ),
               value: fmtFr(forecast),
@@ -1034,7 +1133,7 @@ export function GoodClassifier() {
             {
               label: (
                 <>
-                  Sur le moment (réalité) : <M tex="b_1+\beta\delta b_2" />
+                  Sur le moment (réalité) : <M tex="b_1+\beta\delta b_2" />
                 </>
               ),
               value: fmtFr(moment),
@@ -1044,14 +1143,14 @@ export function GoodClassifier() {
         <div>
           <Verdict tone={tone}>{verdict}</Verdict>
           <Verdict tone={lucid ? "smooth" : "now"}>
-            <strong>{awareness}</strong> : il croit qu'il {plan(believes)} (
+            <strong>{awareness}</strong> : il croit qu'il {plan(believes)} (
             <M tex="b_1+\hat\beta\delta b_2" /> = {fmtFr(forecast)}).{" "}
             {lucid ? (
-              <>Et c'est bien ce qui se passe : sa prévision est juste (lucide).</>
+              <>Et c'est bien ce qui se passe : sa prévision est juste (lucide).</>
             ) : (
               <>
                 Mais sur le moment il {plan(does)} (<M tex="b_1+\beta\delta b_2" /> = {fmtFr(moment)}
-                ) : <strong>il se trompe sur lui-même</strong>.
+                ) : <strong>il se trompe sur lui-même</strong>.
               </>
             )}
           </Verdict>
@@ -1113,7 +1212,7 @@ export function PollCard({
               <div className="mt-1.5 animate-in fade-in slide-in-from-top-1">
                 <div className="flex items-baseline justify-between text-xs font-medium text-muted-foreground">
                   <span>Réponses des étudiants</span>
-                  <span className="font-bold tabular-nums text-foreground">{opt.pct} %</span>
+                  <span className="font-bold tabular-nums text-foreground">{opt.pct} %</span>
                 </div>
                 <div className="mt-1 h-2 overflow-hidden rounded-full bg-muted">
                   <div

@@ -14,7 +14,8 @@ import { useState, type ReactNode } from "react";
 import { CheckCircle2 } from "lucide-react";
 import { Section } from "@/components/course/ChapterShell";
 import { Callout } from "@/components/course/Callout";
-import { M, MB } from "@/components/course/Math";
+import { MB } from "@/components/course/Math";
+import { M } from "@/chapters/shared/inline-math";
 import { Quiz } from "@/components/course/Quiz";
 import { PayoffMatrix } from "@/components/course/PayoffMatrix";
 import { ExerciseBlock, SubQuestion } from "@/components/course/StepSolution";
@@ -135,7 +136,7 @@ function BiMatrix({
   return (
     <figure className="my-4">
       <div className="overflow-x-auto">
-        <table className="mx-auto border-separate border-spacing-1.5 text-[15px]">
+        <table className="mx-auto border-separate border-spacing-1 text-[15px] sm:border-spacing-1.5">
           <thead>
             <tr>
               <th />
@@ -152,7 +153,7 @@ function BiMatrix({
                 {rowName}
               </th>
               {cols.map((c) => (
-                <th key={c} className="px-2 text-center font-bold" style={{ color: colors[1] }}>
+                <th key={c} className="px-0.5 text-center font-bold sm:px-2" style={{ color: colors[1] }}>
                   {c}
                 </th>
               ))}
@@ -168,7 +169,7 @@ function BiMatrix({
                   <td
                     key={c}
                     className={cn(
-                      "min-w-[5.5rem] rounded-lg border bg-card px-3 py-2 text-center font-bold tabular-nums",
+                      "min-w-[3.6rem] rounded-lg border bg-card px-1.5 py-2 text-center font-bold tabular-nums sm:min-w-[5.5rem] sm:px-3",
                       isHl(i, j) && "border-2 border-primary bg-accent",
                     )}
                   >

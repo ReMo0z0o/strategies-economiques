@@ -5,7 +5,8 @@
 import type { ReactNode } from "react";
 import { ChapterShell, Section } from "@/components/course/ChapterShell";
 import { Callout } from "@/components/course/Callout";
-import { M, MB, FormulaBox } from "@/components/course/Math";
+import { MB, FormulaBox } from "@/components/course/Math";
+import { M } from "@/chapters/shared/inline-math";
 import { Quiz } from "@/components/course/Quiz";
 import { ExerciseBlock } from "@/components/course/StepSolution";
 import { TheoryRef } from "@/components/course/TheoryRef";
@@ -664,7 +665,7 @@ export function PartComportemental() {
         <Tbl minW={340}>
           <thead>
             <tr>
-              <th className={TH}>Nombre de paris n</th>
+              <th className={TH}>Nombre de paris <span className="normal-case">n</span></th>
               <th className={`${TH} text-right`}>VMA</th>
               <th className={`${TH} text-right`}>P(perte)</th>
             </tr>
@@ -909,7 +910,7 @@ export function PartComportemental() {
             C'est une sur-confiance : il sur-estime la probabilité du bon état du monde « demain,
             je tiendrai bon ». L'individu <em>sophistiqué</em>, lui, connaît son biais :{" "}
             <M tex="\hat{\beta} = \beta" />.{" "}
-            <TheoryRef chapter="a2" section="selfcontrole" label="Problèmes de self-contrôle (β̂)" />
+            <TheoryRef chapter="a2" section="selfcontrole" label="Problèmes de self-contrôle" />
           </p>
         </Callout>
 

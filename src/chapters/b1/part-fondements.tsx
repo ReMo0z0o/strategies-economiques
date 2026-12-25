@@ -9,7 +9,8 @@
 import { useState, type ReactNode } from "react";
 import { Section } from "@/components/course/ChapterShell";
 import { Callout } from "@/components/course/Callout";
-import { M, MB } from "@/components/course/Math";
+import { MB } from "@/components/course/Math";
+import { M } from "@/chapters/shared/inline-math";
 import { Quiz } from "@/components/course/Quiz";
 import { PayoffMatrix } from "@/components/course/PayoffMatrix";
 import { ExerciseBlock } from "@/components/course/StepSolution";
@@ -1902,7 +1903,7 @@ function MatrixAnatomy() {
     <figure className="my-6" data-no-speech="true">
       <div className="flex flex-col items-start gap-5 md:flex-row md:items-center">
         <div className="max-w-full overflow-x-auto">
-          <div className="inline-block rounded-2xl border bg-card p-3 shadow-sm sm:p-4">
+          <div className="inline-block rounded-2xl border bg-card px-2 py-3 shadow-sm sm:p-4">
             <div className="mb-1.5 flex items-center justify-center gap-1.5 text-xs font-bold uppercase tracking-wider text-sky-700">
               <Marker n={2} className="bg-sky-600" /> Amie (joueur 2)
             </div>
@@ -1916,11 +1917,11 @@ function MatrixAnatomy() {
               <table className="border-collapse">
                 <thead>
                   <tr>
-                    <th className="p-1.5" />
+                    <th className="p-0 sm:p-1.5" />
                     {labels.map((c) => (
                       <th
                         key={c}
-                        className="min-w-[5.5rem] p-1.5 text-center text-sm font-semibold text-sky-700"
+                        className="min-w-[4.5rem] p-1 text-center text-sm font-semibold text-sky-700 sm:min-w-[5.5rem] sm:p-1.5"
                       >
                         {c}
                       </th>
@@ -1930,7 +1931,7 @@ function MatrixAnatomy() {
                 <tbody>
                   {labels.map((r, i) => (
                     <tr key={r}>
-                      <th className="p-1.5 pr-2 text-right text-sm font-semibold text-rose-700">{r}</th>
+                      <th className="py-1.5 pr-1.5 text-right text-sm font-semibold text-rose-700 sm:p-1.5 sm:pr-2">{r}</th>
                       {labels.map((_, j) => {
                         const hot = i === 0 && j === 1;
                         return (
@@ -2119,7 +2120,7 @@ function GameGrid({
 }) {
   return (
     <div className="max-w-full overflow-x-auto">
-      <div className="inline-block rounded-2xl border bg-card p-3 shadow-sm sm:p-4">
+      <div className="inline-block rounded-2xl border bg-card px-2 py-3 shadow-sm sm:p-4">
         <div className="mb-1.5 text-center text-xs font-bold uppercase tracking-wider text-sky-700">
           {p2}
         </div>
@@ -2133,9 +2134,9 @@ function GameGrid({
           <table className="border-collapse">
             <thead>
               <tr>
-                <th className="p-1" />
+                <th className="p-0 sm:p-1" />
                 {cols.map((c) => (
-                  <th key={c} className="min-w-[4.4rem] p-1 text-center text-sm font-semibold text-sky-700">
+                  <th key={c} className="px-0.5 py-1 text-center text-sm font-semibold text-sky-700 sm:min-w-[4.4rem] sm:p-1">
                     {c}
                   </th>
                 ))}
@@ -2144,12 +2145,12 @@ function GameGrid({
             <tbody>
               {rows.map((r, i) => (
                 <tr key={r}>
-                  <th className="p-1 pr-2 text-right text-sm font-semibold text-rose-700">{r}</th>
+                  <th className="py-1 pr-1.5 text-right text-sm font-semibold text-rose-700 sm:p-1 sm:pr-2">{r}</th>
                   {cols.map((_, j) => (
-                    <td key={j} className="p-1">
+                    <td key={j} className="p-0.5 sm:p-1">
                       <div
                         className={cn(
-                          "flex items-center justify-center gap-1 whitespace-nowrap rounded-lg border-2 px-2.5 py-2 text-[15px] tabular-nums transition-all duration-300",
+                          "flex items-center justify-center gap-1 whitespace-nowrap rounded-lg border-2 px-1.5 py-2 sm:px-2.5 text-[15px] tabular-nums transition-all duration-300",
                           rowTone?.(i) ?? colTone?.(j) ?? "border-border bg-background",
                         )}
                       >

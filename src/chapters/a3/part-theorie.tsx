@@ -5,7 +5,8 @@
 import type { ReactNode } from "react";
 import { ChapterShell, Section } from "@/components/course/ChapterShell";
 import { Callout } from "@/components/course/Callout";
-import { M, MB, FormulaBox } from "@/components/course/Math";
+import { MB, FormulaBox } from "@/components/course/Math";
+import { M } from "@/chapters/shared/inline-math";
 import { Quiz } from "@/components/course/Quiz";
 import { ExerciseBlock } from "@/components/course/StepSolution";
 import { TheoryRef } from "@/components/course/TheoryRef";
@@ -123,7 +124,7 @@ export function PartTheorie() {
         <p>
           Fais le calcul (chiffres illustratifs) : 10 000 € laissés 30 ans sur un compte courant
           restent (à peu près) 10 000 €. Les mêmes 10 000 € placés à 7 % par an deviennent{" "}
-          <M>{"10\\,000 \\times 1{,}07^{30} \\approx 76\\,000"}</M> €. Alors pourquoi tant
+          <M tex="10\,000 \times 1{,}07^{30} \approx 76\,000" /> €. Alors pourquoi tant
           d'argent dort-il ?
         </p>
 
@@ -610,8 +611,8 @@ export function PartTheorie() {
           <thead>
             <tr>
               <th className={TH}>Allocation</th>
-              <th className={`${TH} text-right`}>Jean (√w)</th>
-              <th className={`${TH} text-right`}>Sarah (2w)</th>
+              <th className={`${TH} text-right`}>Jean <span className="normal-case">(√w)</span></th>
+              <th className={`${TH} text-right`}>Sarah <span className="normal-case">(2w)</span></th>
             </tr>
           </thead>
           <tbody>
@@ -914,9 +915,9 @@ export function PartTheorie() {
           <Tbl minW={300}>
             <thead>
               <tr>
-                <th className={TH}>z</th>
-                <th className={`${TH} text-right`}>Pente sous x</th>
-                <th className={`${TH} text-right`}>Pente au-dessus de y</th>
+                <th className={TH}><span className="normal-case">z</span></th>
+                <th className={`${TH} text-right`}>Pente sous <span className="normal-case">x</span></th>
+                <th className={`${TH} text-right`}>Pente au-dessus de <span className="normal-case">y</span></th>
               </tr>
             </thead>
             <tbody>

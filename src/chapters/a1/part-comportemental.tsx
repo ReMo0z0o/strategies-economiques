@@ -7,7 +7,8 @@
 import type { ReactNode } from "react";
 import { Section } from "@/components/course/ChapterShell";
 import { Callout } from "@/components/course/Callout";
-import { M, MB } from "@/components/course/Math";
+import { MB } from "@/components/course/Math";
+import { M } from "@/chapters/shared/inline-math";
 import { Quiz } from "@/components/course/Quiz";
 import { TheoryRef } from "@/components/course/TheoryRef";
 import { H4, Tbl, CardGrid } from "./ui";
@@ -66,7 +67,7 @@ function Bullets({ items }: { items: ReactNode[] }) {
 function VersionB({ children }: { children: ReactNode }) {
   return (
     <p>
-      <strong>La version B</strong>, posée à un <em>autre</em> groupe d'étudiants : {children}
+      <strong>La version B</strong>, posée à un <em>autre</em> groupe d'étudiants : {children}
     </p>
   );
 }
@@ -84,7 +85,7 @@ const RECAP_ROWS: ReactNode[][] = [
     <><strong>Calculatrice</strong> · utilité de transaction</>,
     <>prix : 15 € ou 200 €</>,
     <>marcher 20 min pour 5 € ?</>,
-    <>même %</>,
+    <>même %</>,
     <>82 % vs 25 % disent que ça vaut la peine</>,
   ],
   [
@@ -98,14 +99,14 @@ const RECAP_ROWS: ReactNode[][] = [
     <><strong>Cinéma</strong> · coûts irrécupérables</>,
     <>place payée 14 € ou gratuite</>,
     <>1 h de soleil ou la fin d'un film ennuyeux ?</>,
-    <>même % (un Econo part)</>,
+    <>même % (un Econo part)</>,
     <>52 % vs 61 % quittent</>,
   ],
   [
     <><strong>Ticket</strong> · effet de dotation</>,
     <>recevoir 200 € ou recevoir le ticket</>,
     <>la finale ou 200 € ?</>,
-    <>même % (DAP = DAA)</>,
+    <>même % (DAP = DAA)</>,
     <>35 % achètent vs 50 % gardent</>,
   ],
   [
@@ -119,7 +120,7 @@ const RECAP_ROWS: ReactNode[][] = [
     <><strong>Maladie</strong> · framing</>,
     <>mots : « sauver » ou « mourir »</>,
     <>mesure sûre ou risquée ?</>,
-    <>même % (A1 = B1)</>,
+    <>même % (A1 = B1)</>,
     <>100 % vs 39 % choisissent la mesure sûre</>,
   ],
 ];
@@ -157,14 +158,14 @@ export function PartComportemental() {
       {/* ============================================================ */}
       <Section
         id="comporte"
-        kicker="Approche comportementale · § 1"
+        kicker="Approche comportementale · § 1"
         title="Économie comportementale : l'idée centrale"
       >
         <p>
           Jusqu'ici, l'<strong>approche rationnelle</strong> a décrit comment un preneur de
           décision parfaitement rationnel <em>devrait</em> choisir. L'
           <strong>approche comportementale</strong> pose une autre question : comment les vrais
-          gens choisissent-ils <em>en pratique</em> ? Sa réponse :{" "}
+          gens choisissent-ils <em>en pratique</em> ? Sa réponse :{" "}
           <strong>pas toujours de façon rationnelle — et leurs écarts sont prévisibles.</strong>{" "}
           Tout repose sur une seule phrase :
         </p>
@@ -203,11 +204,11 @@ export function PartComportemental() {
             <strong>n'est pas aléatoire</strong> : cette direction est{" "}
             <strong>prédictible</strong>. C'est ce qui transforme « les gens font des erreurs »
             (banal) en une vraie science : on peut anticiper l'erreur, la mesurer, et même
-            concevoir des politiques qui en tiennent compte (voir § 7).
+            concevoir des politiques qui en tiennent compte (voir § 7).
           </p>
         </Callout>
 
-        <H4>Comment lire une expérience « version A / version B »</H4>
+        <H4>Comment lire une expérience « version A / version B »</H4>
         <p>
           Toutes les expériences de cette partie ont la même structure. Si tu la comprends, tu
           comprends tout le raisonnement des slides.
@@ -249,7 +250,7 @@ export function PartComportemental() {
         <Callout variant="examen" title="La réponse type en 4 étapes">
           <p>
             Question d'examen typique : « Pourquoi le plus fort (ou le plus faible) pourcentage
-            dans la version A est-il une déviation par rapport à la prise de décision
+            dans la version A est-il une déviation par rapport à la prise de décision
             rationnelle ? » Réponds toujours dans cet ordre :
           </p>
           <Steps
@@ -294,7 +295,7 @@ export function PartComportemental() {
       {/* ============================================================ */}
       {/* § 2 — L'utilité de transaction (slides 2-6)                   */}
       {/* ============================================================ */}
-      <Section id="transaction" kicker="Approche comportementale · § 2" title="L'utilité de transaction">
+      <Section id="transaction" kicker="Approche comportementale · § 2" title="L'utilité de transaction">
         <p className="text-[1.15rem] leading-relaxed">
           Première déviation : le rôle du <strong>prix de référence</strong>. Lis bien la
           situation, puis vote honnêtement avant de voir le résultat.
@@ -312,8 +313,8 @@ export function PartComportemental() {
           question="Prends-tu la peine de faire le trajet à pied jusqu'à ce magasin ?"
           options={[<>Oui, le déplacement vaut la peine</>, <>Non, ça ne vaut pas la peine</>]}
           measure="Part des étudiants qui disent que le déplacement vaut la peine"
-          statA={{ version: "Version A · 15 € → 10 €", value: 82, label: "disent que ça vaut la peine" }}
-          statB={{ version: "Version B · 200 € → 195 €", value: 25, label: "disent que ça vaut la peine" }}
+          statA={{ version: "Version A · 15 € → 10 €", value: 82, label: "disent que ça vaut la peine" }}
+          statB={{ version: "Version B · 200 € → 195 €", value: 25, label: "disent que ça vaut la peine" }}
           bias="utilité de transaction"
           explanation={
             <>
@@ -332,7 +333,7 @@ export function PartComportemental() {
                     <strong>Ce qui change</strong> : le prix de la calculatrice (15 € ou 200 €).
                     Il est <strong>non pertinent</strong> : il ne change pas les alternatives
                     (marcher 20 minutes et garder 5 € de plus, ou ne pas marcher). Il n'est pas
-                    rationnel de faire le trajet dans la version A mais pas dans la B.
+                    rationnel de faire le trajet dans la version A mais pas dans la B.
                   </>,
                   <>
                     <strong>Prédiction rationnelle</strong> : les deux groupes, tirés au hasard,
@@ -341,7 +342,7 @@ export function PartComportemental() {
                   </>,
                   <>
                     <strong>Observé</strong> : 82 % disent que le trajet vaut la peine dans la
-                    version A, mais seulement 25 % dans la B. Les gens ne se comportent donc pas
+                    version A, mais seulement 25 % dans la B. Les gens ne se comportent donc pas
                     de manière purement rationnelle : la théorie rationnelle décrit mal ce type
                     de décisions.
                   </>,
@@ -388,9 +389,9 @@ export function PartComportemental() {
 
         <MB tex="\text{utilité de transaction} \;=\; p_{\text{réf}} - p_{\text{payé}}" />
         <p className="text-sm text-muted-foreground">
-          <M tex="p_{\text{réf}}" /> : prix de référence (celui qu'on s'attendait à payer) ;{" "}
+          <M tex="p_{\text{réf}}" /> : prix de référence (celui qu'on s'attendait à payer) ;{" "}
           <M tex="p_{\text{payé}}" /> : prix réellement payé. Le slide dit simplement « la
-          différence entre » les deux prix ; on l'écrit dans ce sens pour qu'une bonne affaire
+          différence entre » les deux prix ; on l'écrit dans ce sens pour qu'une bonne affaire
           compte positivement.
         </p>
 
@@ -402,15 +403,15 @@ export function PartComportemental() {
           <Bullets
             items={[
               <>
-                Utilité d'acquisition : 6 − 4 = <strong>2 €</strong>. C'est ce que la bière
+                Utilité d'acquisition : 6 − 4 = <strong>2 €</strong>. C'est ce que la bière
                 t'apporte en plus de l'argent dépensé.
               </>,
               <>
-                Si tu t'attendais à la payer 5 € : utilité de transaction = 5 − 4 ={" "}
+                Si tu t'attendais à la payer 5 € : utilité de transaction = 5 − 4 ={" "}
                 <strong>+1 €</strong> → « bonne affaire ! ».
               </>,
               <>
-                Si tu t'attendais à la payer 3 € : utilité de transaction = 3 − 4 ={" "}
+                Si tu t'attendais à la payer 3 € : utilité de transaction = 3 − 4 ={" "}
                 <strong>−1 €</strong> → « arnaque ! ».
               </>,
             ]}
@@ -423,8 +424,8 @@ export function PartComportemental() {
 
         <H4>Pourquoi 82 % contre 25 % ?</H4>
         <p>
-          Attention au piège : la différence « prix de référence − prix payé » vaut{" "}
-          <strong>5 € dans les deux versions</strong> (15 − 10 = 5 et 200 − 195 = 5). L'écart ne
+          Attention au piège : la différence « prix de référence − prix payé » vaut{" "}
+          <strong>5 € dans les deux versions</strong> (15 − 10 = 5 et 200 − 195 = 5). L'écart ne
           vient donc pas du montant économisé. L'intuition (ce n'est pas une formule du slide) :
           un humain juge l'affaire <em>par rapport au prix de référence</em>.
         </p>
@@ -449,15 +450,15 @@ export function PartComportemental() {
               <strong>seul endroit</strong> où on peut en acheter : un{" "}
               <strong>hôtel de luxe</strong>. Elle pourrait être chère, alors il te demande ton
               prix : il l'achètera si elle coûte <strong>au plus</strong> le montant que tu
-              annonces ; si elle coûte plus, il ne l'achètera pas. Tu lui fais confiance, et il
+              annonces ; si elle coûte plus, il ne l'achètera pas. Tu lui fais confiance, et il
               est impossible de marchander avec le barman.
             </>
           }
           question="Quel prix annonces-tu à ton ami ?"
           options={[<>Moins de 3 €</>, <>Entre 3 € et 4 €</>, <>Entre 4 € et 5 €</>, <>Plus de 5 €</>]}
           measure="Prix moyen annoncé par les étudiants"
-          statA={{ version: "Version A · hôtel de luxe", value: 4.72, label: "prix moyen annoncé" }}
-          statB={{ version: "Version B · petit supermarché", value: 3.61, label: "prix moyen annoncé" }}
+          statA={{ version: "Version A · hôtel de luxe", value: 4.72, label: "prix moyen annoncé" }}
+          statB={{ version: "Version B · petit supermarché", value: 3.61, label: "prix moyen annoncé" }}
           unit="€"
           max={6}
           bias="utilité de transaction (prix de référence)"
@@ -517,7 +518,7 @@ export function PartComportemental() {
           question={
             <>
               Un magasin affiche : « Prix conseillé <s>80 €</s> — notre prix : 60 € ». Quel
-              concept le commerçant utilise-t-il ?
+              concept le commerçant utilise‑t‑il ?
             </>
           }
           options={[
@@ -538,7 +539,7 @@ export function PartComportemental() {
               explain: (
                 <>
                   Non : aucun montant n'a déjà été dépensé ici. Les coûts irrécupérables
-                  concernent l'argent déjà perdu quoi qu'on décide (§ 3).
+                  concernent l'argent déjà perdu quoi qu'on décide (§ 3).
                 </>
               ),
             },
@@ -547,7 +548,7 @@ export function PartComportemental() {
               explain: (
                 <>
                   Non : l'effet de dotation compare le prix pour acheter et le prix pour revendre
-                  un bien qu'on possède (§ 4). Ici, tu ne possèdes encore rien.
+                  un bien qu'on possède (§ 4). Ici, tu ne possèdes encore rien.
                 </>
               ),
             },
@@ -558,9 +559,9 @@ export function PartComportemental() {
       {/* ============================================================ */}
       {/* § 3 — Les coûts irrécupérables (slides 7-8)                   */}
       {/* ============================================================ */}
-      <Section id="sunk" kicker="Approche comportementale · § 3" title="Les coûts irrécupérables">
+      <Section id="sunk" kicker="Approche comportementale · § 3" title="Les coûts irrécupérables">
         <p className="text-[1.15rem] leading-relaxed">
-          Deuxième déviation. Un coût <strong>irrécupérable</strong> (en anglais :{" "}
+          Deuxième déviation. Un coût <strong>irrécupérable</strong> (en anglais :{" "}
           <em>sunk cost</em>) est un montant déjà dépensé qu'on ne peut plus récupérer,{" "}
           <strong>quoi qu'on décide ensuite.</strong>
         </p>
@@ -578,8 +579,8 @@ export function PartComportemental() {
           question="Que décides-tu ?"
           options={[<>Je reste jusqu'au bout du film</>, <>Je quitte la séance</>]}
           measure="Part des étudiants qui décident de quitter la séance"
-          statA={{ version: "Version A · place payée 14 €", value: 52, label: "quittent la séance" }}
-          statB={{ version: "Version B · séance gratuite", value: 61, label: "quittent la séance" }}
+          statA={{ version: "Version A · place payée 14 €", value: 52, label: "quittent la séance" }}
+          statB={{ version: "Version B · séance gratuite", value: 61, label: "quittent la séance" }}
           bias="coûts irrécupérables"
           explanation={
             <>
@@ -649,7 +650,7 @@ export function PartComportemental() {
             morts ne soient pas morts « en vain ». Une équipe s'acharne sur un{" "}
             <strong>projet voué à l'échec</strong> pour ne pas perdre toutes les heures déjà
             investies. Dans les deux cas, on jette de nouvelles ressources après les anciennes,
-            déjà perdues. La bonne question reste :{" "}
+            déjà perdues. La bonne question reste :{" "}
             <em>en repartant de zéro aujourd'hui, est-ce que je m'y lancerais ?</em>
           </p>
         </Callout>
@@ -658,7 +659,7 @@ export function PartComportemental() {
       {/* ============================================================ */}
       {/* § 4 — L'effet de dotation (slides 9-13)                       */}
       {/* ============================================================ */}
-      <Section id="dotation" kicker="Approche comportementale · § 4" title="L'effet de dotation">
+      <Section id="dotation" kicker="Approche comportementale · § 4" title="L'effet de dotation">
         <p className="text-[1.15rem] leading-relaxed">
           Troisième déviation. L'<strong>effet de dotation</strong> : les humains demandent plus
           d'argent pour <strong>se séparer</strong> d'un bien qu'ils possèdent qu'ils ne seraient
@@ -679,7 +680,7 @@ export function PartComportemental() {
           options={[<>J'achète un ticket pour aller à la finale</>, <>Je garde les 200 € pour autre chose</>]}
           measure="Part des étudiants qui veulent le ticket : l'achètent (A) / le gardent (B)"
           statA={{
-            version: "Version A · tu as reçu 200 €",
+            version: "Version A · tu as reçu 200 €",
             value: 35,
             label: (
               <>
@@ -690,7 +691,7 @@ export function PartComportemental() {
             ),
           }}
           statB={{
-            version: "Version B · tu as reçu le ticket",
+            version: "Version B · tu as reçu le ticket",
             value: 50,
             label: <>GARDENT le ticket (→ il vaut plus de 200 € pour eux)</>,
           }}
@@ -715,8 +716,8 @@ export function PartComportemental() {
                   </>,
                   <>
                     <strong>Ce qui change</strong> : posséder l'argent (A) ou posséder le ticket
-                    (B). La version A mesure la <strong>disposition à payer</strong> (pour
-                    acheter le bien) ; la version B, la <strong>disposition à accepter</strong>{" "}
+                    (B). La version A mesure la <strong>disposition à payer</strong> (pour
+                    acheter le bien) ; la version B, la <strong>disposition à accepter</strong>{" "}
                     (pour le revendre). Pour la théorie rationnelle, posséder le bien ou non n'est
                     pas pertinent : les deux doivent être <strong>égales</strong>.
                   </>,
@@ -726,7 +727,7 @@ export function PartComportemental() {
                     doit être la même que la fraction qui veut le <em>garder</em>.
                   </>,
                   <>
-                    <strong>Observé</strong> : seulement 35 % (= 100 − 65) l'achètent, contre 50 %
+                    <strong>Observé</strong> : seulement 35 % (= 100 − 65) l'achètent, contre 50 %
                     qui le gardent. La fraction voulant acheter est plus faible : la disposition à
                     payer est plus faible que la disposition à accepter. C'est l'effet de dotation.
                   </>,
@@ -740,9 +741,9 @@ export function PartComportemental() {
           <p>
             Le slide donne « 65 % ne vont <em>pas</em> acheter » (A) et « 50 % vont{" "}
             <em>garder</em> » (B). Ne compare pas 65 % et 50 % : ce sont des catégories
-            opposées. Compare ceux qui <strong>veulent le ticket</strong> dans les deux versions :{" "}
-            <strong>35 % achètent</strong> (100 − 65) contre <strong>50 % gardent</strong>. C'est
-            pour ça que le slide parle du « plus <em>faible</em> pourcentage dans la version A ».
+            opposées. Compare ceux qui <strong>veulent le ticket</strong> dans les deux versions :{" "}
+            <strong>35 % achètent</strong> (100 − 65) contre <strong>50 % gardent</strong>. C'est
+            pour ça que le slide parle du « plus <em>faible</em> pourcentage dans la version A ».
           </p>
         </Callout>
 
@@ -757,28 +758,27 @@ export function PartComportemental() {
           </p>
           <p>
             La théorie rationnelle implique <M tex="\text{DAP} = \text{DAA}" /> : le fait de
-            posséder un bien ou non n'est pas pertinent pour évaluer son utilité d'acquisition /
-            de consommation. En pratique, les humains ont tendance à avoir{" "}
+            posséder un bien ou non n'est pas pertinent pour évaluer son utilité d'acquisition / de consommation. En pratique, les humains ont tendance à avoir{" "}
             <M tex="\text{DAP} < \text{DAA}" /> : c'est cette différence qui est responsable de
             l'effet de dotation.
           </p>
         </Callout>
 
         <H4>Une variante frappante : l'antidote</H4>
-        <p>Deux versions, posées à deux groupes différents :</p>
+        <p>Deux versions, posées à deux groupes différents :</p>
         <Bullets
           items={[
             <>
-              <strong>Version A.</strong> En assistant à une séance, tu as été exposé·e à une
+              <strong>Version A.</strong> En assistant à une séance, tu as été exposé·e à une
               maladie rare et mortelle : tu as <strong>1 risque sur 1000</strong> de l'avoir
               attrapée (mort douce et rapide la semaine prochaine). Il existe une seule dose
-              d'antidote, vendue au plus offrant ; elle fait tomber ton risque à zéro. Combien
+              d'antidote, vendue au plus offrant ; elle fait tomber ton risque à zéro. Combien
               es-tu prêt·e à payer ? Si tu n'as pas la somme, on te la prête{" "}
               <strong>sur 30 ans sans intérêts</strong>.
             </>,
             <>
-              <strong>Version B.</strong> Des chercheurs d'un hôpital universitaire cherchent des
-              volontaires pour marcher 5 minutes dans une pièce infectée par cette maladie :{" "}
+              <strong>Version B.</strong> Des chercheurs d'un hôpital universitaire cherchent des
+              volontaires pour marcher 5 minutes dans une pièce infectée par cette maladie :{" "}
               <strong>1 chance sur 1000</strong> de l'attraper, et il n'y a pas d'antidote. Quelle
               somme demanderais-tu pour participer ?
             </>,
@@ -787,7 +787,7 @@ export function PartComportemental() {
         <p>
           Montants moyens annoncés : <strong>127&nbsp;018 €</strong> pour supprimer le risque
           (A), mais <strong>437&nbsp;857 €</strong> pour l'accepter (B), soit environ{" "}
-          <strong>3,45 fois plus</strong> (437 857 / 127 018 ≈ 3,45).
+          <strong>3,45 fois plus</strong> (437 857 / 127 018 ≈ 3,45).
         </p>
         <Bullets
           items={[
@@ -894,7 +894,7 @@ export function PartComportemental() {
       {/* ============================================================ */}
       {/* § 5 — Le framing (slides 14-16)                               */}
       {/* ============================================================ */}
-      <Section id="framing" kicker="Approche comportementale · § 5" title="Le framing">
+      <Section id="framing" kicker="Approche comportementale · § 5" title="Le framing">
         <p className="text-[1.15rem] leading-relaxed">
           Quatrième déviation. Le <strong>framing</strong> (ou « cadrage ») : les décisions sont
           influencées par la <strong>manière dont les alternatives sont décrites</strong>, même
@@ -906,7 +906,7 @@ export function PartComportemental() {
             <>
               <strong>600 personnes</strong> souffrent d'une maladie mortelle venue d'Asie, et tu
               dois choisir entre deux mesures. Les effets de la mesure A1 sont connus à
-              l'avance ; ceux de la mesure A2 sont aléatoires.
+              l'avance ; ceux de la mesure A2 sont aléatoires.
             </>
           }
           question="Quelle mesure choisis-tu ?"
@@ -921,14 +921,14 @@ export function PartComportemental() {
           ]}
           optionKeys={["A1", "A2"]}
           measure="Part des étudiants qui choisissent la mesure sûre (A1 / B1)"
-          statA={{ version: "Version A · « sauver »", value: 100, label: "choisissent A1 (mesure sûre)" }}
-          statB={{ version: "Version B · « mourir »", value: 39, label: "choisissent B1 (mesure sûre)" }}
+          statA={{ version: "Version A · « sauver »", value: 100, label: "choisissent A1 (mesure sûre)" }}
+          statB={{ version: "Version B · « mourir »", value: 39, label: "choisissent B1 (mesure sûre)" }}
           bias="framing (effet de cadrage)"
           explanation={
             <>
               <VersionB>
-                même maladie, mais les mesures sont décrites en termes de <em>morts</em> :{" "}
-                <strong>B1</strong> entraîne la mort d'exactement 400 personnes ;{" "}
+                même maladie, mais les mesures sont décrites en termes de <em>morts</em> :{" "}
+                <strong>B1</strong> entraîne la mort d'exactement 400 personnes ;{" "}
                 <strong>B2</strong> donne 1 chance sur 3 que personne ne meure et 2 chances sur 3
                 que tous meurent.
               </VersionB>
@@ -937,7 +937,7 @@ export function PartComportemental() {
                   <>
                     <strong>Vraie question</strong> : les mesures sont identiques. Sauver 200
                     personnes sur 600, c'est en laisser mourir 400 : <strong>A1 = B1</strong>. Et
-                    « 1/3 : tout le monde survit, 2/3 : tout le monde meurt » :{" "}
+                    « 1/3 : tout le monde survit, 2/3 : tout le monde meurt » :{" "}
                     <strong>A2 = B2</strong>. La question est donc toujours « mesure sûre ou
                     mesure risquée ? ».
                   </>,
@@ -966,7 +966,7 @@ export function PartComportemental() {
           <p>
             La différence principale entre les deux versions : en A, ce sont les aspects{" "}
             <strong>positifs</strong> de la mesure sûre qui sont mis en avant (« 200 personnes
-            sauvées ») ; en B, ce sont les aspects <strong>négatifs</strong> de cette même mesure
+            sauvées ») ; en B, ce sont les aspects <strong>négatifs</strong> de cette même mesure
             (« 400 personnes meurent »). Les mots employés font ressortir certains aspects et les
             rendent plus visibles au moment de prendre la décision.
           </p>
@@ -1000,7 +1000,7 @@ export function PartComportemental() {
         <H4>Récapitulatif : les déviations par rapport à la décision rationnelle</H4>
         <p>
           Les six expériences suivent toutes le même schéma : une variable{" "}
-          <strong>non pertinente</strong> change entre les versions A et B, et elle influence
+          <strong>non pertinente</strong> change entre les versions A et B, et elle influence
           pourtant les décisions, dans une direction qui n'est pas aléatoire mais{" "}
           <strong>prédictible</strong>.
         </p>
@@ -1010,7 +1010,7 @@ export function PartComportemental() {
       {/* ============================================================ */}
       {/* § 6 — Théorie rationnelle vs comportementale (slides 17-18)   */}
       {/* ============================================================ */}
-      <Section id="vs" kicker="Approche comportementale · § 6" title="Rationnel vs comportemental">
+      <Section id="vs" kicker="Approche comportementale · § 6" title="Rationnel vs comportemental">
         <p className="text-[1.15rem] leading-relaxed">
           Après ces quatre déviations, une question naturelle : faut-il <strong>jeter</strong> la
           théorie de la décision rationnelle ? La réponse est <strong>non</strong> — et il faut
@@ -1034,7 +1034,7 @@ export function PartComportemental() {
             </>,
             <>
               <strong>Descriptive</strong> = qui décrit ce que les gens <em>font</em>. La théorie
-              comportementale investigue comment les gens décident en pratique ; elle documente
+              comportementale investigue comment les gens décident en pratique ; elle documente
               les biais systématiques et permet donc de prédire dans quelle direction les
               décisions dévieront des prescriptions de la théorie rationnelle.
             </>,
@@ -1050,6 +1050,7 @@ export function PartComportemental() {
         </Callout>
 
         <Tbl
+          phone="cards"
           head={["", "Théorie rationnelle", "Théorie comportementale"]}
           rows={[
             [
@@ -1068,7 +1069,7 @@ export function PartComportemental() {
             [
               <strong key="k">Question</strong>,
               <>Quelle décision est cohérente avec mes objectifs ?</>,
-              <>Quels écarts systématiques observe-t-on en pratique ?</>,
+              <>Quels écarts systématiques observe‑t‑on en pratique ?</>,
             ],
             [
               <strong key="k">Repose sur</strong>,
@@ -1124,7 +1125,7 @@ export function PartComportemental() {
         <Callout variant="retiens" title="La bonne façon de voir les choses">
           <p>
             Les deux théories sont <strong>complémentaires</strong>, pas concurrentes. La
-            rationnelle dit ce qui <em>devrait</em> être ; la comportementale dit ce qui{" "}
+            rationnelle dit ce qui <em>devrait</em> être ; la comportementale dit ce qui{" "}
             <em>est</em>, et dans quelle direction on s'en écarte. On a besoin des deux.
           </p>
         </Callout>
@@ -1135,7 +1136,7 @@ export function PartComportemental() {
           multi
           question={
             <>
-              Pourquoi <strong>garde-t-on</strong> la théorie rationnelle malgré les biais observés ?
+              Pourquoi <strong>garde‑t‑on</strong> la théorie rationnelle malgré les biais observés ?
               (Coche toutes les bonnes raisons.)
             </>
           }
@@ -1220,7 +1221,7 @@ export function PartComportemental() {
       {/* ============================================================ */}
       <Section
         id="nudge"
-        kicker="Approche comportementale · § 7"
+        kicker="Approche comportementale · § 7"
         title="Hors du labo & politiques comportementales"
       >
         <p className="text-[1.15rem] leading-relaxed">
@@ -1235,7 +1236,7 @@ export function PartComportemental() {
               body: (
                 <>
                   Documenter des déviations <strong>systématiques</strong>. C'est ce qu'on a fait
-                  aux § 2 à 5 (calculatrice, bière, cinéma, ticket, antidote, maladie).
+                  aux § 2 à 5 (calculatrice, bière, cinéma, ticket, antidote, maladie).
                 </>
               ),
             },
@@ -1262,11 +1263,11 @@ export function PartComportemental() {
 
         <p>
           Voici trois exemples réels. Les deux premiers montrent que les déviations existent aussi{" "}
-          <strong>en dehors du laboratoire</strong>, dans de vraies décisions (volet 2). Le
-          troisième est une <strong>politique publique comportementale</strong> (volet 3).
+          <strong>en dehors du laboratoire</strong>, dans de vraies décisions (volet 2). Le
+          troisième est une <strong>politique publique comportementale</strong> (volet 3).
         </p>
 
-        <PartTitle>En dehors du laboratoire (volet 2)</PartTitle>
+        <PartTitle>En dehors du laboratoire (volet 2)</PartTitle>
 
         <SubTitle>
           Les taximans de New York{" "}
@@ -1275,7 +1276,7 @@ export function PartComportemental() {
         <p>
           Un taximan décide chaque jour combien d'heures il travaille. Certains jours, la demande
           est forte (par exemple quand il pleut) : il attend peu entre deux courses, donc son{" "}
-          <strong>revenu par heure travaillée augmente</strong>. Question : travaille-t-il plus
+          <strong>revenu par heure travaillée augmente</strong>. Question : travaille‑t‑il plus
           ou moins d'heures ces jours-là ?
         </p>
         <p>
@@ -1306,7 +1307,8 @@ export function PartComportemental() {
             Cible : 200 € par jour. Un jour creux paie 20 €/h, un jour de pluie 40 €/h.
           </p>
           <Tbl
-            head={["", "Jour creux (20 €/h)", "Jour de pluie (40 €/h)", "Total"]}
+            phone="cards"
+            head={["", <>Jour creux <span className="normal-case">(20 €/h)</span></>, <>Jour de pluie <span className="normal-case">(40 €/h)</span></>, "Total"]}
             rows={[
               [
                 <strong key="r">Cible de revenus</strong>,
@@ -1355,7 +1357,7 @@ export function PartComportemental() {
               explain: (
                 <>
                   Non : c'est ce que ferait un Econo. Le taximan à cible de revenus s'arrête quand
-                  il a gagné son montant ; un jour mal payé, il lui faut plus longtemps.
+                  il a gagné son montant ; un jour mal payé, il lui faut plus longtemps.
                 </>
               ),
             },
@@ -1471,7 +1473,7 @@ export function PartComportemental() {
           ]}
         />
 
-        <PartTitle>Les politiques publiques comportementales — nudging (volet 3)</PartTitle>
+        <PartTitle>Les politiques publiques comportementales — nudging (volet 3)</PartTitle>
 
         <SubTitle>
           Le subside EITC{" "}
@@ -1527,8 +1529,7 @@ export function PartComportemental() {
                 qu'ils peuvent réclamer
               </>,
               <>
-                <strong>30 %</strong>, soit 8 points de pourcentage de plus que le contrôle (30 −
-                22) → le traitement <strong>le plus efficace</strong>
+                <strong>30 %</strong>, soit 8 points de pourcentage de plus que le contrôle (30 − 22) → le traitement <strong>le plus efficace</strong>
               </>,
             ],
             [
@@ -1551,7 +1552,7 @@ export function PartComportemental() {
           </p>
         </Callout>
         <p>
-          <strong>Conclusion du slide :</strong> il est possible de lutter contre des erreurs
+          <strong>Conclusion du slide :</strong> il est possible de lutter contre des erreurs
           comportementales (ne pas réclamer son subside) en utilisant des mesures
           comportementales (simplifier le traitement de l'information, etc.).
         </p>

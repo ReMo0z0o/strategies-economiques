@@ -23,7 +23,8 @@ import { useEffect, useId, useMemo, useState, type ReactNode } from "react";
 import { CheckCircle2, Pause, Play, RotateCcw, Vote } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ChoiceChips, InteractiveCard, SliderControl } from "@/components/course/Interactive";
-import { M, MB } from "@/components/course/Math";
+import { MB } from "@/components/course/Math";
+import { M } from "@/chapters/shared/inline-math";
 import { C, Dot, Frame, GuideH, GuideV, Label, Legend, PlotSvg, curvePath, fmt, makePlot } from "@/chapters/shared/plot";
 
 /* ------------------------------------------------------------------ */
@@ -105,7 +106,7 @@ function GameTable({
 }) {
   return (
     <div className="overflow-x-auto">
-      <div className="inline-block rounded-2xl border bg-card p-2.5 sm:p-4">
+      <div className="inline-block rounded-2xl border bg-card px-2 py-2.5 sm:p-4">
         <div className="mb-1 text-center text-xs font-bold uppercase tracking-wider text-sky-700">
           {p2}
         </div>
@@ -119,12 +120,12 @@ function GameTable({
           <table className="border-collapse">
             <thead>
               <tr>
-                <th className="p-1.5" />
+                <th className="p-0 sm:p-1.5" />
                 {cols.map((c, j) => (
                   <th
                     key={c}
                     className={cn(
-                      "min-w-[4.25rem] p-1.5 text-center text-sm font-semibold text-sky-700 sm:min-w-[5rem]",
+                      "px-0.5 py-1.5 text-center text-sm font-semibold text-sky-700 sm:min-w-[5rem] sm:p-1.5",
                       deadCols?.has(j) && "opacity-30 line-through",
                     )}
                   >
@@ -138,7 +139,7 @@ function GameTable({
                 <tr key={rLabel}>
                   <th
                     className={cn(
-                      "p-1.5 pr-2 text-right text-sm font-semibold text-rose-700",
+                      "py-1.5 pr-1.5 text-right text-sm font-semibold text-rose-700 sm:p-1.5 sm:pr-2",
                       deadRows?.has(r) && "opacity-30 line-through",
                     )}
                   >
@@ -149,10 +150,10 @@ function GameTable({
                     const dead = Boolean(deadRows?.has(r) || deadCols?.has(c));
                     const isGold = Boolean(gold?.has(k)) && !dead;
                     return (
-                      <td key={c} className="p-1">
+                      <td key={c} className="p-0.5 sm:p-1">
                         <div
                           className={cn(
-                            "flex items-center justify-center gap-1 rounded-lg border-2 px-2 py-2 text-[15px] tabular-nums transition-all sm:px-2.5",
+                            "flex items-center justify-center gap-0.5 whitespace-nowrap rounded-lg border-2 px-1 py-2 text-[15px] tabular-nums transition-all sm:gap-1 sm:px-2.5",
                             dead
                               ? "border-border bg-background opacity-30 line-through"
                               : isGold
@@ -356,7 +357,7 @@ export function MatrixExplorer() {
       }
     >
       <div className="overflow-x-auto">
-        <div className="inline-block rounded-2xl border bg-card p-3 sm:p-4">
+        <div className="inline-block rounded-2xl border bg-card px-2.5 py-3 sm:p-4">
           <div className="mb-1 text-center text-xs font-bold uppercase tracking-wider text-sky-700">
             Amie
           </div>
@@ -370,11 +371,11 @@ export function MatrixExplorer() {
             <table className="border-collapse">
               <thead>
                 <tr>
-                  <th className="p-1.5" />
+                  <th className="p-0 sm:p-1.5" />
                   {cols.map((c) => (
                     <th
                       key={c}
-                      className="min-w-[5.5rem] p-1.5 text-center text-sm font-semibold text-sky-700"
+                      className="px-0.5 py-1.5 text-center text-sm font-semibold text-sky-700 sm:min-w-[5.5rem] sm:p-1.5"
                     >
                       {c}
                     </th>
@@ -384,13 +385,13 @@ export function MatrixExplorer() {
               <tbody>
                 {rows.map((rLabel, r) => (
                   <tr key={rLabel}>
-                    <th className="p-1.5 pr-2 text-right text-sm font-semibold text-rose-700">
+                    <th className="py-1.5 pr-1.5 text-right text-sm font-semibold text-rose-700 sm:p-1.5 sm:pr-2">
                       {rLabel}
                     </th>
                     {cols.map((_, c) => {
                       const k = `${r},${c}`;
                       return (
-                        <td key={c} className="p-1">
+                        <td key={c} className="p-0.5 sm:p-1">
                           <button
                             type="button"
                             onClick={() => setSel(k)}

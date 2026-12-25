@@ -8,7 +8,8 @@
 import { useState, type ReactNode } from "react";
 import { Section } from "@/components/course/ChapterShell";
 import { Callout } from "@/components/course/Callout";
-import { M, MB, FormulaBox } from "@/components/course/Math";
+import { MB, FormulaBox } from "@/components/course/Math";
+import { M } from "@/chapters/shared/inline-math";
 import { Quiz } from "@/components/course/Quiz";
 import { TheoryRef } from "@/components/course/TheoryRef";
 import { InteractiveCard, SliderControl } from "@/components/course/Interactive";

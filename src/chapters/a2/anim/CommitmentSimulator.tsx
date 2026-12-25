@@ -14,8 +14,10 @@
  */
 import { useState, type ReactNode } from "react";
 import { InteractiveCard, SliderControl, ChoiceChips } from "@/components/course/Interactive";
-import { M, MB } from "@/components/course/Math";
+import { MB } from "@/components/course/Math";
+import { M } from "@/chapters/shared/inline-math";
 import { C, fmt } from "@/chapters/shared/plot";
+import { useCompact } from "@/chapters/shared/use-compact";
 import { cn } from "@/lib/utils";
 
 // MODEL-BEGIN
@@ -99,55 +101,55 @@ const U_IDEAL = 2 * Math.log(4.5); // 3,008 (slide 33)
 const PLAN: T1Result = { cash: M_INC, libere: 0, c1: 4.5, c2: 4.5, e: 0, s: 4.5, remb: 0, regime: "epargne", u0: U_IDEAL };
 
 const PRESETS: Array<{ key: PresetKey; label: string }> = [
-  { key: "plan", label: "Plan idéal (t = 0)" },
-  { key: "naif", label: "Naïf (a = 0)" },
-  { key: "cas1", label: "Cas 1" },
-  { key: "cas2", label: "Cas 2" },
-  { key: "cas3", label: "Cas 3" },
+  { key: "plan", label: "Plan idéal (t = 0)" },
+  { key: "naif", label: "Naïf (a = 0)" },
+  { key: "cas1", label: "Cas 1" },
+  { key: "cas2", label: "Cas 2" },
+  { key: "cas3", label: "Cas 3" },
 ];
 
 const BANNER: Record<PresetKey, { title: string; text: ReactNode }> = {
   plan: {
-    title: "Plan idéal, calculé en t = 0 (slide 33).",
+    title: "Plan idéal, calculé en t = 0 (slide 33).",
     text: (
       <>
-        Vu de <M tex="t=0" />, bloquer de l'argent ou emprunter coûte sans rien rapporter :{" "}
-        <M tex="a^* = 0" /> et <M tex="e^* = 0" />. Il veut lisser : <M tex="c_1^* = c_2^* = 4{,}5" />.
-        Mais ce plan compte sur le moi de <M tex="t=1" /> pour épargner 4,5… Clique « Naïf (a = 0) »
+        Vu de <M tex="t=0" />, bloquer de l'argent ou emprunter coûte sans rien rapporter :{" "}
+        <M tex="a^* = 0" /> et <M tex="e^* = 0" />. Il veut lisser : <M tex="c_1^* = c_2^* = 4{,}5" />.
+        Mais ce plan compte sur le moi de <M tex="t=1" /> pour épargner 4,5… Clique « Naïf (a = 0) »
         pour voir ce qu'il fait vraiment.
       </>
     ),
   },
   naif: {
-    title: "Déviation naïve (slide 34).",
+    title: "Déviation naïve (slide 34).",
     text: (
       <>
         Sans coffre (<M tex="a = 0" />), il a tout <M tex="m" /> en poche en <M tex="t=1" /> et
-        n'emprunte rien. Son moi du présent choisit <M tex="\beta c_1 = c_2" /> : <M tex="c_1 = 6" />,{" "}
+        n'emprunte rien. Son moi du présent choisit <M tex="\beta c_1 = c_2" /> : <M tex="c_1 = 6" />,{" "}
         <M tex="c_2 = 3" />.
       </>
     ),
   },
   cas1: {
-    title: "Cas 1 (slide 36) : p = 0 et r = ∞.",
-    text: "Actif non coûteux, emprunt impossible. Il achète a = 4,5 (ici, c'est son meilleur choix : a* = 4,5).",
+    title: "Cas 1 (slide 36) : p = 0 et r = ∞.",
+    text: "Actif non coûteux, emprunt impossible. Il achète a = 4,5 (ici, c'est son meilleur choix : a* = 4,5).",
   },
   cas2: {
-    title: "Cas 2 (slide 37) : p = 0,05 et r = ∞.",
-    text: "Actif coûteux, emprunt impossible. Supposons qu'il achète a = 4,5.",
+    title: "Cas 2 (slide 37) : p = 0,05 et r = ∞.",
+    text: "Actif coûteux, emprunt impossible. Supposons qu'il achète a = 4,5.",
   },
   cas3: {
-    title: "Cas 3 (slides 38-39) : p = 0 et r = 0,5.",
-    text: "Actif non coûteux, emprunt possible. Supposons qu'il achète a = 4,5.",
+    title: "Cas 3 (slides 38-39) : p = 0 et r = 0,5.",
+    text: "Actif non coûteux, emprunt possible. Supposons qu'il achète a = 4,5.",
   },
 };
 
 const SLIDE_CHECK: Record<PresetKey, string> = {
-  plan: "Slide 33 : c₁* = c₂* = 4,5 et U₀ = 3,008β.",
-  naif: "Slide 34 : c₁ = 6, c₂ = 3 et U₀ = 2,89β.",
-  cas1: "Slide 36 : a* = 4,5, c₁ = c₂ = 4,5 et U₀ = 3,008β.",
-  cas2: "Slide 37 : c₁ = 4,5, c₂ = 4,275 et U₀ = 2,96β (2,957 arrondi).",
-  cas3: "Slide 39 : c₁ = 5, c₂ = 3,75, e = 0,5 et U₀ = 2,93β (2,931 arrondi).",
+  plan: "Slide 33 : c₁* = c₂* = 4,5 et U₀ = 3,008β.",
+  naif: "Slide 34 : c₁ = 6, c₂ = 3 et U₀ = 2,89β.",
+  cas1: "Slide 36 : a* = 4,5, c₁ = c₂ = 4,5 et U₀ = 3,008β.",
+  cas2: "Slide 37 : c₁ = 4,5, c₂ = 4,275 et U₀ = 2,96β (2,957 arrondi).",
+  cas3: "Slide 39 : c₁ = 5, c₂ = 3,75, e = 0,5 et U₀ = 2,93β (2,931 arrondi).",
 };
 
 const HALO = "var(--color-card)";
@@ -243,10 +245,10 @@ function Frise({ res, a, p, r, plan }: { res: T1Result; a: number; p: number; r:
   const rTxt = Number.isFinite(r) ? fmt(r, 2) : "∞";
 
   const label = plan
-    ? "Frise du programme prévu en t = 0 : coffre vide, 9 en poche en t = 1, consommation prévue 4,5 en t = 1, épargne 4,5 sans intérêt, consommation prévue 4,5 en t = 2."
-    : `Frise : en t = 0, revenu 9 et coffre a = ${fmt(a, 2)} ; en t = 1, ${fmt(cash, 3)} en poche${
+    ? "Frise du programme prévu en t = 0 : coffre vide, 9 en poche en t = 1, consommation prévue 4,5 en t = 1, épargne 4,5 sans intérêt, consommation prévue 4,5 en t = 2."
+    : `Frise : en t = 0, revenu 9 et coffre a = ${fmt(a, 2)} ; en t = 1, ${fmt(cash, 3)} en poche${
         borrow ? `, emprunt ${fmt(e, 3)}` : ""
-      }, consommation ${fmt(c1, 3)}${save ? `, épargne ${fmt(s, 3)}` : ""} ; en t = 2, le coffre libère ${fmt(
+      }, consommation ${fmt(c1, 3)}${save ? `, épargne ${fmt(s, 3)}` : ""} ; en t = 2, le coffre libère ${fmt(
         libere,
         3,
       )}${borrow ? `, remboursement ${fmt(remb, 3)}` : ""}, consommation ${fmt(c2, 3)}.`;
@@ -255,7 +257,7 @@ function Frise({ res, a, p, r, plan }: { res: T1Result; a: number; p: number; r:
     <svg viewBox="0 0 520 240" className="mx-auto mt-2 block h-auto w-full max-w-[600px]" role="img" aria-label={label}>
       {/* revenu m en t = 0 */}
       <Txt x={X0} y={38}>
-        revenu m = 9
+        revenu m = 9
       </Txt>
       <line x1={X0} y1={46} x2={X0} y2={top - 8} stroke={C.sky} strokeWidth={2.5} />
       <Head x={X0} y={top - 1} dir="down" color={C.sky} />
@@ -275,12 +277,12 @@ function Frise({ res, a, p, r, plan }: { res: T1Result; a: number; p: number; r:
       />
       <Txt x={350} y={26} color={finite ? C.red : C.soft} weight={finite ? 600 : 500}>
         {plan
-          ? "aucun emprunt prévu (e* = 0)"
+          ? "aucun emprunt prévu (e* = 0)"
           : !finite
-            ? "emprunt impossible (r = ∞)"
+            ? "emprunt impossible (r = ∞)"
             : borrow
-              ? `banque : taux r = ${rTxt}`
-              : `banque (r = ${rTxt}) : il n'emprunte pas`}
+              ? `banque : taux r = ${rTxt}`
+              : `banque (r = ${rTxt}) : il n'emprunte pas`}
       </Txt>
       {borrow ? (
         <g>
@@ -314,7 +316,7 @@ function Frise({ res, a, p, r, plan }: { res: T1Result; a: number; p: number; r:
       />
       <Head x={X1 - PW / 2 - 1} y={AY} dir="right" color={cash > EPS ? C.sky : C.guide} />
       <Txt x={(X0 + X1) / 2} y={AY - 9} color={C.sky}>
-        poche : m − a = {fmt(cash, 3)}
+        poche : m − a = {fmt(cash, 3)}
       </Txt>
 
       {/* t = 1 → t = 2 : épargne sans intérêt */}
@@ -398,18 +400,18 @@ function Frise({ res, a, p, r, plan }: { res: T1Result; a: number; p: number; r:
         strokeDasharray={locked ? undefined : "4 4"}
       />
       <Txt x={271} y={VY + 17.5} color={locked ? C.ink : C.soft} weight={locked ? 600 : 500}>
-        {locked ? `coffre bloqué (actif illiquide) : a = ${fmt(a, 2)}` : "coffre vide (a = 0)"}
+        {locked ? `coffre bloqué (actif illiquide) : a = ${fmt(a, 2)}` : "coffre vide (a = 0)"}
       </Txt>
       {locked ? (
         <g>
           <path d={`M494 ${VY} V${AY} H${X2 + PW / 2 + 8}`} fill="none" stroke={C.gold} strokeWidth={2.5} />
           <Head x={X2 + PW / 2 + 1} y={AY} dir="left" color={C.gold} />
           <Txt x={487} y={VY - 9} anchor="end" color={C.gold}>
-            libéré : a(1 − p) = {fmt(libere, 3)}
+            libéré : a(1 − p) = {fmt(libere, 3)}
           </Txt>
           {p > 0 ? (
             <Txt x={502} y={VY + 46} anchor="end" color={C.red}>
-              perdu (dépréciation) : a·p = {fmt(a * p, 3)}
+              perdu (dépréciation) : a·p = {fmt(a * p, 3)}
             </Txt>
           ) : null}
         </g>
@@ -433,20 +435,20 @@ function Ledger({ res, a, p, r, plan }: { res: T1Result; a: number; p: number; r
     ? "aucun emprunt prévu"
     : Number.isFinite(r)
       ? `n'emprunte pas (r = ${fmt(r, 2)})`
-      : "emprunt impossible (r = ∞)";
+      : "emprunt impossible (r = ∞)";
   const rows: Array<{ t: number; lines: LedgerLine[] }> = [
     {
       t: 0,
       lines: [
         { amt: "+9", text: "revenu m", color: C.sky },
-        ...(locked ? [{ amt: `−${fmt(a, 2)}`, text: "bloqué dans le coffre : a", color: C.gold }] : []),
-        { amt: `= ${fmt(cash, 3)}`, text: "reste en poche : m − a", color: C.sky, total: true },
+        ...(locked ? [{ amt: `−${fmt(a, 2)}`, text: "bloqué dans le coffre : a", color: C.gold }] : []),
+        { amt: `= ${fmt(cash, 3)}`, text: "reste en poche : m − a", color: C.sky, total: true },
       ],
     },
     {
       t: 1,
       lines: [
-        { amt: `+${fmt(cash, 3)}`, text: "en poche : m − a", color: C.sky },
+        { amt: `+${fmt(cash, 3)}`, text: "en poche : m − a", color: C.sky },
         borrow
           ? { amt: `+${fmt(e, 3)}`, text: `emprunt e (taux r = ${fmt(r, 2)})`, color: C.red }
           : { amt: "·", text: noLoan, color: C.soft },
@@ -465,7 +467,7 @@ function Ledger({ res, a, p, r, plan }: { res: T1Result; a: number; p: number; r
                 amt: `+${fmt(libere, 3)}`,
                 text: (
                   <>
-                    libéré par le coffre : a(1 − p)
+                    libéré par le coffre : a(1 − p)
                     {p > 0 ? (
                       <span style={{ color: C.red }}> · perdu a·p = {fmt(a * p, 3)}</span>
                     ) : null}
@@ -482,7 +484,7 @@ function Ledger({ res, a, p, r, plan }: { res: T1Result; a: number; p: number; r
     },
   ];
   return (
-    <ol className="mt-2.5 space-y-1.5" aria-label="Frise des flux d'argent en t = 0, t = 1 et t = 2">
+    <ol className="mt-2.5 space-y-1.5" aria-label="Frise des flux d'argent en t = 0, t = 1 et t = 2">
       {rows.map((row) => (
         <li key={row.t} className="flex gap-2">
           <div className="flex shrink-0 flex-col items-center">
@@ -519,11 +521,12 @@ function Ledger({ res, a, p, r, plan }: { res: T1Result; a: number; p: number; r
 
 const G_MIN = 2.75;
 const G_MAX = 3.05;
-const GX0 = 30;
-const GW = 460;
-const gx = (u: number) => GX0 + ((Math.min(Math.max(u, G_MIN), G_MAX) - G_MIN) / (G_MAX - G_MIN)) * GW;
 
 function Gauge({ u0, plan }: { u0: number; plan: boolean }) {
+  const compact = useCompact();
+  const GX0 = compact ? 8 : 30;
+  const GW = compact ? 304 : 460;
+  const gx = (u: number) => GX0 + ((Math.min(Math.max(u, G_MIN), G_MAX) - G_MIN) / (G_MAX - G_MIN)) * GW;
   const fin = Number.isFinite(u0);
   const diff = u0 - U_NAIF;
   const color = plan ? C.gold : !fin || diff < -5e-4 ? C.red : diff > 5e-4 ? C.green : C.soft;
@@ -532,10 +535,10 @@ function Gauge({ u0, plan }: { u0: number; plan: boolean }) {
   const off = !fin || u0 < G_MIN;
   return (
     <svg
-      viewBox="0 0 520 84"
+      viewBox={compact ? "0 0 320 84" : "0 0 520 84"}
       className="mx-auto block h-auto w-full max-w-[600px]"
       role="img"
-      aria-label={`Jauge : U0 divisé par bêta vaut ${f3(u0)}, contre 2,890 pour le naïf et 3,008 pour le plan idéal`}
+      aria-label={`Jauge : U0 divisé par bêta vaut ${f3(u0)}, contre 2,890 pour le naïf et 3,008 pour le plan idéal`}
     >
       <rect x={GX0} y={30} width={GW} height={24} rx={6} fill={C.guide} fillOpacity={0.16} />
       <rect
@@ -556,7 +559,7 @@ function Gauge({ u0, plan }: { u0: number; plan: boolean }) {
       ).map(([t, v]) => (
         <g key={t}>
           <line x1={gx(v)} y1={54} x2={gx(v)} y2={60} stroke={C.soft} strokeWidth={1.2} />
-          <text x={gx(v)} y={74} textAnchor="middle" fontSize={12} fill={C.soft}>
+          <text x={gx(v)} y={74} textAnchor="middle" fontSize={compact ? 12.5 : 12} fill={C.soft}>
             {t}
           </text>
         </g>
@@ -571,7 +574,7 @@ function Gauge({ u0, plan }: { u0: number; plan: boolean }) {
       </Txt>
       {off ? (
         <Txt x={GX0 + 10} y={47} anchor="start" color={C.red} size={13} weight={700}>
-          ◀ {f3(u0)} : hors échelle
+          ◀ {f3(u0)} : hors échelle
         </Txt>
       ) : w > 70 ? (
         <text x={end - 6} y={47} textAnchor="end" fontSize={13} fontWeight={700} fill="#fff">
@@ -606,16 +609,16 @@ function Explain({ res, a, p, r, plan }: { res: T1Result; a: number; p: number; 
     return (
       <>
         <p>
-          {a > EPS ? <>Le coffre est trop petit pour le gêner : avec </> : <>Avec </>}
+          {a > EPS ? <>Le coffre est trop petit pour le gêner : avec </> : <>Avec </>}
           <M tex={`m - a = ${tx(cash)}`} /> en poche, il a plus qu'il ne veut consommer. Il choisit,
-          comme au slide 34, <M tex="c_2 = \beta c_1" /> et garde le reste pour <M tex="t=2" /> (sans
-          intérêt) :
+          comme au slide 34, <M tex="c_2 = \beta c_1" /> et garde le reste pour <M tex="t=2" /> (sans
+          intérêt) :
         </p>
         <MB tex={`c_1 = \\frac{(m-a) + a(1-p)}{1+\\beta} = \\frac{${tx(cash)} + ${tx(libere)}}{1{,}5} = ${tx(c1)}`} />
-        <MB tex={`c_2 = \\beta c_1 = ${tx(c2)}, \\qquad s = (m-a) - c_1 = ${tx(s)}`} />
+        <MB tex={`\\begin{aligned} c_2 &= \\beta c_1 = ${tx(c2)} \\\\ s &= (m-a) - c_1 = ${tx(s)} \\end{aligned}`} />
         {a > EPS ? (
           <p>
-            Résultat : {p > 0 ? "un peu moins bien que" : "exactement comme"} le naïf. Pour servir de
+            Résultat : {p > 0 ? "un peu moins bien que" : "exactement comme"} le naïf. Pour servir de
             commitment device, le coffre doit le priver d'argent qu'il voudrait dépenser en{" "}
             <M tex="t=1" />.
           </p>
@@ -627,23 +630,23 @@ function Explain({ res, a, p, r, plan }: { res: T1Result; a: number; p: number; 
     if (c1 <= 0) {
       return (
         <p>
-          Tout est bloqué et il ne peut pas emprunter : <M tex="c_1 = 0" />, et{" "}
-          <M tex="\ln 0 = -\infty" />. Catastrophe : il faut lui laisser un peu d'argent pour{" "}
-          <M tex="t=1" /> !
+          Tout est bloqué et il ne peut pas emprunter : <M tex="c_1 = 0" />, et{" "}
+          <M tex="\ln 0 = -\infty" />. Catastrophe : il faut lui laisser un peu d'argent pour{" "}
+          <M tex="t=1" /> !
         </p>
       );
     }
     return (
       <>
         <p>
-          Le verrou mord : il voudrait consommer plus que ses <M tex={`m - a = ${tx(cash)}`} /> en poche
+          Le verrou mord : il voudrait consommer plus que ses <M tex={`m - a = ${tx(cash)}`} /> en poche
           (son moi du présent préférerait <M tex="c_2 = \beta c_1" />
           ),{" "}
           {Number.isFinite(r) ? (
             <>
-              mais avec <M tex={`r = ${tx(r, 2)}`} />, emprunter lui coûte trop cher : il n'emprunte pas (
+              mais avec <M tex={`r = ${tx(r, 2)}`} />, emprunter lui coûte trop cher : il n'emprunte pas (
               <M tex="e = 0" />
-              ). Il n'emprunterait que si <M tex="a(1-p) > \beta(1+r)(m-a)" /> ; ici{" "}
+              ). Il n'emprunterait que si <M tex="a(1-p) > \beta(1+r)(m-a)" /> ; ici{" "}
               <M tex={`${tx(libere)} \\le ${tx(BETA * (1 + r) * cash)}`} />.
             </>
           ) : (
@@ -653,24 +656,24 @@ function Explain({ res, a, p, r, plan }: { res: T1Result; a: number; p: number; 
             </>
           )}
         </p>
-        <MB tex={`c_1 = m - a = ${tx(cash)}, \\qquad c_2 = a(1-p) = ${tx(libere)}`} />
+        <MB tex={`\\begin{aligned} c_1 &= m - a = ${tx(cash)} \\\\ c_2 &= a(1-p) = ${tx(libere)} \\end{aligned}`} />
       </>
     );
   }
   return (
     <>
       <p>
-        Ses <M tex={`m - a = ${tx(cash)}`} /> en poche lui semblent trop justes : il emprunte. Condition
-        du premier ordre (slide 39) : <M tex="c_2 = \beta(1+r)\,c_1" />, ici{" "}
+        Ses <M tex={`m - a = ${tx(cash)}`} /> en poche lui semblent trop justes : il emprunte. Condition
+        du premier ordre (slide 39) : <M tex="c_2 = \beta(1+r)\,c_1" />, ici{" "}
         <M tex={`c_2 = ${tx(BETA * (1 + r))}\\,c_1`} />. Avec <M tex="c_1 = (m-a) + e" /> et{" "}
-        <M tex="c_2 = a(1-p) - e(1+r)" /> :
+        <M tex="c_2 = a(1-p) - e(1+r)" /> :
       </p>
       <MB tex={`c_1 = \\frac{(1+r)(m-a) + a(1-p)}{(1+r)(1+\\beta)} = ${tx(c1)}`} />
       <MB tex={`e = c_1 - (m-a) = ${tx(e)}`} />
       <MB tex={`c_2 = a(1-p) - e(1+r) = ${tx(c2)}`} />
       {r === 0 ? (
         <p>
-          Avec <M tex="r = 0" />, emprunter ne coûte rien : l'emprunt annule complètement l'effet du coffre
+          Avec <M tex="r = 0" />, emprunter ne coûte rien : l'emprunt annule complètement l'effet du coffre
           {p > 0 ? ", et la dépréciation le rend même coûteux" : ""}.
         </p>
       ) : null}
@@ -764,12 +767,12 @@ export function CommitmentSimulator() {
 
   return (
     <InteractiveCard
-      title="Simulateur : coffre (actif illiquide) et emprunt"
+      title="Simulateur : coffre (actif illiquide) et emprunt"
       subtitle={
         <>
-          Modèle des slides 31-39 : <M tex="m = 9" />, <M tex="\beta = 0{,}5" />, <M tex="\delta = 1" />,{" "}
+          Modèle des slides 31‑39 : <M tex="m = 9" />, <M tex="\beta = 0{,}5" />, <M tex="\delta = 1" />,{" "}
           <M tex="u = \ln" />, individu sophistiqué. En <M tex="t=0" />, tu choisis combien bloquer dans le
-          coffre ; en <M tex="t=1" />, c'est le moi du présent qui décide seul de <M tex="c_1" /> et de
+          coffre ; en <M tex="t=1" />, c'est le moi du présent qui décide seul de <M tex="c_1" /> et de
           l'emprunt <M tex="e" />.
         </>
       }
@@ -778,7 +781,7 @@ export function CommitmentSimulator() {
           <SliderControl
             label={
               <>
-                Bloqué dans le coffre en <M tex="t=0" /> : <M tex="a" />
+                Bloqué dans le coffre en <M tex="t=0" /> : <M tex="a" />
               </>
             }
             value={a}
@@ -819,10 +822,10 @@ export function CommitmentSimulator() {
               setPlan(false);
               setRKey(v);
             }}
-            options={R_KEYS.map((k) => ({ value: k, label: k === "inf" ? "∞ : emprunt impossible" : R_TXT[k] }))}
+            options={R_KEYS.map((k) => ({ value: k, label: k === "inf" ? "∞ : emprunt impossible" : R_TXT[k] }))}
           />
           <div className="flex flex-wrap items-center gap-2 sm:col-span-2 lg:col-span-3">
-            <span className="text-[13px] font-semibold text-muted-foreground">Préréglages :</span>
+            <span className="text-[13px] font-semibold text-muted-foreground">Préréglages :</span>
             {PRESETS.map((pr) => (
               <button
                 key={pr.key}
@@ -843,13 +846,13 @@ export function CommitmentSimulator() {
       }
       footer={
         <>
-          <strong>Cas 1</strong> : le coffre met de côté exactement les 4,5 voulus pour <M tex="t=2" /> et
-          l'emprunt est impossible : on retrouve le plan idéal (3,008). <strong>Cas 2</strong> : le coffre
-          perd 0,225, mais 2,957 &gt; 2,890 : il reste utile. <strong>Cas 3</strong> : il bloque 4,5 puis
-          emprunte 0,5 ; l'emprunt défait une partie du verrou (2,931). Change <M tex="r" /> : à{" "}
-          <M tex="r = 0" />, le coffre ne sert plus à rien ; à <M tex="r = 1" />, il n'emprunte plus. Un
+          <strong>Cas 1</strong> : le coffre met de côté exactement les 4,5 voulus pour <M tex="t=2" /> et
+          l'emprunt est impossible : on retrouve le plan idéal (3,008). <strong>Cas 2</strong> : le coffre
+          perd 0,225, mais 2,957 &gt; 2,890 : il reste utile. <strong>Cas 3</strong> : il bloque 4,5 puis
+          emprunte 0,5 ; l'emprunt défait une partie du verrou (2,931). Change <M tex="r" /> : à{" "}
+          <M tex="r = 0" />, le coffre ne sert plus à rien ; à <M tex="r = 1" />, il n'emprunte plus. Un
           coffre trop petit (<M tex="a \le 3" /> si <M tex="p = 0" />) ne contraint pas le moi de{" "}
-          <M tex="t=1" /> : il épargne de lui-même et finit comme le naïf.
+          <M tex="t=1" /> : il épargne de lui-même et finit comme le naïf.
         </>
       }
     >
@@ -861,7 +864,7 @@ export function CommitmentSimulator() {
           </>
         ) : (
           <>
-            <strong>Réglage libre :</strong> <M tex={`a = ${tx(a, 2)}`} />, <M tex={`p = ${tx(p, 2)}`} />,{" "}
+            <strong>Réglage libre :</strong> <M tex={`a = ${tx(a, 2)}`} />, <M tex={`p = ${tx(p, 2)}`} />,{" "}
             {Number.isFinite(r) ? <M tex={`r = ${tx(r, 2)}`} /> : <>emprunt impossible</>}.
           </>
         )}
@@ -878,7 +881,7 @@ export function CommitmentSimulator() {
       {/* ---------------- décision du moi de t = 1 ---------------- */}
       <div className="mt-2 rounded-xl border bg-card px-3.5 py-3 text-[14px] leading-relaxed">
         <div className="mb-1 font-bold">
-          {plan ? "Ce que prévoit le moi de t = 0" : "Ce que décide le moi de t = 1 (il maximise ln c₁ + β ln c₂)"}
+          {plan ? "Ce que prévoit le moi de t = 0" : "Ce que décide le moi de t = 1 (il maximise ln c₁ + β ln c₂)"}
         </div>
         <Explain res={res} a={a} p={p} r={r} plan={plan} />
       </div>
@@ -888,7 +891,7 @@ export function CommitmentSimulator() {
         <Tile
           label={
             <>
-              Conso en <M tex="t=1" /> : <M tex="c_1" />
+              Conso en <M tex="t=1" /> : <M tex="c_1" />
             </>
           }
           value={fmt(res.c1, 3)}
@@ -897,7 +900,7 @@ export function CommitmentSimulator() {
         <Tile
           label={
             <>
-              Conso en <M tex="t=2" /> : <M tex="c_2" />
+              Conso en <M tex="t=2" /> : <M tex="c_2" />
             </>
           }
           value={fmt(res.c2, 3)}
@@ -922,15 +925,15 @@ export function CommitmentSimulator() {
         <Tile
           label={<M tex="U_0/\beta" />}
           value={f3(res.u0)}
-          sub={res.c1 > 0 ? <>ln {fmt(res.c1, 3)} + ln {fmt(res.c2, 3)}</> : <>ln 0 = −∞</>}
+          sub={res.c1 > 0 ? <>ln {fmt(res.c1, 3)} + ln {fmt(res.c2, 3)}</> : <>ln 0 = −∞</>}
         />
       </div>
 
       {/* ---------------- jauge U0/β ---------------- */}
       <p className="mt-3 text-[13px] leading-relaxed text-muted-foreground">
-        Juge de paix : l'utilité <strong>ex-ante</strong>, vue de <M tex="t=0" /> :{" "}
+        Juge de paix : l'utilité <strong>ex‑ante</strong>, vue de <M tex="t=0" /> :{" "}
         <M tex="U_0 = \beta\delta\ln c_1 + \beta\delta^2\ln c_2 = \beta(\ln c_1 + \ln c_2)" /> car{" "}
-        <M tex="\delta = 1" />. On compare donc <M tex="U_0/\beta" /> (axe zoomé de 2,75 à 3,05).
+        <M tex="\delta = 1" />. On compare donc <M tex="U_0/\beta" /> (axe zoomé de 2,75 à 3,05).
       </p>
       <Gauge u0={res.u0} plan={plan} />
       <div
@@ -946,20 +949,20 @@ export function CommitmentSimulator() {
         )}
       >
         {plan ? (
-          <>Plan prévu : 3,008, le maximum possible… à condition d'être suivi.</>
+          <>Plan prévu : 3,008, le maximum possible… à condition d'être suivi.</>
         ) : !Number.isFinite(res.u0) ? (
-          <>✗ U₀/β = −∞ : pire que tout.</>
+          <>✗ U₀/β = −∞ : pire que tout.</>
         ) : diff > 5e-4 ? (
           <>
-            ✓ Bat le naïf : {f3(res.u0)} &gt; 2,890 (+{f3(diff)}){atIdeal ? ", et atteint le plan idéal !" : "."}
+            ✓ Bat le naïf : {f3(res.u0)} &gt; 2,890 (+{f3(diff)}){atIdeal ? ", et atteint le plan idéal !" : "."}
           </>
         ) : diff < -5e-4 ? (
-          <>✗ Moins bien que le naïf : {f3(res.u0)} &lt; 2,890.</>
+          <>✗ Moins bien que le naïf : {f3(res.u0)} &lt; 2,890.</>
         ) : preset === "naif" ? (
-          <>C'est le programme du naïf : 2,890, sous le plan idéal (3,008).</>
+          <>C'est le programme du naïf : 2,890, sous le plan idéal (3,008).</>
         ) : (
           <>
-            ≈ Comme le naïf ({f3(res.u0)} contre 2,890) : ici, le coffre ne change {Math.abs(diff) < 1e-6 ? "rien" : "presque rien"}.
+            ≈ Comme le naïf ({f3(res.u0)} contre 2,890) : ici, le coffre ne change {Math.abs(diff) < 1e-6 ? "rien" : "presque rien"}.
           </>
         )}
         {preset ? (
@@ -976,11 +979,11 @@ export function CommitmentSimulator() {
             Effet du taux <M tex="r" /> (avec <M tex={`a = ${tx(a, 2)}`} /> et <M tex={`p = ${tx(p, 2)}`} />)
           </div>
           <p className="text-[13px] text-muted-foreground">
-            Slide 39 : plus le taux d'intérêt est élevé, moins il emprunte, et plus le coffre est un
+            Slide 39 : plus le taux d'intérêt est élevé, moins il emprunte, et plus le coffre est un
             commitment device efficace.
           </p>
           <div className="mt-1.5 overflow-x-auto">
-            <table className="w-full min-w-[290px] border-collapse text-center text-[13px] tabular-nums">
+            <table className="w-full border-collapse text-center sm:min-w-[290px] text-[13px] tabular-nums">
               <thead>
                 <tr className="border-b">
                   <th className="py-1 pr-2 text-left font-semibold text-muted-foreground">
@@ -1025,10 +1028,10 @@ export function CommitmentSimulator() {
 
       {/* ---------------- mise en garde du slide 35 ---------------- */}
       <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50/60 px-3.5 py-3 text-[14px] leading-relaxed dark:border-amber-900 dark:bg-amber-950/30">
-        <strong>a = 4,5 est un exemple.</strong> Au slide 35, le prof ne cherche pas le meilleur{" "}
-        <M tex="a" /> (sauf dans le cas 1) : il montre seulement qu'il existe des programmes « incentive
-        compatible » (que le moi de <M tex="t=1" /> suivra effectivement) qui font mieux que le naïf. Bouge
-        le curseur <M tex="a" /> : tu verras que d'autres valeurs font parfois encore mieux.
+        <strong>a = 4,5 est un exemple.</strong> Au slide 35, le prof ne cherche pas le meilleur{" "}
+        <M tex="a" /> (sauf dans le cas 1) : il montre seulement qu'il existe des programmes « incentive
+        compatible » (que le moi de <M tex="t=1" /> suivra effectivement) qui font mieux que le naïf. Bouge
+        le curseur <M tex="a" /> : tu verras que d'autres valeurs font parfois encore mieux.
       </div>
     </InteractiveCard>
   );

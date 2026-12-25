@@ -14,8 +14,9 @@
  */
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ChoiceChips, InteractiveCard, SliderControl } from "@/components/course/Interactive";
-import { M } from "@/components/course/Math";
+import { M } from "@/chapters/shared/inline-math";
 import { C, Legend, PlotSvg, fmt, makePlot, type Plot } from "@/chapters/shared/plot";
+import { useCompact } from "@/chapters/shared/use-compact";
 
 /* ------------------------------------------------------------------ */
 /* Modèle                                                              */
@@ -105,20 +106,6 @@ function useTween(initial: number) {
     raf.current = requestAnimationFrame(step);
   };
   return [v, set, animateTo] as const;
-}
-
-/** Vrai sur petit écran : le graphique passe alors sur un repère plus étroit (textes plus grands). */
-function useNarrow(bp = 560): boolean {
-  const [narrow, setNarrow] = useState(false);
-  useEffect(() => {
-    if (typeof window === "undefined" || typeof window.matchMedia !== "function") return;
-    const mq = window.matchMedia(`(max-width: ${bp}px)`);
-    const on = () => setNarrow(mq.matches);
-    on();
-    mq.addEventListener("change", on);
-    return () => mq.removeEventListener("change", on);
-  }, [bp]);
-  return narrow;
 }
 
 /** Symbole SVG : base italique + exposant/indice (ex. t*_UB). */
@@ -259,7 +246,7 @@ function analyse(t: number): Analysis {
 /* ------------------------------------------------------------------ */
 
 const P = makePlot({ w: 520, h: 372, pL: 46, pR: 18, pT: 16, pB: 58, x: [0, T_MAX], y: [0.2, 4.05] });
-const PN = makePlot({ w: 400, h: 372, pL: 40, pR: 10, pT: 16, pB: 58, x: [0, T_MAX], y: [0.2, 4.05] });
+const PN = makePlot({ w: 320, h: 360, pL: 30, pR: 8, pT: 18, pB: 58, x: [0, T_MAX], y: [0.2, 4.05] });
 
 const HATCH_ID = "pareto-tax-dominated-hatch";
 const BLUE_BAND = "#4f46e5";
@@ -282,8 +269,10 @@ function ParetoPlot({ t, an, narrow }: { t: number; an: Analysis; narrow: boolea
 
   // étiquettes de la 2e ligne sous l'axe
   const candX = p.X(t);
+  // garde une étiquette centrée (≈ 70 px de large) dans le cadre
+  const inside = (x: number) => Math.max(36, Math.min(p.w - 37, x));
   const hiX = an.kind === "efficient" && !an.atPeak ? p.X(an.tHi) : null;
-  const [cX, hX] = hiX !== null ? spread2(candX, hiX, 84) : [candX, 0];
+  const [cX, hX] = hiX !== null ? spread2(inside(candX), inside(hiX), 84) : [inside(candX), 0];
   // le pointillé du candidat ne doit pas barrer les étiquettes 0, t*_UB, t*_M, « 0,85 t » sous l'axe
   const nearTick = [0, T_UB, T_M].some((v) => Math.abs(p.X(v) - candX) < 16) || candX > p.X(T_MAX) - 50;
 
@@ -305,7 +294,7 @@ function ParetoPlot({ t, an, narrow }: { t: number; an: Analysis; narrow: boolea
   return (
     <PlotSvg
       p={p}
-      label={`Utilités des hauts et des bas salaires en fonction de la taxe ; taux candidat t = ${fmt(t, 2)}.`}
+      label={`Utilités des hauts et des bas salaires en fonction de la taxe ; taux candidat t = ${fmt(t, 2)}.`}
     >
       {/* zone Pareto-dominée par t*_UB : des hachures (et non un aplat) pour que les zones
           du taux candidat gardent leur couleur là où elles la recouvrent */}
@@ -405,7 +394,7 @@ function ParetoPlot({ t, an, narrow }: { t: number; an: Analysis; narrow: boolea
           <line x1={hiX!} y1={axisY} x2={hiX!} y2={p.Y(uH)} stroke={C.soft} strokeWidth={1.1} strokeDasharray="2 3" />
           <circle cx={hiX!} cy={p.Y(uB)} r={4.5} fill="#fff" stroke={C.green} strokeWidth={2.2} />
           <Arrow x1={hiX!} y1={p.Y(uH)} x2={hiX!} y2={p.Y(UH(an.tHi))} color={C.blue} />
-          <Txt x={hiX! + 7} y={(p.Y(uH) + p.Y(UH(an.tHi))) / 2 + 4} anchor="start" color={C.blue} size={13.5}>
+          <Txt x={hiX! + (narrow ? 5 : 7)} y={(p.Y(uH) + p.Y(UH(an.tHi))) / 2 + 4} anchor="start" color={C.blue} size={narrow ? 12.5 : 13.5}>
             −{fmt(uH - UH(an.tHi), 3)}
           </Txt>
           <Txt x={hX} y={row2} color={C.soft} size={13.5}>
@@ -490,12 +479,12 @@ function Verdict({ t, an }: { t: number; an: Analysis }) {
           En passant de <M tex={`t = ${ts.replace(",", "{,}")}`} /> à <M tex="t^*_{U_B}" />, les hauts salaires
           passent de {fmt(UH(t), 3)} à {fmt(UH(T_UB), 3)} <strong>(+{fmt(UH(T_UB) - UH(t), 3)})</strong> et les bas
           salaires de {fmt(UB(t), 3)} à {fmt(UB(T_UB), 3)} <strong>(+{fmt(UB(T_UB) - UB(t), 3)})</strong>.{" "}
-          <strong>Les deux groupes y gagnent</strong> : garder <M tex={`t = ${ts.replace(",", "{,}")}`} /> serait du
+          <strong>Les deux groupes y gagnent</strong> : garder <M tex={`t = ${ts.replace(",", "{,}")}`} /> serait du
           gaspillage.
         </p>
         <p className="mt-1 text-muted-foreground">
           Plus largement, tout taux de la zone dorée <M tex={`[${fmt(an.tLo, 3).replace(",", "{,}")}\\,;\\,${ts.replace(",", "{,}")}[`} />{" "}
-          donne au moins autant aux bas salaires et plus aux hauts salaires : <M tex="t^*_{U_B}" /> n'est que l'un
+          donne au moins autant aux bas salaires et plus aux hauts salaires : <M tex="t^*_{U_B}" /> n'est que l'un
           d'eux.
         </p>
       </div>
@@ -514,14 +503,14 @@ function Verdict({ t, an }: { t: number; an: Analysis }) {
         <li>
           {an.atPeak ? (
             <>
-              Les bas salaires ont leur maximum en <M tex="t^*_{U_B}" /> : aucun autre taux ne leur donne autant.
+              Les bas salaires ont leur maximum en <M tex="t^*_{U_B}" /> : aucun autre taux ne leur donne autant.
             </>
           ) : (
             <>
               Les <strong>autres</strong> taux qui donnent aux bas salaires <strong>au moins</strong>{" "}
               <M tex={`U_B = ${tex(UB(t))}`} /> sont entre <M tex={ts2} /> et <M tex={`t' = ${tex(an.tHi)}`} /> (zone
               verte). Ils sont tous plus élevés que <M tex={ts2} />, donc ils donnent <strong>moins</strong> aux hauts
-              salaires (<M tex="U_H" /> baisse quand <M tex="t" /> monte) : par exemple{" "}
+              salaires (<M tex="U_H" /> baisse quand <M tex="t" /> monte) : par exemple{" "}
               <M tex={`U_H(t') = ${tex(UH(an.tHi))} < ${tex(UH(t))}`} />.
             </>
           )}
@@ -530,21 +519,21 @@ function Verdict({ t, an }: { t: number; an: Analysis }) {
           {t < 0.005 ? (
             <>
               Les hauts salaires ont leur maximum en <M tex="t = 0" /> (<M tex="U_H" /> baisse toujours quand{" "}
-              <M tex="t" /> monte) : aucun autre taux ne leur donne autant.
+              <M tex="t" /> monte) : aucun autre taux ne leur donne autant.
             </>
           ) : (
             <>
               Les <strong>autres</strong> taux qui donnent aux hauts salaires <strong>au moins</strong>{" "}
               <M tex={`U_H = ${tex(UH(t))}`} /> sont ceux sous <M tex={ts2} /> (zone bleue), car <M tex="U_H" /> baisse
               quand <M tex="t" /> monte. Mais ils donnent <strong>moins</strong> aux bas salaires (<M tex="U_B" />{" "}
-              monte jusqu'à <M tex="t^*_{U_B}" />) : par exemple <M tex={`U_B(0) = ${tex(UB(0))} < ${tex(UB(t))}`} />.
+              monte jusqu'à <M tex="t^*_{U_B}" />) : par exemple <M tex={`U_B(0) = ${tex(UB(0))} < ${tex(UB(t))}`} />.
             </>
           )}
         </li>
       </ul>
       <p className="mt-1 text-muted-foreground">
-        On ne peut donc améliorer le sort d'un groupe sans nuire à l'autre : le critère de Pareto ne permet pas
-        d'écarter ce taux. Pour choisir dans <M tex="[0\,;\,t^*_{U_B}]" />, il faut un objectif (slide 35).
+        On ne peut donc améliorer le sort d'un groupe sans nuire à l'autre : le critère de Pareto ne permet pas
+        d'écarter ce taux. Pour choisir dans <M tex="[0\,;\,t^*_{U_B}]" />, il faut un objectif (slide 35).
       </p>
     </div>
   );
@@ -562,7 +551,7 @@ const PRESETS: Array<{ value: Exclude<Preset, "none">; t: number; label: ReactNo
     t: T_STAR1,
     label: (
       <>
-        <M tex="t^*_1 = 0{,}3" /> (slide 38)
+        <M tex="t^*_1 = 0{,}3" /> (slide 38)
       </>
     ),
   },
@@ -573,19 +562,19 @@ const PRESETS: Array<{ value: Exclude<Preset, "none">; t: number; label: ReactNo
 
 export function ParetoTaxExplorer() {
   const [t, setT, animateT] = useTween(T_STAR1);
-  const narrow = useNarrow();
+  const narrow = useCompact();
   const an = analyse(t);
   const active = PRESETS.find((pr) => Math.abs(pr.t - t) < 0.0005);
 
   return (
     <InteractiveCard
-      title="Quels taux le critère de Pareto élimine-t-il ?"
+      title="Quels taux le critère de Pareto élimine-t-il ?"
       subtitle={
         <>
-          Utilités <M tex="U_H(t)" /> et <M tex="U_B(t)" /> de la slide 31 (allocation de chaque groupe, réaction à la
+          Utilités <M tex="U_H(t)" /> et <M tex="U_B(t)" /> de la slide 31 (allocation de chaque groupe, réaction à la
           taxe comprise), avec les chiffres illustratifs <M tex="s_H = 5" />, <M tex="s_B = 3" />,{" "}
-          <M tex="a = 0{,}5" />. Choisis un taux candidat <M tex="t" /> : existe-t-il un autre taux qui fait mieux pour
-          les deux groupes ?
+          <M tex="a = 0{,}5" />. Choisis un taux candidat <M tex="t" /> : existe‑t‑il un autre taux qui fait mieux pour
+          les deux groupes ?
         </>
       }
       controls={
@@ -617,11 +606,11 @@ export function ParetoTaxExplorer() {
       }
       footer={
         <>
-          à droite de <M tex="t^*_{U_B}" />, monter la taxe fait perdre <strong>tout le monde</strong> : tous ces taux
-          sont Pareto-dominés par <M tex="t^*_{U_B}" /> (slide 39, premier point). À gauche, monter <M tex="t" /> aide
-          les bas salaires mais nuit aux hauts salaires : aucun taux de <M tex="[0\,;\,t^*_{U_B}]" /> n'est dominé
+          à droite de <M tex="t^*_{U_B}" />, monter la taxe fait perdre <strong>tout le monde</strong> : tous ces taux
+          sont Pareto-dominés par <M tex="t^*_{U_B}" /> (slide 39, premier point). À gauche, monter <M tex="t" /> aide
+          les bas salaires mais nuit aux hauts salaires : aucun taux de <M tex="[0\,;\,t^*_{U_B}]" /> n'est dominé
           (second point). Pareto écarte donc les taxes trop fortes, sans dire laquelle choisir parmi les autres. Note
-          aussi <M tex="t^*_{U_B} = 0{,}5 < t^*_M \approx 0{,}646" /> : les bas salaires veulent moins de taxe que le
+          aussi <M tex="t^*_{U_B} = 0{,}5 < t^*_M \approx 0{,}646" /> : les bas salaires veulent moins de taxe que le
           taux qui maximise la recette, car la taxe rogne aussi leur propre salaire net.
         </>
       }
@@ -658,7 +647,7 @@ export function ParetoTaxExplorer() {
             dashed: true,
             label: (
               <>
-                <M tex="t^*_M \approx 0{,}646" /> : recette <M tex="M" /> maximale
+                <M tex="t^*_M \approx 0{,}646" /> : recette <M tex="M" /> maximale
               </>
             ),
           },
@@ -705,7 +694,7 @@ export function ParetoTaxExplorer() {
       </div>
       <p className="mt-2 text-[12px] leading-snug text-muted-foreground">
         Au-delà de <M tex="t = 1 - a/s_B \approx 0{,}833" />, les bas salaires ne travaillent plus (<M tex="l^*_B = 1" />,
-        solution en coin) : les courbes en tiennent compte.
+        solution en coin) : les courbes en tiennent compte.
       </p>
     </InteractiveCard>
   );

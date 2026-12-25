@@ -10,7 +10,8 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Section } from "@/components/course/ChapterShell";
 import { Callout } from "@/components/course/Callout";
-import { M, MB } from "@/components/course/Math";
+import { MB } from "@/components/course/Math";
+import { M } from "@/chapters/shared/inline-math";
 import { Quiz } from "@/components/course/Quiz";
 import { PayoffMatrix } from "@/components/course/PayoffMatrix";
 import { ExerciseBlock } from "@/components/course/StepSolution";

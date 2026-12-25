@@ -11,8 +11,9 @@
  */
 
 import type { ReactNode } from "react";
-import { M } from "@/components/course/Math";
+import { M } from "@/chapters/shared/inline-math";
 import { C, Dot, GuideH, GuideV, Label, curvePath, makePlot, type Plot } from "../shared/plot";
+import { useCompact } from "../shared/use-compact";
 
 /** Cadre commun : carte blanche + légende. */
 export function Figure({ caption, children }: { caption: ReactNode; children: ReactNode }) {
@@ -137,15 +138,18 @@ export function FigMethode({ inputs = ["Mesure 1", "Mesure 2"] }: { inputs?: str
   const H = boxBottom + 60; // hauteur de la partie « positive »
   const H2 = 178; // hauteur de la balance
   const rowY = (i: number) => boxTop + 8 + row / 2 + i * row;
-  const W = 392;
-  const bx0 = 100;
-  const bx1 = 262;
+  // géométrie du schéma : large sur ordinateur, resserrée sur téléphone
+  const g = useCompact()
+    ? { W: 298, bx0: 70, bx1: 200, from: 60, tip: 219, out: 223, size: 13 }
+    : { W: 392, bx0: 100, bx1: 262, from: 74, tip: 298, out: 303, size: 14 };
+  const { W, bx0, bx1 } = g;
+  const mid = W < 392 ? W / 2 : (bx0 + bx1) / 2; // centre des légendes
 
   return (
     <div
       className="flex flex-wrap items-end justify-center gap-x-6 gap-y-4"
       role="img"
-      aria-label={`Schéma de la méthode : ${inputs.join(", ")} entrent dans le modèle qui donne une allocation pour chacune (analyse positive) ; puis une balance compare les allocations (analyse normative).`}
+      aria-label={`Schéma de la méthode : ${inputs.join(", ")} entrent dans le modèle qui donne une allocation pour chacune (analyse positive) ; puis une balance compare les allocations (analyse normative).`}
     >
       {/* ---- analyse positive ---- */}
       <svg viewBox={`0 0 ${W} ${H}`} className="block h-auto w-full" style={{ maxWidth: W }} aria-hidden>
@@ -157,21 +161,21 @@ export function FigMethode({ inputs = ["Mesure 1", "Mesure 2"] }: { inputs?: str
           const y = rowY(i);
           return (
             <g key={i}>
-              <text x={2} y={y + 5} fontSize={14} fill={C.ink}>
+              <text x={2} y={y + 5} fontSize={g.size} fill={C.ink}>
                 {lab}
               </text>
-              <line x1={74} y1={y} x2={290} y2={y} stroke={C.ink} strokeWidth={1.2} strokeDasharray="5 4" />
-              <polygon points={`${298},${y} ${289},${y - 4.5} ${289},${y + 4.5}`} fill={C.ink} />
-              <text x={303} y={y + 5} fontSize={14} fill={C.ink}>
+              <line x1={g.from} y1={y} x2={g.tip - 8} y2={y} stroke={C.ink} strokeWidth={1.2} strokeDasharray="5 4" />
+              <polygon points={`${g.tip},${y} ${g.tip - 9},${y - 4.5} ${g.tip - 9},${y + 4.5}`} fill={C.ink} />
+              <text x={g.out} y={y + 5} fontSize={g.size} fill={C.ink}>
                 Allocation {i + 1}
               </text>
             </g>
           );
         })}
-        <text x={(bx0 + bx1) / 2} y={H - 30} textAnchor="middle" fontSize={14} fontWeight={700} fill={SLIDE_RED} letterSpacing={1}>
+        <text x={mid} y={H - 30} textAnchor="middle" fontSize={14} fontWeight={700} fill={SLIDE_RED} letterSpacing={1}>
           ANALYSE POSITIVE
         </text>
-        <text x={(bx0 + bx1) / 2} y={H - 12} textAnchor="middle" fontSize={13} fill={C.soft}>
+        <text x={mid} y={H - 12} textAnchor="middle" fontSize={13} fill={C.soft}>
           chaque mesure → l'allocation qu'elle produit
         </text>
       </svg>
@@ -221,7 +225,12 @@ export function FigMethode({ inputs = ["Mesure 1", "Mesure 2"] }: { inputs?: str
 const hyper = (k: number) => (l: number) => k / l;
 
 export function FigIndiff() {
-  const p = makePlot({ w: 520, h: 330, pL: 40, pR: 28, pT: 22, pB: 32, x: [0, 4.4], y: [0, 8] });
+  const compact = useCompact();
+  const p = makePlot(
+    compact
+      ? { w: 320, h: 270, pL: 26, pR: 20, pT: 22, pB: 28, x: [0, 4.4], y: [0, 8] }
+      : { w: 520, h: 330, pL: 40, pR: 28, pT: 22, pB: 32, x: [0, 4.4], y: [0, 8] },
+  );
   const f = hyper(5);
   const X = { l: 1, c: 5 };
   const Xp = { l: 2.5, c: 2 };
@@ -241,7 +250,7 @@ export function FigIndiff() {
   const len = 30;
 
   return (
-    <svg viewBox={`0 0 ${p.w} ${p.h}`} className="mx-auto block h-auto w-full" style={{ maxWidth: 560 }} role="img" aria-label="Une courbe d'indifférence convexe avec quatre paniers : x et x′ sur la courbe, y au-dessus, z en dessous ; y ≻ x ∼ x′ ≻ z">
+    <svg viewBox={`0 0 ${p.w} ${p.h}`} className="mx-auto block h-auto w-full" style={{ maxWidth: 560 }} role="img" aria-label="Une courbe d'indifférence convexe avec quatre paniers : x et x′ sur la courbe, y au-dessus, z en dessous ; y ≻ x ∼ x′ ≻ z">
       <Axes p={p} />
       <path d={curvePath(p, f, 0.64, 4.2)} fill="none" stroke={CURVE} strokeWidth={2.6} />
       <Arrow x1={px} y1={py} x2={px + (nx / nn) * len} y2={py - (ny / nn) * len} color={CURVE} />
@@ -264,7 +273,7 @@ export function FigIndiff() {
       <Tag p={p} x={Z.l} y={Z.c} dx={-4} dy={-12} color={C.green}>
         z
       </Tag>
-      <text x={p.X(3.0)} y={p.Y(7.2)} fontSize={17} fontStyle="italic" fill={MAGENTA}>
+      <text x={p.X(compact ? 2.2 : 3.0)} y={p.Y(compact ? 7.7 : 7.2)} fontSize={17} fontStyle="italic" fill={MAGENTA}>
         y ≻ x ∼ x′ ≻ z
       </text>
       <Label p={p} x={4.2} y={f(4.2)} anchor="end" dx={0} dy={24} color={CURVE} size={14}>
@@ -279,12 +288,17 @@ export function FigIndiff() {
 /* ------------------------------------------------------------------ */
 
 export function FigCarte() {
-  const p = makePlot({ w: 520, h: 320, pL: 40, pR: 28, pT: 22, pB: 32, x: [0, 4.4], y: [0, 8] });
+  const compact = useCompact();
+  const p = makePlot(
+    compact
+      ? { w: 320, h: 265, pL: 26, pR: 20, pT: 22, pB: 28, x: [0, 4.4], y: [0, 8] }
+      : { w: 520, h: 320, pL: 40, pR: 28, pT: 22, pB: 32, x: [0, 4.4], y: [0, 8] },
+  );
   const levels = [1.5, 3, 5, 8];
   const a = { l: 0.62, c: 1.25 };
   const b = { l: 2.3, c: 4.6 };
   return (
-    <svg viewBox={`0 0 ${p.w} ${p.h}`} className="mx-auto block h-auto w-full" style={{ maxWidth: 560 }} role="img" aria-label="Carte d'indifférence : quatre courbes convexes qui ne se croisent pas ; la satisfaction croît vers le haut à droite">
+    <svg viewBox={`0 0 ${p.w} ${p.h}`} className="mx-auto block h-auto w-full" style={{ maxWidth: 560 }} role="img" aria-label="Carte d'indifférence : quatre courbes convexes qui ne se croisent pas ; la satisfaction croît vers le haut à droite">
       <Axes p={p} />
       {levels.map((k, i) => (
         <path
@@ -297,7 +311,7 @@ export function FigCarte() {
         />
       ))}
       <Arrow x1={p.X(a.l)} y1={p.Y(a.c)} x2={p.X(b.l)} y2={p.Y(b.c)} color={C.ink} />
-      <Label p={p} x={b.l} y={b.c} dx={8} dy={-4} size={14} color={C.ink}>
+      <Label p={p} x={b.l} y={b.c} anchor={compact ? "middle" : "start"} dx={compact ? 32 : 8} dy={compact ? -38 : -4} size={14} color={C.ink}>
         satisfaction croissante
       </Label>
     </svg>
@@ -314,15 +328,20 @@ export function FigCarte() {
  * les trois équivalences « préférence ⇔ comparaison des utilités ».
  */
 export function FigUtilLevels() {
-  const p = makePlot({ w: 520, h: 330, pL: 40, pR: 28, pT: 22, pB: 32, x: [0, 4.4], y: [0, 9.5] });
+  const compact = useCompact();
+  const p = makePlot(
+    compact
+      ? { w: 320, h: 285, pL: 26, pR: 20, pT: 22, pB: 28, x: [0, 4.6], y: [0, 9.5] }
+      : { w: 520, h: 330, pL: 40, pR: 28, pT: 22, pB: 32, x: [0, 4.4], y: [0, 9.5] },
+  );
   const z = { l: 1, c: 2 };
   const x = { l: 1, c: 5 };
   const xp = { l: 2.5, c: 2 };
   const y = { l: 2, c: 6.5 };
   const lines: Array<{ k: number; label: string; color: string }> = [
-    { k: 2, label: "U(z) = 2", color: C.green },
-    { k: 5, label: "U(x) = U(x′) = 5", color: CURVE },
-    { k: 13, label: "U(y) = 13", color: C.red },
+    { k: 2, label: "U(z) = 2", color: C.green },
+    { k: 5, label: "U(x) = U(x′) = 5", color: CURVE },
+    { k: 13, label: "U(y) = 13", color: C.red },
   ];
   return (
     <div>
@@ -331,7 +350,7 @@ export function FigUtilLevels() {
         {lines.map((ln) => (
           <g key={ln.k}>
             <path d={curvePath(p, hyper(ln.k), ln.k / 9.5, 3.0)} fill="none" stroke={ln.color} strokeWidth={2.5} />
-            <Label p={p} x={3.0} y={ln.k / 3.0} anchor="start" dx={6} dy={5} color={ln.color} size={14}>
+            <Label p={p} x={3.0} y={ln.k / 3.0} anchor="start" dx={6} dy={5} color={ln.color} size={compact ? 12.5 : 14}>
               {ln.label}
             </Label>
           </g>
@@ -365,7 +384,7 @@ export function FigUtilLevels() {
         </div>
       </div>
       <p className="mx-auto mt-2 max-w-md text-center text-[13px] text-muted-foreground">
-        <strong className="text-foreground">Seul l'ordre compte :</strong> remplacer 2, 5, 13 par 1, 2,
+        <strong className="text-foreground">Seul l'ordre compte :</strong> remplacer 2, 5, 13 par 1, 2,
         3 (ou 10, 20, 900) représenterait exactement les mêmes préférences. Courbes tracées avec{" "}
         <M tex="U(l,c) = l \cdot c" /> (chiffres illustratifs).
       </p>

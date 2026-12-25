@@ -12,7 +12,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Vote } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { InteractiveCard, SliderControl } from "@/components/course/Interactive";
-import { M } from "@/components/course/Math";
+import { M } from "@/chapters/shared/inline-math";
 import {
   C,
   Dot,
@@ -25,6 +25,7 @@ import {
   fmt as pfmt,
   makePlot,
 } from "../shared/plot";
+import { useCompact } from "../shared/use-compact";
 
 /** format « 0,42 » comme dans la source */
 function fmt(x: number): string {
@@ -51,16 +52,19 @@ export function BudgetExplorer() {
   const wealth = s * (1 - t) * L + Mrev; // ordonnée à l'origine : s(1−t)L + M
   const slope = s * (1 - t); // |pente|
 
-  // repère : l ∈ [0 ; 1,15], c ∈ [0 ; 2,8]
-  const X = (l: number) => 62 + (l * 430) / 1.15;
-  const Y = (c: number) => 312 - (c * 282) / 2.8;
+  // repère : l ∈ [0 ; 1,15], c ∈ [0 ; 2,8] (plus étroit sur téléphone)
+  const g = useCompact()
+    ? { w: 320, h: 300, x0: 40, dx: 254, y0: 266, dy: 240 }
+    : { w: 540, h: 360, x0: 62, dx: 430, y0: 312, dy: 282 };
+  const X = (l: number) => g.x0 + (l * g.dx) / 1.15;
+  const Y = (c: number) => g.y0 - (c * g.dy) / 2.8;
 
   return (
     <InteractiveCard
       title="La droite de budget sous l'effet de la taxe"
       subtitle={
         <>
-          Paramètres : salaire brut <M tex="s = 2" />, temps total <M tex="L = 1" />, revenu hors
+          Paramètres : salaire brut <M tex="s = 2" />, temps total <M tex="L = 1" />, revenu hors
           travail <M tex="M = 0{,}5" />. Bouge la taxe <M tex="t" /> et regarde ce qui devient
           possible… ou non.
         </>
@@ -87,22 +91,22 @@ export function BudgetExplorer() {
             </span>
             <span className="text-muted-foreground">
               Pente = <span className="tabular-nums">−{fmt(slope)}</span> (en valeur absolue, le
-              « prix » d'une heure de loisir)
+              « prix » d'une heure de loisir)
             </span>
           </div>
         </>
       }
       footer={
         <>
-          quand la taxe monte, la droite <strong>pivote autour de ω</strong> (le point « zéro
-          travail » ne dépend pas de la taxe !) et s'aplatit : le salaire net baisse, donc chaque
+          quand la taxe monte, la droite <strong>pivote autour de ω</strong> (le point « zéro
+          travail » ne dépend pas de la taxe !) et s'aplatit : le salaire net baisse, donc chaque
           heure de loisir coûte moins de consommation sacrifiée — mais l'ensemble des paniers
           accessibles rétrécit. (Ici <M tex="M" /> est fixé. Dans le modèle de l'île, plus loin,{" "}
-          <M tex="M" /> dépend lui-même de <M tex="t" /> : ω montera puis redescendra.)
+          <M tex="M" /> dépend lui-même de <M tex="t" /> : ω montera puis redescendra.)
         </>
       }
     >
-      <svg viewBox="0 0 540 360" role="img" aria-label="Droite de budget interactive" className="w-full">
+      <svg viewBox={`0 0 ${g.w} ${g.h}`} role="img" aria-label="Droite de budget interactive" className="mx-auto block w-full max-w-[600px]">
         {/* zone accessible */}
         <polygon
           points={`${X(0)},${Y(0)} ${X(0)},${Y(wealth)} ${X(L)},${Y(Mrev)} ${X(L)},${Y(0)}`}
@@ -149,8 +153,8 @@ export function BudgetExplorer() {
         <text x={X(0.16)} y={Y(0.28)} fontSize="12.5" fill="#4338ca" fontWeight="600">
           paniers accessibles
         </text>
-        <text x={X(0.42)} y={(Y(wealth) + Y(Mrev)) / 2 - 12} fontSize="12.5" fill="#be123c" fontWeight="600">
-          pente = −s(1−t) = −{fmt(slope)}
+        <text x={X(0.5) + 5} y={(Y(wealth) + Y(Mrev)) / 2 - 8} fontSize="12.5" fill="#be123c" fontWeight="600">
+          pente = −s(1−t) = −{fmt(slope)}
         </text>
       </svg>
     </InteractiveCard>
@@ -193,20 +197,26 @@ export function LaborSupplyExplorer() {
   const atBound = tPct === 75;
   const corner = tPct > 75;
 
-  const W = 600; // largeur de la barre en unités de viewBox
+  const compact = useCompact();
+  const W = compact ? 320 : 600; // largeur de la barre en unités de viewBox
   const lx = leisure * W;
 
   let message: string;
   if (corner)
     message =
-      "Le salaire net est devenu si bas qu'aucune heure de travail ne vaut la peine : le travailleur ne travaille plus du tout.";
+      "Le salaire net est devenu si bas qu'aucune heure de travail ne vaut la peine : le travailleur ne travaille plus du tout.";
   else if (atBound)
-    message = "On est pile à la borne t = 0,75 : la formule donne exactement l* = 1, plus aucun travail.";
-  else if (work > 0.6) message = "La taxe est modérée : le travailleur offre encore beaucoup de travail, mais déjà moins qu'à t = 0.";
-  else if (work > 0.3) message = "La taxe pèse : le travail offert baisse nettement.";
-  else message = "La taxe décourage fortement : il ne reste presque plus de travail offert.";
+    message = "On est pile à la borne t = 0,75 : la formule donne exactement l* = 1, plus aucun travail.";
+  else if (work > 0.6) message = "La taxe est modérée : le travailleur offre encore beaucoup de travail, mais déjà moins qu'à t = 0.";
+  else if (work > 0.3) message = "La taxe pèse : le travail offert baisse nettement.";
+  else message = "La taxe décourage fortement : il ne reste presque plus de travail offert.";
 
-  const p = makePlot({ w: 520, h: 356, pL: 46, pR: 30, pT: 30, pB: 46, x: [0, 1.15], y: [0, 2.2] });
+  const p = makePlot(
+    compact
+      ? { w: 320, h: 300, pL: 34, pR: 24, pT: 28, pB: 44, x: [0, 1.15], y: [0, 2.2] }
+      : { w: 520, h: 356, pL: 46, pR: 30, pT: 30, pB: 46, x: [0, 1.15], y: [0, 2.2] },
+  );
+  const xs = compact ? 0.62 : 0.74; // abscisse des étiquettes −s₃, −s₂, −s₁
   const ghostData = LS_GHOSTS.map((g) => {
     const n = s * (1 - g.t);
     const l = lsLeisure(g.t);
@@ -219,9 +229,9 @@ export function LaborSupplyExplorer() {
       title="L'effet de la taxe sur le travail"
       subtitle={
         <>
-          Ici : salaire brut <M tex="s = 2" />, paramètre <M tex="a = 0{,}5" />, temps total{" "}
-          <M tex="L = 1" /> et, comme sur le slide 27, <M tex="M = 0" /> (la dotation est{" "}
-          <M tex="\omega = (1, 0)" /> ; <M tex="M" /> ne change de toute façon pas{" "}
+          Ici : salaire brut <M tex="s = 2" />, paramètre <M tex="a = 0{,}5" />, temps total{" "}
+          <M tex="L = 1" /> et, comme sur le slide 27, <M tex="M = 0" /> (la dotation est{" "}
+          <M tex="\omega = (1, 0)" /> ; <M tex="M" /> ne change de toute façon pas{" "}
           <M tex="l^*" />
           ). Tant que <M tex="t \le 1 - a/s = 0{,}75" />, le loisir choisi suit{" "}
           <M tex="l^*(t)=\dfrac{a}{s(1-t)}" />.
@@ -259,8 +269,8 @@ export function LaborSupplyExplorer() {
       footer={
         <>
           à chaque hausse de <M tex="t" />, la droite de budget pivote autour de{" "}
-          <M tex="\omega = (1, 0)" /> et s'aplatit ; le point de tangence glisse vers la droite :
-          le loisir monte et le travail baisse <strong>progressivement</strong> (sur le slide 27 :{" "}
+          <M tex="\omega = (1, 0)" /> et s'aplatit ; le point de tangence glisse vers la droite :
+          le loisir monte et le travail baisse <strong>progressivement</strong> (sur le slide 27 :{" "}
           <M tex="l^*_3 < l^*_2 < l^*_1" />
           ). C'est cette baisse progressive du travail à chaque hausse de la taxe — et pas seulement
           son arrêt complet à <M tex="t = 0{,}75" /> — qui finira par faire baisser les recettes de
@@ -268,7 +278,7 @@ export function LaborSupplyExplorer() {
         </>
       }
     >
-      <PlotSvg p={p} label="Plan loisir-consommation : droites de budget pivotant autour de (1, 0) et points de tangence" maxW={560}>
+      <PlotSvg p={p} label="Plan loisir-consommation : droites de budget pivotant autour de (1, 0) et points de tangence" maxW={560}>
         <Frame p={p} xticks={[0, 1]} yticks={[0.5, 1, 1.5, 2]} />
         <text x={p.X(1.15) - 2} y={p.Y(0) - 8} textAnchor="end" fontSize={16} fontStyle="italic" fill={C.ink}>
           l
@@ -288,9 +298,12 @@ export function LaborSupplyExplorer() {
         ))}
         {ghostData.map((g) => (
           <g key={`lab${g.t}`}>
-            <Label p={p} x={0.74} y={g.n * 0.26} dx={0} dy={-4} size={14} color="#be123c" weight={600}>
-              {g.slope}
-            </Label>
+            {/* cachée quand l'étiquette « l* = … » du point courant passe dessus */}
+            {Math.abs(p.Y(g.n * (1 - xs)) + 8 - p.Y(cStar)) < 16 && p.X(leisure) > p.X(xs) - 94 && p.X(leisure) < p.X(xs) + 16 ? null : (
+              <Label p={p} x={xs} y={g.n * (1 - xs)} dx={0} dy={-4} size={14} color="#be123c" weight={600}>
+                {g.slope}
+              </Label>
+            )}
             <text x={p.X(g.l)} y={p.h - p.pB + 33} textAnchor="middle" fontSize={13} fill={C.soft} fontStyle="italic">
               {g.lab}
             </text>
@@ -307,7 +320,7 @@ export function LaborSupplyExplorer() {
         <Dot p={p} x={leisure} y={cStar} r={7} fill={C.green} />
         {corner || atBound ? (
           <text x={p.X(1) + 22} y={p.h - p.pB + 34} textAnchor="end" fontSize={14} fontWeight={600} fill={C.green}>
-            coin : l* = 1
+            coin : l* = 1
           </text>
         ) : (
           <Label p={p} x={leisure} y={cStar} dx={9} dy={-12} size={14} color={C.green}>
@@ -317,51 +330,49 @@ export function LaborSupplyExplorer() {
       </PlotSvg>
       <Legend
         items={[
-          { color: C.red, label: <>budget c = s(1−t)(1 − l)</> },
+          { color: C.red, label: <>budget c = s(1−t)(1 − l)</> },
           { color: C.blue, label: "courbe d'indifférence la plus haute" },
-          { color: "#d4d4d8", label: "t = 0 ; 0,3 ; 0,6 (slide 27)" },
+          { color: "#d4d4d8", label: "t = 0 ; 0,3 ; 0,6 (slide 27)" },
         ]}
       />
       {corner || atBound ? (
         <div className="mt-3 rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-[14px] leading-relaxed text-amber-900">
           {corner ? (
             <>
-              <strong>Solution en coin : l* = 1.</strong> La formule <M tex="a/(s(1-t))" /> donnerait{" "}
-              {pfmt(formula, 3)} &gt; 1 : impossible, on n'a que <M tex="L = 1" />. Elle n'est plus
-              valable dès que <M tex="t > 1 - a/s = 0{,}75" /> ; le meilleur panier accessible est
+              <strong>Solution en coin : l* = 1.</strong> La formule <M tex="a/(s(1-t))" /> donnerait{" "}
+              {pfmt(formula, 3)} &gt; 1 : impossible, on n'a que <M tex="L = 1" />. Elle n'est plus
+              valable dès que <M tex="t > 1 - a/s = 0{,}75" /> ; le meilleur panier accessible est
               alors ω (aucune heure de travail).
             </>
           ) : (
             <>
-              <strong>Borne de validité :</strong> à <M tex="t = 1 - a/s = 0{,}75" /> pile, la formule
-              donne <M tex="l^* = 0{,}5/(2 \times 0{,}25) = 1" /> : la tangence a lieu exactement en ω.
+              <strong>Borne de validité :</strong> à <M tex="t = 1 - a/s = 0{,}75" /> pile, la formule
+              donne <M tex="l^* = 0{,}5/(2 \times 0{,}25) = 1" /> : la tangence a lieu exactement en ω.
               Au-delà, la formule dépasserait 1 et ne vaudrait plus (solution en coin).
             </>
           )}
         </div>
       ) : null}
-      <svg viewBox="0 0 600 132" className="mt-4 w-full" role="img" aria-label="Répartition loisir / travail">
-        <text x="0" y="16" fontSize="13" fontWeight="600" fill="#0f172a">
-          Répartition du temps disponible (ramené à L = 1)
-        </text>
-        <rect x="0" y="34" width={W} height="46" rx="6" fill="#e2e8f0" />
-        <rect x="0" y="34" width={Math.max(lx, 0.5)} height="46" rx="6" fill="#059669" />
-        {W - lx > 1 ? <rect x={lx} y="34" width={W - lx} height="46" fill="#e11d48" /> : null}
-        <line x1={lx} y1="29" x2={lx} y2="85" stroke="#0f172a" strokeWidth="2" />
+      <p className="mb-1 mt-4 text-[13px] font-semibold">Répartition du temps disponible (ramené à L = 1)</p>
+      <svg viewBox={`0 0 ${W} 86`} className="w-full" role="img" aria-label="Répartition loisir / travail">
+        <rect x="0" y="6" width={W} height="46" rx="6" fill="#e2e8f0" />
+        <rect x="0" y="6" width={Math.max(lx, 0.5)} height="46" rx="6" fill="#059669" />
+        {W - lx > 1 ? <rect x={lx} y="6" width={W - lx} height="46" fill="#e11d48" /> : null}
+        <line x1={lx} y1="1" x2={lx} y2="57" stroke="#0f172a" strokeWidth="2" />
         {lx > 55 ? (
-          <text x={lx / 2} y="62" textAnchor="middle" fontSize="13" fontWeight="600" fill="#fff">
+          <text x={lx / 2} y="34" textAnchor="middle" fontSize="13" fontWeight="600" fill="#fff">
             loisir
           </text>
         ) : null}
         {W - lx > 55 ? (
-          <text x={lx + (W - lx) / 2} y="62" textAnchor="middle" fontSize="13" fontWeight="600" fill="#fff">
+          <text x={lx + (W - lx) / 2} y="34" textAnchor="middle" fontSize="13" fontWeight="600" fill="#fff">
             travail
           </text>
         ) : null}
-        <text x="0" y="106" fontSize="13" fontWeight="600" fill="#059669">
+        <text x="0" y="78" fontSize="13" fontWeight="600" fill="#059669">
           loisir l* = {fmt(leisure)}
         </text>
-        <text x={W} y="106" textAnchor="end" fontSize="13" fontWeight="600" fill="#e11d48">
+        <text x={W} y="78" textAnchor="end" fontSize="13" fontWeight="600" fill="#e11d48">
           travail = {fmt(work)}
         </text>
       </svg>
@@ -436,37 +447,42 @@ export function LafferExplorer() {
   }
 
   let message: ReactNode;
-  if (tm === 0) message = "Taxe nulle : on ne prélève rien, donc M = 0.";
+  if (tm === 0) message = "Taxe nulle : on ne prélève rien, donc M = 0.";
   else if (t < T_M - 0.006)
     message =
-      "À gauche du sommet : augmenter t rapporte ENCORE PLUS. Le travail baisse un peu, mais le taux plus élevé l'emporte.";
+      "À gauche du sommet : augmenter t rapporte ENCORE PLUS. Le travail baisse un peu, mais le taux plus élevé l'emporte.";
   else if (t <= T_M + 0.006)
     message = (
       <>
-        Tu es au sommet <M tex="t^*_M \approx 0{,}646" /> : c'est le taux qui maximise le montant
+        Tu es au sommet <M tex="t^*_M \approx 0{,}646" /> : c'est le taux qui maximise le montant
         collecté et redistribué (<M tex="M \approx 1{,}672" />
         ).
       </>
     );
   else if (t < T_B_STOP)
     message =
-      "À droite du sommet : les deux groupes travaillent encore, mais chaque hausse de t réduit encore leur travail ; cette baisse progressive de la base taxée l'emporte désormais sur le taux plus élevé : les recettes baissent.";
+      "À droite du sommet : les deux groupes travaillent encore, mais chaque hausse de t réduit encore leur travail ; cette baisse progressive de la base taxée l'emporte désormais sur le taux plus élevé : les recettes baissent.";
   else if (t < T_H_STOP)
     message = (
       <>
-        Les bas salaires ne travaillent plus du tout (<M tex="l^*_B = 1" />, solution en coin) : seuls
+        Les bas salaires ne travaillent plus du tout (<M tex="l^*_B = 1" />, solution en coin) : seuls
         les hauts salaires paient encore la taxe, et de moins en moins.
       </>
     );
   else
     message = (
       <>
-        Plus personne ne travaille (<M tex="l^*_H = l^*_B = 1" />) : <M tex="M = 0" /> sur tout
-        l'intervalle <M tex="[0{,}9 ; 1]" />. Le slide 29, stylisé, place ce zéro en <M tex="t = 1" />.
+        Plus personne ne travaille (<M tex="l^*_H = l^*_B = 1" />) : <M tex="M = 0" /> sur tout
+        l'intervalle <M tex="[0{,}9 ; 1]" />. Le slide 29, stylisé, place ce zéro en <M tex="t = 1" />.
       </>
     );
 
-  const p = makePlot({ w: 520, h: 350, pL: 46, pR: 26, pT: 24, pB: 46, x: [0, 1], y: [-0.55, 2.05] });
+  const compact = useCompact();
+  const p = makePlot(
+    compact
+      ? { w: 320, h: 310, pL: 34, pR: 26, pT: 24, pB: 46, x: [0, 1], y: [-0.55, 2.05] }
+      : { w: 520, h: 350, pL: 46, pR: 26, pT: 24, pB: 46, x: [0, 1], y: [-0.55, 2.05] },
+  );
   const yAxis = p.Y(0);
   const row1 = p.h - p.pB + 17;
   const row2 = p.h - p.pB + 34;
@@ -557,14 +573,14 @@ export function LafferExplorer() {
           les recettes sont nulles à <M tex="t=0" /> (on ne prélève rien) et redeviennent nulles quand
           plus personne ne travaille. Entre les deux, elles montent puis redescendent après{" "}
           <M tex="t^*_M = 1 - \sqrt{2a/(s_H+s_B)} \approx 0{,}646" />. La descente commence alors que{" "}
-          <strong>les deux groupes travaillent encore</strong> : c'est la baisse progressive du
+          <strong>les deux groupes travaillent encore</strong> : c'est la baisse progressive du
           travail à chaque hausse de <M tex="t" /> qui finit par l'emporter. Et dès{" "}
           <M tex="t^*_{UB} = 0{,}5" />, plus bas que <M tex="t^*_M" />, monter la taxe n'est même plus
           dans l'intérêt des bas salaires (voir Pareto).
         </>
       }
     >
-      <PlotSvg p={p} label="Courbe de Laffer : montant redistribué M selon la taxe t, avec ses seuils" maxW={560}>
+      <PlotSvg p={p} label="Courbe de Laffer : montant redistribué M selon la taxe t, avec ses seuils" maxW={560}>
         {/* zones « en coin » */}
         <rect x={p.X(T_B_STOP)} y={p.pT} width={p.X(T_H_STOP) - p.X(T_B_STOP)} height={p.Y(-0.55) - p.pT} fill="#fef3c7" opacity={0.7} />
         <rect x={p.X(T_H_STOP)} y={p.pT} width={p.X(1) - p.X(T_H_STOP)} height={p.Y(-0.55) - p.pT} fill="#e4e4e7" opacity={0.7} />
@@ -601,8 +617,8 @@ export function LafferExplorer() {
         {/* vraie courbe */}
         <path d={curvePath(p, isM, 0, 0.995, 400)} fill="none" stroke={C.gold} strokeWidth={3} />
         {/* étiquettes des seuils */}
-        <Label p={p} x={T_M} y={M_MAX} dx={8} dy={-8} size={12.5} color="#b45309">
-          sommet : M ≈ 1,672
+        <Label p={p} x={T_M} y={M_MAX} anchor={compact ? "middle" : "start"} dx={compact ? 0 : 8} dy={compact ? -11 : -8} size={12.5} color="#b45309">
+          sommet : M ≈ 1,672
         </Label>
         <text x={p.X(0)} y={row1} textAnchor="middle" fontSize={12.5} fill={C.soft}>
           0
@@ -631,18 +647,18 @@ export function LafferExplorer() {
       <Legend
         items={[
           { color: C.gold, label: <>vrai <M tex="M(t)" /></> },
-          { color: C.soft, label: "formule du slide 28 hors de son domaine", dashed: true },
-          { color: C.violet, label: <><M tex="t^*_{UB}" /> : seuil des bas salaires (voir Pareto)</>, dashed: true },
+          { color: C.soft, label: "formule du slide 28 hors de son domaine", dashed: true },
+          { color: C.violet, label: <><M tex="t^*_{UB}" /> : seuil des bas salaires (voir Pareto)</>, dashed: true },
         ]}
       />
       <ul className="mt-2 grid gap-0.5 text-[13px] text-muted-foreground sm:grid-cols-2">
         <li>
           <span className="mr-1 inline-block h-3 w-3 rounded-sm align-middle" style={{ background: "#fef3c7" }} />
-          dès <M tex="t = 1 - a/s_B \approx 0{,}833" /> : les bas salaires arrêtent de travailler
+          dès <M tex="t = 1 - a/s_B \approx 0{,}833" /> : les bas salaires arrêtent de travailler
         </li>
         <li>
           <span className="mr-1 inline-block h-3 w-3 rounded-sm align-middle" style={{ background: "#e4e4e7" }} />
-          dès <M tex="t = 1 - a/s_H = 0{,}9" /> : plus personne ne travaille, <M tex="M = 0" />
+          dès <M tex="t = 1 - a/s_H = 0{,}9" /> : plus personne ne travaille, <M tex="M = 0" />
         </li>
       </ul>
       <p className="mt-2 border-t border-dashed pt-2 text-sm text-muted-foreground">
@@ -651,18 +667,18 @@ export function LafferExplorer() {
           <>
             {" "}
             <span className="text-violet-700">
-              (Tu as dépassé <M tex="t^*_{UB} = 0{,}5" /> : chaque hausse de t fait maintenant perdre
+              (Tu as dépassé <M tex="t^*_{UB} = 0{,}5" /> : chaque hausse de t fait maintenant perdre
               les bas salaires eux-mêmes.)
             </span>
           </>
         ) : null}
       </p>
       <p className="mt-1 text-[13px] text-muted-foreground">
-        Pourquoi la courbe pointillée ? La formule du slide 28,{" "}
+        Pourquoi la courbe pointillée ? La formule du slide 28,{" "}
         <M tex="M(t) = \tfrac{(s_H+s_B)\,t}{2} - \tfrac{a\,t}{1-t}" />, suppose que les deux groupes
         travaillent (<M tex="l^* \le 1" />, donc <M tex="t \le 1 - a/s_B" />
         ). Au-delà, elle devient fausse puis négative, alors que le vrai montant ne peut pas être
-        négatif. Le slide 29 est stylisé et place le zéro en <M tex="t = 1" /> ; dans le modèle, il
+        négatif. Le slide 29 est stylisé et place le zéro en <M tex="t = 1" /> ; dans le modèle, il
         arrive dès <M tex="t = 0{,}9" />.
       </p>
     </InteractiveCard>

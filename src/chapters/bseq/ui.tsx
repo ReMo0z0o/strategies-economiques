@@ -6,43 +6,16 @@
  */
 
 import type { ReactNode } from "react";
+import { TextTable, type PhoneTable, type TblData } from "@/chapters/shared/tables";
 
 /** Sous-titre interne à une section (équivalent des h3 de la source). */
 export function H4({ children }: { children: ReactNode }) {
   return <h3 className="mb-2 mt-8 text-lg font-bold tracking-tight">{children}</h3>;
 }
 
-/** Tableau simple avec défilement horizontal sur mobile. */
-export function Tbl({ head, rows }: { head: ReactNode[]; rows: ReactNode[][] }) {
-  return (
-    <div className="my-5 overflow-x-auto rounded-xl border">
-      <table className="w-full min-w-[520px] border-collapse text-[15px]">
-        <thead>
-          <tr className="bg-muted/60">
-            {head.map((h, i) => (
-              <th
-                key={i}
-                className="px-3.5 py-2.5 text-left text-xs font-bold uppercase tracking-wide text-muted-foreground"
-              >
-                {h}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((r, i) => (
-            <tr key={i} className="border-t">
-              {r.map((c, j) => (
-                <td key={j} className="px-3.5 py-2.5 align-top">
-                  {c}
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
+/** Tableau de texte (voir shared/tables) : resserré sur téléphone, ou en fiches avec `phone`. */
+export function Tbl(props: TblData & { phone?: PhoneTable }) {
+  return <TextTable {...props} minW={520} />;
 }
 
 /** Grille de mini-cartes (l'équivalent des « minicards » de la source). */

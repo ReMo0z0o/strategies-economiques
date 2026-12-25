@@ -4,9 +4,11 @@
  */
 
 import type { ReactNode } from "react";
+import { TextTable, type PhoneTable, type TblData } from "@/chapters/shared/tables";
 import { ChapterShell, Section } from "@/components/course/ChapterShell";
 import { Callout } from "@/components/course/Callout";
-import { M, MB, FormulaBox } from "@/components/course/Math";
+import { MB, FormulaBox } from "@/components/course/Math";
+import { M } from "@/chapters/shared/inline-math";
 import { Quiz } from "@/components/course/Quiz";
 import { ExerciseBlock } from "@/components/course/StepSolution";
 import { TheoryRef } from "@/components/course/TheoryRef";
@@ -164,37 +166,9 @@ export function PrincipalAgentDiagram() {
   );
 }
 
-/** Tableau récapitulatif avec défilement horizontal sur mobile. */
-export function Tbl({ head, rows }: { head: ReactNode[]; rows: ReactNode[][] }) {
-  return (
-    <div className="my-5 overflow-x-auto rounded-xl border">
-      <table className="w-full min-w-[560px] border-collapse text-[15px]">
-        <thead>
-          <tr className="bg-muted/60">
-            {head.map((h, i) => (
-              <th
-                key={i}
-                className="px-3.5 py-2.5 text-center text-xs font-bold uppercase tracking-wide text-muted-foreground"
-              >
-                {h}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((r, i) => (
-            <tr key={i} className="border-t">
-              {r.map((c, j) => (
-                <td key={j} className="px-3.5 py-2.5 text-center align-middle">
-                  {c}
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
+/** Tableau de texte (voir shared/tables) : resserré sur téléphone, ou en fiches avec `phone`. */
+export function Tbl(props: TblData & { phone?: PhoneTable }) {
+  return <TextTable {...props} minW={560} center />;
 }
 
 /** Cellule mise en évidence dans le tableau récapitulatif. */

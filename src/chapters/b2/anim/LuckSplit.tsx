@@ -10,7 +10,7 @@
  */
 import { useState } from "react";
 import { ChoiceChips, InteractiveCard, SliderControl } from "@/components/course/Interactive";
-import { M } from "@/components/course/Math";
+import { M } from "@/chapters/shared/inline-math";
 import { cn } from "@/lib/utils";
 
 type CaseKey = "1" | "2" | "3";

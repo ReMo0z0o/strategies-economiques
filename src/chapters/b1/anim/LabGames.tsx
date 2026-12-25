@@ -17,7 +17,8 @@
  */
 import { useEffect, useState, type ReactNode } from "react";
 import { ChoiceChips, InteractiveCard, SliderControl } from "@/components/course/Interactive";
-import { M, MB } from "@/components/course/Math";
+import { MB } from "@/components/course/Math";
+import { M } from "@/chapters/shared/inline-math";
 import { C, Frame, curvePath, fmt, makePlot } from "@/chapters/shared/plot";
 import { cn } from "@/lib/utils";
 
@@ -126,7 +127,7 @@ function LabMatrix({
                     <td key={c} className="p-0.5">
                       <div
                         className={cn(
-                          "min-w-[4.2rem] whitespace-nowrap rounded-lg border-2 px-2 py-1.5 text-center tabular-nums",
+                          "whitespace-nowrap rounded-lg border-2 px-1 py-1.5 text-center tabular-nums sm:min-w-[4.2rem] sm:px-2",
                           isGold ? "border-amber-400 bg-amber-50 shadow-[0_0_0_3px_rgba(245,158,11,0.18)] dark:bg-amber-950/40" : toneCls(t),
                         )}
                       >

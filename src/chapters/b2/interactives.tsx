@@ -19,7 +19,7 @@ import { BarChart3, CheckCircle2, ClipboardList } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { scopedKey, useProgress } from "@/lib/progress";
 import { useCourseOptional } from "@/components/course/CourseContext";
-import { M } from "@/components/course/Math";
+import { M } from "@/chapters/shared/inline-math";
 import { TheoryRef } from "@/components/course/TheoryRef";
 import {
   ChoiceChips,

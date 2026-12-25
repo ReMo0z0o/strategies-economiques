@@ -20,7 +20,7 @@
  */
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { ChoiceChips, InteractiveCard } from "@/components/course/Interactive";
-import { M } from "@/components/course/Math";
+import { M } from "@/chapters/shared/inline-math";
 import { C } from "@/chapters/shared/plot";
 import { cn } from "@/lib/utils";
 

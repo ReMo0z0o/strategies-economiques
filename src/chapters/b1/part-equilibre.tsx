@@ -7,7 +7,8 @@
 import { useState, type ReactNode } from "react";
 import { Section } from "@/components/course/ChapterShell";
 import { Callout } from "@/components/course/Callout";
-import { M, MB, FormulaBox } from "@/components/course/Math";
+import { MB, FormulaBox } from "@/components/course/Math";
+import { M } from "@/chapters/shared/inline-math";
 import { Quiz } from "@/components/course/Quiz";
 import { PayoffMatrix } from "@/components/course/PayoffMatrix";
 import { ExerciseBlock } from "@/components/course/StepSolution";
@@ -168,11 +169,11 @@ function CompactMatrix({
   return (
     <figure className="my-5">
       <div className="overflow-x-auto">
-        <div className="inline-block rounded-2xl border bg-card p-3 shadow-sm sm:p-4">
+        <div className="inline-block rounded-2xl border bg-card px-2 py-3 shadow-sm sm:p-4">
           <div className="mb-1.5 text-center text-[11px] font-bold uppercase tracking-wider text-sky-700">
             {colPlayer}
           </div>
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-1 sm:gap-1.5">
             <div
               className="shrink-0 text-[11px] font-bold uppercase tracking-wider text-rose-700"
               style={{ writingMode: "vertical-rl", transform: "rotate(180deg)" }}
@@ -182,9 +183,9 @@ function CompactMatrix({
             <table className="border-collapse">
               <thead>
                 <tr>
-                  <th className="p-1" />
+                  <th className="p-0 sm:p-1" />
                   {cols.map((c, j) => (
-                    <th key={j} className="p-1 text-center text-[13.5px] font-semibold text-sky-700">
+                    <th key={j} className="px-0.5 py-1 text-center text-[13.5px] font-semibold text-sky-700 sm:p-1">
                       {c}
                     </th>
                   ))}
@@ -193,17 +194,17 @@ function CompactMatrix({
               <tbody>
                 {rows.map((rl, r) => (
                   <tr key={r}>
-                    <th className="p-1 pr-1.5 text-right text-[13.5px] font-semibold text-rose-700">
+                    <th className="py-1 pr-1.5 text-right text-[13.5px] font-semibold text-rose-700 sm:p-1 sm:pr-1.5">
                       {rl}
                     </th>
                     {cols.map((_, c) => {
                       const on = hl.has(`${r},${c}`);
                       const [m1, m2] = marks?.[r]?.[c] ?? [false, false];
                       return (
-                        <td key={c} className="p-1">
+                        <td key={c} className="p-0.5 sm:p-1">
                           <div
-                            className={`flex items-center justify-center whitespace-nowrap rounded-lg border-2 px-2 py-2 text-[14.5px] tabular-nums transition-colors ${
-                              stack ? "flex-col gap-0.5 sm:flex-row sm:gap-1.5" : "gap-1.5"
+                            className={`flex items-center justify-center whitespace-nowrap rounded-lg border-2 px-1 py-2 text-[14.5px] tabular-nums transition-colors sm:px-2 ${
+                              stack ? "flex-col gap-0.5 sm:flex-row sm:gap-1.5" : "gap-0.5 sm:gap-1.5"
                             } ${on ? "border-primary bg-accent" : "border-border bg-background"}`}
                           >
                             <span className={`font-semibold text-rose-700 ${m1 ? u : ""}`}>

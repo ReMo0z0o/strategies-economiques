@@ -15,8 +15,10 @@
  */
 import { useEffect, useState, type ReactNode } from "react";
 import { InteractiveCard, SliderControl } from "@/components/course/Interactive";
-import { M, MB } from "@/components/course/Math";
+import { MB } from "@/components/course/Math";
+import { M } from "@/chapters/shared/inline-math";
 import { C, fmt } from "@/chapters/shared/plot";
+import { useCompact } from "@/chapters/shared/use-compact";
 import { cn } from "@/lib/utils";
 
 const D_MAX = 52;
@@ -128,17 +130,18 @@ export function PreferenceReversal() {
   const now = D === 0;
 
   // frise : semaine → abscisse
-  const X = (wk: number) => 22 + (wk / (D_MAX + 1)) * 400;
+  const compact = useCompact();
+  const X = (wk: number) => (compact ? 14 : 22) + (wk / (D_MAX + 1)) * (compact ? 282 : 400);
   const axisY = 58;
 
   return (
     <InteractiveCard
-      title="Machine à renversement : 100 € plus tôt ou 110 € une semaine plus tard ?"
+      title="Machine à renversement : 100 € plus tôt ou 110 € une semaine plus tard ?"
       subtitle={
         <>
           Pour des calculs lisibles, on prend ici une utilité linéaire <M tex="u(x) = x" /> (choix de
-          l'animation). Vu d'aujourd'hui, <M tex="x" /> € reçus dans <M tex="t" /> semaines valent{" "}
-          <M tex="x\,\beta\delta^{t}" />, et <M tex="x" /> s'ils arrivent maintenant ; <M tex="\delta" />{" "}
+          l'animation). Vu d'aujourd'hui, <M tex="x" /> € reçus dans <M tex="t" /> semaines valent{" "}
+          <M tex="x\,\beta\delta^{t}" />, et <M tex="x" /> s'ils arrivent maintenant ; <M tex="\delta" />{" "}
           est le facteur d'escompte <strong>par semaine</strong>.
         </>
       }
@@ -201,7 +204,7 @@ export function PreferenceReversal() {
                 D === D_MAX ? "border-primary bg-accent text-accent-foreground" : "text-muted-foreground hover:bg-muted",
               )}
             >
-              Version B : dans un an (D = 52)
+              Version B : dans un an (D = 52)
             </button>
             <button
               type="button"
@@ -214,7 +217,7 @@ export function PreferenceReversal() {
                 D === 0 ? "border-primary bg-accent text-accent-foreground" : "text-muted-foreground hover:bg-muted",
               )}
             >
-              Version A : maintenant (D = 0)
+              Version A : maintenant (D = 0)
             </button>
           </div>
         </>
@@ -223,10 +226,10 @@ export function PreferenceReversal() {
         <>
           tant que les deux récompenses sont dans le futur, les deux barres bougent{" "}
           <strong>ensemble</strong> (leur rapport reste 110δ/100) et le choix ne change pas. Le choix
-          bascule <strong>exactement</strong> quand la première récompense devient « maintenant » : le β
+          bascule <strong>exactement</strong> quand la première récompense devient « maintenant » : le β
           ne frappe plus que l'option tardive. Il faut pour cela que β soit assez petit (
           <M tex="110\,\beta\delta < 100" />
-          ). Mets β = 1 : plus aucune bascule.
+          ). Mets β = 1 : plus aucune bascule.
         </>
       }
     >
@@ -234,18 +237,18 @@ export function PreferenceReversal() {
       <div className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-[13px] text-muted-foreground">
         <span className="inline-flex items-center gap-1.5">
           <span className="inline-block h-2.5 w-2.5 rounded-full" style={{ background: COL100 }} />
-          100 € dans <strong className="tabular-nums text-foreground">{D}</strong> sem.
+          100 € dans <strong className="tabular-nums text-foreground">{D}</strong> sem.
         </span>
         <span className="inline-flex items-center gap-1.5">
           <span className="inline-block h-2.5 w-2.5 rounded-full" style={{ background: COL110 }} />
-          110 € dans <strong className="tabular-nums text-foreground">{D + 1}</strong> sem.
+          110 € dans <strong className="tabular-nums text-foreground">{D + 1}</strong> sem.
         </span>
       </div>
       <svg
-        viewBox="0 0 440 92"
+        viewBox={compact ? "0 0 320 92" : "0 0 440 92"}
         className="mx-auto mt-1 block h-auto w-full max-w-[560px]"
         role="img"
-        aria-label={`Ligne du temps : 100 euros dans ${D} semaines et 110 euros dans ${D + 1} semaines`}
+        aria-label={`Ligne du temps : 100 euros dans ${D} semaines et 110 euros dans ${D + 1} semaines`}
       >
         <line x1={X(0)} y1={axisY} x2={X(D_MAX + 1) + 6} y2={axisY} stroke={C.soft} strokeWidth={1.5} />
         <path d={`M${X(D_MAX + 1) + 12} ${axisY} l-7 -4 v8 z`} fill={C.soft} />
@@ -262,7 +265,7 @@ export function PreferenceReversal() {
                 fill={wk === 0 ? C.ink : C.soft}
                 dx={wk === 0 ? -6 : 0}
               >
-                {wk === 0 ? "aujourd'hui" : wk === 52 ? "52 sem. ≈ 1 an" : `${wk} sem.`}
+                {wk === 0 ? "aujourd'hui" : wk === 52 ? "52 sem. ≈ 1 an" : `${wk} sem.`}
               </text>
             ) : null}
           </g>
@@ -288,12 +291,12 @@ export function PreferenceReversal() {
               strokeWidth={3.5}
               paintOrder="stroke"
             >
-              attente avant les 100 € : D = {D} semaine{D > 1 ? "s" : ""}
+              attente avant les 100 € : D = {D} semaine{D > 1 ? "s" : ""}
             </text>
           </g>
         ) : (
           <text x={X(0) + 16} y={axisY - 22} fontSize={13} fontWeight={700} fill={COL100}>
-            les 100 €, c'est maintenant !
+            les 100 €, c'est maintenant !
           </text>
         )}
         {/* les deux récompenses */}
@@ -311,16 +314,16 @@ export function PreferenceReversal() {
 
       {/* ---------------- barres ---------------- */}
       <div className="mt-2 text-[13px] font-semibold text-muted-foreground">
-        Valeur vue d'aujourd'hui (pointillés : montant reçu)
+        Valeur vue d'aujourd'hui (pointillés : montant reçu)
       </div>
       <div className="mt-1.5 grid gap-2">
         <ValueBar
           color={COL100}
-          title={now ? "100 € maintenant" : `100 € dans ${D} semaine${D > 1 ? "s" : ""}`}
+          title={now ? "100 € maintenant" : `100 € dans ${D} semaine${D > 1 ? "s" : ""}`}
           formula={
             now ? (
               <>
-                reçu maintenant : pas de <M tex="\beta" />, il vaut <M tex="100" />
+                reçu maintenant : pas de <M tex="\beta" />, il vaut <M tex="100" />
               </>
             ) : (
               <>
@@ -334,7 +337,7 @@ export function PreferenceReversal() {
         />
         <ValueBar
           color={COL110}
-          title={`110 € dans ${D + 1} semaine${D + 1 > 1 ? "s" : ""}`}
+          title={`110 € dans ${D + 1} semaine${D + 1 > 1 ? "s" : ""}`}
           formula={<M tex={`110\\,\\beta\\delta^{${D + 1}} = ${tx(v110)}`} />}
           value={v110}
           nominal={110}
@@ -350,96 +353,96 @@ export function PreferenceReversal() {
         )}
       >
         {pick100 ? (
-          <>Vu d'aujourd'hui, il choisit les <strong>100 € tout de suite</strong>.</>
+          <>Vu d'aujourd'hui, il choisit les <strong>100 € tout de suite</strong>.</>
         ) : (
           <>
-            Vu d'aujourd'hui, il choisit les <strong>110 €</strong> (dans {D + 1} semaine{D + 1 > 1 ? "s" : ""}).
+            Vu d'aujourd'hui, il choisit les <strong>110 €</strong> (dans {D + 1} semaine{D + 1 > 1 ? "s" : ""}).
           </>
         )}
       </div>
 
       {/* ---------------- dérivation du slide 24 ---------------- */}
-      <div className="mt-5 text-[15px] font-bold">Pourquoi le choix bascule-t-il ? (slide 24)</div>
+      <div className="mt-5 text-[15px] font-bold">Pourquoi le choix bascule‑t‑il ? (slide 24)</div>
       <div className="mt-2 grid gap-2.5 sm:grid-cols-2">
         <div className={cn("min-w-0 rounded-xl border px-3.5 py-3 text-[14px] leading-relaxed", !now ? "border-2 border-primary/50 bg-card shadow-sm" : "bg-muted/30 opacity-80")}>
-          <div className="font-bold">Les deux récompenses sont futures (D ≥ 1)</div>
-          <div className="text-[13px] text-muted-foreground">comme la version B : B1 contre B2</div>
+          <div className="font-bold">Les deux récompenses sont futures (D ≥ 1)</div>
+          <div className="text-[13px] text-muted-foreground">comme la version B : B1 contre B2</div>
           <p className="mt-1.5">
             Il compare <M tex="100\,\beta\delta^{D}" /> et <M tex="110\,\beta\delta^{D+1}" />. On divise
-            les deux côtés par <M tex="\beta\delta^{D}" /> (un nombre positif : le sens de la comparaison
-            ne change pas) :
+            les deux côtés par <M tex="\beta\delta^{D}" /> (un nombre positif : le sens de la comparaison
+            ne change pas) :
           </p>
           <MB tex={`100 \\quad\\text{contre}\\quad 110\\,\\delta = ${tx(110 * delta)}`} />
           <p>
-            <strong>β a disparu !</strong> Seul δ compte, quel que soit D. C'est la condition{" "}
-            <M tex="B2 \succ B1" /> du slide : <M tex="u(c+100)-u(c) < \delta\,[u(c+110)-u(c)]" />, qui
-            devient ici <M tex="100 < 110\,\delta" /> : <Check ok={condB} />.
+            <strong>β a disparu !</strong> Seul δ compte, quel que soit D. C'est la condition{" "}
+            <M tex="B2 \succ B1" /> du slide : <M tex="u(c+100)-u(c) < \delta\,[u(c+110)-u(c)]" />, qui
+            devient ici <M tex="100 < 110\,\delta" /> : <Check ok={condB} />.
           </p>
         </div>
         <div className={cn("min-w-0 rounded-xl border px-3.5 py-3 text-[14px] leading-relaxed", now ? "border-2 border-primary/50 bg-card shadow-sm" : "bg-muted/30 opacity-80")}>
-          <div className="font-bold">La 1re récompense est maintenant (D = 0)</div>
-          <div className="text-[13px] text-muted-foreground">comme la version A : A1 contre A2</div>
+          <div className="font-bold">La 1re récompense est maintenant (D = 0)</div>
+          <div className="text-[13px] text-muted-foreground">comme la version A : A1 contre A2</div>
           <p className="mt-1.5">
-            Maintenant n'est pas raboté par β : les 100 € valent 100. Les 110 € dans une semaine valent{" "}
-            <M tex="110\,\beta\delta" />. Il compare donc :
+            Maintenant n'est pas raboté par β : les 100 € valent 100. Les 110 € dans une semaine valent{" "}
+            <M tex="110\,\beta\delta" />. Il compare donc :
           </p>
           <MB tex={`100 \\quad\\text{contre}\\quad 110\\,\\beta\\delta = ${tx(110 * beta * delta)}`} />
           <p>
             <strong>β reste dans la comparaison.</strong> C'est la condition <M tex="A1 \succ A2" /> du
-            slide : <M tex="u(c+100)-u(c) > \beta\delta\,[u(c+110)-u(c)]" />, qui devient ici{" "}
-            <M tex="100 > 110\,\beta\delta" /> : <Check ok={condA} />.
+            slide : <M tex="u(c+100)-u(c) > \beta\delta\,[u(c+110)-u(c)]" />, qui devient ici{" "}
+            <M tex="100 > 110\,\beta\delta" /> : <Check ok={condA} />.
           </p>
         </div>
       </div>
       <div className="mt-2.5 rounded-xl border border-amber-200 bg-amber-50/60 px-3.5 py-3 text-[14px] leading-relaxed dark:border-amber-900 dark:bg-amber-950/30">
-        Préférer A1 <strong>et</strong> B2 demande les deux conditions à la fois :{" "}
-        <M tex="110\,\beta\delta < 100 < 110\,\delta" />. Avec tes réglages :{" "}
+        Préférer A1 <strong>et</strong> B2 demande les deux conditions à la fois :{" "}
+        <M tex="110\,\beta\delta < 100 < 110\,\delta" />. Avec tes réglages :{" "}
         <M tex={`${tx(110 * beta * delta)} < 100 < ${tx(110 * delta)}`} /> →{" "}
         {condA && condB ? (
-          <strong className="text-emerald-700 dark:text-emerald-400">les deux tiennent : renversement.</strong>
+          <strong className="text-emerald-700 dark:text-emerald-400">les deux tiennent : renversement.</strong>
         ) : (
           <strong className="text-rose-700 dark:text-rose-400">pas de renversement avec ces valeurs.</strong>
         )}{" "}
-        Avec β = 1, il faudrait <M tex="110\,\delta < 100 < 110\,\delta" /> : c'est impossible. Le modèle
-        rationnel ne renverse donc jamais son choix ; le modèle (β, δ) le peut dès que β &lt; 1.
+        Avec β = 1, il faudrait <M tex="110\,\delta < 100 < 110\,\delta" /> : c'est impossible. Le modèle
+        rationnel ne renverse donc jamais son choix ; le modèle (β, δ) le peut dès que β &lt; 1.
       </div>
 
       <details className="group mt-2.5 rounded-xl border bg-card">
         <summary className="cursor-pointer list-none px-3.5 py-2.5 text-[14px] font-semibold text-primary [&::-webkit-details-marker]:hidden">
           <span className="mr-1 inline-block transition-transform group-open:rotate-90">▸</span>
-          D'où viennent les deux conditions du slide 24 ? (le calcul complet)
+          D'où viennent les deux conditions du slide 24 ? (le calcul complet)
         </summary>
         <div className="border-t px-3.5 pb-3 pt-2 text-[14px] leading-relaxed">
           <p>
-            On reprend le tableau du slide 21 : <M tex="c" /> chaque période, plus la récompense à sa
+            On reprend le tableau du slide 21 : <M tex="c" /> chaque période, plus la récompense à sa
             date (A1 en <M tex="t=0" />, A2 en <M tex="t=1" />, B1 en <M tex="t=2" />, B2 en{" "}
             <M tex="t=3" />
-            ). Version A :
+            ). Version A :
           </p>
-          <MB tex="U_0^{\beta}(A1) = u(c+100) + \beta\delta\,u(c) + \beta\delta^2 u(c) + \beta\delta^3 u(c)" />
-          <MB tex="U_0^{\beta}(A2) = u(c) + \beta\delta\,u(c+110) + \beta\delta^2 u(c) + \beta\delta^3 u(c)" />
+          <MB tex="\begin{aligned} U_0^{\beta}(A1) &= u(c+100) + \beta\delta\,u(c) \\ &\quad + \beta\delta^2 u(c) + \beta\delta^3 u(c) \end{aligned}" />
+          <MB tex="\begin{aligned} U_0^{\beta}(A2) &= u(c) + \beta\delta\,u(c+110) \\ &\quad + \beta\delta^2 u(c) + \beta\delta^3 u(c) \end{aligned}" />
           <p>
-            Les deux derniers termes sont identiques des deux côtés : ils s'annulent. Il reste{" "}
-            <M tex="u(c+100) + \beta\delta\,u(c) > u(c) + \beta\delta\,u(c+110)" />, c'est-à-dire :
+            Les deux derniers termes sont identiques des deux côtés : ils s'annulent. Il reste{" "}
+            <M tex="u(c+100) + \beta\delta\,u(c) > u(c) + \beta\delta\,u(c+110)" />, c'est-à-dire :
           </p>
-          <MB tex="U_0^{\beta}(A1) > U_0^{\beta}(A2) \iff u(c+100)-u(c) > \beta\delta\,[u(c+110)-u(c)]" />
-          <p>Version B :</p>
-          <MB tex="U_0^{\beta}(B1) = u(c) + \beta\delta\,u(c) + \beta\delta^2 u(c+100) + \beta\delta^3 u(c)" />
-          <MB tex="U_0^{\beta}(B2) = u(c) + \beta\delta\,u(c) + \beta\delta^2 u(c) + \beta\delta^3 u(c+110)" />
+          <MB tex="\begin{aligned} &U_0^{\beta}(A1) > U_0^{\beta}(A2) \\ \iff\; &u(c+100)-u(c) \\ &\quad > \beta\delta\,[u(c+110)-u(c)] \end{aligned}" />
+          <p>Version B :</p>
+          <MB tex="\begin{aligned} U_0^{\beta}(B1) &= u(c) + \beta\delta\,u(c) \\ &\quad + \beta\delta^2 u(c+100) + \beta\delta^3 u(c) \end{aligned}" />
+          <MB tex="\begin{aligned} U_0^{\beta}(B2) &= u(c) + \beta\delta\,u(c) \\ &\quad + \beta\delta^2 u(c) + \beta\delta^3 u(c+110) \end{aligned}" />
           <p>
             Les deux premiers termes s'annulent. Il reste{" "}
             <M tex="\beta\delta^2 u(c) + \beta\delta^3 u(c+110) > \beta\delta^2 u(c+100) + \beta\delta^3 u(c)" />
-            . On divise tout par <M tex="\beta\delta^2 > 0" /> : le β s'en va.
+            . On divise tout par <M tex="\beta\delta^2 > 0" /> : le β s'en va.
           </p>
-          <MB tex="U_0^{\beta}(B1) < U_0^{\beta}(B2) \iff u(c+100)-u(c) < \delta\,[u(c+110)-u(c)]" />
+          <MB tex="\begin{aligned} &U_0^{\beta}(B1) < U_0^{\beta}(B2) \\ \iff\; &u(c+100)-u(c) \\ &\quad < \delta\,[u(c+110)-u(c)] \end{aligned}" />
           <p>
-            Pourquoi le β disparaît-il seulement en version B ? Parce que ses deux récompenses sont
-            futures : elles portent <em>toutes les deux</em> un β, qui se simplifie. En version A, la
+            Pourquoi le β disparaît-il seulement en version B ? Parce que ses deux récompenses sont
+            futures : elles portent <em>toutes les deux</em> un β, qui se simplifie. En version A, la
             récompense de <M tex="t=0" /> n'en porte pas. Avec <M tex="u(x) = x" />, on a{" "}
-            <M tex="u(c+100)-u(c) = 100" /> et <M tex="u(c+110)-u(c) = 110" /> : on retrouve les
+            <M tex="u(c+100)-u(c) = 100" /> et <M tex="u(c+110)-u(c) = 110" /> : on retrouve les
             conditions affichées plus haut. (Dans le tableau du slide, l'attente d'un an est résumée par{" "}
-            <M tex="t=2" /> ; dans l'animation, une période = une semaine et on divise par{" "}
-            <M tex="\beta\delta^{D}" /> au lieu de <M tex="\beta\delta^{2}" /> : même raisonnement.)
+            <M tex="t=2" /> ; dans l'animation, une période = une semaine et on divise par{" "}
+            <M tex="\beta\delta^{D}" /> au lieu de <M tex="\beta\delta^{2}" /> : même raisonnement.)
           </p>
         </div>
       </details>
