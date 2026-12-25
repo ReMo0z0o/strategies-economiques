@@ -422,7 +422,7 @@ export default function Chapter() {
         </p>
 
         <div className="mt-3 flex flex-wrap gap-1.5">
-          <TheoryRef chapter="ei1" label="EI1 · Le monopole (rappels)" />
+          <TheoryRef chapter="ei1" label="Le monopole (rappels)" />
           <TheoryRef
             chapter="b1"
             course="strategies"

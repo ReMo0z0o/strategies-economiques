@@ -71,7 +71,7 @@ function MoveCell({ m, clickable = false }: { m: Move; clickable?: boolean }) {
   return (
     <span
       className={cn(
-        "inline-flex h-7 w-6 items-center justify-center rounded-md border text-[13px] font-bold",
+        "inline-flex h-7 w-[22px] items-center justify-center rounded-md border text-[13px] font-bold sm:w-6",
         m === "C"
           ? "border-emerald-300 bg-emerald-50 text-emerald-800"
           : "border-rose-300 bg-rose-50 text-rose-800",
@@ -120,7 +120,7 @@ function EchoTable() {
       }
     >
       <div className="overflow-x-auto">
-        <table className="mx-auto border-separate border-spacing-1 text-center">
+        <table className="mx-auto border-separate border-spacing-[3px] text-center sm:border-spacing-1">
           <thead>
             <tr>
               <th className="pr-1 text-left text-[12px] font-semibold text-muted-foreground">
@@ -220,23 +220,23 @@ function MiniTournament() {
       <div className="mt-3 overflow-x-auto">
         <table className="w-full border-collapse text-[13.5px]">
           <thead>
-            <tr className="bg-muted/60 text-[12px] font-bold uppercase tracking-wide text-muted-foreground">
-              <th className="px-2 py-1.5 text-left">Match</th>
-              <th className="px-2 py-1.5 text-center">Points</th>
-              <th className="px-2 py-1.5 text-left">Gagnant du match</th>
+            <tr className="bg-muted/60 text-[12px] font-bold uppercase tracking-normal text-muted-foreground sm:tracking-wide">
+              <th className="px-1.5 py-1.5 sm:px-2 text-left">Match</th>
+              <th className="px-1.5 py-1.5 sm:px-2 text-center">Points</th>
+              <th className="px-1.5 py-1.5 sm:px-2 text-left">Gagnant du match</th>
             </tr>
           </thead>
           <tbody>
             {MATCHES.map((m) => (
               <tr key={`${m.i}-${m.j}`} className="border-t">
-                <td className="px-2 py-1.5">
+                <td className="px-1.5 py-1.5 sm:px-2">
                   {ENTRANTS[m.i].name} <span className="text-muted-foreground">contre</span>{" "}
                   {ENTRANTS[m.j].name}
                 </td>
-                <td className="whitespace-nowrap px-2 py-1.5 text-center font-mono">
+                <td className="whitespace-nowrap px-1.5 py-1.5 sm:px-2 text-center font-mono">
                   {fr(m.sa)} – {fr(m.sb)}
                 </td>
-                <td className="px-2 py-1.5">
+                <td className="px-1.5 py-1.5 sm:px-2">
                   {m.sa === m.sb ? "égalité" : m.sa > m.sb ? ENTRANTS[m.i].name : ENTRANTS[m.j].name}
                 </td>
               </tr>
@@ -248,11 +248,11 @@ function MiniTournament() {
       <div className="mt-4 overflow-x-auto">
         <table className="w-full border-collapse text-[13.5px]">
           <thead>
-            <tr className="bg-muted/60 text-[12px] font-bold uppercase tracking-wide text-muted-foreground">
-              <th className="px-2 py-1.5 text-left">Classement</th>
-              <th className="px-2 py-1.5 text-center">Matchs gagnés</th>
-              <th className="px-2 py-1.5 text-center">Total</th>
-              <th className="px-2 py-1.5 text-center">Payoff moyen / période</th>
+            <tr className="bg-muted/60 text-[12px] font-bold uppercase tracking-normal text-muted-foreground sm:tracking-wide">
+              <th className="px-1.5 py-1.5 sm:px-2 text-left">Classement</th>
+              <th className="px-1.5 py-1.5 sm:px-2 text-center">Matchs gagnés</th>
+              <th className="px-1.5 py-1.5 sm:px-2 text-center">Total</th>
+              <th className="px-1.5 py-1.5 sm:px-2 text-center">Payoff moyen / période</th>
             </tr>
           </thead>
           <tbody>
@@ -261,13 +261,13 @@ function MiniTournament() {
                 key={r.name}
                 className={cn("border-t", r.avg === best && "bg-emerald-50 font-semibold")}
               >
-                <td className="whitespace-nowrap px-2 py-1.5">
+                <td className="whitespace-nowrap px-1.5 py-1.5 sm:px-2">
                   {r.avg === best ? "🏆 " : ""}
                   {r.name}
                 </td>
-                <td className="px-2 py-1.5 text-center font-mono">{r.wins}</td>
-                <td className="px-2 py-1.5 text-center font-mono">{fr(r.total)}</td>
-                <td className="px-2 py-1.5 text-center font-mono">{fr(r.avg, 3)}</td>
+                <td className="px-1.5 py-1.5 sm:px-2 text-center font-mono">{r.wins}</td>
+                <td className="px-1.5 py-1.5 sm:px-2 text-center font-mono">{fr(r.total)}</td>
+                <td className="px-1.5 py-1.5 sm:px-2 text-center font-mono">{fr(r.avg, 3)}</td>
               </tr>
             ))}
           </tbody>

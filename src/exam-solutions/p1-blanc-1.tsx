@@ -1933,7 +1933,7 @@ export default function ExamSolution() {
             content: (
               <>
                 <p>
-                  Tous les marqueurs du modèle <strong>principal-agent</strong> (chapitre B2) sont
+                  Tous les marqueurs du modèle <strong>principal-agent</strong> (chapitre B2.2) sont
                   là : un effort <M tex="e" /> <em>inobservable</em>, un résultat{" "}
                   <M tex="z = 4e + x" /> observable mais bruité, un contrat <em>linéaire</em>{" "}
                   <M tex="w(z) = a + bz" /> (c'est le « cas 3 » du cours), un coût d'effort{" "}

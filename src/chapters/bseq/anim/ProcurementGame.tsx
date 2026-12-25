@@ -167,6 +167,7 @@ export function ProcurementGame() {
             game={GAME}
             {...tree}
             infoLabels={{ f2: "Firme 2" }}
+            infoLabelPos="middle"
             ariaLabel="Marché public : le fonctionnaire demande une offre (Une) ou deux (Deux) ; la firme 1 choisit H ou B ; avec deux offres, la firme 2 choisit H ou B sans voir le prix de la firme 1 (pointillé)."
             maxW={470}
           />

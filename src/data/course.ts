@@ -407,7 +407,7 @@ const strategiesTpData: TpSessionData[] = [
     scope: "tp3",
     title: "Jeux séquentiels & duopole",
     subtitle:
-      "Forme extensive, sous-jeux, équilibre de Nash parfait en sous-jeux (ENPS), duopole de Cournot et cartel de l'OPEP.",
+      "Forme étendue, sous-jeux, équilibre de Nash parfait en sous-jeux (ENPS), duopole de Cournot et cartel de l'OPEP.",
     exerciseCount: 4,
     chapters: ["b1", "bseq", "b3"],
     topics: [

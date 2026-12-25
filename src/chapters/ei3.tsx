@@ -1454,7 +1454,7 @@ export default function Chapter() {
               course="strategies"
               chapter="b2"
               section="sec-cas3"
-              label="B2 · La franchise et le residual claimant"
+              label="La franchise et le residual claimant"
             />
           </p>
         </Callout>
@@ -1705,7 +1705,7 @@ export default function Chapter() {
               course="strategies"
               chapter="b2"
               section="sec-cas3"
-              label="B2 · Le contrat de franchise (α négatif, β = 1)"
+              label="Le contrat de franchise (α négatif, β = 1)"
             />
           </p>
         </Callout>

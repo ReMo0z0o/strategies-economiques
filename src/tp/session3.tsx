@@ -3,7 +3,7 @@
  *
  * Énoncés fidèles au document officiel « Séance d'exercices 3 » ;
  * résolutions pas à pas alignées sur le corrigé officiel
- * (« Séance d'exercices 3 : Solutions »). Les arbres en forme extensive
+ * (« Séance d'exercices 3 : Solutions »). Les arbres (forme étendue)
  * sont redessinés en SVG (composant local GameTree) ; l'induction à
  * rebours est mise en évidence par le surlignage des branches retenues.
  */
@@ -26,7 +26,7 @@ const P3 = "#7c3aed"; // violet-600 — joueur 3
 const HL = "#059669"; // emerald-600 — branche retenue par backward induction
 
 /* ================================================================== */
-/* Composant local · GameTree — arbre de jeu en forme extensive         */
+/* Composant local · GameTree — arbre de jeu (forme étendue)            */
 /* ================================================================== */
 
 interface Pt {
@@ -465,7 +465,7 @@ export default function TpSession() {
         <>
           <p>
             Cette séance fait basculer le cours des jeux simultanés (chapitre B1) vers les jeux{" "}
-            <strong>séquentiels</strong> : on apprend à lire une <strong>forme extensive</strong>{" "}
+            <strong>séquentiels</strong> : on apprend à lire une <strong>forme étendue</strong>{" "}
             (un arbre), à y repérer les <strong>sous-jeux</strong>, et à appliquer l'
             <strong>induction à rebours</strong> (backward induction) pour trouver les{" "}
             <strong>équilibres de Nash parfaits en sous-jeux</strong> (ENPS). Les trois premiers
@@ -491,9 +491,9 @@ export default function TpSession() {
         title="La stratégie « brûler ses propres navires »"
         difficulty={2}
         refs={[
-          { chapter: "b4", section: "s7" },
+          { chapter: "bseq", section: "s3" },
           { chapter: "b1", section: "s5" },
-          { chapter: "b3", section: "sec-fini" },
+          { chapter: "bseq", section: "s4" },
         ]}
         statement={
           <>
@@ -571,16 +571,18 @@ export default function TpSession() {
           {
             title: "Les bons outils : sous-jeu, forme normale, ENPS",
             refs: [
-              { chapter: "b4", section: "s7" },
+              { chapter: "bseq", section: "s3" },
               { chapter: "b1", section: "s5" },
             ],
             content: (
               <>
                 <Callout variant="definition">
                   <p>
-                    Un <strong>sous-jeu</strong> est la partie de l'arbre qui démarre à un nœud de
-                    décision (hors racine) et contient tout ce qui en descend, à condition de ne
-                    jamais couper un ensemble d'information. Une <strong>stratégie</strong> est un
+                    Un <strong>sous-jeu</strong> commence à un nœud de décision et contient tout ce
+                    qui en descend, sans jamais couper un ensemble d'information. Le jeu entier est
+                    donc lui aussi un sous-jeu : c'est pour cela que la question 1.1 demande les
+                    sous-jeux « différents du jeu entier » (on dit aussi{" "}
+                    <em>sous-jeux propres</em>). Une <strong>stratégie</strong> est un
                     plan <em>complet</em> : elle prescrit une action à chaque nœud où le joueur doit
                     jouer, <em>même hors du chemin effectivement suivi</em>.
                   </p>
@@ -608,7 +610,7 @@ export default function TpSession() {
           {
             title: "1.1 — Les deux sous-jeux et leurs équilibres de Nash",
             refs: [
-              { chapter: "b3", section: "sec-fini" },
+              { chapter: "bseq", section: "s3" },
               { chapter: "b1", section: "s5" },
             ],
             content: (
@@ -681,7 +683,7 @@ export default function TpSession() {
             title: "1.2 — Les ensembles de stratégies",
             refs: [
               { chapter: "b1", section: "s2" },
-              { chapter: "b4", section: "s4" },
+              { chapter: "bseq", section: "s4" },
             ],
             content: (
               <>
@@ -768,7 +770,7 @@ export default function TpSession() {
           {
             title: "1.4 — L'unique ENPS et l'efficacité de Pareto",
             refs: [
-              { chapter: "b3", section: "sec-fini" },
+              { chapter: "bseq", section: "s4" },
               { chapter: "a1", section: "pareto" },
             ],
             content: (
@@ -952,9 +954,9 @@ export default function TpSession() {
         title="Ensemble d'information et stratégie dominante"
         difficulty={2}
         refs={[
-          { chapter: "b4", section: "s7" },
+          { chapter: "bseq", section: "s7" },
           { chapter: "b1", section: "s3" },
-          { chapter: "b3", section: "sec-fini" },
+          { chapter: "bseq", section: "s4" },
         ]}
         statement={
           <>
@@ -1028,7 +1030,7 @@ export default function TpSession() {
         steps={[
           {
             title: "Lire l'arbre : ce que change l'ensemble d'information nC",
-            refs: [{ chapter: "b4", section: "s7" }],
+            refs: [{ chapter: "bseq", section: "s7" }],
             content: (
               <>
                 <p>
@@ -1042,7 +1044,7 @@ export default function TpSession() {
                   <p>
                     Un sous-jeu ne peut commencer qu'à un nœud <em>singleton</em>. Comme nC contient
                     deux nœuds reliés, <strong>aucun sous-jeu ne peut démarrer à l'intérieur de nC</strong>
-                    . Le <em>seul</em> sous-jeu propre du jeu commence au nœud du joueur 2 qui suit{" "}
+                    . Le <em>seul</em> sous-jeu propre (différent du jeu entier) commence au nœud du joueur 2 qui suit{" "}
                     <M tex="C" />. C'est la clé du 2.4.
                   </p>
                 </Callout>
@@ -1053,7 +1055,7 @@ export default function TpSession() {
             title: "2.1 — Les ensembles de stratégies",
             refs: [
               { chapter: "b1", section: "s2" },
-              { chapter: "b4", section: "s4" },
+              { chapter: "bseq", section: "s7" },
             ],
             content: (
               <>
@@ -1136,8 +1138,8 @@ export default function TpSession() {
           {
             title: "2.4 — L'ENPS par backward induction",
             refs: [
-              { chapter: "b3", section: "sec-fini" },
-              { chapter: "b4", section: "s7" },
+              { chapter: "bseq", section: "s4" },
+              { chapter: "bseq", section: "s7" },
             ],
             content: (
               <>
@@ -1231,8 +1233,8 @@ export default function TpSession() {
         title="Trois joueurs, un sous-jeu… trois ENPS"
         difficulty={3}
         refs={[
-          { chapter: "b4", section: "s7" },
-          { chapter: "b1", section: "s5" },
+          { chapter: "bseq", section: "s7" },
+          { chapter: "bseq", section: "s8" },
           { chapter: "b1", section: "s8" },
         ]}
         statement={
@@ -1298,7 +1300,7 @@ export default function TpSession() {
         steps={[
           {
             title: "Cadre : information imparfaite et stratégies",
-            refs: [{ chapter: "b4", section: "s7" }],
+            refs: [{ chapter: "bseq", section: "s7" }],
             content: (
               <>
                 <p>
@@ -1310,7 +1312,7 @@ export default function TpSession() {
                   <p>
                     J3 possède <em>deux</em> nœuds mais un <em>seul</em> ensemble d'information : il
                     ne sait pas si J2 a joué G ou D. Un sous-jeu ne pouvant pas couper cet ensemble,
-                    le <strong>seul sous-jeu propre</strong> commence au nœud de J2.
+                    le <strong>seul sous-jeu propre</strong> (différent du jeu entier) commence au nœud de J2.
                   </p>
                 </Callout>
               </>
@@ -1416,7 +1418,7 @@ export default function TpSession() {
           },
           {
             title: "3.2 (b) — Réduire le jeu et trouver les trois ENPS",
-            refs: [{ chapter: "b3", section: "sec-fini" }],
+            refs: [{ chapter: "bseq", section: "s8" }],
             content: (
               <>
                 <p>
@@ -1829,7 +1831,7 @@ export default function TpSession() {
           },
           {
             title: "4.5 — Jeu séquentiel : exemples de stratégies",
-            refs: [{ chapter: "b4", section: "s7" }],
+            refs: [{ chapter: "bseq", section: "s4" }],
             content: (
               <>
                 <p>
@@ -1878,7 +1880,7 @@ export default function TpSession() {
           },
           {
             title: "4.7 — L'ENPS par backward induction (Stackelberg)",
-            refs: [{ chapter: "b3", section: "sec-fini" }],
+            refs: [{ chapter: "bseq", section: "s4" }],
             content: (
               <>
                 <p>
