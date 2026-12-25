@@ -16,8 +16,9 @@
 import { useEffect, useRef, useState } from "react";
 import { Dices, RotateCcw } from "lucide-react";
 import { ChoiceChips, InteractiveCard } from "@/components/course/Interactive";
-import { M } from "@/components/course/Math";
+import { M } from "@/chapters/shared/inline-math";
 import { C, Frame, Label, PlotSvg, makePlot } from "@/chapters/shared/plot";
+import { useCompact } from "@/chapters/shared/use-compact";
 
 type Wording = "A" | "B";
 type Measure = "sure" | "risk";
@@ -57,6 +58,8 @@ function PeopleGrid({
   last: number | null;
   drawNo: number;
 }) {
+  // la grille rétrécit sur téléphone : sa légende grossit d'autant pour rester lisible
+  const size = useCompact() ? 20 : 16;
   const dots = [];
   for (let i = 0; i < TOTAL; i++) {
     const col = Math.floor(i / ROWS);
@@ -110,7 +113,7 @@ function PeopleGrid({
             x={(GX + xSplit) / 2}
             y={yb + 27}
             textAnchor="middle"
-            fontSize={16}
+            fontSize={size}
             fontWeight={800}
             fill={C.green}
           >
@@ -120,7 +123,7 @@ function PeopleGrid({
             x={(xSplit + xEnd) / 2}
             y={yb + 27}
             textAnchor="middle"
-            fontSize={16}
+            fontSize={size}
             fontWeight={800}
             fill={C.red}
           >
@@ -132,15 +135,17 @@ function PeopleGrid({
           x={GRID_W / 2}
           y={yb + 25}
           textAnchor="middle"
-          fontSize={16}
+          fontSize={size}
           fontWeight={800}
           fill={last === null ? C.soft : last === 1 ? C.green : C.red}
         >
           {last === null
-            ? "Issue pas encore tirée\u00a0: clique sur «\u00a0Tirer au sort\u00a0»"
+            ? size > 16
+              ? "Issue pas encore tirée"
+              : "Issue pas encore tirée\u00a0: clique sur «\u00a0Tirer au sort\u00a0»"
             : last === 1
-              ? `Tirage n°${drawNo} : 600 sauvés, 0 mort`
-              : `Tirage n°${drawNo} : 0 sauvé, 600 morts`}
+              ? `Tirage n°${drawNo} : 600 sauvés, 0 mort`
+              : `Tirage n°${drawNo} : 0 sauvé, 600 morts`}
         </text>
       )}
     </svg>
@@ -194,7 +199,12 @@ const HEADLINES: Record<
 function RunningMean({ outcomes }: { outcomes: number[] }) {
   const n = outcomes.length;
   const xmax = Math.max(BATCH, Math.ceil(n / BATCH) * BATCH);
-  const p = makePlot({ w: 380, h: 220, pL: 44, pR: 14, pT: 22, pB: 40, x: [0, xmax], y: [0, 600] });
+  const compact = useCompact();
+  const p = makePlot(
+    compact
+      ? { w: 320, h: 215, pL: 38, pR: 16, pT: 22, pB: 40, x: [0, xmax], y: [0, 600] }
+      : { w: 380, h: 220, pL: 44, pR: 14, pT: 22, pB: 40, x: [0, xmax], y: [0, 600] },
+  );
   // chemin de la moyenne après chaque tirage (sous-échantillonné au-delà de 600 points)
   const step = Math.max(1, Math.ceil(n / 600));
   let cum = 0;
@@ -211,7 +221,7 @@ function RunningMean({ outcomes }: { outcomes: number[] }) {
     <PlotSvg
       p={p}
       maxW={460}
-      label={`Moyenne des personnes sauvées après ${n} tirages : ${n ? Math.round(mean) : "aucun tirage"} ; valeur attendue 200.`}
+      label={`Moyenne des personnes sauvées après ${n} tirages : ${n ? Math.round(mean) : "aucun tirage"} ; valeur attendue 200.`}
     >
       <Frame
         p={p}
@@ -232,7 +242,7 @@ function RunningMean({ outcomes }: { outcomes: number[] }) {
         strokeDasharray="6 4"
       />
       <Label p={p} x={xmax} y={200} anchor="end" dx={-2} dy={-7} color={C.green} size={13}>
-        1/3 × 600 = 200
+        1/3 × 600 = 200
       </Label>
       {d ? (
         <path d={d} fill="none" stroke={C.blue} strokeWidth={2.2} strokeLinejoin="round" />
@@ -310,7 +320,7 @@ export function FramingGrid() {
   return (
     <InteractiveCard
       title="600 malades, deux formulations&nbsp;: même mesure, autre phrase mise en avant"
-      subtitle="Slides 14-15 · chaque point = une personne (30 colonnes de 20). Vert = sauvée, rouge = morte."
+      subtitle="Slides 14‑15 · chaque point = une personne (30 colonnes de 20). Vert = sauvée, rouge = morte."
       controls={
         <>
           <ChoiceChips<Wording>
@@ -318,8 +328,8 @@ export function FramingGrid() {
             value={wording}
             onChange={setWording}
             options={[
-              { value: "A", label: "A : «\u00a0sauver\u00a0»" },
-              { value: "B", label: "B : «\u00a0mourir\u00a0»" },
+              { value: "A", label: "A : «\u00a0sauver\u00a0»" },
+              { value: "B", label: "B : «\u00a0mourir\u00a0»" },
             ]}
           />
           <ChoiceChips<Measure>
@@ -369,7 +379,7 @@ export function FramingGrid() {
         <>
           bascule entre A et B&nbsp;: les points ne bougent pas d'un pixel. Seule la phrase mise en avant
           change — l'aspect positif («&nbsp;sauvés&nbsp;») ou négatif («&nbsp;meurent&nbsp;») de la
-          même mesure. C'est l'explication du slide 15&nbsp;: les mots rendent certains aspects plus
+          même mesure. C'est l'explication du slide 15&nbsp;: les mots rendent certains aspects plus
           visibles au moment de décider.
         </>
       }
@@ -451,18 +461,18 @@ export function FramingGrid() {
           <strong>Les deux mesures sont identiques en A et en B</strong> (A1 = B1, A2 = B2). Un
           Econo peut préférer le sûr ou le pari, mais{" "}
           <strong>son choix ne peut pas dépendre des mots employés</strong>. Or{" "}
-          <strong>100{NBSP}%</strong> des étudiants de la version A choisissent A1, et seulement{" "}
-          <strong>39{NBSP}%</strong> de ceux de la version B choisissent B1.
+          <strong>100{NBSP}%</strong> des étudiants de la version A choisissent A1, et seulement{" "}
+          <strong>39{NBSP}%</strong> de ceux de la version B choisissent B1.
         </p>
         <p className="mt-1.5">
           La théorie rationnelle n'impose ni A1 ni A2 (les deux sauvent 200 personnes en
           moyenne)&nbsp;; elle impose <strong>le même choix quelle que soit la formulation</strong>.
-          Slide 15&nbsp;: un preneur de décision rationnel ne peut pas préférer A1 à A2 et, en même
+          Slide 15&nbsp;: un preneur de décision rationnel ne peut pas préférer A1 à A2 et, en même
           temps, B2 à B1.
         </p>
       </div>
       <p className="sr-only">
-        Formulation actuelle : {wording}. Autre formulation : {other}.
+        Formulation actuelle : {wording}. Autre formulation : {other}.
       </p>
     </InteractiveCard>
   );

@@ -163,8 +163,8 @@ function PrefTable({ hi }: { hi: { p: number; compare: string[]; win: string } |
         </tbody>
       </table>
       <p className="border-t bg-muted/30 px-2 py-1 text-[12px] text-muted-foreground">
-        <Cd c="G" />, <Cd c="g" /> : candidats de Gauche · <Cd c="D" />, <Cd c="d" /> : candidats de Droite. Payoffs du
-        slide 20 : seul l'ordre compte.
+        <Cd c="G" />, <Cd c="g" /> : candidats de Gauche · <Cd c="D" />, <Cd c="d" /> : candidats de Droite. Payoffs du
+        slide 20 : seul l'ordre compte.
       </p>
     </div>
   );
@@ -228,11 +228,11 @@ export function PrimariesBackward() {
         <>
           <p>
             <strong>
-              Sous-jeu final {i} / {eSteps.length} : les deux nominés sont <Cd c={nd.moves[0].action} /> et{" "}
+              Sous-jeu final {i} / {eSteps.length} : les deux nominés sont <Cd c={nd.moves[0].action} /> et{" "}
               <Cd c={nd.moves[1].action} />
             </strong>{" "}
             (le MD a voté {h[0]}, puis le MG {h[1]}). <Who p={2} cap /> vote en dernier. S'il est rationnel (H1), il
-            vote pour son nominé favori. Ses préférences : <Pref k="E" />.
+            vote pour son nominé favori. Ses préférences : <Pref k="E" />.
           </p>
           {opts}
           <p>
@@ -246,8 +246,8 @@ export function PrimariesBackward() {
         <>
           <p>
             <strong>Primaire de Gauche, après le vote {h[0]} du MD.</strong> <Who p={1} cap /> anticipe le comportement
-            rationnel de l'Électeur (H2.1 : il sait que l'Électeur est rationnel). Il remplace chaque sous-jeu de
-            l'Électeur par le candidat élu (« Jeu réduit », slide 23). Ses préférences : <Pref k="MG" />.
+            rationnel de l'Électeur (H2.1 : il sait que l'Électeur est rationnel). Il remplace chaque sous-jeu de
+            l'Électeur par le candidat élu (« Jeu réduit », slide 23). Ses préférences : <Pref k="MG" />.
           </p>
           {opts}
           <p>
@@ -263,7 +263,7 @@ export function PrimariesBackward() {
       <>
         <p>
           <strong>Primaire de Droite (nœud de départ).</strong> Anticipant les comportements rationnels du MG et de
-          l'Électeur (H2.2), <Who p={0} /> ne voit plus que le jeu réduit du slide 24. Ses préférences :{" "}
+          l'Électeur (H2.2), <Who p={0} /> ne voit plus que le jeu réduit du slide 24. Ses préférences :{" "}
           <Pref k="MD" />.
         </p>
         {opts}
@@ -289,9 +289,9 @@ export function PrimariesBackward() {
     <>
       <p>
         <strong>
-          Prédiction unique : <Cd c={finalLeaf?.caption ?? ""} /> est élu président.
+          Prédiction unique : <Cd c={finalLeaf?.caption ?? ""} /> est élu président.
         </strong>{" "}
-        Ce résultat est supporté par le seul ENPS (s*<sub>MD</sub>, s*<sub>MG</sub>, s*<sub>E</sub>) :
+        Ce résultat est supporté par le seul ENPS (s*<sub>MD</sub>, s*<sub>MG</sub>, s*<sub>E</sub>) :
       </p>
       <ul className="my-1 space-y-0.5 font-mono text-[13.5px]">
         <li>
@@ -305,12 +305,12 @@ export function PrimariesBackward() {
         </li>
       </ul>
       <p className="mt-1">
-        Aucun militant ne vote pour son favori : le MD vote <strong>{mdVote}</strong> (pas {RANK.MD[0]}), et le MG, sur le
+        Aucun militant ne vote pour son favori : le MD vote <strong>{mdVote}</strong> (pas {RANK.MD[0]}), et le MG, sur le
         chemin joué, vote <strong>{mgVote}</strong> (pas {RANK.MG[0]}). Chacun anticipe que voter pour son favori ferait
         élire un candidat qu'il apprécie moins.
       </p>
       <p className="mt-1 text-[13px] text-muted-foreground">
-        Une stratégie dit quoi faire à <em>chaque</em> nœud où le joueur doit potentiellement choisir : 2 nœuds pour le
+        Une stratégie dit quoi faire à <em>chaque</em> nœud où le joueur doit potentiellement choisir : 2 nœuds pour le
         MG, 4 pour l'Électeur, même s'ils ne sont pas atteints.
       </p>
     </>
@@ -318,11 +318,11 @@ export function PrimariesBackward() {
 
   return (
     <InteractiveCard
-      title="Primaires puis élection : on remonte l'arbre (backward induction)"
+      title="Primaires puis élection : on remonte l'arbre (backward induction)"
       subtitle={
         <>
-          Slides 19-25. La Droite vote d'abord (MD choisit D ou d), puis la Gauche (MG choisit G ou g en ayant vu le
-          vote de la Droite), puis l'Électeur choisit entre les deux nominés. Sous chaque feuille : le candidat élu.
+          Slides 19‑25. La Droite vote d'abord (MD choisit D ou d), puis la Gauche (MG choisit G ou g en ayant vu le
+          vote de la Droite), puis l'Électeur choisit entre les deux nominés. Sous chaque feuille : le candidat élu.
         </>
       }
       controls={
@@ -353,8 +353,8 @@ export function PrimariesBackward() {
       footer={
         <>
           chaque joueur ne regarde que son tableau de préférences, mais il doit d'abord savoir qui sera élu au bout de
-          chaque branche. L'hypothèse grandit en remontant : H1 pour l'Électeur, H2.1 pour le MG, H2.2 pour le MD.
-          Avec « Jeu réduit », chaque sous-jeu résolu devient le candidat élu, comme aux slides 23 et 24.
+          chaque branche. L'hypothèse grandit en remontant : H1 pour l'Électeur, H2.1 pour le MG, H2.2 pour le MD.
+          Avec « Jeu réduit », chaque sous-jeu résolu devient le candidat élu, comme aux slides 23 et 24.
         </>
       }
     >
@@ -370,7 +370,7 @@ export function PrimariesBackward() {
           focus={cur?.nodeId}
           focusLabel="Sous-jeu étudié"
           pick={guessing && cur ? { nodeId: cur.nodeId, onPick: (p) => setGuess({ step: k, pick: p }) } : undefined}
-          ariaLabel="Arbre des primaires et de l'élection : le militant de Droite vote D ou d, le militant de Gauche G ou g, puis l'Électeur choisit entre les deux nominés."
+          ariaLabel="Arbre des primaires et de l'élection : le militant de Droite vote D ou d, le militant de Gauche G ou g, puis l'Électeur choisit entre les deux nominés."
           maxW={480}
         />
       </div>
@@ -384,7 +384,7 @@ export function PrimariesBackward() {
           focus={cur?.nodeId}
           focusLabel="Sous-jeu"
           pick={guessing && cur ? { nodeId: cur.nodeId, onPick: (p) => setGuess({ step: k, pick: p }) } : undefined}
-          ariaLabel="Arbre des primaires et de l'élection : le militant de Droite vote D ou d, le militant de Gauche G ou g, puis l'Électeur choisit entre les deux nominés."
+          ariaLabel="Arbre des primaires et de l'élection : le militant de Droite vote D ou d, le militant de Gauche G ou g, puis l'Électeur choisit entre les deux nominés."
           maxW={400}
         />
       </div>
@@ -396,20 +396,20 @@ export function PrimariesBackward() {
               <span>
                 Étape {k + 1} / {steps.length}
               </span>
-              <span className="rounded-full bg-amber-100 px-2 py-0.5 text-amber-800">Hypothèse : {cur.hyp}</span>
+              <span className="rounded-full bg-amber-100 px-2 py-0.5 text-amber-800">Hypothèse : {cur.hyp}</span>
             </div>
             {guessing ? (
               <p>
-                <strong>À toi :</strong> clique sur la branche que choisit <Who p={cur.player} /> dans le sous-jeu
-                encadré (aide-toi du tableau : sa ligne est surlignée).
+                <strong>À toi :</strong> clique sur la branche que choisit <Who p={cur.player} /> dans le sous-jeu
+                encadré (aide-toi du tableau : sa ligne est surlignée).
               </p>
             ) : (
               <>
                 {guessed !== null ? (
                   <p className={cn("mb-1 font-semibold", cur.best.includes(guessed) ? "text-emerald-700" : "text-rose-700")}>
                     {cur.best.includes(guessed)
-                      ? `✓ Bien vu : ${cur.options[guessed].action}.`
-                      : `✗ Pas tout à fait : ${cur.options[guessed].action} fait élire un candidat moins apprécié. Regarde la comparaison.`}
+                      ? `✓ Bien vu : ${cur.options[guessed].action}.`
+                      : `✗ Pas tout à fait : ${cur.options[guessed].action} fait élire un candidat moins apprécié. Regarde la comparaison.`}
                   </p>
                 ) : null}
                 {explain(cur)}
@@ -418,7 +418,7 @@ export function PrimariesBackward() {
           </>
         ) : (
           <>
-            <div className="mb-1 text-[12.5px] font-semibold text-emerald-700">Jeu entièrement résolu ✓</div>
+            <div className="mb-1 text-[12.5px] font-semibold text-emerald-700">Jeu entièrement résolu ✓</div>
             {conclusion}
           </>
         )}

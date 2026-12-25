@@ -76,15 +76,15 @@ function Derivation({ rows, label }: { rows: Array<{ tex: string; why?: ReactNod
         {rows.map((r, i) => (
           <li
             key={i}
-            className="grid gap-x-4 gap-y-1 px-4 py-2.5 sm:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] sm:items-center"
+            className="grid gap-x-4 gap-y-1 px-4 py-2.5 max-[23.75rem]:px-3 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:items-center"
           >
-            <div className="flex min-w-0 items-center gap-3">
+            <div className="flex min-w-0 items-center gap-3 max-[23.75rem]:gap-1.5">
               <span className="w-6 shrink-0 text-right font-mono text-xs text-muted-foreground">({i + 1})</span>
               <div className="min-w-0 overflow-x-auto whitespace-nowrap py-0.5 text-[14px] sm:text-base">
                 <M tex={r.tex} />
               </div>
             </div>
-            {r.why ? <div className="pl-9 text-sm leading-snug text-muted-foreground sm:pl-0">{r.why}</div> : null}
+            {r.why ? <div className="pl-9 text-sm leading-snug text-muted-foreground max-[23.75rem]:pl-[1.875rem] md:pl-0">{r.why}</div> : null}
           </li>
         ))}
       </ol>
@@ -180,11 +180,11 @@ function DeviationTiming() {
     Array.from({ length: N }, (_, k) => (row === "coop" ? 4 : k < t ? 4 : k === t ? 6 : 2));
   return (
     <InteractiveCard
-      title="Trahir plus tard change-t-il quelque chose ?"
+      title="Trahir plus tard change‑t‑il quelque chose ?"
       subtitle={
         <>
-          Le film du slide 13 avec des nombres : le joueur 2 trahit pour la première fois en période{" "}
-          <M tex="t" />, face au grim du joueur 1.
+          Le film du slide 13 avec des nombres : le joueur 2 trahit pour la première fois en période{" "}
+          <M tex="t" />, face au grim du joueur 1.
         </>
       }
       controls={
@@ -264,7 +264,7 @@ function DeviationTiming() {
       </div>
       <div className="mt-3 flex flex-wrap gap-2.5">
         <Readout label="Coopérer : 4/(1 − δ) =" value={fr(coop, 3)} />
-        <Readout label={`Trahir d'abord en t = ${t} :`} value={fr(dev, 3)} />
+        <Readout label={`Trahir d'abord en t = ${t} :`} value={fr(dev, 3)} />
         <Readout
           label="Écart coopérer − trahir :"
           value={`${fr(Math.pow(d, t), 3)} × ${fr(z(gap0), 3)} = ${fr(z(gap), 3)}`}
@@ -357,7 +357,7 @@ export function PartInfini() {
 
         <H4>Outil n°1 — le payoff escompté d'une infinité de périodes</H4>
         <p>
-          En période 0, un joueur évalue le jeu entier comme au § 3 (où{" "}
+          En période 0, un joueur évalue le jeu entier comme au § 3 (où{" "}
           <M tex="\Pi = \pi_0 + \delta\,\pi_1" />, slide 5), mais la somme ne s'arrête plus :
         </p>
         <FormulaBox
@@ -442,7 +442,7 @@ export function PartInfini() {
             ]}
           />
           <p>
-            Cette formule resservira au § 7, avec la même idée : décaler une somme d'une période
+            Cette formule resservira au § 7, avec la même idée : décaler une somme d'une période
             revient à la multiplier par <M tex="\delta" />.
           </p>
         </Callout>
@@ -475,8 +475,7 @@ export function PartInfini() {
                   Tu as oublié la période 0, qui n'est pas escomptée (son poids vaut{" "}
                   <M tex="\delta^0 = 1" />
                   ). <M tex="\delta \cdot 2/(1-\delta)" /> est la valeur d'une suite de 2 qui
-                  commence en période 1 : c'est le terme <M tex="\delta\,\frac{2}{1-\delta}" /> du
-                  § 7.
+                  commence en période 1 : c'est le terme <M tex="\delta\,\frac{2}{1-\delta}" /> du § 7.
                 </>
               ),
             },
@@ -536,7 +535,7 @@ export function PartInfini() {
             <li>
               Une suite qui commence en période 1 au lieu de 0 est multipliée par{" "}
               <M tex="\delta" /> : <M tex="2\delta + 2\delta^2 + \dots = \delta\,\frac{2}{1-\delta}" />{" "}
-              (on s'en sert au § 7).
+              (on s'en sert au § 7).
             </li>
           </UL>
         </Callout>
@@ -566,7 +565,7 @@ export function PartInfini() {
           </p>
         </Callout>
         <p>
-          La seconde est le grim <M tex="s^{G}" /> du § 3 : coopérer en période 0 ; en période{" "}
+          La seconde est le grim <M tex="s^{G}" /> du § 3 : coopérer en période 0 ; en période{" "}
           <M tex="t" />, coopérer si l'adversaire a toujours coopéré dans le passé, sinon trahir. Le
           slide 11 annonce alors <strong>deux choses à montrer</strong> :
         </p>
@@ -575,10 +574,10 @@ export function PartInfini() {
           items={[
             <>
               le profil <M tex="(s_1^{TT},\, s_2^{TT})" /> est un ENPS : c'est l'objet de
-              ce § 6 ;
+              ce § 6 ;
             </>,
             <>
-              le profil <M tex="(s_1^{G},\, s_2^{G})" /> est un ENPS : c'est le § 7, et il
+              le profil <M tex="(s_1^{G},\, s_2^{G})" /> est un ENPS : c'est le § 7, et il
               faudra une condition sur <M tex="\delta" /> (slide 14).
             </>,
           ]}
@@ -600,22 +599,22 @@ export function PartInfini() {
 
         <H4>La preuve en deux temps (slide 12)</H4>
         <p>
-          Fixons la stratégie du <span className="font-semibold text-rose-700">joueur 1</span> : il
+          Fixons la stratégie du <span className="font-semibold text-rose-700">joueur 1</span> : il
           trahit toujours. Que peut faire le{" "}
-          <span className="font-semibold text-sky-700">joueur 2</span> ?
+          <span className="font-semibold text-sky-700">joueur 2</span> ?
         </p>
         <p>
           <strong>Temps 1 — s'il trahit toujours aussi.</strong> À chaque période, les deux
-          trahissent et 2 touche 2. C'est la formule du § 5 avec <M tex="a = 2" /> :
+          trahissent et 2 touche 2. C'est la formule du § 5 avec <M tex="a = 2" /> :
         </p>
         <MB tex="\Pi_2(s_1^{TT}, s_2^{TT}) \;=\; 2 + 2\delta + 2\delta^2 + \dots \;=\; \frac{2}{1-\delta}" />
         <p>
           <strong>
             Temps 2 — s'il joue n'importe quelle autre stratégie <M tex="s_2" />.
           </strong>{" "}
-          Face à un adversaire qui trahit à chaque période, le joueur 2 ne peut gagner que{" "}
+          Face à un adversaire qui trahit à chaque période, le joueur 2 ne peut gagner que{" "}
           <strong>2</strong> (s'il trahit aussi) ou <strong>0</strong> (s'il coopère) : c'est la
-          ligne « Trahir » du joueur 1 dans la matrice du § 1. Donc <M tex="\pi_t \le 2" /> pour tout{" "}
+          ligne « Trahir » du joueur 1 dans la matrice du § 1. Donc <M tex="\pi_t \le 2" /> pour tout{" "}
           <M tex="t" />, et on peut comparer les deux sommes terme à terme :
         </p>
         <Derivation
@@ -635,7 +634,7 @@ export function PartInfini() {
             },
             {
               tex: "= \\dfrac{2}{1-\\delta}",
-              why: <>la formule du § 5 avec <M tex="a = 2" /></>,
+              why: <>la formule du § 5 avec <M tex="a = 2" /></>,
             },
           ]}
         />
@@ -647,7 +646,7 @@ export function PartInfini() {
         </p>
         <p>
           <strong>Conclusion.</strong> Aucune stratégie ne rapporte plus que{" "}
-          <M tex="2/(1-\delta)" /> au joueur 2 : <M tex="s_2^{TT}" /> est une meilleure réponse à{" "}
+          <M tex="2/(1-\delta)" /> au joueur 2 : <M tex="s_2^{TT}" /> est une meilleure réponse à{" "}
           <M tex="s_1^{TT}" />. Le jeu est symétrique, donc{" "}
           <M tex="s_1^{TT}" /> est une meilleure réponse à <M tex="s_2^{TT}" />. Ce sont des
           meilleures réponses mutuelles :{" "}
@@ -659,7 +658,7 @@ export function PartInfini() {
         <p>
           « Sans surprise, il n'est pas garanti que deux joueurs rationnels coopèrent lorsque le
           dilemme du prisonnier est répété un nombre infini de fois » (slide 12). La vraie question
-          devient : la coopération est-elle au moins <em>possible</em> ? Réponse au § 7.
+          devient : la coopération est-elle au moins <em>possible</em> ? Réponse au § 7.
         </p>
 
         <Callout variant="attention" title="⚠️ Piège d'examen classique">
@@ -667,7 +666,7 @@ export function PartInfini() {
             « Horizon infini ⇒ les joueurs coopèrent » est <strong>FAUX</strong>. L'horizon infini
             rend la coopération <em>possible</em> (§ 7), pas <em>certaine</em> : « toujours trahir
             contre toujours trahir » reste un ENPS parfaitement valable. Quand{" "}
-            <M tex="\delta \ge 1/2" />, ce jeu a donc <strong>au moins deux ENPS</strong> : <M tex="(s_1^{TT},\, s_2^{TT})" /> et <M tex="(s_1^{G},\, s_2^{G})" /> (slides 11-14).
+            <M tex="\delta \ge 1/2" />, ce jeu a donc <strong>au moins deux ENPS</strong> : <M tex="(s_1^{TT},\, s_2^{TT})" /> et <M tex="(s_1^{G},\, s_2^{G})" /> (slides 11‑14).
           </p>
         </Callout>
 
@@ -706,22 +705,22 @@ export function PartInfini() {
         <p className="text-[1.1rem] italic text-muted-foreground">
           Voici LE résultat du chapitre, la démonstration à savoir refaire seul. « Voyons maintenant
           s'il est possible que deux joueurs rationnels coopèrent » (slide 13). On reprend la
-          stratégie grim du § 3, mais cette fois la menace ne s'éteint jamais : il y a toujours un
+          stratégie grim du § 3, mais cette fois la menace ne s'éteint jamais : il y a toujours un
           lendemain pour punir.
         </p>
 
         <H4>Étape 1 — le payoff si tout le monde coopère (slide 13)</H4>
         <p>
-          Si le <span className="font-semibold text-rose-700">joueur 1</span> joue{" "}
-          <M tex="s_1^{G}" /> et le <span className="font-semibold text-sky-700">joueur 2</span>{" "}
+          Si le <span className="font-semibold text-rose-700">joueur 1</span> joue{" "}
+          <M tex="s_1^{G}" /> et le <span className="font-semibold text-sky-700">joueur 2</span>{" "}
           joue <M tex="s_2^{G}" />, personne ne trahit jamais : les deux coopèrent à chaque période
-          et touchent 4 pour toujours. Formule du § 5 avec <M tex="a = 4" /> :
+          et touchent 4 pour toujours. Formule du § 5 avec <M tex="a = 4" /> :
         </p>
         <MB tex="\Pi_2(s_1^{G}, s_2^{G}) \;=\; 4 + 4\delta + 4\delta^2 + \dots \;=\; \frac{4}{1-\delta}" />
 
-        <H4>Étape 2 — que rapporte la meilleure déviation ? (slides 13-14)</H4>
+        <H4>Étape 2 — que rapporte la meilleure déviation ? (slides 13‑14)</H4>
         <p>
-          Le joueur 2 peut-il gagner plus avec une autre stratégie <M tex="s_2" /> ? Pour que{" "}
+          Le joueur 2 peut-il gagner plus avec une autre stratégie <M tex="s_2" /> ? Pour que{" "}
           <M tex="s_2" /> soit plus profitable que <M tex="s_2^{G}" />, il faut qu'elle induise
           d'autres actions (slide 13). Une stratégie qui ne trahit jamais face à grim produit
           exactement le même déroulement (C à chaque période), donc le même payoff{" "}
@@ -763,7 +762,7 @@ export function PartInfini() {
               tex: "= 6 + \\delta\\,\\dfrac{2}{1-\\delta}",
               why: (
                 <>
-                  la parenthèse est la somme infinie de 2 : formule <M tex="a/(1-\delta)" /> du § 5,
+                  la parenthèse est la somme infinie de 2 : formule <M tex="a/(1-\delta)" /> du § 5,
                   exactement comme au slide 14
                 </>
               ),
@@ -850,7 +849,7 @@ export function PartInfini() {
             <strong>À partir de <M tex="t" /></strong>, coopérer donne 4, 4, 4, … et dévier donne 6,
             2, 2, … : ce sont les suites d'une trahison en <M tex="t = 0" />, commencées{" "}
             <M tex="t" /> périodes plus tard. Commencer <M tex="t" /> périodes plus tard revient à
-            tout multiplier par <M tex="\delta^t" /> (l'idée du § 5).
+            tout multiplier par <M tex="\delta^t" /> (l'idée du § 5).
           </li>
         </UL>
         <p>
@@ -958,7 +957,7 @@ export function PartInfini() {
           période suivante » (slide 15). Ce qui compte, ce n'est pas que le jeu soit réellement
           éternel, c'est que{" "}
           <strong>les joueurs ne puissent jamais dire « c'est la dernière fois »</strong> : c'est
-          cette certitude-là qui déclenche l'effet domino du § 4.
+          cette certitude-là qui déclenche l'effet domino du § 4.
         </p>
         <Callout variant="intuition" title="💡 Pourquoi ça marche (complément hors slides)">
           <p>
@@ -970,13 +969,13 @@ export function PartInfini() {
           </p>
           <p className="mt-2">
             Avec grim dans le fritkot, la condition devient <M tex="\delta \cdot p \ge 1/2" /> :
-            par exemple <M tex="\delta = 0{,}9" /> et <M tex="p = 0{,}6" /> donnent 0,54 ✓, mais{" "}
-            <M tex="p = 0{,}5" /> donne 0,45 ✗. La probabilité de continuer doit donc être assez
+            par exemple <M tex="\delta = 0{,}9" /> et <M tex="p = 0{,}6" /> donnent 0,54 ✓, mais{" "}
+            <M tex="p = 0{,}5" /> donne 0,45 ✗. La probabilité de continuer doit donc être assez
             grande, comme <M tex="\delta" />.
           </p>
         </Callout>
 
-        <H4>3. Pour aller plus loin (hors slides) : d'où vient le 1/2 ?</H4>
+        <H4>3. Pour aller plus loin (hors slides) : d'où vient le 1/2 ?</H4>
         <p>
           <em>
             Ce prolongement n'est pas dans les slides. À l'examen, refais le calcul du slide 14
@@ -989,7 +988,7 @@ export function PartInfini() {
           <M tex="\pi_{\text{tent}}" /> celui de la tentation, quand on trahit un adversaire qui
           coopère (6), et <M tex="\pi_{\text{pun}}" /> celui de la punition, quand les deux
           trahissent (2), avec <M tex="\pi_{\text{tent}} > \pi_{\text{coop}} > \pi_{\text{pun}}" />.
-          Le calcul du § 7 devient :
+          Le calcul du § 7 devient :
         </p>
         <Derivation
           rows={[
@@ -1029,7 +1028,7 @@ export function PartInfini() {
           caption={
             <>
               En mots : <strong>gain immédiat de la trahison</strong> / (<strong>gain immédiat</strong>{" "}
-              + <strong>coût par période de la punition</strong>). Avec les nombres du cours : (6 − 4)/(6 − 2) = 1/2 ✓. Le dénominateur se décompose ainsi :
+              + <strong>coût par période de la punition</strong>). Avec les nombres du cours : (6 − 4)/(6 − 2) = 1/2 ✓. Le dénominateur se décompose ainsi :
               <MB
                 tex="\begin{aligned} \pi_{\text{tent}} - \pi_{\text{pun}} ={}& (\pi_{\text{tent}} - \pi_{\text{coop}}) \\ &+ (\pi_{\text{coop}} - \pi_{\text{pun}}) \end{aligned}"
                 className="my-1"
@@ -1104,7 +1103,7 @@ export function PartInfini() {
               explain: (
                 <>
                   Un marché qui disparaît bientôt = une dernière période prévisible = effet domino
-                  du § 4 : la coopération s'effondre.
+                  du § 4 : la coopération s'effondre.
                 </>
               ),
             },

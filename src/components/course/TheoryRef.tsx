@@ -34,7 +34,7 @@ export function TheoryRef({
       params={{ courseSlug, chapterId: ch.slug }}
       hash={section}
       className={cn(
-        "inline-flex max-w-full items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold transition-colors",
+        "inline-flex max-w-full items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold transition-colors max-sm:rounded-2xl",
         ch.color.badge,
         "border-transparent hover:brightness-95",
         className,
@@ -42,7 +42,8 @@ export function TheoryRef({
       title={`Revoir la théorie : ${ch.code} · ${text}`}
     >
       <BookOpen className="h-3 w-3 shrink-0" aria-hidden />
-      <span className="truncate">
+      {/* sur téléphone, un long titre passe à la ligne au lieu d'être coupé */}
+      <span className="truncate max-sm:whitespace-normal">
         {ch.code} · {text}
       </span>
     </Link>

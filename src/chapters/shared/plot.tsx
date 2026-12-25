@@ -8,6 +8,7 @@
  * valeurs (loisir, consommation, taxe…) et le repère les convertit en pixels.
  */
 import type { ReactNode } from "react";
+import { useCompact } from "./use-compact";
 
 /* ------------------------------------------------------------------ */
 /* Palette                                                             */
@@ -207,7 +208,7 @@ export function Dot({ p, x, y, fill = C.ink, r = 4.5 }: { p: Plot; x: number; y:
 
 /**
  * Étiquette lisible posée sur un graphique (halo blanc pour rester lisible
- * par-dessus les courbes).
+ * par-dessus les courbes). Un peu plus grande sur téléphone.
  */
 export function Label({
   p,
@@ -218,7 +219,7 @@ export function Label({
   anchor = "start",
   dx = 6,
   dy = -6,
-  size = 12,
+  size,
   weight = 600,
 }: {
   p: Plot;
@@ -232,12 +233,13 @@ export function Label({
   size?: number;
   weight?: number;
 }) {
+  const compact = useCompact();
   return (
     <text
       x={p.X(x) + dx}
       y={p.Y(y) + dy}
       textAnchor={anchor}
-      fontSize={size}
+      fontSize={size ?? (compact ? 12.5 : 12)}
       fontWeight={weight}
       fill={color}
       stroke="#fff"

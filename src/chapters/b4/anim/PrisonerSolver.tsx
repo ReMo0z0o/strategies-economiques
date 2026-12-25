@@ -138,9 +138,9 @@ export function PrisonerSolver() {
     );
   } else {
     body = (
-      <SayBox kicker="Jeu résolu ✓">
+      <SayBox kicker="Jeu résolu ✓">
         <p>
-          On assemble les trois réponses. Le prisonnier 2 a une action <strong>par type</strong>, le prisonnier 1 une seule :
+          On assemble les trois réponses. Le prisonnier 2 a une action <strong>par type</strong>, le prisonnier 1 une seule :
         </p>
         <p className="my-2 text-center text-[15.5px] font-bold">
           ( <span className="text-rose-700">{PD_ACTIONS[dominantOf(2)!]}</span> ,{" "}
@@ -163,7 +163,7 @@ export function PrisonerSolver() {
       footer={
         <>
           tu n'as utilisé les probabilités 0,8 et 0,2 à <strong>aucun</strong> moment. Chacun a une action dominante : pas
-          besoin de prévoir qui est en face. Ce ne sera plus vrai au § 5.
+          besoin de prévoir qui est en face. Ce ne sera plus vrai au § 5.
         </>
       }
     >

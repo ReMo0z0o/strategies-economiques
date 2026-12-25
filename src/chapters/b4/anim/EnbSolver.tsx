@@ -94,7 +94,7 @@ export function EnbSolver() {
       <div key={3 + m}>
         <p>
           On passe à l'Homme. La Femme suit la règle {ruleText}. S'il cuisine <strong>{MAN[m]}</strong>, il tombe sur la case
-          ({MAN[m]}, {WOMAN[rule[0]]}) si elle est T1, et sur la case ({MAN[m]}, {WOMAN[rule[1]]}) si elle est T2 :
+          ({MAN[m]},&nbsp;{WOMAN[rule[0]]}) si elle est T1, et sur la case ({MAN[m]},&nbsp;{WOMAN[rule[1]]}) si elle est T2 :
         </p>
         <p className="my-1.5 overflow-x-auto text-center">
           <M tex={expectedTex(m)} />
@@ -113,7 +113,7 @@ export function EnbSolver() {
           <strong>{MAN[man]}</strong>. Personne ne veut changer.
         </p>
         <p className="mt-1.5 text-center font-bold">
-          ( <span className="text-rose-700">{MAN[man]}</span> , {ruleText} ) est un ENB ✓
+          ( <span className="text-rose-700">{MAN[man]}</span> , {ruleText} ) est un ENB ✓
         </p>
       </div>
     ) : (
@@ -123,7 +123,7 @@ export function EnbSolver() {
           <strong>{MAN[other]}</strong>. Il ne veut pas rester sur {MAN[man]} : le candidat est rejeté.
         </p>
         <p className="mt-1.5 text-center font-bold">
-          ( <span className="text-rose-700">{MAN[man]}</span> , {ruleText} ) n'est pas un ENB ✗
+          ( <span className="text-rose-700">{MAN[man]}</span> , {ruleText} ) n'est pas un ENB ✗
         </p>
       </div>
     ),
@@ -132,7 +132,7 @@ export function EnbSolver() {
   const common = { rowPlayer: "Homme", colPlayer: "Femme", rows: MAN, cols: WOMAN } as const;
   return (
     <InteractiveCard
-      title="La méthode pas à pas (slides 11 à 13)"
+      title="La méthode pas à pas (slides 11 à 13)"
       subtitle="Choisis un candidat, puis avance étape par étape. Fais les deux candidats !"
       controls={
         <ChoiceChips

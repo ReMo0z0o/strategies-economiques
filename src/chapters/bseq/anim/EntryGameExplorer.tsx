@@ -122,7 +122,7 @@ function incomingAction(id: string): string | null {
 function Pay({ v }: { v: number[] }) {
   return (
     <span className="whitespace-nowrap font-bold tabular-nums">
-      (<span style={{ color: COL[0] }}>{fmt(v[0])}</span> ; <span style={{ color: COL[1] }}>{fmt(v[1])}</span>)
+      (<span style={{ color: COL[0] }}>{fmt(v[0])}</span> ; <span style={{ color: COL[1] }}>{fmt(v[1])}</span>)
     </span>
   );
 }
@@ -169,10 +169,10 @@ function EntryMatrix({ nf, i, j, onPick }: { nf: NormalForm2; i: number; j: numb
         <thead>
           <tr>
             <th className="p-1 text-left align-bottom text-[11.5px] font-bold uppercase leading-tight tracking-wide" style={{ color: COL[0] }}>
-              Firme 1 ↓
+              Firme 1 ↓
             </th>
             <th colSpan={nf.cols.length} className="p-1 text-center text-[11.5px] font-bold uppercase tracking-wide" style={{ color: COL[1] }}>
-              Firme 2 →
+              Firme 2 →
             </th>
           </tr>
           <tr>
@@ -213,7 +213,7 @@ function EntryMatrix({ nf, i, j, onPick }: { nf: NormalForm2; i: number; j: numb
                       <span className={cn("text-[15px]", dev1 && "text-[17px]")} style={{ color: COL[0], fontWeight: dev1 ? 800 : 600 }}>
                         {fmt(v[0])}
                       </span>
-                      <span className="text-muted-foreground"> ; </span>
+                      <span className="text-muted-foreground"> ; </span>
                       <span className={cn("text-[15px]", dev2 && "text-[17px]")} style={{ color: COL[1], fontWeight: dev2 ? 800 : 600 }}>
                         {fmt(v[1])}
                       </span>
@@ -276,7 +276,7 @@ export function EntryGameExplorer() {
     () =>
       ([[0, 0], [1, 1], [0, 1], [1, 0]] as const).map(([i, j]) => ({
         value: `${i}-${j}`,
-        label: `(${short(nf.rows[i])}, ${short(nf.cols[j])})`,
+        label: `(${short(nf.rows[i])},\u00a0${short(nf.cols[j])})`,
       })),
     [nf],
   );
@@ -287,7 +287,7 @@ export function EntryGameExplorer() {
   const choice: Choice = { ...row.choice, ...col.choice };
   const path = playPath(GAME, choice);
   const outcome = path.leaf?.payoffs ?? [];
-  const prof = `(${short(row)}, ${short(col)})`;
+  const prof = `(${short(row)},\u00a0${short(col)})`;
 
   // EN : jeu complet ; ENPS : EN dans chaque sous-jeu (le jeu complet compris)
   const checks = DECISION_NODES.map((n) => checkSubgame(n, choice));
@@ -300,7 +300,7 @@ export function EntryGameExplorer() {
   const bi = useMemo(() => choicesOf(backwardInduction(GAME)), []);
   const spneRow = nf.rows.findIndex((s) => Object.entries(s.choice).every(([id, k]) => bi[id] === k));
   const spneCol = nf.cols.findIndex((s) => Object.entries(s.choice).every(([id, k]) => bi[id] === k));
-  const spneName = `(${short(nf.rows[spneRow])}, ${short(nf.cols[spneCol])})`;
+  const spneName = `(${short(nf.rows[spneRow])},\u00a0${short(nf.cols[spneCol])})`;
 
   const f2 = DECISION_NODES.find((n) => n.player === 1)!;
   const f2Reached = path.ids.includes(f2.id);
@@ -309,18 +309,18 @@ export function EntryGameExplorer() {
 
   return (
     <InteractiveCard
-      title="Le jeu de l'entrée : un profil, deux lectures (arbre et forme normale)"
+      title="Le jeu de l'entrée : un profil, deux lectures (arbre et forme normale)"
       subtitle={
         <>
-          Slides 3, 5, 6, 10 et 11. Un profil de stratégies = le plan de la firme 1 ET le plan de la firme 2.
-          Choisis-en un (ou clique une case de la matrice) : l'arbre montre ce qui se passe, la matrice donne la
+          Slides 3, 5, 6, 10 et 11. Un profil de stratégies = le plan de la firme 1 ET le plan de la firme 2.
+          Choisis-en un (ou clique une case de la matrice) : l'arbre montre ce qui se passe, la matrice donne la
           même issue, et les verdicts sont calculés à partir des paiements.
         </>
       }
       controls={
         <ChoiceChips
           className="sm:col-span-2 lg:col-span-3"
-          label="Profil (stratégie de la firme 1, stratégie de la firme 2)"
+          label="Profil (stratégie de la firme 1, stratégie de la firme 2)"
           value={sel}
           onChange={setSel}
           options={chips}
@@ -328,16 +328,16 @@ export function EntryGameExplorer() {
       }
       footer={
         <>
-          (E, A) et (P, G) sont tous deux des EN de la forme normale (théorème du slide 5). Mais la forme normale
-          « oublie » que la firme 2 joue <em>après</em> avoir vu la firme 1. Dans l'arbre, on voit que Guerre ne
-          serait jamais choisie une fois la firme 1 entrée : (P, G) repose sur une menace non crédible. Seul (E, A)
+          (E, A) et (P, G) sont tous deux des EN de la forme normale (théorème du slide 5). Mais la forme normale
+          « oublie » que la firme 2 joue <em>après</em> avoir vu la firme 1. Dans l'arbre, on voit que Guerre ne
+          serait jamais choisie une fois la firme 1 entrée : (P, G) repose sur une menace non crédible. Seul (E, A)
           est un ENPS.
         </>
       }
     >
       <p className="mb-3 text-center text-[14px] leading-relaxed">
-        <strong>{prof}</strong> : <Firm p={0} /> joue <Act p={0}>{row.label}</Act> ; <Firm p={1} /> prévoit{" "}
-        « si la firme 1 joue {trigger}, je joue <Act p={1}>{planF2}</Act> ». Issue : <Pay v={outcome} />.
+        <strong>{prof}</strong> : <Firm p={0} /> joue <Act p={0}>{row.label}</Act> ; <Firm p={1} /> prévoit{" "}
+        « si la firme 1 joue {trigger}, je joue <Act p={1}>{planF2}</Act> ». Issue : <Pay v={outcome} />.
       </p>
 
       <div className="grid gap-4 md:grid-cols-2 md:items-start">
@@ -352,36 +352,35 @@ export function EntryGameExplorer() {
             showPath
             focus={f2.id}
             focusLabel="Sous-jeu"
-            ariaLabel={`Arbre du jeu de l'entrée. Profil ${prof} : la firme 1 joue ${row.label}, la firme 2 prévoit ${planF2} si la firme 1 entre. Issue ${outcome.join(" ; ")}.`}
+            ariaLabel={`Arbre du jeu de l'entrée. Profil ${prof} : la firme 1 joue ${row.label}, la firme 2 prévoit ${planF2} si la firme 1 entre. Issue ${outcome.join(" ; ")}.`}
             maxW={330}
             className="overflow-visible"
           />
           <TreeLegend />
           {!f2Reached ? (
             <p className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-[13px] leading-snug text-amber-900 dark:bg-amber-950/30 dark:text-amber-200">
-              Le nœud de la firme 2 n'est pas atteint : son plan ({planF2}) n'est jamais exécuté. Il fait pourtant
-              partie de sa stratégie, et c'est lui qui pèse sur le choix de la firme 1.
+              Le nœud de la firme 2 n'est pas atteint : son plan ({planF2}) n'est jamais exécuté. Il fait pourtant
+              partie de sa stratégie, et c'est lui qui pèse sur le choix de la firme 1.
             </p>
           ) : null}
         </div>
         <div className="min-w-0">
           <div className="mb-1 text-center text-[12.5px] font-bold uppercase tracking-wide text-muted-foreground">
-            La forme normale (slide 5)
+            La forme normale (slide 5)
           </div>
           <EntryMatrix nf={nf} i={i} j={j} onPick={(a, b) => setSel(`${a}-${b}`)} />
           <p className="mx-auto mt-2 max-w-xs text-center text-[12.5px] leading-snug text-muted-foreground">
-            Pointillé rouge : la case atteinte si la firme 1 change seule de stratégie ; pointillé bleu : si la firme
-            2 change seule.
+            Pointillé rouge : la case atteinte si la firme 1 change seule de stratégie ; pointillé bleu : si la firme 2 change seule.
           </p>
         </div>
       </div>
 
       <div className="mt-4 grid gap-3 md:grid-cols-2" aria-live="polite">
-        <Verdict ok={isEN} title="EN ?">
+        <Verdict ok={isEN} title="EN ?">
           <ul className="space-y-1">
             {whole.devs.map((d) => (
               <li key={d.player}>
-                <Firm p={d.player} cap /> : avec <Act p={d.player}>{d.to.label}</Act> au lieu {de(d.from.label)}
+                <Firm p={d.player} cap /> : avec <Act p={d.player}>{d.to.label}</Act> au lieu {de(d.from.label)}
                 <Act p={d.player}>{d.from.label}</Act> (l'autre gardant son plan), elle obtiendrait{" "}
                 <strong>{fmt(d.alt)}</strong> au lieu de <strong>{fmt(d.cur)}</strong>{" "}
                 {d.alt > d.cur ? (
@@ -390,7 +389,7 @@ export function EntryGameExplorer() {
                   <span className="text-emerald-700">→ elle y perdrait {fmt(d.cur - d.alt)}.</span>
                 ) : (
                   <span className="text-emerald-700">
-                    → elle n'y gagne rien{d.player === 1 && !f2Reached ? " (son nœud n'est pas atteint : son plan ne change pas l'issue)" : ""}.
+                    → elle n'y gagne rien{d.player === 1 && !f2Reached ? " (son nœud n'est pas atteint : son plan ne change pas l'issue)" : ""}.
                   </span>
                 )}
               </li>
@@ -398,12 +397,12 @@ export function EntryGameExplorer() {
           </ul>
           <p className="mt-1 font-semibold">
             {isEN
-              ? `Aucune firme ne gagne à dévier seule : ${prof} est un EN.`
-              : `Une firme gagne à dévier seule : ${prof} n'est pas un EN.`}
+              ? `Aucune firme ne gagne à dévier seule : ${prof} est un EN.`
+              : `Une firme gagne à dévier seule : ${prof} n'est pas un EN.`}
           </p>
         </Verdict>
 
-        <Verdict ok={isSPNE} title="ENPS ?">
+        <Verdict ok={isSPNE} title="ENPS ?">
           {proper.map((c) => {
             const p = c.node.player as 0 | 1;
             const vals = c.node.moves.map((m) => ({ a: m.action, v: m.to.kind === "leaf" ? m.to.payoffs[p] : Number.NaN }));
@@ -411,20 +410,20 @@ export function EntryGameExplorer() {
             const best = Math.max(...vals.map((x) => x.v));
             return (
               <p key={c.node.id}>
-                Sous-jeu qui commence au nœud de la <Firm p={p} cap /> (après {incomingAction(c.node.id)}) : seule la
+                Sous-jeu qui commence au nœud de la <Firm p={p} cap /> (après {incomingAction(c.node.id)}) : seule la
                 firme {p + 1} y joue, un EN de ce sous-jeu est donc son meilleur choix.{" "}
                 {vals.map((x, k) => (
                   <span key={x.a}>
-                    {k > 0 ? " ; " : ""}
+                    {k > 0 ? " ; " : ""}
                     <Act p={p}>{x.a}</Act> → <strong>{fmt(x.v)}</strong>
                   </span>
                 ))}
                 . Son plan, <Act p={p}>{planned}</Act>,{" "}
                 {c.ok ? (
-                  <span className="font-semibold text-emerald-700">est bien une meilleure réponse ✓</span>
+                  <span className="font-semibold text-emerald-700">est bien une meilleure réponse ✓</span>
                 ) : (
                   <span className="font-semibold text-rose-700">
-                    n'en est pas une ({fmt(vals[choice[c.node.id]].v)} &lt; {fmt(best)}) ✗
+                    n'en est pas une ({fmt(vals[choice[c.node.id]].v)}&nbsp;&lt;&nbsp;{fmt(best)}) ✗
                   </span>
                 )}
               </p>
@@ -432,12 +431,12 @@ export function EntryGameExplorer() {
           })}
           <p className="mt-1 font-semibold">
             {isSPNE
-              ? `EN du jeu complet et EN du sous-jeu : ${prof} est un ENPS.`
+              ? `EN du jeu complet et EN du sous-jeu : ${prof} est un ENPS.`
               : !isEN && proper.every((c) => c.ok)
-                ? `Le plan de la firme 2 est crédible, mais ${prof} n'est déjà pas un EN : pas d'ENPS.`
+                ? `Le plan de la firme 2 est crédible, mais ${prof} n'est déjà pas un EN : pas d'ENPS.`
                 : !isEN
-                  ? `${prof} n'est ni un EN, ni un EN du sous-jeu : pas d'ENPS.`
-                  : `${prof} est un EN, mais pas un EN dans le sous-jeu : il n'est pas parfait en sous-jeux.`}
+                  ? `${prof} n'est ni un EN, ni un EN du sous-jeu : pas d'ENPS.`
+                  : `${prof} est un EN, mais pas un EN dans le sous-jeu : il n'est pas parfait en sous-jeux.`}
           </p>
         </Verdict>
       </div>
@@ -458,31 +457,31 @@ function ThreatBox({ nf, i, j, f2, spneName, spneRow }: { nf: NormalForm2; i: nu
   const stayPay = nf.cells[i][j][0];
   return (
     <div className="mt-3 rounded-xl border border-amber-300 bg-amber-50/70 px-3 py-3 text-[14px] leading-relaxed sm:px-4 dark:border-amber-800 dark:bg-amber-950/30">
-      <p className="mb-1 font-bold">La menace de guerre, décortiquée (slide 6)</p>
+      <p className="mb-1 font-bold">La menace de guerre, décortiquée (slide 6)</p>
       <ol className="list-decimal space-y-1 pl-5">
         <li>
           Pour <Firm p={0} />, <Act p={0}>{nf.rows[i].label}</Act> est la meilleure réponse à (la menace d'une){" "}
-          <Act p={1}>{f2.moves[planK].action}</Act> : face à {f2.moves[planK].action}, {nf.rows[i].label} rapporte{" "}
+          <Act p={1}>{f2.moves[planK].action}</Act> : face à {f2.moves[planK].action}, {nf.rows[i].label} rapporte{" "}
           <strong>{fmt(nf.cells[i][j][0])}</strong> et {nf.rows[other].label} seulement{" "}
           <strong>{fmt(nf.cells[other][j][0])}</strong>. C'est pour cela que ({short(nf.rows[i])},{" "}
           {short(nf.cols[j])}) est un EN.
         </li>
         <li>
-          Mais <Firm p={1} /> observe l'action de la firme 1 avant de jouer. Si la firme 1 jouait {trigger}, une
-          firme 2 rationnelle (H1) comparerait <Act p={1}>{f2.moves[planK].action}</Act> (
+          Mais <Firm p={1} /> observe l'action de la firme 1 avant de jouer. Si la firme 1 jouait {trigger}, une
+          firme 2 rationnelle (H1) comparerait <Act p={1}>{f2.moves[planK].action}</Act> (
           <strong>{fmt(sub[planK][1])}</strong>) et <Act p={1}>{f2.moves[bestK].action}</Act> (
-          <strong>{fmt(sub[bestK][1])}</strong>) : elle choisirait {f2.moves[bestK].action}. Elle ne lancera pas
+          <strong>{fmt(sub[bestK][1])}</strong>) : elle choisirait {f2.moves[bestK].action}. Elle ne lancera pas
           une {f2.moves[planK].action}.
         </li>
         <li>
-          Si la firme 1 pense que la firme 2 est rationnelle (H2), elle ne s'attend donc pas à une{" "}
-          {f2.moves[planK].action} : la menace n'est <strong>pas crédible</strong>. En jouant{" "}
+          Si la firme 1 pense que la firme 2 est rationnelle (H2), elle ne s'attend donc pas à une{" "}
+          {f2.moves[planK].action} : la menace n'est <strong>pas crédible</strong>. En jouant{" "}
           {nf.rows[spneRow].label}, elle obtient <strong>{fmt(enterPay)}</strong> plutôt que{" "}
           <strong>{fmt(stayPay)}</strong>.
         </li>
       </ol>
       <p className="mt-1.5">
-        Conclusion du slide 6 : sur les deux EN, seul <strong>{spneName}</strong> sera observé si les firmes
+        Conclusion du slide 6 : sur les deux EN, seul <strong>{spneName}</strong> sera observé si les firmes
         satisfont aux hypothèses H1 et H2.
       </p>
     </div>

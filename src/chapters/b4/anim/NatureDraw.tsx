@@ -39,11 +39,11 @@ export function NatureDraw() {
 
   return (
     <InteractiveCard
-      title="La Nature tire le type du prisonnier 2"
-      subtitle="Un sac de 10 jetons : 8 « égoïste », 2 « altruiste ». C'est la croyance 0,8 / 0,2 du slide 4."
+      title="La Nature tire le type du prisonnier 2"
+      subtitle="Un sac de 10 jetons : 8 « égoïste », 2 « altruiste ». C'est la croyance 0,8 / 0,2 du slide 4."
       footer={
         <>
-          le jeton change à chaque tirage pour le prisonnier 2, mais la carte du prisonnier 1 ne change{" "}
+          le jeton change à chaque tirage pour le prisonnier 2, mais la carte du prisonnier 1 ne change{" "}
           <strong>jamais</strong> : il ne connaît que la composition du sac. Tire 100 fois : la part d'égoïstes se
           rapproche de 80 %.
         </>
@@ -71,14 +71,14 @@ export function NatureDraw() {
 
       <div className="mt-3 grid gap-3 sm:grid-cols-2">
         <div className="rounded-xl border-2 border-sky-300 bg-sky-50/60 px-3 py-3 text-center" aria-live="polite">
-          <div className="text-[13.5px] font-bold text-sky-800">Ce que voit le prisonnier 2 (informé)</div>
+          <div className="text-[13.5px] font-bold text-sky-800">Ce que voit le prisonnier 2 (informé)</div>
           <div className="mt-1.5 text-[16px] font-extrabold">
             {token === null ? "Tire un jeton…" : isSelfish(token) ? "Je suis ÉGOÏSTE" : "Je suis ALTRUISTE"}
           </div>
           <div className="mt-1 text-[13px] text-muted-foreground">Il connaît son propre type.</div>
         </div>
         <div className="rounded-xl border-2 border-rose-300 bg-rose-50/60 px-3 py-3 text-center">
-          <div className="text-[13.5px] font-bold text-rose-800">Ce que voit le prisonnier 1 (non informé)</div>
+          <div className="text-[13.5px] font-bold text-rose-800">Ce que voit le prisonnier 1 (non informé)</div>
           <div className="mt-1.5 text-[16px] font-extrabold">Égoïste : 80 % · Altruiste : 20 %</div>
           <div className="mt-1 text-[13px] text-muted-foreground">Il ne voit que le sac, jamais le jeton.</div>
         </div>

@@ -5,6 +5,8 @@
  * (mesure au pixel du PNG). Barres horizontales : lisible sur téléphone.
  */
 
+import { useCompact } from "@/chapters/shared/use-compact";
+
 type Frame = "vert" | "bleu" | "rouge" | null;
 
 /** [pays, pauvreté 65+ (%), pauvreté toute la population (%), cadre sur le slide] */
@@ -39,13 +41,15 @@ const FRAME: Record<Exclude<Frame, null>, string> = {
 const fr1 = (v: number) => v.toFixed(1).replace(".", ",");
 
 export function OldAgePovertyChart() {
-  const W = 520;
+  const compact = useCompact();
+  const W = compact ? 320 : 520;
   const top = 32; // place pour l'échelle
   const rowH = 29;
-  const x0 = 108; // début des barres
-  const pxPerPt = 12.9; // 28 % ≈ 361 px
+  const x0 = compact ? 96 : 108; // début des barres
+  const pxPerPt = compact ? 7 : 12.9; // 28 % ≈ 361 px (196 sur téléphone)
   const H = top + DATA.length * rowH + 8;
   const X = (v: number) => x0 + v * pxPerPt;
+  const small = compact ? 12.5 : 12;
   const ink = "var(--color-foreground)";
   const muted = "var(--color-muted-foreground)";
 
@@ -72,7 +76,7 @@ export function OldAgePovertyChart() {
           Ces systèmes génèrent plus de pensionnés précarisés
         </div>
         <div className="mb-2 text-center text-[13px] text-muted-foreground">
-          Taux de pauvreté (définition OCDE), en % — valeurs approximatives lues sur le slide
+          Taux de pauvreté (définition OCDE), en % — valeurs approximatives lues sur le slide
         </div>
         <div className="mb-2 flex flex-wrap justify-center gap-x-5 gap-y-1 text-[13px] text-foreground/85">
           <span className="inline-flex items-center gap-1.5">
@@ -121,8 +125,8 @@ export function OldAgePovertyChart() {
                 strokeWidth={1}
                 strokeDasharray={t === 0 ? undefined : "3 3"}
               />
-              <text x={X(t)} y={top - 12} fontSize={12} fill={muted} textAnchor="middle">
-                {t === 25 ? "25 %" : t}
+              <text x={X(t)} y={top - 12} fontSize={small} fill={muted} textAnchor="middle">
+                {t === 25 ? "25 %" : t}
               </text>
             </g>
           ))}
@@ -131,20 +135,20 @@ export function OldAgePovertyChart() {
             const y = rowY(i);
             return (
               <g key={name}>
-                <text x={x0 - 8} y={y + 18} fontSize={12.5} fontWeight={600} fill={ink} textAnchor="end">
+                <text x={x0 - (compact ? 5 : 8)} y={y + 18} fontSize={12.5} fontWeight={600} fill={ink} textAnchor="end">
                   {name}
                 </text>
                 <rect x={x0} y={y + 4} width={old * pxPerPt} height={9} rx={2} fill={OLD} />
                 <rect x={x0} y={y + 15} width={all * pxPerPt} height={9} rx={2} fill={ALL} />
-                <text x={X(old) + 4} y={y + 12.5} fontSize={12} fontWeight={600} fill={OLD}>
+                <text x={X(old) + 4} y={y + 12.5} fontSize={small} fontWeight={600} fill={OLD}>
                   {fr1(old)}
                 </text>
-                <text x={X(all) + 4} y={y + 23.5} fontSize={12} fontWeight={600} fill={ALL}>
+                <text x={X(all) + 4} y={y + 23.5} fontSize={small} fontWeight={600} fill={ALL}>
                   {fr1(all)}
                 </text>
                 {name === "Pologne" ? (
-                  <text x={X(all) + 42} y={y + 18} fontSize={12} fontStyle="italic" fill={muted}>
-                    ◄ remplacement 39 % : voir la note
+                  <text x={X(all) + (compact ? 38 : 42)} y={y + 18} fontSize={small} fontStyle="italic" fill={muted}>
+                    {compact ? "◄ voir la note" : "◄ remplacement 39 % : voir la note"}
                   </text>
                 ) : null}
               </g>
@@ -156,34 +160,34 @@ export function OldAgePovertyChart() {
         <span className="block">
           <strong>Comment lire.</strong> Pour chaque pays, la barre bleue donne la part des 65 ans et
           plus qui sont pauvres, la barre rouge la même part dans toute la population (définition
-          OCDE : revenu inférieur à la moitié du revenu médian du pays). Bleu plus long que rouge ⇒
+          OCDE : revenu inférieur à la moitié du revenu médian du pays). Bleu plus long que rouge ⇒
           les personnes âgées sont <em>plus</em> pauvres que la moyenne.
         </span>
         <span className="block">
-          <strong>Les cadres.</strong> Sur le slide, les cadres colorés n'ont pas de légende : nous
+          <strong>Les cadres.</strong> Sur le slide, les cadres colorés n'ont pas de légende : nous
           les lisons comme suit.{" "}
           <span style={{ color: FRAME.rouge }} className="font-semibold">
             Rouge
-          </span>{" "}
+          </span>{"\u00a0"}
           : Royaume-Uni, Japon, Suisse, États-Unis, Australie — des 65 ans et plus plus pauvres que
-          le reste de la population, et un taux de remplacement inférieur à 50&nbsp;% sur le slide 2 (des
+          le reste de la population, et un taux de remplacement inférieur à 50&nbsp;% sur le slide 2 (des
           pensions qui reposent en partie sur l'épargne volontaire).{" "}
           <span style={{ color: FRAME.vert }} className="font-semibold">
             Vert
-          </span>{" "}
+          </span>{"\u00a0"}
           : Danemark, France, Pays-Bas — très peu de pauvreté chez les âgés (moins de 4&nbsp;%), et un
           taux de remplacement supérieur à 67&nbsp;%.{" "}
           <span style={{ color: FRAME.bleu }} className="font-semibold">
             Bleu
-          </span>{" "}
+          </span>{"\u00a0"}
           : Espagne, Grèce, Italie, Portugal — une pauvreté élevée dans toute la population, mais des
           âgés nettement moins touchés (sur le slide, un seul cadre réunit ces quatre pays).
         </span>
         <span className="block">
           <strong>Attention à la Pologne.</strong> Son taux de remplacement est de 39&nbsp;% (moins de
-          50&nbsp;%, cadre rouge du slide 2), et pourtant ses 65 ans et plus sont <em>moins</em> pauvres
-          (≈&nbsp;7,5&nbsp;%) que l'ensemble de la population (≈&nbsp;10,4&nbsp;%) : elle n'est pas dans le cadre rouge.
-          La règle « moins de 50&nbsp;% ⇒ âgés plus pauvres » n'est donc pas automatique.
+          50&nbsp;%, cadre rouge du slide 2), et pourtant ses 65 ans et plus sont <em>moins</em> pauvres
+          (≈&nbsp;7,5&nbsp;%) que l'ensemble de la population (≈&nbsp;10,4&nbsp;%) : elle n'est pas dans le cadre rouge.
+          La règle « moins de 50&nbsp;% ⇒ âgés plus pauvres » n'est donc pas automatique.
         </span>
       </figcaption>
     </figure>

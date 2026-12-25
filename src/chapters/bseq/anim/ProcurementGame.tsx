@@ -112,24 +112,24 @@ export function ProcurementGame() {
       : step === 1
         ? {
             boxes: [
-              { root: "u", label: "Sous-jeu suivant U" },
-              { root: "d", label: "Sous-jeu suivant D", color: "#a16207" },
+              { root: "u", label: "Sous-jeu suivant U", short: "Sous-jeu U" },
+              { root: "d", label: "Sous-jeu suivant D", short: "Sous-jeu D", color: "#a16207" },
             ],
           }
         : step === 2
-          ? { focus: "u", focusLabel: "Sous-jeu suivant U", chosen: { u: uBest }, dimOthers: true }
+          ? { focus: "u", focusLabel: "Sous-jeu suivant U", focusShort: "Sous-jeu U", chosen: { u: uBest }, dimOthers: true }
           : step === 3
-            ? { focus: "d", focusLabel: "Sous-jeu suivant D", chosen: { d: d1, d2h: d2, d2b: d2 }, dimOthers: true }
+            ? { focus: "d", focusLabel: "Sous-jeu suivant D", focusShort: "Sous-jeu D", chosen: { d: d1, d2h: d2, d2b: d2 }, dimOthers: true }
             : { collapsed: { u: red[0], d: red[1] }, chosen: { f: fBest }, dimOthers: true, showPath: true };
 
   return (
     <InteractiveCard
-      title="Le marché public : backward induction avec un sous-jeu simultané"
+      title="Le marché public : backward induction avec un sous-jeu simultané"
       subtitle={
         <>
-          Slides 34-41. Le fonctionnaire demande une offre (U, branche « Une ») à la firme 1, ou deux offres (D, branche
-          « Deux ») aux firmes 1 et 2, qui répondent alors en même temps. Prix haut H = 8, bas B = 6, coût 2, utilité 8.
-          Paiements (Fonctionnaire ; Firme 1 ; Firme 2).
+          Slides 34‑41. Le fonctionnaire demande une offre (U, branche « Une ») à la firme 1, ou deux offres (D, branche
+          « Deux ») aux firmes 1 et 2, qui répondent alors en même temps. Prix haut H = 8, bas B = 6, coût 2, utilité 8.
+          Paiements (Fonctionnaire ; Firme 1 ; Firme 2).
         </>
       }
       controls={
@@ -155,8 +155,8 @@ export function ProcurementGame() {
       }
       footer={
         <>
-          la méthode est la même qu'en information parfaite : identifier les derniers sous-jeux, trouver leurs EN,
-          les remplacer par leurs payoffs, recommencer jusqu'au nœud initial. Seule nouveauté : un dernier sous-jeu peut
+          la méthode est la même qu'en information parfaite : identifier les derniers sous-jeux, trouver leurs EN,
+          les remplacer par leurs payoffs, recommencer jusqu'au nœud initial. Seule nouveauté : un dernier sous-jeu peut
           être simultané, et on le résout alors comme un jeu en forme normale (chapitre B1).
         </>
       }
@@ -168,7 +168,7 @@ export function ProcurementGame() {
             {...tree}
             infoLabels={{ f2: "Firme 2" }}
             infoLabelPos="middle"
-            ariaLabel="Marché public : le fonctionnaire demande une offre (Une) ou deux (Deux) ; la firme 1 choisit H ou B ; avec deux offres, la firme 2 choisit H ou B sans voir le prix de la firme 1 (pointillé)."
+            ariaLabel="Marché public : le fonctionnaire demande une offre (Une) ou deux (Deux) ; la firme 1 choisit H ou B ; avec deux offres, la firme 2 choisit H ou B sans voir le prix de la firme 1 (pointillé)."
             maxW={470}
           />
 
@@ -176,12 +176,12 @@ export function ProcurementGame() {
 
         {/* ensembles de stratégies (slide 38) */}
         <aside className="order-3 rounded-xl border p-3 text-[13.5px] leading-relaxed lg:order-2">
-          <div className="mb-1 font-bold">Ensembles de stratégies (slide 38)</div>
+          <div className="mb-1 font-bold">Ensembles de stratégies (slide 38)</div>
           <p className="text-[12.5px] text-muted-foreground">
             Une stratégie dit quelle action prendre à <em>chaque ensemble d'information</em> du joueur.
           </p>
           <div className="mt-2">
-            <P p={0}>Fonctionnaire</P> (1 nœud) : S<sub>F</sub> = {"{"}
+            <P p={0}>Fonctionnaire</P> (1 nœud) : S<sub>F</sub> = {"{"}
             {SF.map((s, i) => (
               <span key={s.label}>
                 {i > 0 ? ", " : ""}
@@ -191,7 +191,7 @@ export function ProcurementGame() {
             {"}"}
           </div>
           <div className="mt-1.5">
-            <P p={1}>Firme 1</P> (2 nœuds, 2 ensembles d'information) : {S1.length} stratégies
+            <P p={1}>Firme 1</P> (2 nœuds, 2 ensembles d'information) : {S1.length} stratégies
             <ul className="mt-0.5 space-y-0.5 pl-1 font-mono text-[13px]">
               {S1.map((s, i) => (
                 <li key={s.label} className={cn("rounded px-1", done && i === s1Star && "bg-amber-200")}>
@@ -202,7 +202,7 @@ export function ProcurementGame() {
             </ul>
           </div>
           <div className="mt-1.5">
-            <P p={2}>Firme 2</P> (2 nœuds, mais 1 seul ensemble d'information) : S<sub>2</sub> = {"{"}
+            <P p={2}>Firme 2</P> (2 nœuds, mais 1 seul ensemble d'information) : S<sub>2</sub> = {"{"}
             {S2.map((s, i) => (
               <span key={s.label}>
                 {i > 0 ? ", " : ""}
@@ -212,8 +212,8 @@ export function ProcurementGame() {
             {"}"}
           </div>
           <p className="mt-2 text-[12.5px] text-muted-foreground">
-            La firme 2 ne peut pas jouer « H si la firme 1 a joué H, B sinon » : elle ne voit pas le prix de la firme 1.
-            {done ? " Surligné : l'ENPS." : ""}
+            La firme 2 ne peut pas jouer « H si la firme 1 a joué H, B sinon » : elle ne voit pas le prix de la firme 1.
+            {done ? " Surligné : l'ENPS." : ""}
           </p>
         </aside>
         {/* explications de l'étape */}
@@ -225,11 +225,11 @@ export function ProcurementGame() {
             <>
               <p>
                 <strong>Information complète, mais imparfaite.</strong> Tous connaissent la structure du jeu, les
-                stratégies et les payoffs de tous. Mais, au moment de choisir son prix, <P p={2}>la firme 2</P> ignore
-                le prix choisi par <P p={1}>la firme 1</P>.
+                stratégies et les payoffs de tous. Mais, au moment de choisir son prix, <P p={2}>la firme 2</P> ignore
+                le prix choisi par <P p={1}>la firme 1</P>.
               </p>
               <p className="mt-1">
-                Le <strong>pointillé</strong> relie les deux nœuds de la firme 2 : c'est son{" "}
+                Le <strong>pointillé</strong> relie les deux nœuds de la firme 2 : c'est son{" "}
                 <strong>ensemble d'information</strong>. Elle ne sait pas auquel des deux nœuds elle se trouve. Les deux
                 nœuds permettent donc les mêmes actions (H ou B).
               </p>
@@ -243,25 +243,25 @@ export function ProcurementGame() {
               </p>
               <ul className="my-1 list-disc space-y-0.5 pl-5">
                 <li>
-                  Nœud de la firme 1 après U : un seul nœud ⇒ <strong>sous-jeu suivant U</strong>.
+                  Nœud de la firme 1 après U : un seul nœud ⇒ <strong>sous-jeu suivant U</strong>.
                 </li>
                 <li>
-                  Nœud de la firme 1 après D : un seul nœud ⇒ <strong>sous-jeu suivant D</strong>. Il contient la
-                  décision des deux firmes, prises sans se voir : c'est un <strong>sous-jeu simultané</strong>.
+                  Nœud de la firme 1 après D : un seul nœud ⇒ <strong>sous-jeu suivant D</strong>. Il contient la
+                  décision des deux firmes, prises sans se voir : c'est un <strong>sous-jeu simultané</strong>.
                 </li>
                 <li>
-                  Nœuds de la firme 2 : leur ensemble d'information en contient <strong>deux</strong> ⇒ aucun sous-jeu
-                  ne commence là. Si on coupait l'arbre en l'un d'eux, la firme 2 « saurait » ce qu'a fait la firme 1,
+                  Nœuds de la firme 2 : leur ensemble d'information en contient <strong>deux</strong> ⇒ aucun sous-jeu
+                  ne commence là. Si on coupait l'arbre en l'un d'eux, la firme 2 « saurait » ce qu'a fait la firme 1,
                   ce qui est faux.
                 </li>
               </ul>
-              <p>(Le jeu entier est aussi un sous-jeu : celui qui commence au nœud initial.)</p>
+              <p>(Le jeu entier est aussi un sous-jeu : celui qui commence au nœud initial.)</p>
             </>
           ) : null}
           {step === 2 ? (
             <>
               <p>
-                <strong>Sous-jeu suivant U</strong> : seule <P p={1}>la firme 1</P> joue, et elle le sait.
+                <strong>Sous-jeu suivant U</strong> : seule <P p={1}>la firme 1</P> joue, et elle le sait.
               </p>
               <ul className="my-1 space-y-0.5">
                 {actU.map((a, i) => (
@@ -272,32 +272,32 @@ export function ProcurementGame() {
                 ))}
               </ul>
               <p>
-                La stratégie (de sous-jeu) <P p={1}>{actU[1 - uBest]}</P> est dominée par <P p={1}>{actU[uBest]}</P> :
-                seule sollicitée, la firme 1 demande le prix haut.
+                La stratégie (de sous-jeu) <P p={1}>{actU[1 - uBest]}</P> est dominée par <P p={1}>{actU[uBest]}</P> :
+                seule sollicitée, la firme 1 demande le prix haut.
               </p>
             </>
           ) : null}
           {step === 3 ? (
             <>
               <p>
-                <strong>Sous-jeu suivant D</strong> : les firmes choisissent en même temps. On l'écrit en forme normale
-                (firme 1 en lignes, firme 2 en colonnes) :
+                <strong>Sous-jeu suivant D</strong> : les firmes choisissent en même temps. On l'écrit en forme normale
+                (firme 1 en lignes, firme 2 en colonnes) :
               </p>
               <SubMatrix full={full} d1={d1} d2={d2} rows={actD} />
               <ul className="my-1 space-y-0.5 text-[13.5px]">
                 <li>
-                  <P p={1}>Firme 1</P> : {actD[d1]} rapporte plus que {actD[1 - d1]} quoi que fasse la firme 2 (
-                  {cells[0].map((_, j) => `${fmt(cells[d1][j][0])} > ${fmt(cells[1 - d1][j][0])}`).join(" et ")}).
+                  <P p={1}>Firme 1</P> : {actD[d1]} rapporte plus que {actD[1 - d1]} quoi que fasse la firme 2 (
+                  {cells[0].map((_, j) => `${fmt(cells[d1][j][0])} > ${fmt(cells[1 - d1][j][0])}`).join(" et ")}).
                 </li>
                 <li>
-                  <P p={2}>Firme 2</P> : {actD[d2]} rapporte plus que {actD[1 - d2]} quoi que fasse la firme 1 (
-                  {cells.map((_, i) => `${fmt(cells[i][d2][1])} > ${fmt(cells[i][1 - d2][1])}`).join(" et ")}).
+                  <P p={2}>Firme 2</P> : {actD[d2]} rapporte plus que {actD[1 - d2]} quoi que fasse la firme 1 (
+                  {cells.map((_, i) => `${fmt(cells[i][d2][1])} > ${fmt(cells[i][1 - d2][1])}`).join(" et ")}).
                 </li>
               </ul>
               <p>
-                Chaque firme a une stratégie strictement dominante : ({actD[d1]}, {actD[d2]}) est un{" "}
+                Chaque firme a une stratégie strictement dominante : ({actD[d1]},&nbsp;{actD[d2]}) est un{" "}
                 <strong>ESD</strong> (équilibre en stratégies dominantes)
-                {ne.length === 1 ? ", donc aussi le seul EN du sous-jeu" : ""}. Issue : <PayoffChip game={GAME} value={dVal} />. La concurrence fait baisser
+                {ne.length === 1 ? ", donc aussi le seul EN du sous-jeu" : ""}. Issue : <PayoffChip game={GAME} value={dVal} />. La concurrence fait baisser
                 les prix.
               </p>
             </>
@@ -305,8 +305,8 @@ export function ProcurementGame() {
           {step === 4 ? (
             <>
               <p>
-                <strong>Jeu réduit</strong> : chaque sous-jeu est remplacé par le profil de payoffs qu'il génère.{" "}
-                <P p={0}>Le fonctionnaire</P> compare :
+                <strong>Jeu réduit</strong> : chaque sous-jeu est remplacé par le profil de payoffs qu'il génère.{" "}
+                <P p={0}>Le fonctionnaire</P> compare :
               </p>
               <ul className="my-1 space-y-0.5">
                 {ROOT.moves.map((m, i) => (
@@ -318,7 +318,7 @@ export function ProcurementGame() {
               </ul>
               <p>
                 La stratégie {LETTER[ROOT.moves[1 - fBest].action]} est dominée par {LETTER[ROOT.moves[fBest].action]}.
-                Seul ENPS : (s*<sub>F</sub>, s*<sub>1</sub>, s*<sub>2</sub>) avec
+                Seul ENPS : (s*<sub>F</sub>, s*<sub>1</sub>, s*<sub>2</sub>) avec
               </p>
               <ul className="my-1 space-y-0.5 font-mono text-[13.5px]">
                 <li>
@@ -332,7 +332,7 @@ export function ProcurementGame() {
                 </li>
               </ul>
               <p className="text-[13px] text-muted-foreground">
-                Piège : s*<sub>1</sub> dit aussi quoi faire après U ({actU[uBest]}), même si U n'est pas joué.
+                Piège : s*<sub>1</sub> dit aussi quoi faire après U ({actU[uBest]}), même si U n'est pas joué.
               </p>
             </>
           ) : null}
@@ -369,10 +369,10 @@ function SubMatrix({ full, d1, d2, rows }: { full: number[][][]; d1: number; d2:
         <thead>
           <tr>
             <th className="pb-1 pr-2 text-right text-[12.5px] font-bold" style={{ color: COL[1] }}>
-              Firme 1 ↓
+              Firme 1 ↓
             </th>
             <th colSpan={2} className="pb-1 text-[12.5px] font-bold" style={{ color: COL[2] }}>
-              Firme 2
+              Firme 2
             </th>
           </tr>
           <tr>
@@ -399,7 +399,7 @@ function SubMatrix({ full, d1, d2, rows }: { full: number[][][]; d1: number; d2:
                     className={cn("border px-3 py-1.5", eq ? "border-2 border-amber-500 bg-amber-100" : "bg-background")}
                   >
                     <div className="font-bold tabular-nums">
-                      (<span style={{ color: COL[1] }}>{fmt(v[1])}</span> ; <span style={{ color: COL[2] }}>{fmt(v[2])}</span>)
+                      (<span style={{ color: COL[1] }}>{fmt(v[1])}</span> ; <span style={{ color: COL[2] }}>{fmt(v[2])}</span>)
                     </div>
                     <div className="text-[11px] text-muted-foreground">
                       fonct. <span style={{ color: COL[0] }}>{fmt(v[0])}</span>

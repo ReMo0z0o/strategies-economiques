@@ -33,7 +33,7 @@ interface Game {
 
 const GAMES: Record<"entree" | "s4", Game> = {
   entree: {
-    chip: "Jeu de l'entrée (slides 8-10)",
+    chip: "Jeu de l'entrée (slides 8-10)",
     title: "Jeu de l'entrée",
     who: ["la firme 1", "la firme 2"],
     game: {
@@ -54,8 +54,8 @@ const GAMES: Record<"entree" | "s4", Game> = {
     },
   },
   s4: {
-    chip: "Jeu du § 4 (slide 14)",
-    title: "Jeu du § 4",
+    chip: "Jeu du § 4 (slide 14)",
+    title: "Jeu du § 4",
     who: ["le joueur 1", "le joueur 2"],
     game: {
       players: [
@@ -158,11 +158,11 @@ export function TreeAnatomy() {
     body = (
       <>
         <Def src="slide 8">
-          Le <strong>nœud de départ</strong> : la première position où le joueur 1 choisit une
+          Le <strong>nœud de départ</strong> : la première position où le joueur 1 choisit une
           action.
         </Def>
         <p className="mt-2">
-          Ici : le nœud de départ{root.name ? ` ${nice(root.name)}` : ""}, où{" "}
+          Ici : le nœud de départ{root.name ? ` ${nice(root.name)}` : ""}, où{" "}
           <Who p={root.player} /> choisit entre ses {NUM[root.moves.length] ?? root.moves.length}{" "}
           actions <Acts n={root} />.
         </p>
@@ -173,16 +173,16 @@ export function TreeAnatomy() {
     body = (
       <>
         <Def src="slide 8">
-          Les <strong>nœuds intermédiaires</strong> : les positions où un joueur choisit une action.
+          Les <strong>nœuds intermédiaires</strong> : les positions où un joueur choisit une action.
         </Def>
         {inter.length === 1 && !inter[0].name ? (
           <p className="mt-2">
-            Ici : un nœud intermédiaire, où <Who p={inter[0].player} /> choisit entre ses{" "}
+            Ici : un nœud intermédiaire, où <Who p={inter[0].player} /> choisit entre ses{" "}
             {NUM[inter[0].moves.length]} actions <Acts n={inter[0]} />.
           </p>
         ) : (
           <>
-            <p className="mt-2">Ici, {NUM[inter.length]} nœuds intermédiaires :</p>
+            <p className="mt-2">Ici, {NUM[inter.length]} nœuds intermédiaires :</p>
             <ul className="mt-1 list-disc space-y-0.5 pl-5">
               {inter.map((n) => (
                 <li key={n.id}>
@@ -201,15 +201,15 @@ export function TreeAnatomy() {
     body = (
       <>
         <Def src="slide 8">
-          Les <strong>nœuds finaux</strong> : ils représentent chacun un résultat et son profil de
+          Les <strong>nœuds finaux</strong> : ils représentent chacun un résultat et son profil de
           payoffs associé.
         </Def>
         <p className="mt-2">
           Ici, {NUM[leaves.length]} nœuds terminaux (= finaux), un pour chaque résultat atteignable.
-          Sous chacun, le profil de payoffs : en haut (rouge) le payoff de {G.who[0]}, en bas (bleu)
-          celui de {G.who[1]}. Ainsi, sous le premier nœud final, ({fmt(first.payoffs[0])} ;{" "}
-          {fmt(first.payoffs[1])}) se lit « {fmt(first.payoffs[0])} pour {G.who[0]},{" "}
-          {fmt(first.payoffs[1])} pour {G.who[1]} ».
+          Sous chacun, le profil de payoffs : en haut (rouge) le payoff de {G.who[0]}, en bas (bleu)
+          celui de {G.who[1]}. Ainsi, sous le premier nœud final, ({fmt(first.payoffs[0])} ;{" "}
+          {fmt(first.payoffs[1])}) se lit « {fmt(first.payoffs[0])} pour {G.who[0]},{" "}
+          {fmt(first.payoffs[1])} pour {G.who[1]} ».
         </p>
       </>
     );
@@ -217,18 +217,18 @@ export function TreeAnatomy() {
     body = (
       <>
         <Def src="slide 8">
-          Les <strong>arêtes</strong> : les actions accessibles aux joueurs, qui relient chacune
-          deux nœuds entre eux. (Le slide écrit « arrêtes ».)
+          Les <strong>arêtes</strong> : les actions accessibles aux joueurs, qui relient chacune
+          deux nœuds entre eux. (Le slide écrit « arrêtes ».)
         </Def>
         <p className="mt-2">
-          Ici, {NUM[nEdges] ?? nEdges} arêtes, une par action :{" "}
+          Ici, {NUM[nEdges] ?? nEdges} arêtes, une par action :{" "}
           {decisions.map((n, k) => (
             <span key={n.id}>
-              {k > 0 ? " ; " : ""}
+              {k > 0 ? " ; " : ""}
               <Acts n={n} /> ({n.name ? `${G.who[n.player]} en ${nice(n.name)}` : G.who[n.player]})
             </span>
           ))}
-          . Chaque arête part du nœud du joueur qui choisit et mène au nœud suivant : l'arbre se lit
+          . Chaque arête part du nœud du joueur qui choisit et mène au nœud suivant : l'arbre se lit
           de haut en bas, dans l'ordre du temps.
         </p>
       </>
@@ -246,27 +246,27 @@ export function TreeAnatomy() {
           nœuds et les arêtes qui suivent ce nœud.
         </Def>
         <p className="mt-2">
-          Ce jeu a {NUM[subs.length]} nœuds non finaux, donc {NUM[subs.length]} sous-jeux :{" "}
+          Ce jeu a {NUM[subs.length]} nœuds non finaux, donc {NUM[subs.length]} sous-jeux :{" "}
           {listFr(["le jeu complet", ...inter.map((n) => `celui qui commence ${atOf(n)}`)])}.
           {gid === "entree" ? (
             <>
               {" "}
-              Le seul sous-jeu différent du jeu complet commence au nœud où la firme 2 choisit son
-              action (slide 10).
+              Le seul sous-jeu différent du jeu complet commence au nœud où la firme 2 choisit son
+              action (slide 10).
             </>
           ) : (
             <>
               {" "}
-              Le sous-jeu en x₂ est lui-même contenu dans celui en x₁ : les sous-jeux s'emboîtent.
+              Le sous-jeu en x₂ est lui-même contenu dans celui en x₁ : les sous-jeux s'emboîtent.
             </>
           )}
         </p>
         <p className="mt-1">
-          Encadré : le sous-jeu qui commence{" "}
+          Encadré : le sous-jeu qui commence{" "}
           {sub.id === root.id ? "au nœud de départ (c'est le jeu complet)" : atOf(sub)}, avec{" "}
           {nNodes} {nNodes > 1 ? "nœuds" : "nœud"} de décision et {nLeaves}{" "}
           {nLeaves > 1 ? "nœuds finaux" : "nœud final"}. Un nœud final, lui, ne commence pas de
-          sous-jeu : il n'y a plus rien à décider.
+          sous-jeu : il n'y a plus rien à décider.
         </p>
       </>
     );
@@ -292,7 +292,7 @@ export function TreeAnatomy() {
       title="Anatomie d'un arbre de jeu (forme étendue)"
       subtitle={
         <>
-          Slides 8 à 10. Clique un élément : il s'allume dans l'arbre, avec la définition du slide
+          Slides 8 à 10. Clique un élément : il s'allume dans l'arbre, avec la définition du slide
           et sa lecture sur le jeu.
         </>
       }
@@ -315,7 +315,7 @@ export function TreeAnatomy() {
           {part === "sousjeu" ? (
             <ChoiceChips
               className="sm:col-span-2 lg:col-span-3"
-              label="Quel sous-jeu ?"
+              label="Quel sous-jeu ?"
               value={sub.id}
               onChange={setSubRoot}
               options={subs.map((n) => ({
@@ -347,7 +347,7 @@ export function TreeAnatomy() {
       footer={
         <>
           la forme normale ne dit ni quel joueur joue à quel moment, ni ce qu'un joueur sait au
-          moment de jouer (slide 8). L'arbre le montre : on le lit de haut en bas, et chaque joueur,
+          moment de jouer (slide 8). L'arbre le montre : on le lit de haut en bas, et chaque joueur,
           à son nœud, connaît toutes les actions passées (information parfaite).
         </>
       }
@@ -358,7 +358,7 @@ export function TreeAnatomy() {
         emphasizeEdges={part === "aretes"}
         focus={focus}
         focusLabel={focusLabel}
-        ariaLabel={`Arbre du ${G.title} : ${decisions.length} nœuds de décision, ${leaves.length} nœuds finaux, ${nEdges} arêtes.`}
+        ariaLabel={`Arbre du ${G.title} : ${decisions.length} nœuds de décision, ${leaves.length} nœuds finaux, ${nEdges} arêtes.`}
         maxW={gid === "entree" ? 340 : 400}
         className="overflow-visible"
       />

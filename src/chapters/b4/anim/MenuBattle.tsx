@@ -8,6 +8,7 @@ import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { InteractiveCard, SliderControl } from "@/components/course/Interactive";
 import { C, Dot, Frame, Label, PlotSvg, fmt, makePlot, pct, type Plot } from "@/chapters/shared/plot";
+import { withSub } from "@/chapters/shared/sub";
 import { POOLING, SCREEN, averageProfit, perfectProfit } from "../games";
 import { SayBox, TwoSizes } from "../widgets-ui";
 
@@ -19,7 +20,7 @@ const WIDE = makePlot({ x: [0, 1], y: [0, 580], w: 520, h: 330, pL: 46, pR: 16, 
 const COMPACT = makePlot({ x: [0, 1], y: [0, 580], w: 320, h: 310, pL: 34, pR: 10, pT: 24, pB: 44 });
 
 const ROWS = [
-  { id: "screen", name: "Screening", price: "P à 500, E à 200", formula: "100 + 250 λ", color: COL_SCREEN, f: (l: number) => averageProfit(SCREEN, l) },
+  { id: "screen", name: "Screening", price: "P à 500, E à 200", formula: "100 + 250 λ", color: COL_SCREEN, f: (l: number) => averageProfit(SCREEN, l) },
   ...["P_B", "E_all", "P_all", "E_B"].map((id) => {
     const m = POOLING.find((k) => k.id === id)!;
     const formula = { P_B: "550 λ", E_all: "100", P_all: "70", E_B: "300 λ" }[id]!;
@@ -61,19 +62,19 @@ export function MenuBattle() {
         discrimination parfaite
       </Label>
       <Label p={plot} x={compact ? 0.58 : 0.72} y={550 * (compact ? 0.58 : 0.72)} color={COL_PB} dx={8} dy={16} size={13} weight={800}>
-        P_B
+        {withSub("P_B", true)}
       </Label>
       <Label p={plot} x={0.99} y={347} color={COL_SCREEN} anchor="end" dx={0} dy={-12} size={13} weight={800}>
         screening
       </Label>
       <Label p={plot} x={0.86} y={258} color={C.soft} dx={2} dy={18} size={12.5}>
-        E_B
+        {withSub("E_B", true)}
       </Label>
       <Label p={plot} x={0.86} y={100} color={C.soft} dx={2} dy={-5} size={12.5}>
-        E_all
+        {withSub("E_all", true)}
       </Label>
       <Label p={plot} x={0.86} y={70} color={C.soft} dx={2} dy={16} size={12.5}>
-        P_all
+        {withSub("P_all", true)}
       </Label>
     </PlotSvg>
   );
@@ -109,7 +110,7 @@ export function MenuBattle() {
               <tr key={r.id} className={cn("border-t", i === best && "bg-emerald-50 font-bold")}>
                 <td className="whitespace-nowrap px-2 py-1.5 sm:px-3">
                   <span className="mr-2 inline-block h-2.5 w-2.5 rounded-full align-middle" style={{ background: r.color }} />
-                  {r.name}
+                  {withSub(r.name)}
                   {i === best ? " ✓" : ""}
                   <span className="block pl-[18px] text-[12px] font-normal text-muted-foreground sm:hidden">{r.price}</span>
                 </td>
@@ -131,7 +132,7 @@ export function MenuBattle() {
       <SayBox>
         <p>
           Avec {pct(lambda)} de voyageurs Affaires, le meilleur menu est{" "}
-          <strong style={{ color: ROWS[best].color }}>{ROWS[best].id === "screen" ? "le screening" : ROWS[best].name}</strong>.{" "}
+          <strong style={{ color: ROWS[best].color }}>{ROWS[best].id === "screen" ? "le screening" : withSub(ROWS[best].name)}</strong>.{" "}
           {lambda < THRESHOLD ? (
             <>
               Ils sont trop peu nombreux : abandonner les Touristes coûterait plus cher que le rabais accordé aux voyageurs
@@ -145,7 +146,7 @@ export function MenuBattle() {
           )}
         </p>
         <p className="mt-1.5 text-muted-foreground">
-          Par rapport à la discrimination parfaite, le screening perd 200 λ = {fmt(perf - at("screen"), 1)} € et P_B perd
+          Par rapport à la discrimination parfaite, le screening perd 200 λ = {fmt(perf - at("screen"), 1)} € et P<sub>B</sub> perd
           100 (1 − λ) = {fmt(perf - at("P_B"), 1)} €. On choisit la plus petite perte.
         </p>
       </SayBox>

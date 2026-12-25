@@ -3,7 +3,7 @@
  * les différentes parties du chapitre.
  */
 
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { ChapterShell, Section } from "@/components/course/ChapterShell";
 import { Callout } from "@/components/course/Callout";
 import { M, MB, FormulaBox } from "@/components/course/Math";
@@ -37,7 +37,10 @@ export function Lead({ children }: { children: ReactNode }) {
 export function Tbl({ children, minW = 540 }: { children: ReactNode; minW?: number }) {
   return (
     <div className="my-5 overflow-x-auto rounded-xl border">
-      <table className="w-full border-collapse text-[14.5px]" style={{ minWidth: minW }}>
+      <table
+        className="w-full border-collapse text-[13.5px] max-sm:leading-snug sm:min-w-[var(--tbl-min)] sm:text-[14.5px]"
+        style={{ "--tbl-min": `${minW}px` } as CSSProperties}
+      >
         {children}
       </table>
     </div>
@@ -45,9 +48,9 @@ export function Tbl({ children, minW = 540 }: { children: ReactNode; minW?: numb
 }
 
 export const TH =
-  "border-b bg-muted/70 px-3.5 py-2.5 text-left text-[12.5px] font-bold uppercase tracking-wide text-muted-foreground";
-export const TD = "border-b px-3.5 py-2.5 align-top";
-export const TDnum = "border-b px-3.5 py-2.5 align-top text-right tabular-nums";
+  "border-b bg-muted/70 px-2 py-2 text-left text-[12.5px] font-bold text-muted-foreground max-sm:leading-snug sm:px-3.5 sm:py-2.5 sm:uppercase sm:tracking-wide";
+export const TD = "border-b px-2 py-2 align-top sm:px-3.5 sm:py-2.5";
+export const TDnum = "border-b px-2 py-2 align-top sm:px-3.5 sm:py-2.5 text-right tabular-nums";
 
 /* ================================================================== */
 /* Page du chapitre                                                    */

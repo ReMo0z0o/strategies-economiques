@@ -117,6 +117,38 @@ function TravelerCard({ t, menu }: { t: Traveler; menu: Menu }) {
   );
 }
 
+type Spot = { dx: number; dy: number; anchor: "start" | "middle" | "end" };
+type Tag = Spot & { text: string; x: number; y: number; color: string };
+
+/** rectangle occupé par une étiquette [gauche, haut, droite, bas], largeur estimée */
+function tagBox(p: Plot, t: Omit<Tag, "color">, size: number): [number, number, number, number] {
+  const w = t.text.length * size * 0.6;
+  const px = p.X(t.x) + t.dx;
+  const py = p.Y(t.y) + t.dy;
+  const left = t.anchor === "start" ? px : t.anchor === "end" ? px - w : px - w / 2;
+  return [left, py - size * 0.85, left + w, py + size * 0.3];
+}
+
+/** place de l'étiquette « ton menu » : à côté du point, sans toucher une autre étiquette */
+function freeSpot(p: Plot, x: number, y: number, taken: Array<[number, number, number, number]>): Spot {
+  const right: Spot = { dx: 12, dy: y > 720 ? 18 : -10, anchor: "start" };
+  const left: Spot = { ...right, dx: -12, anchor: "end" };
+  const first = x > 300 ? left : right;
+  const second = x > 300 ? right : left;
+  const other = y > 720 ? -10 : 20;
+  const spots: Spot[] = [
+    ...[first, second].flatMap((s) => [s, { ...s, dy: other }, { ...s, dy: 4 }]),
+    { dx: 0, dy: 26, anchor: "middle" },
+    { dx: 0, dy: -14, anchor: "middle" },
+  ];
+  const free = (s: Spot) => {
+    const [l, t, r, b] = tagBox(p, { ...s, text: "ton menu", x, y }, 13);
+    if (l < p.pL + 2 || r > p.w - 2 || t < 2 || b > p.h - p.pB) return false;
+    return taken.every(([l2, t2, r2, b2]) => l > r2 + 3 || r < l2 - 3 || t > b2 + 1 || b < t2 - 1);
+  };
+  return spots.find(free) ?? first;
+}
+
 export function MenuBuilder() {
   const [y, setY] = useState(700);
   const [x, setX] = useState(200);
@@ -156,6 +188,33 @@ export function MenuBuilder() {
         strokeDasharray={dashed ? "7 5" : undefined}
       />
     );
+    // étiquettes fixes des contraintes et de la zone verte
+    const labels: Tag[] = [
+      { text: compact ? "x ≤ 200" : "Touriste : x ≤ 200", x: 200, y: 60, dx: 6, dy: -6, anchor: "start", color: COL_T },
+      { text: compact ? "y ≤ 700" : "Affaires : y ≤ 700", x: 6, y: 700, dx: 6, dy: -6, anchor: "start", color: COL_B },
+      {
+        text: compact ? "écart ≤ 300" : "Affaires : écart ≤ 300",
+        x: compact ? 322 : 285,
+        y: compact ? 600 : 585,
+        dx: 8,
+        dy: compact ? 18 : 12,
+        anchor: "start",
+        color: COL_B,
+      },
+      {
+        text: compact ? "écart ≥ 20" : "Touriste : écart ≥ 20",
+        x: compact ? 322 : 285,
+        y: compact ? 340 : 305,
+        dx: 8,
+        dy: compact ? 18 : 14,
+        anchor: "start",
+        color: COL_T,
+      },
+      { text: "types séparés", x: 100, y: 210, dx: 0, dy: 4, anchor: "middle", color: "#047857" },
+    ];
+    // titre de l'axe vertical, en haut à gauche : à éviter aussi
+    const axisTitle: [number, number, number, number] = [plot.pL, 0, plot.pL + 150, plot.pT - 3];
+    const mine = freeSpot(plot, x, y, [axisTitle, ...labels.map((l) => tagBox(plot, l, 12.5))]);
     return (
       <PlotSvg p={plot} label="Plan des prix : x en abscisse, y en ordonnée. La zone verte respecte les quatre contraintes ; son coin supérieur droit est (200, 500)." maxW={620}>
         <path
@@ -173,24 +232,14 @@ export function MenuBuilder() {
         {line(0, DAP.B.P, 450, DAP.B.P, COL_B)}
         {line(0, GAP_B, 450, 450 + GAP_B, COL_B, true)}
         {line(0, GAP_T, 450, 450 + GAP_T, COL_T, true)}
-        <Label p={plot} x={200} y={60} color={COL_T} size={12.5}>
-          {compact ? "x ≤ 200" : "Touriste : x ≤ 200"}
-        </Label>
-        <Label p={plot} x={6} y={700} color={COL_B} size={12.5}>
-          {compact ? "y ≤ 700" : "Affaires : y ≤ 700"}
-        </Label>
-        <Label p={plot} x={compact ? 322 : 285} y={compact ? 600 : 585} color={COL_B} dx={8} dy={compact ? 18 : 12} size={12.5}>
-          {compact ? "écart ≤ 300" : "Affaires : écart ≤ 300"}
-        </Label>
-        <Label p={plot} x={compact ? 322 : 285} y={compact ? 340 : 305} color={COL_T} dx={8} dy={compact ? 18 : 14} size={12.5}>
-          {compact ? "écart ≥ 20" : "Touriste : écart ≥ 20"}
-        </Label>
-        <Label p={plot} x={100} y={210} color="#047857" anchor="middle" dx={0} dy={4} size={12.5}>
-          types séparés
-        </Label>
+        {labels.map((l) => (
+          <Label key={l.text} p={plot} x={l.x} y={l.y} color={l.color} anchor={l.anchor} dx={l.dx} dy={l.dy} size={12.5}>
+            {l.text}
+          </Label>
+        ))}
         <circle cx={plot.X(SCREEN.x!)} cy={plot.Y(SCREEN.y!)} r={9} fill="none" stroke={C.gold} strokeWidth={2.4} />
         <circle cx={plot.X(x)} cy={plot.Y(Math.min(y, 800))} r={6} fill={C.ink} stroke="#fff" strokeWidth={2} />
-        <Label p={plot} x={x} y={y} anchor={x > 300 ? "end" : "start"} dx={x > 300 ? -12 : 12} dy={y > 720 ? 18 : -10} size={13} weight={800}>
+        <Label p={plot} x={x} y={y} anchor={mine.anchor} dx={mine.dx} dy={mine.dy} size={13} weight={800}>
           ton menu
         </Label>
       </PlotSvg>
@@ -199,7 +248,7 @@ export function MenuBuilder() {
 
   return (
     <InteractiveCard
-      title="Construis ton menu de billets (slides 26 à 30)"
+      title="Construis ton menu de billets (slides 26 à 30)"
       subtitle="Fais varier les deux prix, ou suis les six scénarios dans l'ordre : ils refont la recherche du slide 29."
       controls={
         <>

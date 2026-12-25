@@ -127,7 +127,7 @@ export function FormulaBox({
   className,
 }: {
   tex: string;
-  label?: string;
+  label?: React.ReactNode;
   caption?: React.ReactNode;
   className?: string;
 }) {

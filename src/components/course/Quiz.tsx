@@ -94,8 +94,8 @@ export function Quiz({
         className,
       )}
     >
-      <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-primary">
-        <CircleHelp className="h-4 w-4" aria-hidden />
+      <div className="flex flex-wrap items-center gap-x-2 text-xs font-bold uppercase tracking-wider text-primary">
+        <CircleHelp className="h-4 w-4 shrink-0" aria-hidden />
         {kicker}
         {multi ? <span className="font-medium normal-case text-muted-foreground">· plusieurs réponses possibles</span> : null}
       </div>

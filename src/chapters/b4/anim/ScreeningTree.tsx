@@ -7,6 +7,7 @@ import { useState, type ReactNode } from "react";
 import { InteractiveCard, SliderControl } from "@/components/course/Interactive";
 import { GameTreeSvg, leaf, node, type GTGame } from "@/chapters/shared/gametree";
 import { fmt, pct } from "@/chapters/shared/plot";
+import { withSub } from "@/chapters/shared/sub";
 import { POOLING, SCREEN, averageProfit, margin, surplus, travelerChoice, type Menu, type Seat, type Traveler } from "../games";
 import { SayBox, StepNav } from "../widgets-ui";
 import { M } from "../ui";
@@ -100,9 +101,9 @@ export function ScreeningTree() {
         <li>
           Affaires, menu 500/200 : 200 avec P, 200 avec E. Égalité : il prend P (il suffit de vendre P à 499 €).
         </li>
-        <li>Affaires, P_B : 0 avec P, 0 sans billet. Égalité : il achète (prix juste sous 700).</li>
+        <li>Affaires, P<sub>B</sub> : 0 avec P, 0 sans billet. Égalité : il achète (prix juste sous 700).</li>
         <li>Touriste, menu 500/200 : −280 avec P, 0 avec E. Il prend E.</li>
-        <li>Touriste, P_B : −480 avec P, 0 sans billet. Il ne part pas.</li>
+        <li>Touriste, P<sub>B</sub> : −480 avec P, 0 sans billet. Il ne part pas.</li>
       </ul>
     </div>,
     <div key={2}>
@@ -114,11 +115,11 @@ export function ScreeningTree() {
           Menu 500/200 : <M tex={`${l} \\times 350 + ${m} \\times 100 = ${v(scr)}`} />
         </span>
         <span>
-          P_B : <M tex={`${l} \\times 550 + ${m} \\times 0 = ${v(pb)}`} />
+          P<sub>B</sub> : <M tex={`${l} \\times 550 + ${m} \\times 0 = ${v(pb)}`} />
         </span>
       </div>
       <p className="mt-1.5">
-        Elle choisit <strong>{pick === 0 ? "le menu 500/200 (screening)" : "P_B, le Premium seul à 700"}</strong>. Fais
+        Elle choisit <strong>{pick === 0 ? "le menu 500/200 (screening)" : withSub("P_B, le Premium seul à 700")}</strong>. Fais
         varier λ : le choix change à 1/3.
       </p>
     </div>,

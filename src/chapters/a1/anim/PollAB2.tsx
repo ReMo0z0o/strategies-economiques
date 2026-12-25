@@ -172,7 +172,7 @@ function PollResults({
       <div
         className="mt-3 space-y-3"
         role="img"
-        aria-label={`${statA.version} : ${fmtValue(statA.value, unit)} ; ${statB.version} : ${fmtValue(statB.value, unit)} ; écart : ${fmtGap(statA.value, statB.value, unit)}`}
+        aria-label={`${statA.version} : ${fmtValue(statA.value, unit)} ; ${statB.version} : ${fmtValue(statB.value, unit)} ; écart : ${fmtGap(statA.value, statB.value, unit)}`}
       >
         {rows.map(({ st, color }, i) => (
           <div key={i}>
@@ -241,7 +241,7 @@ function PollResults({
       <div className="mt-3 flex items-start gap-2.5 rounded-lg border-2 border-dashed border-slate-400/70 px-3 py-2 text-[13px] leading-snug">
         <EqualBarsIcon />
         <span>
-          <strong>Prédiction pour des Econos</strong> (groupes tirés au hasard, donc semblables) :{" "}
+          <strong>Prédiction pour des Econos</strong> (groupes tirés au hasard, donc semblables) :{" "}
           <strong>même valeur dans les deux versions</strong> — deux barres de même longueur.
         </span>
       </div>
@@ -258,7 +258,7 @@ function PollResults({
             style={{ backgroundImage: HATCH }}
             aria-hidden
           />
-          Observé — écart : {fmtGap(statA.value, statB.value, unit)}
+          Observé — écart : {fmtGap(statA.value, statB.value, unit)}
         </span>
         <span className="text-muted-foreground">
           {hi > lo
@@ -287,12 +287,12 @@ const DEMO: PollAB2Props = {
   options: ["Oui, je marche 20 minutes", "Non, j'achète ici"],
   measure: "Part des étudiants qui disent que le trajet vaut la peine",
   statA: {
-    version: "Version A · 15\u00a0€ → 10\u00a0€",
+    version: "Version A · 15\u00a0€ → 10\u00a0€",
     value: 82,
     label: "disent que le trajet vaut la peine",
   },
   statB: {
-    version: "Version B · 200\u00a0€ → 195\u00a0€",
+    version: "Version B · 200\u00a0€ → 195\u00a0€",
     value: 25,
     label: "disent que le trajet vaut la peine",
   },
@@ -363,12 +363,12 @@ export function PollAB2(props: PollAB2Props) {
               <strong className="text-foreground">
                 Merci&nbsp;! Voici ce qu'ont répondu les étudiants du cours.
               </strong>{" "}
-              La version A (celle que tu viens de lire) a été posée à un groupe ; la version B, à un{" "}
+              La version A (celle que tu viens de lire) a été posée à un groupe ; la version B, à un{" "}
               <em>autre</em> groupe tiré au hasard.
             </p>
             <PollResults measure={measure} statA={statA} statB={statB} unit={unit} max={max} />
             <div className="mt-3 inline-block rounded-full border border-amber-300 bg-amber-50 px-3 py-1 text-[13px] font-bold text-amber-800 dark:border-amber-800 dark:bg-amber-950/50 dark:text-amber-300">
-              Biais : {bias}
+              Biais : {bias}
             </div>
             <div className="mt-2">
               <div className="text-xs font-bold uppercase tracking-wide text-rose-600">

@@ -24,6 +24,9 @@ export interface PayoffMatrixProps {
   className?: string;
 }
 
+/** −2 plutôt que -2, et virgule décimale. */
+const fmtPayoff = (v: number) => String(v).replace("-", "−").replace(".", ",");
+
 function computeBestResponses(payoffs: Cell[][]) {
   const nRows = payoffs.length;
   const nCols = payoffs[0]?.length ?? 0;
@@ -70,15 +73,17 @@ export function PayoffMatrix({
   const underlineRow = showBestResponses || (interactive && showRowBR);
   const underlineCol = showBestResponses || (interactive && showColBR);
   const markNash = interactive && showNash;
+  // téléphone : cases resserrées pour que la matrice tienne sans défiler (4 colonnes : encore un peu plus)
+  const dense = cols.length > 3;
 
   return (
     <figure data-no-speech="true" className={cn("my-6", className)}>
       <div className="overflow-x-auto">
-        <div className="inline-block min-w-0 rounded-2xl border bg-card p-4 shadow-sm sm:p-5">
+        <div className="inline-block min-w-0 rounded-2xl border bg-card px-2.5 py-3 shadow-sm max-[23.75rem]:px-1.5 sm:p-5">
           <div className="mb-2 text-center text-xs font-bold uppercase tracking-wider text-muted-foreground">
             {colPlayer}
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1 max-[23.75rem]:gap-0.5 sm:gap-2">
             <div
               className="shrink-0 text-xs font-bold uppercase tracking-wider text-muted-foreground"
               style={{ writingMode: "vertical-rl", transform: "rotate(180deg)" }}
@@ -88,11 +93,14 @@ export function PayoffMatrix({
             <table className="border-collapse">
               <thead>
                 <tr>
-                  <th className="p-1.5" />
+                  <th className="p-0 sm:p-1.5" />
                   {cols.map((c) => (
                     <th
                       key={c}
-                      className="min-w-[5.5rem] p-1.5 text-center text-sm font-semibold text-sky-700"
+                      className={cn(
+                        "py-1.5 text-center text-sm font-semibold text-sky-700 max-[23.75rem]:text-[13px] sm:min-w-[5.5rem] sm:p-1.5",
+                        dense ? "px-0.5" : cols.length > 2 ? "px-1" : "px-1.5",
+                      )}
                     >
                       {c}
                     </th>
@@ -102,7 +110,7 @@ export function PayoffMatrix({
               <tbody>
                 {rows.map((rLabel, r) => (
                   <tr key={rLabel}>
-                    <th className="p-1.5 pr-2 text-right text-sm font-semibold text-rose-700">
+                    <th className="py-1.5 pr-1.5 text-right text-sm font-semibold text-rose-700 max-[23.75rem]:pr-1 max-[23.75rem]:text-[13px] sm:p-1.5 sm:pr-2">
                       {rLabel}
                     </th>
                     {cols.map((_, c) => {
@@ -111,10 +119,11 @@ export function PayoffMatrix({
                       const cellMarked =
                         highlightSet.has(key) || (markNash && isNash);
                       return (
-                        <td key={c} className="p-1">
+                        <td key={c} className="p-0.5 sm:p-1">
                           <div
                             className={cn(
-                              "flex items-center justify-center gap-1 rounded-lg border-2 px-3 py-2.5 text-[15px] tabular-nums transition-all",
+                              "flex items-center justify-center whitespace-nowrap rounded-lg border-2 py-2.5 text-[15px] tabular-nums transition-all max-[23.75rem]:text-[14px] sm:gap-1 sm:px-3",
+                              dense ? "gap-0.5 px-1 max-[23.75rem]:px-0.5" : "gap-1 px-1.5 max-[23.75rem]:gap-0.5 max-[23.75rem]:px-1",
                               cellMarked
                                 ? "border-primary bg-accent shadow-[0_0_0_3px_oklch(0.51_0.19_272_/_0.15)]"
                                 : "border-border bg-background",
@@ -126,7 +135,7 @@ export function PayoffMatrix({
                                 underlineRow && rowBR.has(key) && "underline decoration-2 underline-offset-4",
                               )}
                             >
-                              {payoffs[r][c][0]}
+                              {fmtPayoff(payoffs[r][c][0])}
                             </span>
                             <span className="text-muted-foreground">;</span>
                             <span
@@ -135,7 +144,7 @@ export function PayoffMatrix({
                                 underlineCol && colBR.has(key) && "underline decoration-2 underline-offset-4",
                               )}
                             >
-                              {payoffs[r][c][1]}
+                              {fmtPayoff(payoffs[r][c][1])}
                             </span>
                             {cellMarked && markNash && isNash ? (
                               <Crosshair className="ml-0.5 h-3.5 w-3.5 text-primary" aria-hidden />

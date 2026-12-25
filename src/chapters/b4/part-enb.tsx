@@ -46,7 +46,7 @@ export function PartEnb() {
           cols={[...WOMAN]}
           payoffs={cells(BOS_T1)}
           interactive
-          caption="Slide 8 : la bataille des sexes à information complète."
+          caption="Slide 8 : la bataille des sexes à information complète."
         />
         <p>Lis la matrice avec des mots :</p>
         <Ul>
@@ -238,7 +238,7 @@ export function PartEnb() {
           }
           options={[
             {
-              text: <>Oui : E[Viande] = 0,9 × 2 = 1,8 et E[Poisson] = 0,1 × 1 = 0,1.</>,
+              text: <>Oui : E[Viande] = 0,9 × 2 = 1,8 et E[Poisson] = 0,1 × 1 = 0,1.</>,
               correct: true,
               explain: <>Oui : plus T1 est probable, plus l'Homme a de chances d'avoir du Rouge avec sa Viande.</>,
             },
@@ -291,7 +291,7 @@ export function PartEnb() {
       {/* ============================================================ */}
       <Section id="s6" kicker="§ 6" title="L'équilibre de Nash bayésien (ENB)">
         <Lead>
-          Tu as déjà trouvé deux ENB, aux § 3 et 5. Il reste à écrire la <strong>définition exacte</strong> et à la comprendre
+          Tu as déjà trouvé deux ENB, aux § 3 et 5. Il reste à écrire la <strong>définition exacte</strong> et à la comprendre
           mot par mot.
         </Lead>
 
@@ -309,10 +309,10 @@ export function PartEnb() {
         <p>Le slide 20 répond en une seule longue phrase :</p>
         <p className="my-3 rounded-xl border-l-4 border-indigo-300 bg-muted/40 px-4 py-3 italic">
           Dans le profil (S₁, S₂), la stratégie S₁ est une meilleure réponse à S₂ si les actions prévues par S₁ pour le type du
-          joueur 1 maximisent les payoffs attendus de 1, étant donné la croyance de 1 sur le type de 2, et étant donné la règle
+          joueur 1 maximisent les payoffs attendus de 1, étant donné la croyance de 1 sur le type de 2, et étant donné la règle
           d'action de 2.
         </p>
-        <p>Découpons-la en quatre morceaux, avec l'Homme dans le rôle du joueur 1 :</p>
+        <p>Découpons-la en quatre morceaux, avec l'Homme dans le rôle du joueur 1 :</p>
         <Tbl
           left
           phone="cards"
@@ -320,7 +320,7 @@ export function PartEnb() {
           head={["Le morceau", "En clair", "Pour l'Homme (§ 5)"]}
           rows={[
             [
-              <strong key="1">« les actions prévues par S₁ pour le type du joueur 1 »</strong>,
+              <strong key="1">« les actions prévues par S₁ pour le type du joueur 1 »</strong>,
               "on vérifie l'action de chaque type, un type à la fois",
               "un seul type : on vérifie Viande",
             ],
@@ -441,7 +441,7 @@ export function PartEnb() {
               "non : personne ne voit l'action de l'autre avant de jouer",
               "oui : une action observée peut trahir le type",
             ],
-            [<strong key="1">Dans ce chapitre</strong>, "§ 3 à 7", "§ 8 : le screening"],
+            [<strong key="1">Dans ce chapitre</strong>, "§ 3 à 7", "§ 8 : le screening"],
           ]}
         />
 
@@ -552,7 +552,7 @@ export function PartEnb() {
           ]}
         />
         <p>
-          On retrouve le § 4 : « un plan d'action complet spécifie l'action choisie dans <strong>chaque ensemble
+          On retrouve le § 4 : « un plan d'action complet spécifie l'action choisie dans <strong>chaque ensemble
           d'information</strong> » (slide 19).
         </p>
 
@@ -562,7 +562,7 @@ export function PartEnb() {
           kicker="Teste-toi"
           question={
             <p>
-              Dans l'arbre, pourquoi le pointillé de l'Homme relie-t-il les deux mondes (T1 et T2), alors que ceux de la Femme
+              Dans l'arbre, pourquoi le pointillé de l'Homme relie‑t‑il les deux mondes (T1 et T2), alors que ceux de la Femme
               restent chacun dans un seul monde ?
             </p>
           }

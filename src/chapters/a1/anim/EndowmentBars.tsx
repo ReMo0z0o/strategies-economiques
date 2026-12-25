@@ -9,6 +9,7 @@
  * Toutes les valeurs sont celles des slides (aucun chiffre inventé).
  */
 import { C, Frame, Label, PlotSvg, makePlot, type Plot } from "@/chapters/shared/plot";
+import { useCompact } from "@/chapters/shared/use-compact";
 
 const NBSP = "\u00a0";
 const COLOR_A = C.blue;
@@ -68,14 +69,14 @@ function Brace({ p, x, a, b, color }: { p: Plot; x: number; a: number; b: number
 }
 
 function TicketPanel() {
-  const p = makePlot({ w: 340, h: 290, pL: 44, pR: 10, pT: 30, pB: 50, x: [0, 3], y: [0, 60] });
+  const p = makePlot({ w: useCompact() ? 312 : 340, h: 290, pL: 44, pR: 10, pT: 30, pB: 50, x: [0, 3], y: [0, 60] });
   const cA = (BAR_A[0] + BAR_A[1]) / 2;
   const cB = (BAR_B[0] + BAR_B[1]) / 2;
   return (
     <PlotSvg
       p={p}
       maxW={400}
-      label="Ticket de la finale&nbsp;: 35&nbsp;% des étudiants de la version A achètent le ticket, 50&nbsp;% de ceux de la version B le gardent. La théorie rationnelle prédit deux barres égales&nbsp;; l'écart de 15 points est l'effet de dotation."
+      label="Ticket de la finale&nbsp;: 35&nbsp;% des étudiants de la version A achètent le ticket, 50&nbsp;% de ceux de la version B le gardent. La théorie rationnelle prédit deux barres égales&nbsp;; l'écart de 15 points est l'effet de dotation."
     >
       <Frame p={p} yticks={[0, 20, 40, 60]} yfmt={(t) => `${t}${NBSP}%`} />
       {/* «&nbsp;barre fantôme&nbsp;» hachurée : ce qui manque à A pour égaler B */}
@@ -157,7 +158,7 @@ function TicketPanel() {
 function AntidotePanel() {
   const DAP = 127018;
   const DAA = 437857;
-  const p = makePlot({ w: 340, h: 290, pL: 66, pR: 10, pT: 30, pB: 50, x: [0, 3], y: [0, 500000] });
+  const p = makePlot({ w: useCompact() ? 312 : 340, h: 290, pL: 62, pR: 10, pT: 30, pB: 50, x: [0, 3], y: [0, 500000] });
   const cA = (BAR_A[0] + BAR_A[1]) / 2;
   const cB = (BAR_B[0] + BAR_B[1]) / 2;
   const xm = 1.5;
@@ -165,13 +166,13 @@ function AntidotePanel() {
     <PlotSvg
       p={p}
       maxW={400}
-      label="Antidote, même risque de 1 sur 1000&nbsp;: disposition à payer moyenne 127 018 euros, disposition à accepter moyenne 437 857 euros, soit 3,45 fois plus."
+      label="Antidote, même risque de 1 sur 1000&nbsp;: disposition à payer moyenne 127 018 euros, disposition à accepter moyenne 437 857 euros, soit 3,45 fois plus."
     >
       <Frame
         p={p}
         yticks={[0, 100000, 200000, 300000, 400000, 500000]}
         yfmt={(t) => (t === 0 ? "0" : group(t))}
-        ylabel="en €"
+        ylabel="en €"
       />
       <Bar p={p} x={BAR_A} v={DAP} color={COLOR_A} />
       <Bar p={p} x={BAR_B} v={DAA} color={COLOR_B} />
@@ -226,6 +227,14 @@ function AntidotePanel() {
         x1={p.X(xm)}
         y1={p.Y(DAP) - 2}
         x2={p.X(xm)}
+        y2={p.Y((DAP + DAA) / 2) + 11}
+        stroke={C.red}
+        strokeWidth={2.2}
+      />
+      <line
+        x1={p.X(xm)}
+        y1={p.Y((DAP + DAA) / 2) - 13}
+        x2={p.X(xm)}
         y2={p.Y(DAA) + 9}
         stroke={C.red}
         strokeWidth={2.2}
@@ -277,8 +286,8 @@ export function EndowmentBars() {
             <ul className="mt-2 space-y-1 text-[13px] leading-snug text-muted-foreground">
               <li>
                 <strong style={{ color: COLOR_A }}>A · doit l'acheter</strong> (on reçoit
-                200&nbsp;€)&nbsp;: 35&nbsp;% l'achètent (= 100&nbsp;% − 65&nbsp;% qui n'achètent pas,
-                chiffre du slide 9). Pour eux, DAP &gt; 200&nbsp;€.
+                200&nbsp;€)&nbsp;: 35&nbsp;% l'achètent (= 100&nbsp;% − 65&nbsp;% qui n'achètent pas,
+                chiffre du slide 9). Pour eux, DAP &gt; 200&nbsp;€.
               </li>
               <li>
                 <strong style={{ color: COLOR_B }}>B · l'a déjà</strong> (ticket reçu
@@ -292,21 +301,21 @@ export function EndowmentBars() {
             <ul className="mt-2 space-y-1 text-[13px] leading-snug text-muted-foreground">
               <li>
                 <strong style={{ color: COLOR_A }}>A · réduire le risque</strong>&nbsp;: prix moyen
-                annoncé pour l'antidote = 127&nbsp;018&nbsp;€ (DAP).
+                annoncé pour l'antidote = 127&nbsp;018&nbsp;€ (DAP).
               </li>
               <li>
                 <strong style={{ color: COLOR_B }}>B · accepter le risque</strong>&nbsp;: somme moyenne
-                demandée pour entrer dans la pièce = 437&nbsp;857&nbsp;€ (DAA), soit 3,45 fois plus.
+                demandée pour entrer dans la pièce = 437&nbsp;857&nbsp;€ (DAA), soit 3,45 fois plus.
               </li>
             </ul>
           </div>
         </div>
       </div>
       <figcaption className="mt-2 px-1 text-sm leading-relaxed text-muted-foreground">
-        Acheter des probabilités de vivre (l'antidote) → on révèle sa <strong>DAP</strong> ; en
-        vendre (accepter le risque) → on révèle sa <strong>DAA</strong>. Théorie rationnelle :{" "}
+        Acheter des probabilités de vivre (l'antidote) → on révèle sa <strong>DAP</strong> ; en
+        vendre (accepter le risque) → on révèle sa <strong>DAA</strong>. Théorie rationnelle :{" "}
         <strong>DAP = DAA</strong>, donc deux barres égales dans chaque panneau (groupes tirés au
-        hasard, donc semblables). Valeurs exactes des slides 9 et 12.
+        hasard, donc semblables). Valeurs exactes des slides 9 et 12.
       </figcaption>
     </figure>
   );

@@ -59,6 +59,9 @@ const GREEK: Record<string, string> = {
 /** Convertit une chaîne LaTeX en une approximation lisible en français. */
 export function texToFrench(tex: string): string {
   let s = ` ${tex} `;
+  // Formules sur plusieurs lignes : on ne lit ni l'environnement ni les repères
+  s = s.replace(/\\(?:begin|end)\s*\{[a-z]+\*?\}/g, " ");
+  s = s.replace(/\\\\(?:\[[^\]]*\])?/g, ", ").replace(/&/g, " ");
   // Texte littéral et unités
   s = s.replace(/\\text\s*\{([^{}]*)\}/g, " $1 ");
   s = s.replace(/\\mathrm\s*\{([^{}]*)\}/g, " $1 ");
@@ -138,7 +141,8 @@ function spokenTextOf(el: HTMLElement): string {
     for (const child of Array.from(e.childNodes)) walk(child);
   };
   for (const child of Array.from(el.childNodes)) walk(child);
-  return out.replace(/\s+/g, " ").trim();
+  // \u2060 : gluon invisible autour des formules (shared/inline-math) ; \u2011 : trait d'union insécable
+  return out.replace(/\u2060/g, "").replace(/\u2011/g, "-").replace(/\s+/g, " ").trim();
 }
 
 /** Découpe un fragment en morceaux de prose lisibles, dans l'ordre du document. */

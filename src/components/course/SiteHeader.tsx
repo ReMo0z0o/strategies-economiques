@@ -43,7 +43,9 @@ export function SiteHeader() {
               <span className="block truncate text-[15px] font-bold tracking-tight">
                 {course ? (
                   <>
-                    <span className="sm:hidden">{course.code}</span>
+                    <span className="sm:hidden" aria-label={course.code}>
+                      {course.code.replace("Partie ", "P")}
+                    </span>
                     <span className="hidden sm:inline">{course.shortTitle}</span>
                   </>
                 ) : (
@@ -101,7 +103,7 @@ export function SiteHeader() {
           ) : null}
         </div>
 
-        <nav className="flex items-center gap-1 sm:gap-2">
+        <nav className="flex items-center gap-1 max-[23.75rem]:gap-0 sm:gap-2">
           {course && slug ? (
             <>
               <Link
@@ -116,7 +118,7 @@ export function SiteHeader() {
               <Link
                 to="/$courseSlug/theorie"
                 params={{ courseSlug: slug }}
-                className="rounded-lg px-2.5 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground sm:px-3"
+                className="rounded-lg px-2 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground max-[23.75rem]:px-1.5 sm:px-3"
                 activeProps={{ className: "bg-accent text-accent-foreground hover:bg-accent" }}
               >
                 Théorie
@@ -124,7 +126,7 @@ export function SiteHeader() {
               <Link
                 to="/$courseSlug/exercices"
                 params={{ courseSlug: slug }}
-                className="rounded-lg px-2.5 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground sm:px-3"
+                className="rounded-lg px-2 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground max-[23.75rem]:px-1.5 sm:px-3"
                 activeProps={{ className: "bg-accent text-accent-foreground hover:bg-accent" }}
               >
                 Exercices
@@ -132,7 +134,7 @@ export function SiteHeader() {
               <Link
                 to="/$courseSlug/examens"
                 params={{ courseSlug: slug }}
-                className="rounded-lg px-2.5 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground sm:px-3"
+                className="rounded-lg px-2 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground max-[23.75rem]:px-1.5 sm:px-3"
                 activeProps={{ className: "bg-accent text-accent-foreground hover:bg-accent" }}
               >
                 Examens
@@ -155,7 +157,7 @@ export function SiteHeader() {
           ) : (
             <Link
               to="/"
-              className="rounded-lg px-2.5 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground sm:px-3"
+              className="rounded-lg px-2 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground max-[23.75rem]:px-1.5 sm:px-3"
             >
               Tous les cours
             </Link>

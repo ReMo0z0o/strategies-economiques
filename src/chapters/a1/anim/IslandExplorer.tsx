@@ -18,8 +18,9 @@
  */
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ChoiceChips, InteractiveCard, SliderControl } from "@/components/course/Interactive";
-import { M } from "@/components/course/Math";
+import { M } from "@/chapters/shared/inline-math";
 import { C, Dot, Label, Legend, PlotSvg, fmt, makePlot, type Plot } from "@/chapters/shared/plot";
+import { useCompact } from "@/chapters/shared/use-compact";
 
 /* ------------------------------------------------------------------ */
 /* Modèle de l'île                                                     */
@@ -107,20 +108,6 @@ function useTween(initial: number) {
     raf.current = requestAnimationFrame(step);
   };
   return [v, set, animateTo] as const;
-}
-
-/** Vrai sur petit écran : le graphique passe alors sur un repère plus étroit (textes plus grands). */
-function useNarrow(bp = 560): boolean {
-  const [narrow, setNarrow] = useState(false);
-  useEffect(() => {
-    if (typeof window === "undefined" || typeof window.matchMedia !== "function") return;
-    const mq = window.matchMedia(`(max-width: ${bp}px)`);
-    const on = () => setNarrow(mq.matches);
-    on();
-    mq.addEventListener("change", on);
-    return () => mq.removeEventListener("change", on);
-  }, [bp]);
-  return narrow;
 }
 
 /** Symbole en SVG : base italique, exposant et/ou indice (ex. c*_H). */
@@ -281,7 +268,7 @@ function linePts(p: Plot, f: (l: number) => number, a: number, b: number, n = 30
 /* ------------------------------------------------------------------ */
 
 const P1 = makePlot({ w: 520, h: 350, pL: 58, pR: 14, pT: 24, pB: 40, x: [0, 1.16], y: [0, 5.4] });
-const P1N = makePlot({ w: 400, h: 330, pL: 52, pR: 8, pT: 24, pB: 40, x: [0, 1.16], y: [0, 5.4] });
+const P1N = makePlot({ w: 320, h: 310, pL: 46, pR: 6, pT: 24, pB: 40, x: [0, 1.16], y: [0, 5.4] });
 
 function OneTaxView({ t, presetNote, narrow }: { t: number; presetNote: ReactNode; narrow: boolean }) {
   const p = narrow ? P1N : P1;
@@ -337,7 +324,7 @@ function OneTaxView({ t, presetNote, narrow }: { t: number; presetNote: ReactNod
   return (
     <PlotSvg
       p={p}
-      label={`Allocation sur l'île pour un taux de taxe t = ${fmt(t, 2)} : droites de budget des hauts et bas salaires, courbes d'indifférence tangentes et point de dotation ω = (1, M(t)).`}
+      label={`Allocation sur l'île pour un taux de taxe t = ${fmt(t, 2)} : droites de budget des hauts et bas salaires, courbes d'indifférence tangentes et point de dotation ω = (1, M(t)).`}
     >
       {/* droites de budget à t = 0 (repère fantôme) */}
       {ghost ? (
@@ -389,7 +376,7 @@ function OneTaxView({ t, presetNote, narrow }: { t: number; presetNote: ReactNod
         <Sym base="l" sup="*" sub="H" size={14.5} />
       </text>
       <text x={xLab[1]} y={axisY + 19} textAnchor="middle" fontSize={14.5} fontWeight={600} fill={C.green}>
-        <Sym base="l" sup="*" sub="B" size={14.5} rest={B.corner ? " = 1" : undefined} />
+        <Sym base="l" sup="*" sub="B" size={14.5} rest={B.corner ? " = 1" : undefined} />
       </text>
 
       {/* c*_H, c*_B, M(t) à gauche de l'axe */}
@@ -457,7 +444,7 @@ function OneTaxView({ t, presetNote, narrow }: { t: number; presetNote: ReactNod
 /* ------------------------------------------------------------------ */
 
 const P2 = makePlot({ w: 520, h: 350, pL: 34, pR: 134, pT: 24, pB: 34, x: [0, 1.05], y: [0, 5.4] });
-const P2N = makePlot({ w: 400, h: 340, pL: 26, pR: 132, pT: 24, pB: 34, x: [0, 1.05], y: [0, 5.4] });
+const P2N = makePlot({ w: 320, h: 330, pL: 20, pR: 122, pT: 24, pB: 34, x: [0, 1.05], y: [0, 5.4] });
 
 const SIX_T = [
   { key: "0", t: 0, color: C.gold, name: "0" },
@@ -497,7 +484,7 @@ function SixView({ reveal, narrow }: { reveal: Reveal; narrow: boolean }) {
   return (
     <PlotSvg
       p={p}
-      label="Les six courbes d'indifférence de la slide 36 : utilités des hauts et des bas salaires pour t = 0, t₁ = 0,3 et t₂ = 0,8."
+      label="Les six courbes d'indifférence de la slide 36 : utilités des hauts et des bas salaires pour t = 0, t₁ = 0,3 et t₂ = 0,8."
     >
       <line x1={p.X(1)} y1={axisY} x2={p.X(1)} y2={axisY + 5} stroke={C.soft} strokeWidth={1.2} />
       {curves.map((k) => (
@@ -522,7 +509,7 @@ function SixView({ reveal, narrow }: { reveal: Reveal; narrow: boolean }) {
             strokeWidth={1}
           />
           <text x={xEnd + 12} y={labY[i] + 4.5} fontSize={13} fontWeight={600} fill={k.color}>
-            <Sym base="U" sub={k.group} size={13} rest={`(${k.tName}) = ${fmt(k.a.U, 3)}`} />
+            <Sym base="U" sub={k.group} size={13} rest={`(${k.tName}) = ${fmt(k.a.U, 3)}`} />
           </text>
         </g>
       ))}
@@ -588,21 +575,21 @@ function OneTaxReadout({ t }: { t: number }) {
         <div className="min-w-0 rounded-lg border bg-background px-2 py-1.5 sm:px-3" style={{ borderLeft: `4px solid ${C.ink}` }}>
           <div className="mb-1 font-bold leading-tight">Transfert</div>
           <Row k={<M tex="M(t)" />} v={fmt(Mt, 3)} />
-          <Row k={<M tex="t^*_M" />} v={`≈ ${fmt(T_M, 3)}`} />
+          <Row k={<M tex="t^*_M" />} v={`≈ ${fmt(T_M, 3)}`} />
           <div className="mt-1 leading-snug text-muted-foreground">
             {t < 0.005 ? (
-              "Pas de taxe : personne ne reçoit rien."
+              "Pas de taxe : personne ne reçoit rien."
             ) : t < T_M - 0.0005 ? (
               <>
-                <M tex="t < t^*_M" /> : monter <M tex="t" /> fait encore grimper <M tex="M" />.
+                <M tex="t < t^*_M" /> : monter <M tex="t" /> fait encore grimper <M tex="M" />.
               </>
             ) : t <= T_M + 0.0005 ? (
               <>
-                <M tex="t = t^*_M" /> : <M tex="M" /> est au maximum.
+                <M tex="t = t^*_M" /> : <M tex="M" /> est au maximum.
               </>
             ) : (
               <>
-                <M tex="t > t^*_M" /> : la recette <M tex="M" /> baisse déjà.
+                <M tex="t > t^*_M" /> : la recette <M tex="M" /> baisse déjà.
               </>
             )}
           </div>
@@ -611,12 +598,12 @@ function OneTaxReadout({ t }: { t: number }) {
       <p className="leading-snug text-muted-foreground">
         {t < 0.005 ? (
           <>
-            Point de départ (slide 32) : sans taxe, <M tex="M(0) = 0" /> et ω est sur l'axe. Chacun ne vit que
+            Point de départ (slide 32) : sans taxe, <M tex="M(0) = 0" /> et ω est sur l'axe. Chacun ne vit que
             de son salaire.
           </>
         ) : (
           <>
-            Par rapport à <M tex="t = 0" /> : les hauts salaires{" "}
+            Par rapport à <M tex="t = 0" /> : les hauts salaires{" "}
             <strong style={{ color: C.blue }}>
               {verb(dH)} {fmt(Math.abs(dH), 3)}
             </strong>{" "}
@@ -630,9 +617,9 @@ function OneTaxReadout({ t }: { t: number }) {
         {B.corner ? (
           <>
             {" "}
-            Au-delà de <M tex="t = 1 - a/s_B \approx 0{,}833" />, les bas salaires ne travaillent plus du tout :{" "}
+            Au-delà de <M tex="t = 1 - a/s_B \approx 0{,}833" />, les bas salaires ne travaillent plus du tout :{" "}
             <M tex="l^*_B = 1" /> (solution en coin, la formule <M tex="a/(s_B(1-t))" /> dépasserait 1). Leur
-            allocation est alors ω lui-même (<M tex="c^*_B = M(t)" />) : leur courbe d'indifférence passe par ω sans
+            allocation est alors ω lui-même (<M tex="c^*_B = M(t)" />) : leur courbe d'indifférence passe par ω sans
             être tangente à la droite.
           </>
         ) : null}
@@ -648,7 +635,7 @@ function SixReadout({ reveal }: { reveal: Reveal }) {
   return (
     <div className="mt-3 space-y-2 text-[13px]">
       <div className="flex flex-wrap items-center gap-x-1 gap-y-1.5">
-        <span className="mr-1 font-semibold">Classement :</span>
+        <span className="mr-1 font-semibold">Classement :</span>
         {curves.map((k, i) => (
           <span key={k.id} className="inline-flex items-center gap-1">
             {i > 0 ? <span className="text-muted-foreground">&gt;</span> : null}
@@ -663,21 +650,21 @@ function SixReadout({ reveal }: { reveal: Reveal }) {
         ))}
       </div>
       <ul className="list-disc space-y-1 pl-5 leading-snug text-muted-foreground">
-        <li>Plus une courbe est haute, plus l'utilité est grande : on lit le classement de haut en bas.</li>
+        <li>Plus une courbe est haute, plus l'utilité est grande : on lit le classement de haut en bas.</li>
         {reveal !== "1" ? (
           <li>
-            De <M tex="t = 0" /> à <M tex="t_1 = 0{,}3" /> : les hauts salaires perdent (3,349 → 3,013), les bas
-            salaires gagnent (1,604 → 1,868) : la redistribution les aide.
+            De <M tex="t = 0" /> à <M tex="t_1 = 0{,}3" /> : les hauts salaires perdent (3,349 → 3,013), les bas
+            salaires gagnent (1,604 → 1,868) : la redistribution les aide.
           </li>
         ) : (
           <li>
-            Sans taxe, les hauts salaires sont bien mieux lotis (3,349 contre 1,604) : leur salaire est plus élevé.
+            Sans taxe, les hauts salaires sont bien mieux lotis (3,349 contre 1,604) : leur salaire est plus élevé.
           </li>
         )}
         {reveal === "3" ? (
           <li>
-            De <M tex="t_1" /> à <M tex="t_2 = 0{,}8" /> : les <strong>deux</strong> groupes perdent. À{" "}
-            <M tex="t_2" />, même les bas salaires sont moins bien qu'à <M tex="t = 0" /> (1,209 &lt; 1,604) : la
+            De <M tex="t_1" /> à <M tex="t_2 = 0{,}8" /> : les <strong>deux</strong> groupes perdent. À{" "}
+            <M tex="t_2" />, même les bas salaires sont moins bien qu'à <M tex="t = 0" /> (1,209 &lt; 1,604) : la
             taxe est devenue trop forte.
           </li>
         ) : null}
@@ -694,18 +681,18 @@ type View = "one" | "six";
 type Preset = "p0" | "p1" | "p2" | "none";
 
 const PRESETS: Array<{ value: Exclude<Preset, "none">; t: number; label: ReactNode; note: ReactNode }> = [
-  { value: "p0", t: 0, label: <>t = 0 (slide 32)</>, note: "(slide 32)" },
+  { value: "p0", t: 0, label: <>t = 0 (slide 32)</>, note: "(slide 32)" },
   {
     value: "p1",
     t: T1,
     label: (
       <>
-        <M tex="t_1 = 0{,}3 < t^*_M" /> (slide 33)
+        <M tex="t_1 = 0{,}3 < t^*_M" /> (slide 33)
       </>
     ),
     note: (
       <>
-        0 &lt; t₁ &lt; <Sym base="t" sup="*" sub="M" size={13} /> (slide 33)
+        0 &lt; t₁ &lt; <Sym base="t" sup="*" sub="M" size={13} /> (slide 33)
       </>
     ),
   },
@@ -714,12 +701,12 @@ const PRESETS: Array<{ value: Exclude<Preset, "none">; t: number; label: ReactNo
     t: T2,
     label: (
       <>
-        <M tex="t_2 = 0{,}8 > t^*_M" /> (slide 34)
+        <M tex="t_2 = 0{,}8 > t^*_M" /> (slide 34)
       </>
     ),
     note: (
       <>
-        <Sym base="t" sup="*" sub="M" size={13} /> &lt; t₂ (slide 34)
+        <Sym base="t" sup="*" sub="M" size={13} /> &lt; t₂ (slide 34)
       </>
     ),
   },
@@ -729,17 +716,17 @@ export function IslandExplorer() {
   const [view, setView] = useState<View>("one");
   const [reveal, setReveal] = useState<Reveal>("3");
   const [t, setT, animateT] = useTween(0);
-  const narrow = useNarrow();
+  const narrow = useCompact();
 
   const active = PRESETS.find((pr) => Math.abs(pr.t - t) < 0.0005);
   const presetValue: Preset = active ? active.value : "none";
 
   return (
     <InteractiveCard
-      title="L'île : l'allocation de chaque groupe selon la taxe"
+      title="L'île : l'allocation de chaque groupe selon la taxe"
       subtitle={
         <>
-          Chiffres illustratifs : <M tex="s_H = 5" />, <M tex="s_B = 3" />, <M tex="a = 0{,}5" />,{" "}
+          Chiffres illustratifs : <M tex="s_H = 5" />, <M tex="s_B = 3" />, <M tex="a = 0{,}5" />,{" "}
           <M tex="L = 1" />. Chacun choisit son loisir <M tex="l" /> sur sa droite de budget{" "}
           <M tex="c = M(t) + s(1-t)(1-l)" />, qui part du point de dotation <M tex="\omega = (1, M(t))" />.
         </>
@@ -751,8 +738,8 @@ export function IslandExplorer() {
             value={view}
             onChange={setView}
             options={[
-              { value: "one", label: "Une taxe à la fois (slides 32-34)" },
-              { value: "six", label: "Les 6 courbes (slide 36)" },
+              { value: "one", label: "Une taxe à la fois (slides 32-34)" },
+              { value: "six", label: "Les 6 courbes (slide 36)" },
             ]}
           />
           {view === "one" ? (
@@ -786,7 +773,7 @@ export function IslandExplorer() {
               value={reveal}
               onChange={setReveal}
               options={[
-                { value: "1", label: "t = 0" },
+                { value: "1", label: "t = 0" },
                 {
                   value: "2",
                   label: (
@@ -799,7 +786,7 @@ export function IslandExplorer() {
                   value: "3",
                   label: (
                     <>
-                      + <M tex="t_2 = 0{,}8" /> (slide 36)
+                      + <M tex="t_2 = 0{,}8" /> (slide 36)
                     </>
                   ),
                 },
@@ -812,18 +799,18 @@ export function IslandExplorer() {
         view === "one" ? (
           <>
             quand <M tex="t" /> monte, les deux droites rouges <strong>s'aplatissent</strong> (le salaire net{" "}
-            <M tex="s(1-t)" /> baisse) et le point <strong>ω monte</strong> : c'est la redistribution{" "}
+            <M tex="s(1-t)" /> baisse) et le point <strong>ω monte</strong> : c'est la redistribution{" "}
             <M tex="M(t)" /> (ω redescend après <M tex="t^*_M \approx 0{,}646" />, quand la recette baisse). Le loisir <M tex="l^* = a/(s(1-t))" /> ne dépend que de la pente, pas de{" "}
             <M tex="M(t)" />. Les bas salaires <strong>gagnent d'abord</strong> (<M tex="t_1" />) puis{" "}
-            <strong>perdent</strong> quand la taxe devient trop forte (<M tex="t_2" />) ; les hauts salaires
+            <strong>perdent</strong> quand la taxe devient trop forte (<M tex="t_2" />) ; les hauts salaires
             perdent dès le départ.
           </>
         ) : (
           <>
             chaque courbe passe par l'allocation choisie (le point) et représente un niveau d'utilité. Les bas
             salaires préfèrent <M tex="t_1" /> à <M tex="t = 0" />, mais <M tex="t_2" /> est pire pour{" "}
-            <strong>tout le monde</strong> que <M tex="t_1" /> : c'est le point de départ de l'analyse de Pareto
-            (slides 37-39).
+            <strong>tout le monde</strong> que <M tex="t_1" /> : c'est le point de départ de l'analyse de Pareto
+            (slides 37‑39).
           </>
         )
       }
@@ -837,7 +824,7 @@ export function IslandExplorer() {
               { color: C.green, label: "indifférence B" },
               { color: RED_H, label: "budget H" },
               { color: RED_B, label: "budget B" },
-              { color: "#fda4af", label: "budgets à t = 0", dashed: true },
+              { color: "#fda4af", label: "budgets à t = 0", dashed: true },
             ]}
           />
           <OneTaxReadout t={t} />
@@ -847,9 +834,9 @@ export function IslandExplorer() {
           <SixView reveal={reveal} narrow={narrow} />
           <Legend
             items={[
-              { color: C.gold, label: "t = 0" },
-              { color: C.violet, label: "t₁ = 0,3" },
-              { color: C.sky, label: "t₂ = 0,8" },
+              { color: C.gold, label: "t = 0" },
+              { color: C.violet, label: "t₁ = 0,3" },
+              { color: C.sky, label: "t₂ = 0,8" },
               { color: C.soft, label: "hauts salaires (H)" },
               { color: C.soft, label: "bas salaires (B)", dashed: true },
             ]}

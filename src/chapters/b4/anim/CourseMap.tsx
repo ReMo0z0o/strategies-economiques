@@ -46,7 +46,7 @@ const CELLS: Record<CellId, { code: string; solution: string; isNew: boolean; te
     ),
   },
   simIncertain: {
-    code: "B4 · § 1 à 7",
+    code: "B4 · § 1 à 7",
     solution: "ENB",
     isNew: true,
     text: (
@@ -58,7 +58,7 @@ const CELLS: Record<CellId, { code: string; solution: string; isNew: boolean; te
     ),
   },
   seqIncertain: {
-    code: "B4 · § 8",
+    code: "B4 · § 8",
     solution: "Screening",
     isNew: true,
     text: (
@@ -105,7 +105,7 @@ export function CourseMap() {
       footer={
         <>
           la colonne de gauche, tu la connais déjà. Ce chapitre ajoute la colonne de droite : on garde la même distinction
-          « en même temps / l'un après l'autre », mais les payoffs des autres deviennent incertains.
+          « en même temps / l'un après l'autre », mais les payoffs des autres deviennent incertains.
         </>
       }
     >

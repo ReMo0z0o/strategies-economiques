@@ -4,6 +4,7 @@
  */
 
 import type { ReactNode } from "react";
+import { TextTable, type PhoneTable, type TblData } from "@/chapters/shared/tables";
 import { ChapterShell, Section } from "@/components/course/ChapterShell";
 import { Callout } from "@/components/course/Callout";
 import { M, MB, FormulaBox } from "@/components/course/Math";
@@ -32,37 +33,9 @@ export function H4({ children }: { children: ReactNode }) {
   return <h3 className="mb-2 mt-8 text-lg font-bold tracking-tight">{children}</h3>;
 }
 
-/** Tableau simple avec défilement horizontal sur mobile. */
-export function Tbl({ head, rows }: { head: ReactNode[]; rows: ReactNode[][] }) {
-  return (
-    <div className="my-5 overflow-x-auto rounded-xl border">
-      <table className="w-full min-w-[520px] border-collapse text-[15px]">
-        <thead>
-          <tr className="bg-muted/60">
-            {head.map((h, i) => (
-              <th
-                key={i}
-                className="px-3.5 py-2.5 text-left text-xs font-bold uppercase tracking-wide text-muted-foreground"
-              >
-                {h}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((r, i) => (
-            <tr key={i} className="border-t">
-              {r.map((c, j) => (
-                <td key={j} className="px-3.5 py-2.5 align-top">
-                  {c}
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
+/** Tableau de texte (voir shared/tables) : resserré sur téléphone, ou en fiches avec `phone`. */
+export function Tbl(props: TblData & { phone?: PhoneTable }) {
+  return <TextTable {...props} minW={520} />;
 }
 
 /** Grille de mini-cartes (l'équivalent des « minicards » de la source). */
@@ -135,11 +108,11 @@ export function SymbolicMatrix({
   return (
     <figure className="my-6">
       <div className="overflow-x-auto">
-        <div className="inline-block rounded-2xl border bg-card p-4 shadow-sm">
+        <div className="inline-block rounded-2xl border bg-card px-2 py-3 shadow-sm max-[23.75rem]:px-1 sm:p-4">
           <div className="mb-2 text-center text-xs font-bold uppercase tracking-wider text-sky-700">
             {colPlayer}
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1 max-[23.75rem]:gap-0.5 sm:gap-2">
             <div
               className="shrink-0 text-xs font-bold uppercase tracking-wider text-rose-700"
               style={{ writingMode: "vertical-rl", transform: "rotate(180deg)" }}
@@ -149,11 +122,11 @@ export function SymbolicMatrix({
             <table className="border-collapse">
               <thead>
                 <tr>
-                  <th className="p-1.5" />
+                  <th className="p-0 sm:p-1.5" />
                   {cols.map((c, j) => (
                     <th
                       key={j}
-                      className="min-w-[6.5rem] p-1.5 text-center text-sm font-semibold text-sky-700"
+                      className="px-0.5 py-1.5 text-center text-sm font-semibold text-sky-700 max-[23.75rem]:text-[13px] sm:min-w-[6.5rem] sm:p-1.5"
                     >
                       {c}
                     </th>
@@ -163,12 +136,12 @@ export function SymbolicMatrix({
               <tbody>
                 {rows.map((rLabel, r) => (
                   <tr key={r}>
-                    <th className="p-1.5 pr-2 text-right text-sm font-semibold text-rose-700">
+                    <th className="py-1.5 pr-1.5 text-right text-sm font-semibold text-rose-700 max-[23.75rem]:pr-1 max-[23.75rem]:text-[13px] sm:p-1.5 sm:pr-2">
                       {rLabel}
                     </th>
                     {cols.map((_, c) => (
-                      <td key={c} className="p-1">
-                        <div className="flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border-2 border-border bg-background px-3 py-2.5 text-[14.5px]">
+                      <td key={c} className="p-0.5 sm:p-1">
+                        <div className="flex items-center justify-center gap-1 whitespace-nowrap rounded-lg border-2 border-border bg-background px-1.5 py-2.5 text-[14.5px] max-sm:px-1 max-[23.75rem]:gap-0.5 max-[23.75rem]:px-0.5 max-[23.75rem]:text-[13px] sm:gap-1.5 sm:px-3">
                           <span className="font-semibold text-rose-700">{cells[r][c][0]}</span>
                           <span className="text-muted-foreground">;</span>
                           <span className="font-semibold text-sky-700">{cells[r][c][1]}</span>

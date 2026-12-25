@@ -236,7 +236,7 @@ function BackwardTwoPeriods() {
                   />
                   {step === 2 ? (
                     <div className="mt-1 text-center text-[12.5px] font-semibold text-emerald-700">
-                      EN (T, T) → (2 ; 2)
+                      EN (T, T) → (2 ; 2)
                     </div>
                   ) : null}
                 </div>
@@ -254,7 +254,7 @@ function BackwardTwoPeriods() {
                 <>
                   Pour <P1 /> : 6 &gt; 4 si <P2 /> coopère, 2 &gt; 0 si <P2 /> trahit. T est
                   dominante, et pour <P2 /> aussi (le jeu est symétrique). Dans les quatre
-                  sous-jeux, l'EN est (T, T) et rapporte (2 ; 2) : l'histoire n'y change rien.
+                  sous-jeux, l'EN est (T, T) et rapporte (2 ; 2) : l'histoire n'y change rien.
                 </>
               )}
             </p>
@@ -267,7 +267,7 @@ function BackwardTwoPeriods() {
                   key={a + b}
                   className="rounded-full border bg-background px-2.5 py-1 text-[12.5px] tabular-nums"
                 >
-                  après ({a}, {b}) → (2 ; 2)
+                  après ({a},&nbsp;{b}) → (2 ; 2)
                 </span>
               ))}
             </div>
@@ -276,7 +276,7 @@ function BackwardTwoPeriods() {
             </div>
             <div className="mx-auto max-w-xs">
               <MiniMatrix
-                title="Période 0 : le jeu réduit"
+                title="Période 0 : le jeu réduit"
                 big
                 hot
                 cell={(r, c) => (
@@ -379,8 +379,8 @@ function ThreeOptionsFilm() {
         <div key={o.key} className="rounded-xl border bg-card p-3 shadow-sm">
           <div className="text-[14.5px] font-semibold leading-snug">{o.name}</div>
           <div className="mt-2 grid grid-cols-2 items-center gap-2 sm:grid-cols-[1fr_1fr_1.3fr]">
-            <PeriodBox label="période 0" m={o.p0} />
-            <PeriodBox label="période 1" m={o.p1} />
+            <PeriodBox label="période 0" m={o.p0} />
+            <PeriodBox label="période 1" m={o.p1} />
             <div className="col-span-2 text-center sm:col-span-1">
               <M tex={o.tex} />
             </div>
@@ -430,7 +430,7 @@ function DominoBackward() {
       <div
         className="mx-auto mt-3 grid max-w-md grid-cols-5 gap-1.5"
         role="img"
-        aria-label={`Périodes 0 à 4 ; ${k} période(s) résolue(s) en partant de la dernière`}
+        aria-label={`Périodes 0 à 4 ; ${k} période(s) résolue(s) en partant de la dernière`}
       >
         {Array.from({ length: DOMINO_N }, (_, t) => {
           const done = t >= DOMINO_N - k;
@@ -506,7 +506,7 @@ export function PartFini() {
             {
               tag: (
                 <>
-                  Un nombre fini de jours <span className="whitespace-nowrap">(§ 3-4)</span>
+                  Un nombre fini de jours <span className="whitespace-nowrap">(§ 3‑4)</span>
                 </>
               ),
               body: (
@@ -519,7 +519,7 @@ export function PartFini() {
             {
               tag: (
                 <>
-                  Un nombre infini de périodes <span className="whitespace-nowrap">(§ 5-8)</span>
+                  Un nombre infini de périodes <span className="whitespace-nowrap">(§ 5‑8)</span>
                 </>
               ),
               body: (
@@ -542,7 +542,7 @@ export function PartFini() {
           ))}
         </div>
         <p className="text-[15px]">
-          Enfin, les § 9 et 10 confrontent la théorie aux faits : le tournoi d'Axelrod et vos propres
+          Enfin, les § 9 et 10 confrontent la théorie aux faits : le tournoi d'Axelrod et vos propres
           parties en laboratoire.
         </p>
 
@@ -565,8 +565,8 @@ export function PartFini() {
               body: (
                 <>
                   Un résultat est <em>efficace au sens de Pareto</em> si on ne peut pas améliorer
-                  le sort d'un joueur sans détériorer celui d'un autre. (T, T) donne (2 ; 2)
-                  alors que (C, C) donnerait (4 ; 4) à chacun : (T, T) n'est{" "}
+                  le sort d'un joueur sans détériorer celui d'un autre. (T, T) donne (2 ; 2)
+                  alors que (C, C) donnerait (4 ; 4) à chacun : (T, T) n'est{" "}
                   <strong>pas</strong> efficace.
                 </>
               ),
@@ -616,7 +616,7 @@ export function PartFini() {
           kicker="Check de départ"
           question={
             <>
-              Un joueur a un facteur d'escompte <M tex="\delta = 0{,}9" />. Que préfère-t-il :
+              Un joueur a un facteur d'escompte <M tex="\delta = 0{,}9" />. Que préfère‑t‑il :
               10 € demain ou 8 € aujourd'hui ?
             </>
           }
@@ -676,7 +676,7 @@ export function PartFini() {
       <Section id="sec-fritkot" kicker="§ 1" title="Le dilemme du fritkot">
         <Lead>
           Comme toujours dans ce cours, tout part d'une histoire. Deux baraques à frites, un
-          festival, et une tentation bien belge : casser les prix du voisin (slides 2-3).
+          festival, et une tentation bien belge : casser les prix du voisin (slides 2‑3).
         </Lead>
 
         <p className="mt-4">
@@ -718,7 +718,7 @@ export function PartFini() {
           interactive
           caption={
             <>
-              Slide 2. Payoffs (profits du jour) :{" "}
+              Slide 2. Payoffs (profits du jour) :{" "}
               <span className="font-semibold text-rose-700">Fritkot 1</span> ;{" "}
               <span className="font-semibold text-sky-700">Fritkot 2</span>. Utilise les boutons
               pour révéler les meilleures réponses et l'équilibre de Nash.
@@ -746,7 +746,7 @@ export function PartFini() {
               Quoi que fasse 2, trahir est le meilleur choix : T est une{" "}
               <strong>stratégie dominante</strong> pour 1. Le jeu est symétrique, donc T est aussi
               dominante pour 2 <M tex="(u_2(C, T) = 6 > 4" /> et <M tex="u_2(T, T) = 2 > 0)" />.{" "}
-              <strong>(T, T) est un ESD</strong> (slide 3), avec les payoffs (2 ; 2).
+              <strong>(T, T) est un ESD</strong> (slide 3), avec les payoffs (2 ; 2).
             </>,
           ]}
         />
@@ -754,7 +754,7 @@ export function PartFini() {
         <Callout variant="attention" title="⚠️ La tragédie">
           <p>
             S'ils se comportent de manière rationnelle, les fritkots obtiennent le profil de
-            payoffs (2 ; 2), qui n'est <strong>pas efficace au sens de Pareto</strong> : en (C, C),
+            payoffs (2 ; 2), qui n'est <strong>pas efficace au sens de Pareto</strong> : en (C, C),
             chacun aurait 4 au lieu de 2. Chacun, individuellement, a pourtant intérêt à trahir. La
             rationalité individuelle détruit le gain collectif : c'est <em>exactement</em> la
             conclusion de B1. D'où la question du slide 3 : ce résultat tragique peut-il être
@@ -807,7 +807,7 @@ export function PartFini() {
         </div>
         <p>
           Qu'est-ce qui pèse le plus ? Cela dépend du poids que le fritkot accorde au futur (son
-          facteur d'escompte <M tex="\delta" />) et du nombre de jours qui restent. Les § 3 à 7
+          facteur d'escompte <M tex="\delta" />) et du nombre de jours qui restent. Les § 3 à 7
           font le calcul.
         </p>
 
@@ -820,7 +820,7 @@ export function PartFini() {
               <strong>(T, T) est un ESD</strong> en écrivant les inégalités (6 &gt; 4 et 2 &gt; 0).
             </li>
             <li>
-              Expliquer pourquoi le résultat (2 ; 2) n'est <strong>pas efficace au sens de
+              Expliquer pourquoi le résultat (2 ; 2) n'est <strong>pas efficace au sens de
               Pareto</strong>.
             </li>
             <li>
@@ -938,7 +938,7 @@ export function PartFini() {
           <p>
             Total : <M tex="2 \times 2 \times 2 \times 2 \times 2 = 2^5 = 32" /> stratégies !
             Exemple : « C en période 0 ; puis, en période 1, C si 2 a coopéré en période 0, T
-            sinon ». C'est la stratégie grim du § 3. Lister toutes les stratégies dans une matrice
+            sinon ». C'est la stratégie grim du § 3. Lister toutes les stratégies dans une matrice
             serait pénible : on raisonnera plutôt par backward induction.
           </p>
           <div className="mt-2 flex flex-wrap gap-1.5">
@@ -1018,7 +1018,7 @@ export function PartFini() {
 
         <H4>Le payoff total : du A2 pur jus (slide 5)</H4>
         <p>
-          Comment un fritkot évalue-t-il le jeu <em>entier</em> ? Il additionne ses payoffs de
+          Comment un fritkot évalue‑t‑il le jeu <em>entier</em> ? Il additionne ses payoffs de
           période, après avoir <strong>escompté</strong> le futur, exactement comme en A2 :
         </p>
         <FormulaBox
@@ -1106,7 +1106,7 @@ export function PartFini() {
         <p>Le slide 6 pose ensuite deux questions :</p>
         <UL>
           <li>
-            <strong>Y a-t-il d'autres ENPS ?</strong> (Réponse au § 4.)
+            <strong>Y a‑t‑il d'autres ENPS ?</strong> (Réponse au § 4.)
           </li>
           <li>
             <strong>
@@ -1152,7 +1152,7 @@ export function PartFini() {
           il faut donc que <M tex="s_2^{G}" /> soit une meilleure réponse de <P2 /> à{" "}
           <M tex="s_1^{G}" />. Comparons-la aux deux déviations du slide 7. Pour chacune, on
           déroule le film : que fait <P1 /> (avec sa grim), que fait <P2 />, et combien <P2 />{" "}
-          touche-t-il à chaque période ?
+          touche‑t‑il à chaque période ?
         </p>
 
         <ThreeOptionsFilm />
@@ -1347,11 +1347,11 @@ export function PartFini() {
         <Lead>
           Deux périodes, c'était peut-être trop court ? Et si le festival durait 10 jours ? 100
           jours ? Mauvaise nouvelle : tant que le nombre de périodes est fini, rien ne change. Voici
-          pourquoi, et c'est un des plus beaux raisonnements du cours (slides 8-9).
+          pourquoi, et c'est un des plus beaux raisonnements du cours (slides 8‑9).
         </Lead>
 
         <p className="mt-4">
-          Le slide 8 tire d'abord la leçon du § 3 : « il n'existe pas dans ce jeu de stratégie
+          Le slide 8 tire d'abord la leçon du § 3 : « il n'existe pas dans ce jeu de stratégie
           non-dominée qui puisse susciter la coopération ». Puis il généralise : lorsque le dilemme
           du prisonnier est répété un nombre fini de fois, il n'existe pas de stratégie
           « contingente à l'histoire du jeu » qui puisse susciter la coopération entre des joueurs
@@ -1420,7 +1420,7 @@ export function PartFini() {
             </>,
             <>
               <strong>Avant-dernière période :</strong> tout le monde sait que la dernière sera (T, T) quoi qu'il arrive. La suite ajoute donc la même valeur à chaque case, comme le{" "}
-              <M tex="+\,2\delta" /> du § 3. Ajouter la même valeur partout ne change aucune
+              <M tex="+\,2\delta" /> du § 3. Ajouter la même valeur partout ne change aucune
               meilleure réponse : le jeu réduit a le même EN, (T, T).
             </>,
             <>
@@ -1438,18 +1438,18 @@ export function PartFini() {
         <DominoBackward />
 
         <p>
-          <strong>Réponse à la question du § 3</strong> (slide 6 : « Y a-t-il d'autres ENPS ? ») :{" "}
+          <strong>Réponse à la question du § 3</strong> (slide 6 : « Y a‑t‑il d'autres ENPS ? ») :{" "}
           <strong>non</strong>. Le dilemme du prisonnier a un unique EN, donc, d'après le théorème,
           le jeu à deux périodes a un unique ENPS : <span className="whitespace-nowrap">(<M tex="s_1^*" />, <M tex="s_2^*" />)</span>, trahir
           à chaque période. Plus généralement, le théorème implique que le seul ENPS, lorsque le
           dilemme du prisonnier est répété un nombre fini de fois, est le suivant : les joueurs
           trahissent à chaque période (slide 9). (L'unicité suppose <M tex="\delta > 0" /> : voir
-          le cas limite <M tex="\delta = 0" /> du § 3.)
+          le cas limite <M tex="\delta = 0" /> du § 3.)
         </p>
         <p>
           Il n'existe donc <strong>aucune stratégie contingente à l'histoire</strong>, aussi
           maligne soit-elle, capable de faire coopérer des joueurs rationnels. La grim, ou
-          n'importe quelle autre stratégie qui punit (on verra le tit-for-tat au § 9) : rien n'y
+          n'importe quelle autre stratégie qui punit (on verra le tit-for-tat au § 9) : rien n'y
           fait, tout se fait dévorer par la dernière période.
         </p>
 
@@ -1459,7 +1459,7 @@ export function PartFini() {
             périodes futures soit <strong>toujours présente</strong>. En d'autres mots,{" "}
             <strong>les joueurs ne doivent pas pouvoir anticiper la fin du jeu</strong>. La
             coopération meurt dès que l'on peut compter les jours qui restent. C'est exactement ce
-            que change le § 5 : un nombre infini de périodes.
+            que change le § 5 : un nombre infini de périodes.
           </p>
         </Callout>
 

@@ -160,7 +160,7 @@ export function ThreeOptionsTable() {
         <thead>
           <tr className="bg-muted/60 text-xs font-bold uppercase tracking-wide text-muted-foreground">
             <th className="px-3 py-2.5 text-left">
-              Stratégie du <span className="text-sky-700">joueur 2</span>
+              Stratégie du <span className="text-sky-700">joueur 2</span>
             </th>
             <th className="px-3 py-2.5">période 0</th>
             <th className="px-3 py-2.5">période 1</th>
@@ -174,8 +174,8 @@ export function ThreeOptionsTable() {
             <td className="px-3 py-2.5 text-left">
               grim <M tex="s_2^{G}" /> (coopère, coopère)
             </td>
-            <td className="px-3 py-2.5 font-semibold text-sky-700">C → 4</td>
-            <td className="px-3 py-2.5 font-semibold text-sky-700">C → 4</td>
+            <td className="px-3 py-2.5 font-semibold text-sky-700">C → 4</td>
+            <td className="px-3 py-2.5 font-semibold text-sky-700">C → 4</td>
             <td className="px-3 py-2.5">
               <M tex="4 + 4\delta" />
             </td>
@@ -184,8 +184,8 @@ export function ThreeOptionsTable() {
             <td className="px-3 py-2.5 text-left">
               trahir les deux périodes (<M tex="s_2" />)
             </td>
-            <td className="px-3 py-2.5 font-semibold text-sky-700">T → 6</td>
-            <td className="px-3 py-2.5 font-semibold text-sky-700">T → 2</td>
+            <td className="px-3 py-2.5 font-semibold text-sky-700">T → 6</td>
+            <td className="px-3 py-2.5 font-semibold text-sky-700">T → 2</td>
             <td className="px-3 py-2.5">
               <M tex="6 + 2\delta" />
             </td>
@@ -194,8 +194,8 @@ export function ThreeOptionsTable() {
             <td className="px-3 py-2.5 text-left">
               coopérer puis trahir (<M tex="s_2'" />)
             </td>
-            <td className="px-3 py-2.5 font-semibold text-sky-700">C → 4</td>
-            <td className={cn("px-3 py-2.5 text-sky-700", mark)}>T → 6</td>
+            <td className="px-3 py-2.5 font-semibold text-sky-700">C → 4</td>
+            <td className={cn("px-3 py-2.5 text-sky-700", mark)}>T → 6</td>
             <td className={cn("px-3 py-2.5", mark)}>
               <M tex="4 + 6\delta" />
             </td>

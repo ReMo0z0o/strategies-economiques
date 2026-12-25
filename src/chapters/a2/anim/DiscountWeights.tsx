@@ -11,11 +11,12 @@
  */
 import { useState, type ReactNode } from "react";
 import { InteractiveCard, SliderControl, ChoiceChips } from "@/components/course/Interactive";
-import { M, MB } from "@/components/course/Math";
+import { MB } from "@/components/course/Math";
+import { M } from "@/chapters/shared/inline-math";
 import { C, Frame, PlotSvg, fmt, makePlot } from "@/chapters/shared/plot";
+import { useCompact } from "@/chapters/shared/use-compact";
 import { cn } from "@/lib/utils";
 
-const T_MAX = 8;
 const HALO = "var(--color-card)";
 const GREY = C.guide;
 const BLUE = C.blue;
@@ -29,7 +30,7 @@ function Txt({
   children,
   color = C.ink,
   anchor = "middle",
-  size = 12,
+  size,
   weight = 600,
   italic = false,
 }: {
@@ -42,12 +43,13 @@ function Txt({
   weight?: number;
   italic?: boolean;
 }) {
+  const compact = useCompact();
   return (
     <text
       x={x}
       y={y}
       textAnchor={anchor}
-      fontSize={size}
+      fontSize={size ?? (compact ? 12.5 : 12)}
       fontWeight={weight}
       fontStyle={italic ? "italic" : undefined}
       fill={color}
@@ -91,9 +93,17 @@ export function DiscountWeights() {
   const [view, setView] = useState<View>("t0");
   const now = view === "t0" ? 0 : 1;
 
-  const p = makePlot({ x: [-0.5, T_MAX + 0.5], y: [0, 1.2], w: 440, h: 290, pL: 40, pR: 8, pT: 16, pB: 54 });
+  const compact = useCompact();
+  const tMax = compact ? 5 : 8; // moins de dates sur téléphone : les nombres restent lisibles
+  const p = makePlot({
+    x: [-0.5, tMax + 0.5],
+    y: [0, 1.2],
+    pT: 16,
+    pB: 54,
+    ...(compact ? { w: 320, h: 270, pL: 36, pR: 6 } : { w: 440, h: 290, pL: 40, pR: 8 }),
+  });
   const base = p.Y(0);
-  const bars = Array.from({ length: T_MAX + 1 }, (_, t) => {
+  const bars = Array.from({ length: tMax + 1 }, (_, t) => {
     const k = t - now; // distance au présent
     if (k < 0) return { t, k, past: true, rat: 0, bd: 0 };
     return { t, k, past: false, rat: delta ** k, bd: k === 0 ? 1 : beta * delta ** k };
@@ -121,12 +131,12 @@ export function DiscountWeights() {
 
   return (
     <InteractiveCard
-      title="Les poids du futur : rationnel contre modèle (β, δ)"
+      title="Les poids du futur : rationnel contre modèle (β, δ)"
       subtitle={
         <>
           Chaque barre donne le poids que reçoit l'utilité <M tex="u(c_t)" /> de la période{" "}
-          <M tex="t" /> (slide 23). Vu depuis <M tex="t=0" /> : gris = modèle rationnel (
-          <M tex="\delta^t" />) ; couleur = modèle (β, δ) (<M tex="1" /> en <M tex="t=0" />, puis{" "}
+          <M tex="t" /> (slide 23). Vu depuis <M tex="t=0" /> : gris = modèle rationnel (
+          <M tex="\delta^t" />) ; couleur = modèle (β, δ) (<M tex="1" /> en <M tex="t=0" />, puis{" "}
           <M tex="\beta\delta^t" />).
         </>
       }
@@ -159,12 +169,12 @@ export function DiscountWeights() {
             format={(v) => fmt(v, 2)}
           />
           <ChoiceChips<View>
-            label="D'où regarde-t-on ?"
+            label="D'où regarde‑t‑on ?"
             value={view}
             onChange={setView}
             options={[
-              { value: "t0", label: "vu depuis t = 0" },
-              { value: "t1", label: "vu depuis t = 1" },
+              { value: "t0", label: "vu depuis t = 0" },
+              { value: "t1", label: "vu depuis t = 1" },
             ]}
           />
         </>
@@ -172,25 +182,25 @@ export function DiscountWeights() {
       footer={
         <>
           dans la série colorée, il n'y a qu'<strong>une seule grande marche</strong>, juste après
-          aujourd'hui (× βδ) ; ensuite chaque pas vaut × δ, exactement comme dans la série grise.
-          Bascule sur « vu depuis t = 1 » : la grande marche <strong>se déplace avec le présent</strong>.
-          Mets β = 1 : les deux séries coïncident, on retrouve le modèle rationnel.
+          aujourd'hui (× βδ) ; ensuite chaque pas vaut × δ, exactement comme dans la série grise.
+          Bascule sur « vu depuis t = 1 » : la grande marche <strong>se déplace avec le présent</strong>.
+          Mets β = 1 : les deux séries coïncident, on retrouve le modèle rationnel.
         </>
       }
     >
       <div className="mb-1 text-center text-[13px] text-muted-foreground">
-        {view === "t0" ? "Vu depuis t = 0, l'individu maximise :" : "Arrivé en t = 1, il maximise :"}
+        {view === "t0" ? "Vu depuis t = 0, l'individu maximise :" : "Arrivé en t = 1, il maximise :"}
       </div>
       {view === "t0" ? (
-        <MB tex="U_0^{\beta} = u(c_0) + \beta\delta\, u(c_1) + \beta\delta^2 u(c_2) + \beta\delta^3 u(c_3) + \cdots" />
+        <MB tex="\begin{aligned} U_0^{\beta} = u(c_0) &+ \beta\delta\, u(c_1) + \beta\delta^2 u(c_2) \\ &+ \beta\delta^3 u(c_3) + \cdots \end{aligned}" />
       ) : (
-        <MB tex="U_1^{\beta} = u(c_1) + \beta\delta\, u(c_2) + \beta\delta^2 u(c_3) + \beta\delta^3 u(c_4) + \cdots" />
+        <MB tex="\begin{aligned} U_1^{\beta} = u(c_1) &+ \beta\delta\, u(c_2) + \beta\delta^2 u(c_3) \\ &+ \beta\delta^3 u(c_4) + \cdots \end{aligned}" />
       )}
 
       <PlotSvg
         p={p}
         maxW={560}
-        label={`Poids des périodes 0 à 8, vu depuis t = ${now} : barres grises du modèle rationnel et barres colorées du modèle bêta-delta avec bêta = ${fmt(beta, 2)} et delta = ${fmt(delta, 2)}`}
+        label={`Poids des périodes 0 à ${tMax}, vu depuis t = ${now} : barres grises du modèle rationnel et barres colorées du modèle bêta-delta avec bêta = ${fmt(beta, 2)} et delta = ${fmt(delta, 2)}`}
       >
         {/* colonne du présent */}
         <rect
@@ -206,7 +216,7 @@ export function DiscountWeights() {
           p={p}
           xticks={bars.map((b) => b.t)}
           yticks={[0, 0.25, 0.5, 0.75, 1]}
-          xfmt={(t) => `t = ${t}`}
+          xfmt={(t) => `t = ${t}`}
           ylabel="poids"
         />
         {bars.map((b) =>
@@ -251,14 +261,14 @@ export function DiscountWeights() {
       <div className="mt-1 flex flex-wrap justify-center gap-x-4 gap-y-1.5 text-[13px] text-muted-foreground">
         <span className="inline-flex items-center gap-1.5">
           <span className="inline-block h-3 w-3 rounded-sm" style={{ background: GREY, opacity: 0.75 }} />
-          rationnel : <M tex="\delta^k" />
+          rationnel : <M tex="\delta^k" />
         </span>
         <span className="inline-flex items-center gap-1.5">
           <span className="inline-block h-3 w-3 rounded-sm" style={{ background: BLUE }} />
-          modèle (β, δ) : <M tex="1" /> puis <M tex="\beta\delta^k" />
+          modèle (β, δ) : <M tex="1" /> puis <M tex="\beta\delta^k" />
         </span>
         <span>
-          <M tex="k" /> = nombre de périodes après aujourd'hui · « × » = ce par quoi on multiplie pour
+          <M tex="k" /> = nombre de périodes après aujourd'hui · « × » = ce par quoi on multiplie pour
           passer d'une barre colorée à la suivante
         </span>
       </div>
@@ -273,7 +283,7 @@ export function DiscountWeights() {
           }
           sub={
             <>
-              rationnel : <M tex="\delta" /> = {fmt(delta, 2)}
+              rationnel : <M tex="\delta" /> = {fmt(delta, 2)}
             </>
           }
         />
@@ -284,35 +294,35 @@ export function DiscountWeights() {
               <M tex="\beta\delta^2 \div \beta\delta = \delta" /> = {fmt(delta, 2)}
             </>
           }
-          sub="comme le rationnel : entre deux dates futures, seul δ compte"
+          sub="comme le rationnel : entre deux dates futures, seul δ compte"
         />
       </div>
 
       <div className="mt-2.5 rounded-xl border border-amber-200 bg-amber-50/60 px-3.5 py-3 text-[14px] leading-relaxed dark:border-amber-900 dark:bg-amber-950/30">
         <div className="font-bold text-amber-800 dark:text-amber-300">
-          Les mêmes dates, deux regards : poids de t = 2 ÷ poids de t = 1
+          Les mêmes dates, deux regards : poids de t = 2 ÷ poids de t = 1
         </div>
         <div className="mt-1.5 grid gap-1.5 sm:grid-cols-2">
           <div className={cn("rounded-lg px-2.5 py-1.5", view === "t0" && "bg-card font-semibold shadow-sm")}>
-            vu depuis t = 0 : <M tex="\beta\delta^2 \div \beta\delta = \delta" /> ={" "}
+            vu depuis t = 0 : <M tex="\beta\delta^2 \div \beta\delta = \delta" /> ={" "}
             <span className="tabular-nums">{fmt(delta, 2)}</span>
           </div>
           <div className={cn("rounded-lg px-2.5 py-1.5", view === "t1" && "bg-card font-semibold shadow-sm")}>
-            vu depuis t = 1 : <M tex="\beta\delta \div 1 = \beta\delta" /> ={" "}
+            vu depuis t = 1 : <M tex="\beta\delta \div 1 = \beta\delta" /> ={" "}
             <span className="tabular-nums">{fmt(bd, 3)}</span>
           </div>
         </div>
         <p className="mt-2 text-foreground/85">
           {isRational ? (
             <>
-              Avec β = 1, les deux regards donnent δ : l'individu ne change jamais d'avis. C'est le
+              Avec β = 1, les deux regards donnent δ : l'individu ne change jamais d'avis. C'est le
               modèle rationnel, qui respecte la stationnarité.
             </>
           ) : (
             <>
-              Vu depuis t = 0, attendre de t = 1 à t = 2 ne coûte qu'un facteur δ : il prévoit d'être
-              patient. Arrivé en t = 1, t = 1 est devenu « aujourd'hui » et la même attente coûte βδ,
-              bien plus : il veut consommer tout de suite. Ce <strong>changement d'avis</strong> est
+              Vu depuis t = 0, attendre de t = 1 à t = 2 ne coûte qu'un facteur δ : il prévoit d'être
+              patient. Arrivé en t = 1, t = 1 est devenu « aujourd'hui » et la même attente coûte βδ,
+              bien plus : il veut consommer tout de suite. Ce <strong>changement d'avis</strong> est
               exactement le problème de self-contrôle.
             </>
           )}

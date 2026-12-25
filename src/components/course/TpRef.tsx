@@ -29,13 +29,13 @@ export function TpRef({ session, exercise, label, className }: TpRefSpec & { cla
       params={{ courseSlug: course.slug, sessionSlug: tp.slug }}
       hash={exercise}
       className={cn(
-        "inline-flex max-w-full items-center gap-1.5 rounded-full border border-transparent bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-800 transition-all hover:brightness-95",
+        "inline-flex max-w-full items-center gap-1.5 rounded-full border border-transparent bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-800 transition-all hover:brightness-95 max-sm:rounded-2xl",
         className,
       )}
       title={`S'entraîner : TP ${tp.number} · ${text}`}
     >
       <Dumbbell className="h-3 w-3 shrink-0" aria-hidden />
-      <span className="truncate">
+      <span className="truncate max-sm:whitespace-normal">
         TP {tp.number}{exercise ? ` · ${exercise.replace("ex", "exercice ")}` : ""} · {text}
       </span>
     </Link>

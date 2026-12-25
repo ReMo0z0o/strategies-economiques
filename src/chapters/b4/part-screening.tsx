@@ -43,7 +43,7 @@ export function PartScreening() {
       <p>
         C'est le paragraphe le plus long du chapitre. Il suit toujours la même histoire, en trois temps :{" "}
         <strong>le rêve</strong> de la compagnie (points 2 et 3), <strong>le problème et le menu</strong> qui le contourne
-        (points 4 à 7), puis <strong>le choix final</strong> entre plusieurs menus (points 8 à 11).
+        (points 4 à 7), puis <strong>le choix final</strong> entre plusieurs menus (points 8 à 11).
       </p>
 
       {/* ------------------------------ 1 ------------------------------ */}
@@ -149,12 +149,12 @@ export function PartScreening() {
             <span key="2">
               700 − 150 = <span className="font-bold text-emerald-700">550</span>
             </span>,
-            "400 − 100 = 300",
+            "400 − 100 = 300",
             "Premium, 700 €",
           ],
           [
             <strong key="1">Touriste (T)</strong>,
-            "220 − 150 = 70",
+            "220 − 150 = 70",
             <span key="3">
               200 − 100 = <span className="font-bold text-emerald-700">100</span>
             </span>,
@@ -208,7 +208,7 @@ export function PartScreening() {
         rows={[
           [
             <strong key="1">Affaires (B)</strong>,
-            "700 − 700 = 0",
+            "700 − 700 = 0",
             <span key="3" className="font-bold text-emerald-700">
               400 − 200 = 200
             </span>,
@@ -216,7 +216,7 @@ export function PartScreening() {
           ],
           [
             <strong key="1">Touriste (T)</strong>,
-            "220 − 700 = −480",
+            "220 − 700 = −480",
             <span key="3" className="font-bold text-emerald-700">
               200 − 200 = 0
             </span>,
@@ -274,7 +274,7 @@ export function PartScreening() {
       </p>
       <Tbl
         phone="cards"
-        minW="min-w-[40rem]"
+        minW="min-w-[38rem]"
         head={["Contrainte", "Ce qu'elle dit", "En surplus", "Ce qui revient à"]}
         rows={[
           [
@@ -384,7 +384,7 @@ export function PartScreening() {
           },
           {
             tex: "\\Pi_{\\text{scr}} = (x - 100) + \\lambda\\,(y - x - 50)",
-            why: "on regroupe les termes en λ : −150 + 100 = −50",
+            why: "on regroupe les termes en λ : −150 + 100 = −50",
           },
         ]}
       />
@@ -548,22 +548,22 @@ export function PartScreening() {
         minW="min-w-[36rem]"
         head={["Menu", "Billet vendu", "Clients servis", "Prix", "Marge par client", "Profit moyen"]}
         rows={[
-          [<strong key="1">P_all</strong>, "Premium", "tous", "220", "220 − 150 = 70", <strong key="6">70</strong>],
+          [<strong key="1">P<sub>all</sub></strong>, "Premium", "tous", "220", "220 − 150 = 70", <strong key="6">70</strong>],
           [
-            <strong key="1">P_B</strong>,
+            <strong key="1">P<sub>B</sub></strong>,
             "Premium",
             "Affaires seulement",
             "700",
-            "700 − 150 = 550",
+            "700 − 150 = 550",
             <strong key="6">550 λ</strong>,
           ],
-          [<strong key="1">E_all</strong>, "Économie", "tous", "200", "200 − 100 = 100", <strong key="6">100</strong>],
+          [<strong key="1">E<sub>all</sub></strong>, "Économie", "tous", "200", "200 − 100 = 100", <strong key="6">100</strong>],
           [
-            <strong key="1">E_B</strong>,
+            <strong key="1">E<sub>B</sub></strong>,
             "Économie",
             "Affaires seulement",
             "400",
-            "400 − 100 = 300",
+            "400 − 100 = 300",
             <strong key="6">300 λ</strong>,
           ],
         ]}
@@ -578,20 +578,20 @@ export function PartScreening() {
       <Steps
         items={[
           <p key="1">
-            <strong>E_all bat P_all</strong> : <M tex="100 > 70" />. Pour servir tout le monde, l'Économie est toujours mieux.
+            <strong>E<sub>all</sub> bat P<sub>all</sub></strong> : <M tex="100 > 70" />. Pour servir tout le monde, l'Économie est toujours mieux.
           </p>,
           <p key="2">
-            <strong>Le screening bat E_all</strong> : <M tex="100 + 250\,\lambda > 100" /> dès qu'il y a au moins un voyageur
+            <strong>Le screening bat E<sub>all</sub></strong> : <M tex="100 + 250\,\lambda > 100" /> dès qu'il y a au moins un voyageur
             Affaires. (Le slide dit « quel que soit λ » ; si <M tex="\lambda = 0" />, il y a égalité.)
           </p>,
           <p key="3">
-            <strong>Le screening bat E_B</strong> :{" "}
+            <strong>Le screening bat E<sub>B</sub></strong> :{" "}
             <M tex="(100 + 250\,\lambda) - 300\,\lambda = 100 - 50\,\lambda" />, et ce nombre vaut toujours au moins 50, car{" "}
             <M tex="\lambda \le 1" />.
           </p>,
           <div key="4">
             <p>
-              <strong>Il reste le screening et P_B.</strong> P_B est meilleur quand :
+              <strong>Il reste le screening et P<sub>B</sub>.</strong> P<sub>B</sub> est meilleur quand :
             </p>
             <MB tex="\begin{aligned} & 550\,\lambda > 100 + 250\,\lambda \\ \iff\; & 300\,\lambda > 100 \\ \iff\; & \lambda > \tfrac{1}{3} \end{aligned}" />
           </div>,
@@ -604,7 +604,7 @@ export function PartScreening() {
             <M tex="\lambda < 1/3" /> : <strong>screening</strong>, Premium à 500 € et Économie à 200 €.
           </li>
           <li>
-            <M tex="\lambda > 1/3" /> : <strong>P_B</strong>, le Premium seul à 700 €. On abandonne les Touristes.
+            <M tex="\lambda > 1/3" /> : <strong>P<sub>B</sub></strong>, le Premium seul à 700 €. On abandonne les Touristes.
           </li>
           <li>
             <M tex="\lambda = 1/3" /> : les deux rapportent autant, environ 183,33 €.
@@ -614,7 +614,7 @@ export function PartScreening() {
       <Callout variant="intuition" title="D'où vient ce seuil ?">
         <p>
           Avec le screening, la compagnie <strong>perd 200 €</strong> sur chaque voyageur Affaires (elle lui vend 500 € au lieu
-          de 700 €). Avec P_B, elle <strong>perd 100 €</strong> sur chaque Touriste (elle ne le sert plus). Elle choisit la plus
+          de 700 €). Avec P<sub>B</sub>, elle <strong>perd 100 €</strong> sur chaque Touriste (elle ne le sert plus). Elle choisit la plus
           petite perte. Quand les voyageurs Affaires sont rares, mieux vaut leur faire un rabais. Quand ils sont nombreux, mieux
           vaut oublier les Touristes.
         </p>
@@ -639,11 +639,11 @@ export function PartScreening() {
             ),
           },
           {
-            text: <>E_all : l'Économie pour tous, à 200 €.</>,
+            text: <>E<sub>all</sub> : l'Économie pour tous, à 200 €.</>,
             explain: <>Il ne rapporte que 100. Le screening le bat dès qu'il y a un voyageur Affaires.</>,
           },
           {
-            text: <>P_B : le Premium seul, à 700 €.</>,
+            text: <>P<sub>B</sub> : le Premium seul, à 700 €.</>,
             correct: true,
             explain: (
               <>
@@ -692,7 +692,7 @@ export function PartScreening() {
           Avec le menu qui sépare, les <strong>voyageurs Affaires profitent</strong> de l'asymétrie d'information.
         </li>
         <li>
-          Avec le menu P_B, <strong>aucun client n'en profite</strong> : le voyageur Affaires paie 700 €, le Touriste ne part pas.
+          Avec le menu P<sub>B</sub>, <strong>aucun client n'en profite</strong> : le voyageur Affaires paie 700 €, le Touriste ne part pas.
         </li>
       </Ul>
 
@@ -731,8 +731,8 @@ export function PartScreening() {
             Affaires</em> saturée), avec un profit de <M tex="100 + 250\,\lambda" />.
           </li>
           <li>
-            Le comparer à la discrimination parfaite <M tex="(100 + 450\,\lambda)" /> et à P_B <M tex="(550\,\lambda)" /> : on
-            bascule sur P_B quand <M tex="\lambda > 1/3" />.
+            Le comparer à la discrimination parfaite <M tex="(100 + 450\,\lambda)" /> et à P<sub>B</sub> <M tex="(550\,\lambda)" /> : on
+            bascule sur P<sub>B</sub> quand <M tex="\lambda > 1/3" />.
           </li>
           <li>Dire qui paie l'asymétrie d'information (la firme) et qui en profite (les voyageurs Affaires).</li>
         </Ul>

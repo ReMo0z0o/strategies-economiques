@@ -104,7 +104,7 @@ export function PartPratique() {
             [
               <strong key="1">L'avion</strong>,
               <span key="2">
-                screening (500, 200) si <M tex="\lambda < 1/3" />, P_B à 700 si <M tex="\lambda > 1/3" />
+                screening (500, 200) si <M tex="\lambda < 1/3" />, P<sub>B</sub> à 700 si <M tex="\lambda > 1/3" />
               </span>,
               <span key="3">
                 <M tex="100 + 250\,\lambda" /> contre <M tex="550\,\lambda" />
@@ -184,15 +184,15 @@ export function PartPratique() {
           statement={
             <>
               <p>
-                Dans un jeu bayésien, le joueur 1 a un seul type possible et 3 actions. Le joueur 2 a 2 types possibles
+                Dans un jeu bayésien, le joueur 1 a un seul type possible et 3 actions. Le joueur 2 a 2 types possibles
                 (« prudent » avec une probabilité de 0,7, « audacieux » avec 0,3) et 2 actions, Gauche et Droite.
               </p>
               <Ul>
                 <li>
-                  <strong>a)</strong> Qui est le joueur informé ? Que sait exactement le joueur 1 ?
+                  <strong>a)</strong> Qui est le joueur informé ? Que sait exactement le joueur 1 ?
                 </li>
                 <li>
-                  <strong>b)</strong> Combien de stratégies chaque joueur a-t-il ?
+                  <strong>b)</strong> Combien de stratégies chaque joueur a‑t‑il ?
                 </li>
                 <li>
                   <strong>c)</strong> « (Action A, Gauche) » peut-il être un profil de stratégies de ce jeu ?
@@ -205,7 +205,7 @@ export function PartPratique() {
               title: "a) Qui est informé ?",
               content: (
                 <p>
-                  Le <J2>joueur 2</J2> : il connaît son propre type. Le <J1>joueur 1</J1> ne connaît pas ce type. Il connaît
+                  Le <J2>joueur 2</J2> : il connaît son propre type. Le <J1>joueur 1</J1> ne connaît pas ce type. Il connaît
                   seulement les probabilités (0,7 et 0,3) et la structure du jeu : les actions possibles et la matrice de chaque
                   type.
                 </p>
@@ -215,7 +215,7 @@ export function PartPratique() {
               title: "b) Compter les stratégies",
               content: (
                 <p>
-                  Joueur 1 : un seul type, donc ses stratégies sont ses actions. Il en a <strong>3</strong>. Joueur 2 : 2 choix
+                  Joueur 1 : un seul type, donc ses stratégies sont ses actions. Il en a <strong>3</strong>. Joueur 2 : 2 choix
                   s'il est prudent, 2 choix s'il est audacieux, donc <M tex="2 \times 2 = 4" /> stratégies : Gauche/Gauche,
                   Gauche/Droite, Droite/Gauche, Droite/Droite (prudent/audacieux).
                 </p>
@@ -234,7 +234,7 @@ export function PartPratique() {
           ]}
           result={
             <p>
-              Le joueur informé est celui qui connaît son type (le joueur 2). Le joueur 1 a 3 stratégies, le joueur 2 en a 4. Un
+              Le joueur informé est celui qui connaît son type (le joueur 2). Le joueur 1 a 3 stratégies, le joueur 2 en a 4. Un
               profil contient des <strong>règles complètes</strong>, jamais une action isolée pour un joueur à plusieurs types.
             </p>
           }
@@ -254,7 +254,7 @@ export function PartPratique() {
           statement={
             <>
               <p>
-                Reprends la bataille des sexes du § 5, avec les mêmes matrices. Seule la croyance de l'Homme change :{" "}
+                Reprends la bataille des sexes du § 5, avec les mêmes matrices. Seule la croyance de l'Homme change :{" "}
                 <strong>P(T1) = 1/4 et P(T2) = 3/4</strong>.
               </p>
               <Ul>
@@ -304,7 +304,7 @@ export function PartPratique() {
               content: (
                 <p>
                   Les deux candidats sont rejetés : avec cette croyance, <strong>aucun ENB en stratégies pures</strong>. C'est
-                  cohérent avec l'animation du § 5 : Viande demande <M tex="p \ge 1/3" />, Poisson demande{" "}
+                  cohérent avec l'animation du § 5 : Viande demande <M tex="p \ge 1/3" />, Poisson demande{" "}
                   <M tex="p \ge 2/3" />, et <M tex="1/4" /> est en dessous des deux. (Il existe un équilibre en stratégies mixtes,
                   mais le deck ne le traite pas.)
                 </p>
@@ -334,7 +334,7 @@ export function PartPratique() {
             <>
               <p>
                 Deux entreprises choisissent en même temps entre une publicité <strong>agressive (A)</strong> et une publicité{" "}
-                <strong>douce (D)</strong>. L'entreprise 1 n'a qu'un type possible. L'entreprise 2 est « combative » avec une
+                <strong>douce (D)</strong>. L'entreprise 1 n'a qu'un type possible. L'entreprise 2 est « combative » avec une
                 probabilité de 0,5 ou « pacifique » avec une probabilité de 0,5.
               </p>
               <MatrixPair>
@@ -383,13 +383,13 @@ export function PartPratique() {
               </MatrixPair>
               <Ul>
                 <li>
-                  <strong>a)</strong> Montre que chaque type de l'entreprise 2 a une action dominante.
+                  <strong>a)</strong> Montre que chaque type de l'entreprise 2 a une action dominante.
                 </li>
                 <li>
                   <strong>b)</strong> Déduis-en sa règle d'action, puis trouve l'ENB.
                 </li>
                 <li>
-                  <strong>c)</strong> La croyance de l'entreprise 1 a-t-elle servi ?
+                  <strong>c)</strong> La croyance de l'entreprise 1 a‑t‑elle servi ?
                 </li>
               </Ul>
             </>
@@ -415,8 +415,8 @@ export function PartPratique() {
               content: (
                 <>
                   <p>
-                    La règle de l'entreprise 2 est <J2>(A si combative, D si pacifique)</J2>, quel que soit le choix de 1.
-                    L'entreprise 1 prend donc la colonne A dans la première matrice et la colonne D dans la deuxième :
+                    La règle de l'entreprise 2 est <J2>(A si combative, D si pacifique)</J2>, quel que soit le choix de 1.
+                    L'entreprise 1 prend donc la colonne A dans la première matrice et la colonne D dans la deuxième :
                   </p>
                   <MB tex="\begin{aligned} E[A] &= 0{,}5 \times 3 + 0{,}5 \times 1 = 2 \\ E[D] &= 0{,}5 \times 0 + 0{,}5 \times 2 = 1 \end{aligned}" />
                   <p>
@@ -426,11 +426,11 @@ export function PartPratique() {
               ),
             },
             {
-              title: "c) La croyance a-t-elle servi ?",
+              title: "c) La croyance a‑t‑elle servi ?",
               content: (
                 <>
                   <p>
-                    <strong>Oui.</strong> L'entreprise 1 n'a pas d'action dominante : face à A elle préfère A{" "}
+                    <strong>Oui.</strong> L'entreprise 1 n'a pas d'action dominante : face à A elle préfère A{" "}
                     <M tex="(3 > 0)" />, face à D elle préfère D <M tex="(2 > 1)" />. Elle a besoin des probabilités pour trancher.
                   </p>
                   <p className="mt-2">
@@ -498,7 +498,7 @@ export function PartPratique() {
                   <strong>c)</strong> Combien la compagnie perd-elle par rapport à la discrimination parfaite ?
                 </li>
                 <li>
-                  <strong>d)</strong> À partir de quelle part λ préfère-t-elle vendre seulement la 1re classe, à 500 € ?
+                  <strong>d)</strong> À partir de quelle part λ préfère‑t‑elle vendre seulement la 1re classe, à 500 € ?
                 </li>
               </Ul>
             </>
@@ -609,7 +609,7 @@ export function PartPratique() {
           id="fin2"
           kicker="QCM final · 2/6"
           question={
-            <p>Au dîner, l'Homme joue Viande et la Femme est T2. Que compare-t-elle pour choisir son vin ?</p>
+            <p>Au dîner, l'Homme joue Viande et la Femme est T2. Que compare‑t‑elle pour choisir son vin ?</p>
           }
           options={[
             {
@@ -676,7 +676,7 @@ export function PartPratique() {
             },
             {
               text: <>4, un par nœud.</>,
-              explain: <>Elle a bien 4 nœuds, mais ils sont reliés deux par deux : elle ne voit pas le plat.</>,
+              explain: <>Elle a bien 4 nœuds, mais ils sont reliés deux par deux : elle ne voit pas le plat.</>,
             },
           ]}
           explanation={<p>Compte les pointillés, pas les nœuds : un ensemble d'information regroupe les nœuds indistinguables.</p>}
@@ -724,7 +724,7 @@ export function PartPratique() {
           }
           options={[
             {
-              text: <>P_B, le Premium seul à 700 € : 137,5 €.</>,
+              text: <>P<sub>B</sub>, le Premium seul à 700 € : 137,5 €.</>,
               explain: (
                 <>
                   Le calcul est juste <M tex="(550/4 = 137{,}5)" />, mais le screening rapporte plus.
@@ -766,7 +766,7 @@ export function PartPratique() {
           <p className="mt-2">Pour t'entraîner, dans l'ordre :</p>
           <Ul>
             <li>
-              un duopole où une firme ne connaît pas le coût de l'autre (§ 1 à 6) :{" "}
+              un duopole où une firme ne connaît pas le coût de l'autre (§ 1 à 6) :{" "}
               <TpRef session={4} exercise="ex1" label="Duopole avec coût privé" />
             </li>
             <li>

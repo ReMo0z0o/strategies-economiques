@@ -9,8 +9,9 @@
  */
 import { useEffect, useRef, useState } from "react";
 import { InteractiveCard, SliderControl } from "@/components/course/Interactive";
-import { M as Tex } from "@/components/course/Math";
+import { M as Tex } from "@/chapters/shared/inline-math";
 import { C, Dot, Frame, Label, Legend, PlotSvg, curvePath, fmt, makePlot } from "../../shared/plot";
+import { useCompact } from "../../shared/use-compact";
 
 const A = 0.5;
 const NET = 1.6;
@@ -22,7 +23,7 @@ const uStar = (M: number) => budget(M)(L_STAR) + A * Math.log(L_STAR);
 const indiff = (M: number) => (l: number) => uStar(M) - A * Math.log(l);
 
 const GHOSTS: Array<{ M: number; name: string }> = [
-  { M: 0, name: "M = 0" },
+  { M: 0, name: "M = 0" },
   { M: 0.5, name: "M′" },
   { M: 1, name: "M″" },
 ];
@@ -58,16 +59,21 @@ export function QuasiLinearExplorer() {
     raf.current = requestAnimationFrame(step);
   }
 
-  const p = makePlot({ w: 520, h: 386, pL: 46, pR: 30, pT: 30, pB: 70, x: [0, 1.15], y: [0, 3.2] });
+  const compact = useCompact();
+  const p = makePlot(
+    compact
+      ? { w: 320, h: 340, pL: 34, pR: 24, pT: 28, pB: 66, x: [0, 1.15], y: [0, 3.2] }
+      : { w: 520, h: 386, pL: 46, pR: 30, pT: 30, pB: 70, x: [0, 1.15], y: [0, 3.2] },
+  );
   const yBrace = p.h - p.pB + 36;
 
   return (
     <InteractiveCard
-      title="Plus de revenu hors travail M : la tangence ne bouge pas de verticale"
+      title="Plus de revenu hors travail M : la tangence ne bouge pas de verticale"
       subtitle={
         <>
           Salaire net fixé <Tex tex="s(1-t) = 1{,}6" />, <Tex tex="a = 0{,}5" />,{" "}
-          <Tex tex="U = c + 0{,}5\,\ln l" />. Bouge <Tex tex="M" /> : la dotation{" "}
+          <Tex tex="U = c + 0{,}5\,\ln l" />. Bouge <Tex tex="M" /> : la dotation{" "}
           <Tex tex="\omega = (1, M)" /> monte, la droite de budget monte avec elle (même pente), et la
           courbe d'indifférence tangente aussi.
         </>
@@ -111,7 +117,7 @@ export function QuasiLinearExplorer() {
               onClick={play}
               className="rounded-lg bg-primary px-3 py-2 text-[13px] font-semibold text-primary-foreground shadow-sm hover:opacity-90"
             >
-              ▶ Fais monter M de 0 à 1
+              ▶ Fais monter M de 0 à 1
             </button>
           </div>
         </>
@@ -119,15 +125,15 @@ export function QuasiLinearExplorer() {
       footer={
         <>
           tout monte d'un bloc (dotation, droite, courbe, point choisi), mais le point de tangence
-          reste sur la même verticale <Tex tex="l^* = 0{,}3125" /> : seule la consommation{" "}
-          <Tex tex="c^*" /> augmente, exactement du montant ajouté à <Tex tex="M" />. Pourquoi ?
+          reste sur la même verticale <Tex tex="l^* = 0{,}3125" /> : seule la consommation{" "}
+          <Tex tex="c^*" /> augmente, exactement du montant ajouté à <Tex tex="M" />. Pourquoi ?
           Avec <Tex tex="U = c + a\ln l" />, on a <Tex tex="U_{mc} = 1" />, donc la condition de
-          tangence <Tex tex="\tfrac{a}{l} = s(1-t)" /> ne contient pas <Tex tex="M" /> : c'est ce qu'on
-          appelle des préférences « quasi-linéaires » en revenu.
+          tangence <Tex tex="\tfrac{a}{l} = s(1-t)" /> ne contient pas <Tex tex="M" /> : c'est ce qu'on
+          appelle des préférences « quasi-linéaires » en revenu.
         </>
       }
     >
-      <PlotSvg p={p} label="Trois droites de budget parallèles et la droite courante ; les points de tangence sont tous sur la verticale l* = 0,3125" maxW={560}>
+      <PlotSvg p={p} label="Trois droites de budget parallèles et la droite courante ; les points de tangence sont tous sur la verticale l* = 0,3125" maxW={560}>
         <Frame
           p={p}
           xticks={[0, 1]}
@@ -173,8 +179,8 @@ export function QuasiLinearExplorer() {
           <line x1={p.X(L_STAR) + 2} y1={yBrace} x2={p.X(1)} y2={yBrace} stroke={C.red} strokeWidth={1.8} />
           <polygon points={`${p.X(L_STAR) + 2},${yBrace} ${p.X(L_STAR) + 10},${yBrace - 4} ${p.X(L_STAR) + 10},${yBrace + 4}`} fill={C.red} />
           <polygon points={`${p.X(1)},${yBrace} ${p.X(1) - 8},${yBrace - 4} ${p.X(1) - 8},${yBrace + 4}`} fill={C.red} />
-          <text x={(p.X(L_STAR) + p.X(1)) / 2} y={yBrace + 18} textAnchor="middle" fontSize={14} fontWeight={600} fill={C.red}>
-            temps de travail = 1 − l* = 0,6875
+          <text x={(p.X(L_STAR) + p.X(1)) / 2} y={yBrace + 18} textAnchor="middle" fontSize={compact ? 13 : 14} fontWeight={600} fill={C.red}>
+            temps de travail = 1 − l* = 0,6875
           </text>
         </g>
       </PlotSvg>
@@ -182,12 +188,12 @@ export function QuasiLinearExplorer() {
         items={[
           { color: C.red, label: "droite de budget (pente −1,6)" },
           { color: C.blue, label: "courbe d'indifférence tangente" },
-          { color: "#d4d4d8", label: "positions M = 0, M′ = 0,5, M″ = 1" },
+          { color: "#d4d4d8", label: "positions M = 0, M′ = 0,5, M″ = 1" },
         ]}
       />
       <p className="mt-2 text-sm text-muted-foreground">
-        Avec <Tex tex="M" /> = {fmt(Mv, 2)} : le travailleur garde toujours 0,3125 de loisir, travaille
-        0,6875 et consomme {fmt(cs, 3)} = 0,6875 × 1,6 (revenu du travail, 1,1) + {fmt(Mv, 2)} (revenu
+        Avec <Tex tex="M" /> = {fmt(Mv, 2)} : le travailleur garde toujours 0,3125 de loisir, travaille
+        0,6875 et consomme {fmt(cs, 3)} = 0,6875 × 1,6 (revenu du travail, 1,1) + {fmt(Mv, 2)} (revenu
         hors travail).
       </p>
     </InteractiveCard>
