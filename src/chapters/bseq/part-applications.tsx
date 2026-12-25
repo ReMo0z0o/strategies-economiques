@@ -663,7 +663,7 @@ export function PartApplications() {
           ]}
         />
 
-        <Callout variant="retiens" title="À retenir du § 5">
+        <Callout variant="retiens" title="À retenir du § 5">
           <UL>
             <li>
               Primaires simplifiées : <MD /> vote, puis <MG /> (qui a vu le vote de <MD />), puis
@@ -709,7 +709,7 @@ export function PartApplications() {
               title: <>Le dernier joueur évite ses actions dominées</>,
               body: (
                 <>
-                  Le joueur 2 évite ses stratégies dominées dans les derniers sous-jeux. Pour cela,
+                  Le joueur 2 évite ses stratégies dominées dans les derniers sous-jeux. Pour cela,
                   il n'a besoin que de sa propre rationalité : plus personne ne joue après lui.
                 </>
               ),
@@ -719,7 +719,7 @@ export function PartApplications() {
               title: <>Le joueur d'avant l'anticipe</>,
               body: (
                 <>
-                  Le joueur 1 anticipe que le joueur 2 ne jouera pas de stratégie dominée, et
+                  Le joueur 1 anticipe que le joueur 2 ne jouera pas de stratégie dominée, et
                   choisit en conséquence. Il doit donc, en plus, croire que l'autre est rationnel.
                 </>
               ),
@@ -738,7 +738,7 @@ export function PartApplications() {
         {/* ---------------------------------------------------------- */}
         <H4>1. Le jeu de « base » (slides 27‑28)</H4>
         <p>
-          Le joueur 1 (J1) choisit <strong>Gauche</strong> ou <strong>Droite</strong>. Le joueur 2
+          Le joueur 1 (J1) choisit <strong>Gauche</strong> ou <strong>Droite</strong>. Le joueur 2
           (J2) observe ce choix, puis joue : <strong>A</strong> ou <strong>B</strong> après
           Gauche, <strong>C</strong> ou <strong>D</strong> après Droite. Les payoffs (J1 ; J2)
           sont : Gauche puis A → (4 ; 1), Gauche puis B → (1 ; 4), Droite puis C → (2 ; 2),
@@ -766,7 +766,7 @@ export function PartApplications() {
             </li>
           </UL>
           <p>
-            Le joueur 2 n'a donc qu'<strong>une seule stratégie non dominée : B−C</strong>.
+            Le joueur 2 n'a donc qu'<strong>une seule stratégie non dominée : B−C</strong>.
           </p>
         </Step>
         <Stat value="90 %" tone="ok" verdict="H1 ✓">
@@ -1082,7 +1082,7 @@ export function PartApplications() {
 
         <Step n={1} title="Le dernier nœud : j2 choisit a₃ (slide 31, H1)">
           <p>
-            Si on atteint le dernier sous-jeu et si le joueur 2 est rationnel, il choisit a₃
+            Si on atteint le dernier sous-jeu et si le joueur 2 est rationnel, il choisit a₃
             plutôt que p₃ : a₃ lui rapporte 7, p₃ seulement 6 (<M tex="7 > 6" />).
           </p>
         </Step>
@@ -1134,7 +1134,7 @@ export function PartApplications() {
             du slide 32.
           </p>
           <p>
-            Le seul ENPS est tel que <strong>le joueur 1 choisit A₁ dès le nœud initial</strong>{"\u00a0"}
+            Le seul ENPS est tel que <strong>le joueur 1 choisit A₁ dès le nœud initial</strong>{"\u00a0"}
             : le jeu s'arrête tout de suite, sur (2 ; 0). Écrit comme un profil de plans
             complets : J1 joue (A₁, A₂, A₃) et j2 joue (a₁, a₂, a₃). Tout le monde arrête à
             chacun de ses nœuds.
@@ -1161,8 +1161,8 @@ export function PartApplications() {
         <p>
           Vu que le comportement de leurs adversaires n'est pas conforme à l'ENPS, les joueurs
           n'ont que peu de raisons d'arrêter le jeu dès que possible. Et de fait, c'est la
-          stratégie A₁ qui rapportait au joueur 1 <strong>le moins de points</strong> lors du
-          premier round. Le joueur 1 doit faire un <strong>trade-off</strong> entre :
+          stratégie A₁ qui rapportait au joueur 1 <strong>le moins de points</strong> lors du
+          premier round. Le joueur 1 doit faire un <strong>trade-off</strong> entre :
         </p>
         <UL>
           <li>passer le jeu le plus loin possible (le gâteau grossit) ;</li>

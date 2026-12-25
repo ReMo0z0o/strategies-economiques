@@ -149,7 +149,7 @@ export function PartMixtes() {
           Jusqu'ici, chaque joueur choisissait <em>une</em> stratégie : une ligne ou une colonne.
           Mais certains jeux n'ont alors aucun équilibre de Nash, et l'EN ne prédit plus rien. La
           parade du cours : laisser les joueurs <strong>jouer au hasard</strong>, avec des
-          probabilités qu'ils choisissent eux-mêmes. Ce § suit les slides 54 à 70.
+          probabilités qu'ils choisissent eux-mêmes. Ce § suit les slides 54 à 70.
         </Lead>
 
         {/* ---------------------------------------------------------- */}
@@ -158,7 +158,7 @@ export function PartMixtes() {
         </H4>
         <p>
           <strong>Limitation théorique de l'EN</strong> : certains jeux n'ont pas d'EN en{" "}
-          <strong>stratégies pures</strong> (celles que tu connais depuis le § 1 : on choisit une
+          <strong>stratégies pures</strong> (celles que tu connais depuis le § 1 : on choisit une
           ligne ou une colonne, sans hasard). Dans ces jeux, l'EN n'offre{" "}
           <strong>aucune prédiction</strong>. L'exemple du cours s'appelle{" "}
           <strong>matching pennies</strong> (« faire correspondre les pièces ») :
@@ -170,11 +170,11 @@ export function PartMixtes() {
             <strong>Face</strong> de sa pièce ;
           </li>
           <li>
-            le <strong>joueur 2</strong> essaie de montrer le <em>même</em> côté que le joueur 1 ;
+            le <strong>joueur 2</strong> essaie de montrer le <em>même</em> côté que le joueur 1 ;
           </li>
           <li>
-            le <strong>joueur 1</strong> essaie de montrer le côté <em>opposé</em> à celui du
-            joueur 2.
+            le <strong>joueur 1</strong> essaie de montrer le côté <em>opposé</em> à celui du
+            joueur 2.
           </li>
         </UL>
         <PayoffMatrix
@@ -195,18 +195,18 @@ export function PartMixtes() {
           caption={
             <>
               Matching pennies (slide 54). Le gagnant reçoit 3, le perdant 0 : si les deux pièces
-              montrent le même côté, le joueur 2 gagne ; sinon, c'est le joueur 1.
+              montrent le même côté, le joueur 2 gagne ; sinon, c'est le joueur 1.
             </>
           }
         />
-        <p>Cherchons les meilleures réponses, comme au § 5 :</p>
+        <p>Cherchons les meilleures réponses, comme au § 5 :</p>
         <UL>
           <li>
-            pour le <strong>joueur 1</strong>, Pile est la meilleure réponse à Face, et Face est la
+            pour le <strong>joueur 1</strong>, Pile est la meilleure réponse à Face, et Face est la
             meilleure réponse à Pile (il veut l'inverse de l'autre) ;
           </li>
           <li>
-            pour le <strong>joueur 2</strong>, Face est la meilleure réponse à Face, et Pile est la
+            pour le <strong>joueur 2</strong>, Face est la meilleure réponse à Face, et Pile est la
             meilleure réponse à Pile (il veut la même chose que l'autre).
           </li>
         </UL>
@@ -252,7 +252,7 @@ export function PartMixtes() {
             <strong>distribution de probabilité</strong> sur les stratégies pures.
           </p>
         </Callout>
-        <p>Deux exemples de stratégies mixtes du joueur 1 dans matching pennies (slide 56) :</p>
+        <p>Deux exemples de stratégies mixtes du joueur 1 dans matching pennies (slide 56) :</p>
         <UL>
           <li>
             <M tex="s_1" /> = jouer Pile avec probabilité 1/2 et Face avec probabilité 1/2 (comme
@@ -287,19 +287,19 @@ export function PartMixtes() {
         <p>Le slide part des deux stratégies mixtes suivantes :</p>
         <UL>
           <li>
-            <M tex="s_1" /> (joueur 1) = Pile avec probabilité 1/2, Face avec probabilité 1/2 ;
+            <M tex="s_1" /> (joueur 1) = Pile avec probabilité 1/2, Face avec probabilité 1/2 ;
           </li>
           <li>
-            <M tex="s_2" /> (joueur 2) = Pile avec probabilité 3/4, Face avec probabilité 1/4.
+            <M tex="s_2" /> (joueur 2) = Pile avec probabilité 3/4, Face avec probabilité 1/4.
           </li>
         </UL>
         <p>
-          Notation : la majuscule <M tex="U_1" /> désigne le payoff <em>attendu</em> du joueur 1
+          Notation : la majuscule <M tex="U_1" /> désigne le payoff <em>attendu</em> du joueur 1
           (une moyenne) ; la minuscule <M tex="u_1" /> désigne son payoff dans une case précise de
           la matrice, par exemple <M tex="u_1(P, F) = 3" />.
         </p>
 
-        <H5>Calcul 1 : le joueur 1 joue Pile (pur), le joueur 2 joue s₂</H5>
+        <H5>Calcul 1 : le joueur 1 joue Pile (pur), le joueur 2 joue s₂</H5>
         <p>
           J1 montre Pile à coup sûr. Il ne reste que deux cases possibles, selon ce que montre J2 :
         </p>
@@ -356,7 +356,7 @@ export function PartMixtes() {
           id="q6-carre"
           question={
             <>
-              Le joueur 1 joue Pile avec probabilité 1/4, le joueur 2 joue Pile avec probabilité
+              Le joueur 1 joue Pile avec probabilité 1/4, le joueur 2 joue Pile avec probabilité
               1/2. Quelle est la probabilité de la case (Pile, Face) ?
             </>
           }
@@ -407,7 +407,7 @@ export function PartMixtes() {
           </p>
         </Callout>
         <p>
-          C'est la même idée qu'au § 5 (des meilleures réponses mutuelles : personne ne regrette
+          C'est la même idée qu'au § 5 (des meilleures réponses mutuelles : personne ne regrette
           son choix), avec deux changements : les stratégies sont des distributions de probabilité,
           et chacun compare des payoffs <em>attendus</em>. Pour voir concrètement ce que cela
           signifie, le cours identifie un EN mixte dans un jeu particulier, en analysant les
@@ -702,7 +702,7 @@ export function PartMixtes() {
           </p>
         </Callout>
         <p>
-          C'est la réponse à la limitation du début de ce § : sans hasard, matching pennies n'avait
+          C'est la réponse à la limitation du début de ce § : sans hasard, matching pennies n'avait
           aucun EN ; avec des stratégies mixtes, il en a un (on le calcule juste en dessous). Le
           cours ne démontre pas ce résultat : retiens l'énoncé.
         </p>
@@ -1003,7 +1003,7 @@ export function PartMixtes() {
         <p>
           Les meilleures preuves empiriques en faveur de l'EN mixte viennent du{" "}
           <strong>sport professionnel</strong>, où les joueurs sont expérimentés et les gains élevés
-          (on retrouve les deux facteurs du § 7). <strong>Walker et Wooders (2002)</strong> ont
+          (on retrouve les deux facteurs du § 7). <strong>Walker et Wooders (2002)</strong> ont
           étudié dix finales de tournois du Grand Chelem de tennis. Pour chaque point, ils ont codé
           si le service était frappé plutôt sur la gauche ou plutôt sur la droite de la zone
           autorisée, et qui avait gagné le point.
@@ -1282,7 +1282,7 @@ export function PartMixtes() {
               <p>
                 Deux épargnants ont chacun placé <M tex="m = 100" /> à la banque, au taux{" "}
                 <M tex="r = 5\ \%" />. L'État garantit les dépôts à hauteur de <M tex="g" />.
-                (C'est le jeu des paniques bancaires du § 5, slide 33.)
+                (C'est le jeu des paniques bancaires du § 5, slide 33.)
               </p>
               <p>
                 <strong>a)</strong> Écris la matrice pour <M tex="g = 0" /> et identifie tous les
@@ -1427,7 +1427,7 @@ export function PartMixtes() {
               content: (
                 <p>
                   L'inclusion va dans l'autre sens : un EN est un PSS (slide 37), pas l'inverse.
-                  Dans le jeu 3×3 du § 4 (slides 20 et 25), quatre profils sont des PSS, mais
+                  Dans le jeu 3×3 du § 4 (slides 20 et 25), quatre profils sont des PSS, mais
                   seuls (H, g) et (B, m) sont des EN : (H, m) et (B, g) survivent à l'élimination
                   sans être des équilibres.
                 </p>
@@ -1461,7 +1461,7 @@ export function PartMixtes() {
                   <p>
                     Droite est dominée pour P2. Mais un P1 qui croit que P2 joue Droite avec une
                     probabilité <M tex="q" /> obtient <M tex="1 - q + 5q = 1 + 4q" /> avec Bas et{" "}
-                    <M tex="3(1 - q) = 3 - 3q" /> avec Haut (mêmes notations qu'au § 7). Bas est
+                    <M tex="3(1 - q) = 3 - 3q" /> avec Haut (mêmes notations qu'au § 7). Bas est
                     donc une meilleure réponse à sa croyance dès que <M tex="1 + 4q > 3 - 3q" />,
                     soit <M tex="q > 2/7 \approx 29\ \%" />. Un P1 rationnel qui doute assez de la
                     rationalité des P2 peut donc jouer Bas.
@@ -1498,7 +1498,7 @@ export function PartMixtes() {
       <Section id="s10" kicker="§ 10" title="Checklist de maîtrise">
         <p>
           Coche honnêtement. Chaque case correspond à une compétence testable à l'examen ; si tu
-          hésites, le § à revoir est indiqué entre parenthèses.
+          hésites, le § à revoir est indiqué entre parenthèses.
         </p>
 
         <MasteryChecklist
@@ -1790,7 +1790,7 @@ function PenniesCycle() {
         className="mx-auto block h-auto w-full max-w-[560px]"
       >
         <text x={cx(0) + CW + GAP / 2} y={24} textAnchor="middle" fontSize={14} fontWeight={700} fill={C.sky}>
-          Joueur 2 (veut le même côté)
+          Joueur 2 (veut le même côté)
         </text>
         {[0, 1].map((c) => (
           <text key={c} x={midX(c)} y={Y0 - 12} textAnchor="middle" fontSize={14} fontWeight={600} fill={C.sky}>
@@ -1806,7 +1806,7 @@ function PenniesCycle() {
           fill={C.red}
           transform={`rotate(-90 ${J1X} ${corrY})`}
         >
-          Joueur 1 (veut l'inverse)
+          Joueur 1 (veut l'inverse)
         </text>
         {[0, 1].map((r) => (
           <text key={r} x={X0 - (compact ? 7 : 12)} y={midY(r) + 5} textAnchor="end" fontSize={14} fontWeight={600} fill={C.red}>
@@ -1956,7 +1956,7 @@ function ProbabilitySquare() {
           retrouves le premier calcul du slide, <M tex="U_1(P, s_2) = \tfrac34" />. (2) Mets{" "}
           <em>l'un des deux</em> joueurs sur <strong>0,5</strong> : <M tex="U_1" /> reste bloqué à{" "}
           <strong>1,5</strong> quoi que fasse l'autre. Garde ce constat en tête : c'est l'équilibre
-          de matching pennies (plus bas dans ce §).
+          de matching pennies (plus bas dans ce §).
         </>
       }
     >
@@ -1967,7 +1967,7 @@ function ProbabilitySquare() {
         className="mx-auto block h-auto w-full max-w-[560px]"
       >
         <text x={X0 + S / 2} y={20} textAnchor="middle" fontSize={14} fontWeight={700} fill={C.sky}>
-          Joueur 2
+          Joueur 2
         </text>
         {[0, 1].map((c) =>
           w[c] >= minW ? (
@@ -1985,7 +1985,7 @@ function ProbabilitySquare() {
           fill={C.red}
           transform={`rotate(-90 ${J1X} ${Y0 + S / 2})`}
         >
-          Joueur 1
+          Joueur 1
         </text>
         {[0, 1].map((r) =>
           h[r] >= 26 ? (

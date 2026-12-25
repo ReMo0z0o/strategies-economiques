@@ -244,8 +244,8 @@ export function ExampleBackward() {
         }
         footer={
           <>
-            l'hypothèse s'allonge d'un niveau à chaque nœud remonté : H1 en x₂, H2.1 en x₁ (« J2
-            pense que J1 est rationnel »), H2.2 en x₀ (« J1 pense que J2 pense que J1 est rationnel »). À l'examen, écris chaque étape ainsi (nœud, hypothèse, comparaison chiffrée, choix),
+            l'hypothèse s'allonge d'un niveau à chaque nœud remonté : H1 en x₂, H2.1 en x₁ (« J2
+            pense que J1 est rationnel »), H2.2 en x₀ (« J1 pense que J2 pense que J1 est rationnel »). À l'examen, écris chaque étape ainsi (nœud, hypothèse, comparaison chiffrée, choix),
             puis donne l'ENPS comme un <em>profil</em> de stratégies, {spne}, et pas seulement son
             résultat.
           </>

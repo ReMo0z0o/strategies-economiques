@@ -1345,7 +1345,7 @@ export function PartEquilibre() {
               title: "🪙 Matching pennies",
               body: (
                 <>
-                  Le joueur 2 veut montrer le même côté de la pièce que le joueur 1, qui veut
+                  Le joueur 2 veut montrer le même côté de la pièce que le joueur 1, qui veut
                   l'inverse. Aucune case n'est une paire de meilleures réponses mutuelles (slide 54).
                 </>
               ),
@@ -1842,7 +1842,7 @@ export function PartEquilibre() {
           arrive aux humains de jouer une stratégie dominée (slide 40).
         </p>
 
-        <p>Dans le jeu 3×3 suivant (slide 41), H est dominée par B pour le joueur 1 :</p>
+        <p>Dans le jeu 3×3 suivant (slide 41), H est dominée par B pour le joueur 1 :</p>
 
         <PayoffMatrix
           rowPlayer="P1"

@@ -240,7 +240,7 @@ export function CentipedeLab() {
             </div>
             <p className="mt-1">
               Seulement {LAB.A1} de la classe ont arrêté dès A1. Et A1 est la stratégie qui rapportait <strong>le moins</strong>{" "}
-              de points au joueur 1 au premier round (slide 33) : face à des adversaires qui passent, arrêter tôt ne paie
+              de points au joueur 1 au premier round (slide 33) : face à des adversaires qui passent, arrêter tôt ne paie
               pas.
             </p>
           </div>

@@ -160,7 +160,7 @@ export function ThreeOptionsTable() {
         <thead>
           <tr className="bg-muted/60 text-xs font-bold uppercase tracking-wide text-muted-foreground">
             <th className="px-3 py-2.5 text-left">
-              Stratégie du <span className="text-sky-700">joueur 2</span>
+              Stratégie du <span className="text-sky-700">joueur 2</span>
             </th>
             <th className="px-3 py-2.5">période 0</th>
             <th className="px-3 py-2.5">période 1</th>

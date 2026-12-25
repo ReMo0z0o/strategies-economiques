@@ -39,7 +39,7 @@ export function PartApplications() {
         <Lead>
           Premier vrai problème d'optimisation du chapitre : un individu averse au risque face à
           un projet rentable mais risqué. Combien y met-il ? La réponse éclaire déjà le mystère
-          du § 1 : tout cet argent qui dort sur les comptes.
+          du § 1 : tout cet argent qui dort sur les comptes.
         </Lead>
 
         <p>
@@ -228,7 +228,7 @@ export function PartApplications() {
             l'investisseur ln w, pourtant averse, place 124 € dans le projet risqué : être averse
             ne veut pas dire fuir tout risque. ⇒ Beaucoup d'argent dort sur des comptes lorsque
             les gens sont très averses au risque (slide 25). Première réponse, rationnelle, au
-            mystère du § 1.
+            mystère du § 1.
           </p>
         </Callout>
 
@@ -560,7 +560,7 @@ export function PartApplications() {
       {/* ============================================================ */}
       <Section id="s9" kicker="§ 9" title="Application 2 · Combien s'assurer ?">
         <Lead>
-          La même méthode qu'au § 7 (écrire les deux valeurs possibles du portefeuille, écrire U,
+          La même méthode qu'au § 7 (écrire les deux valeurs possibles du portefeuille, écrire U,
           chercher le sommet), appliquée cette fois à l'assurance. Et un théorème élégant à la
           clé.
         </Lead>
@@ -628,14 +628,14 @@ export function PartApplications() {
           caption={
             <>
               Slide 33 : il couvre le montant <M tex="C^*" /> tel que{" "}
-              <M tex="\partial U / \partial C = 0" /> (comme au § 7, cette règle vaut pour un
+              <M tex="\partial U / \partial C = 0" /> (comme au § 7, cette règle vaut pour un
               sommet à l'intérieur de [0, 70]).
             </>
           }
         />
 
         <p>
-          La pente se calcule comme au § 7, terme par terme : un euro de plus couvert coûte
+          La pente se calcule comme au § 7, terme par terme : un euro de plus couvert coûte
           0,40 € dans l'état « pas de vol » (probabilité 0,7) et rapporte 0,60 € net dans l'état
           « vol » (probabilité 0,3).
         </p>
@@ -658,7 +658,7 @@ export function PartApplications() {
             <strong>diminue la VMA</strong> de leur portefeuille (sans assurance, elle vaut
             0,7 × 100 + 0,3 × 30 = 79 €). Étant <strong>plus averse</strong> (ln est plus concave
             que √), Hicham couvre une <strong>plus grande partie</strong> du risque que Fatou.
-            Symétrique parfait du § 7 : plus d'aversion, moins d'investissement risqué, mais{" "}
+            Symétrique parfait du § 7 : plus d'aversion, moins d'investissement risqué, mais{" "}
             <em>plus</em> d'assurance.
           </p>
           <p className="text-[13px] text-muted-foreground">
@@ -918,7 +918,7 @@ export function PartApplications() {
             <p>
               Prix juste = π = 0,02 € ⇒ couverture complète (200 000 €, prime 4 000 €, richesse
               certaine 196 000 €). Prix au-dessus du juste ⇒ couverture partielle. C'est le
-              théorème du § 9 appliqué tel quel.
+              théorème du § 9 appliqué tel quel.
             </p>
           }
         />

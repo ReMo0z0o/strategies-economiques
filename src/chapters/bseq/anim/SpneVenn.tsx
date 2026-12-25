@@ -79,7 +79,7 @@ const GAMES: Record<"entree" | "s4", Game> = {
   },
   s4: {
     chip: "Jeu du § 4",
-    title: "Jeu du § 4 (slides 14‑18)",
+    title: "Jeu du § 4 (slides 14‑18)",
     who: ["J1", "J2"],
     short: (s) => s.label,
     game: {
@@ -840,7 +840,7 @@ export function SpneVenn() {
             Comme au slide 12 : {counts.all} profils (points), dont {counts.en} EN, dont{" "}
             {counts.spne} ENPS. Un ENPS est un EN : aucun point violet hors de l'ellipse EN. Mais{" "}
             {counts.en - counts.spne} EN ne sont pas parfaits en sous-jeux. Choisis « Jeu de
-            l'entrée » ou « Jeu du § 4 » pour voir de vrais profils triés.
+            l'entrée » ou « Jeu du § 4 » pour voir de vrais profils triés.
           </p>
         </div>
       )}

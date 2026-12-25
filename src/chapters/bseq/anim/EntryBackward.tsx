@@ -107,13 +107,13 @@ export function EntryBackward() {
       return (
         <>
           <p>
-            <strong>Sous-jeu qui commence au nœud de la firme 2.</strong> <Firm p={0} cap /> a joué{" "}
-            {via}, et <Firm p={1} /> l'a observé avant de jouer. Si la firme 2 est rationnelle (H1),
+            <strong>Sous-jeu qui commence au nœud de la firme 2.</strong> <Firm p={0} cap /> a joué{" "}
+            {via}, et <Firm p={1} /> l'a observé avant de jouer. Si la firme 2 est rationnelle (H1),
             elle compare :
           </p>
           <Options s={s} />
           <p>
-            Elle ne va donc pas lancer une <Act p={1}>{rejected.join(", ")}</Act> si la firme 1
+            Elle ne va donc pas lancer une <Act p={1}>{rejected.join(", ")}</Act> si la firme 1
             décide d'{via} : <Act p={1}>{chosen.action}</Act> est la meilleure réponse à {via}{" "}
             (slide 6).
           </p>
@@ -131,8 +131,8 @@ export function EntryBackward() {
     return (
       <>
         <p>
-          <strong>Nœud de départ.</strong> Si <Firm p={0} /> pense que la firme 2 est rationnelle
-          (H2 ; ici son premier niveau, H2.1), elle ne s'attend pas à ce que la firme 2 fasse une{" "}
+          <strong>Nœud de départ.</strong> Si <Firm p={0} /> pense que la firme 2 est rationnelle
+          (H2 ; ici son premier niveau, H2.1), elle ne s'attend pas à ce que la firme 2 fasse une{" "}
           <Act p={1}>{threat}</Act> : elle anticipe <Act p={1}>{reply}</Act>. Elle compare donc :
         </p>
         <Options s={s} />
@@ -168,14 +168,14 @@ export function EntryBackward() {
             <p>
               <strong>Seul {spne} survit.</strong> La forme normale avait {enList.length} EN :{" "}
               {enList.join(" et ")}. Le raisonnement à rebours (H1 pour la firme 2, puis H2 pour la
-              firme 1) n'en garde qu'un : la firme 1 joue <Act p={0}>{nf.rows[sr].label}</Act>, la
-              firme 2 <Act p={1}>{nf.cols[sc].label}</Act>, issue <Pay v={outcome} />. C'est l'ENPS
+              firme 1) n'en garde qu'un : la firme 1 joue <Act p={0}>{nf.rows[sr].label}</Act>, la
+              firme 2 <Act p={1}>{nf.cols[sc].label}</Act>, issue <Pay v={outcome} />. C'est l'ENPS
               du jeu.
             </p>
             {others.length ? (
               <p className="mt-1">
-                {others.join(", ")} reposait sur une menace non crédible : la firme 2 ne mettrait
-                jamais sa menace à exécution une fois la firme 1 entrée. Conclusion du slide 6 : sur
+                {others.join(", ")} reposait sur une menace non crédible : la firme 2 ne mettrait
+                jamais sa menace à exécution une fois la firme 1 entrée. Conclusion du slide 6 : sur
                 les deux EN, seul {spne} sera observé si les firmes satisfont aux hypothèses H1 et
                 H2.
               </p>
@@ -186,8 +186,8 @@ export function EntryBackward() {
           <>
             l'hypothèse grandit d'une étape à l'autre. Pour prédire le choix de la firme 2, il
             suffit qu'elle soit rationnelle (H1). Pour prédire celui de la firme 1, il faut en plus
-            qu'elle sache que la firme 2 est rationnelle (H2). Avec « Jeu réduit », le sous-jeu
-            résolu est remplacé par son issue : la firme 1 ne compare plus que deux nombres.
+            qu'elle sache que la firme 2 est rationnelle (H2). Avec « Jeu réduit », le sous-jeu
+            résolu est remplacé par son issue : la firme 1 ne compare plus que deux nombres.
           </>
         }
         ariaLabel="Arbre du jeu de l'entrée résolu par backward induction : la firme 2 accommoderait, donc la firme 1 entre."

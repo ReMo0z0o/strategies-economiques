@@ -322,7 +322,7 @@ export function PartComportemental() {
 
         <H4>3. L'argent qui dort sur les comptes</H4>
         <p>
-          Retour au mystère du § 1 : pourquoi tant d'argent dort-il sur des comptes au lieu
+          Retour au mystère du § 1 : pourquoi tant d'argent dort-il sur des comptes au lieu
           d'être investi ? La théorie des perspectives donne deux pistes (slide 43).
         </p>
         <ul className="my-3 list-disc space-y-1.5 pl-6">
@@ -527,7 +527,7 @@ export function PartComportemental() {
         <Callout variant="exemple" title="Deux façons de refuser A, en chiffres">
           <p>
             <strong>1. Un Econo averse au risque, avec <M tex="u(w) = \ln w" /></strong> (comme
-            l'investisseur du § 7). Il refuse le pari si le pari vaut moins que{" "}
+            l'investisseur du § 7). Il refuse le pari si le pari vaut moins que{" "}
             <M tex="w" /> certain :
           </p>
           <ol className="my-3 list-decimal space-y-2 pl-6">

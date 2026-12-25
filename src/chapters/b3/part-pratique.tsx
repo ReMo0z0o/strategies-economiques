@@ -294,7 +294,7 @@ export function PartPratique() {
         <Lead>
           Quittons le tableau noir : que se passe‑t‑il quand on fait <em>vraiment</em>{" "}
           s'affronter des stratégies de jeu répété ? Robert Axelrod a organisé dans les années
-          1980 un tournoi de dilemme du prisonnier répété. Ce § suit le slide 16 : le protocole, le
+          1980 un tournoi de dilemme du prisonnier répété. Ce § suit le slide 16 : le protocole, le
           vainqueur, et un résultat sur les stratégies « gentilles ». Les compléments hors slides
           sont signalés comme tels.
         </Lead>
@@ -613,14 +613,14 @@ export function PartPratique() {
         <Callout variant="intuition" title="💡 Une lecture possible (hors slides)">
           <p>
             La tentation de fin de partie existe (trahison au dernier round), mais les paires
-            coopèrent beaucoup plus que ne le prédit le théorème du § 4. Le protocole a pu y
+            coopèrent beaucoup plus que ne le prédit le théorème du § 4. Le protocole a pu y
             contribuer : vous connaissiez l'identité de votre adversaire et pouviez discuter entre
             deux rounds (slide 17).
           </p>
         </Callout>
 
         <p>
-          Tu peux ressentir cette tentation du dernier round dans le simulateur du § 9{" "}
+          Tu peux ressentir cette tentation du dernier round dans le simulateur du § 9{" "}
           <TheoryRef chapter="b3" section="sec-axelrod" /> : contre Tit-for-Tat ou contre grim, quel
           est le meilleur score possible en 10 jours ? Réponse : <strong>42</strong> (9 × 4 + 6),
           en coopérant 9 jours puis en trahissant le 10ᵉ, quand plus aucune punition n'est
@@ -727,7 +727,7 @@ export function PartPratique() {
           refs={[{ chapter: "b3", section: "sec-deux", label: "Grim à deux périodes" }]}
           statement={
             <p>
-              Le dilemme du fritkot est joué exactement 2 fois (périodes 0 et 1). Le joueur 1 joue
+              Le dilemme du fritkot est joué exactement 2 fois (périodes 0 et 1). Le joueur 1 joue
               la stratégie grim <M tex="s_1^{G}" />. Montre rigoureusement que{" "}
               <M tex="s_2^{G}" /> n'est <em>pas</em> une meilleure réponse pour le joueur 2, quel
               que soit <M tex="\delta \in [0,1]" />. Que peux-tu en conclure sur le profil <M tex="(s_1^{G},\, s_2^{G})" /> ?
@@ -739,7 +739,7 @@ export function PartPratique() {
               content: (
                 <p>
                   Pour montrer que <M tex="s_2^{G}" /> n'est pas une meilleure réponse, il suffit
-                  de trouver une autre stratégie du joueur 2 qui rapporte{" "}
+                  de trouver une autre stratégie du joueur 2 qui rapporte{" "}
                   <strong>strictement plus</strong> face à <M tex="s_1^{G}" />. Le slide 7 propose
                   deux candidates : <M tex="s_2" /> (trahir les deux périodes) et{" "}
                   <M tex="s_2'" /> (coopérer en période 0 et trahir en période 1). On calcule les
@@ -959,7 +959,7 @@ export function PartPratique() {
                     8,33 et dévier environ 8,67 : la trahison l'emporte ✓.
                   </p>
                   <p>
-                    Vérification facultative par la formule hors slides du § 8 :{" "}
+                    Vérification facultative par la formule hors slides du § 8 :{" "}
                     <span className="whitespace-nowrap">
                       <M tex="\dfrac{\pi_{\text{tent}} - \pi_{\text{coop}}}{\pi_{\text{tent}} - \pi_{\text{pun}}} = \dfrac{8 - 5}{8 - 1} = \dfrac{3}{7}" /> ✓.
                     </span>
@@ -1019,7 +1019,7 @@ export function PartPratique() {
                   mois avant la fermeture, plus aucune punition n'est possible, donc chacun casse
                   ses prix ; par backward induction, ce raisonnement remonte mois par mois
                   jusqu'à aujourd'hui (slide 9). Prédiction : la guerre des prix éclate{" "}
-                  <strong>dès l'annonce</strong>, pas dans 6 mois. (Au labo du § 10, les paires
+                  <strong>dès l'annonce</strong>, pas dans 6 mois. (Au labo du § 10, les paires
                   ont pourtant coopéré bien plus que ne le prédit la théorie ; la trahison au
                   dernier round, elle, y est souvent observée.)
                 </p>
@@ -1124,7 +1124,7 @@ export function PartPratique() {
                   qu'après une trahison de l'adversaire, elle ne marque{" "}
                   <strong>jamais plus que lui</strong> dans un match : au mieux, elle fait
                   égalité. Elle gagne parce qu'elle obtient beaucoup de coopération (voir le
-                  mini-tournoi du § 9).
+                  mini-tournoi du § 9).
                 </p>
               ),
             },
@@ -1363,8 +1363,7 @@ export function PartPratique() {
                 <>
                   Exactement : le slide 15 dit que la coopération est également possible s'il y a,
                   à chaque période, une probabilité non-nulle que le jeu continue (dans le fritkot
-                  avec grim, il la faut assez grande : <M tex="\delta \cdot p \ge 1/2" />, voir
-                  § 8). Ce qui tue la coopération, c'est de pouvoir pointer la dernière période.
+                  avec grim, il la faut assez grande : <M tex="\delta \cdot p \ge 1/2" />, voir § 8). Ce qui tue la coopération, c'est de pouvoir pointer la dernière période.
                 </>
               ),
             },

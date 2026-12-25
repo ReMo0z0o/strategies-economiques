@@ -542,7 +542,7 @@ export function PartFini() {
           ))}
         </div>
         <p className="text-[15px]">
-          Enfin, les § 9 et 10 confrontent la théorie aux faits : le tournoi d'Axelrod et vos propres
+          Enfin, les § 9 et 10 confrontent la théorie aux faits : le tournoi d'Axelrod et vos propres
           parties en laboratoire.
         </p>
 
@@ -807,7 +807,7 @@ export function PartFini() {
         </div>
         <p>
           Qu'est-ce qui pèse le plus ? Cela dépend du poids que le fritkot accorde au futur (son
-          facteur d'escompte <M tex="\delta" />) et du nombre de jours qui restent. Les § 3 à 7
+          facteur d'escompte <M tex="\delta" />) et du nombre de jours qui restent. Les § 3 à 7
           font le calcul.
         </p>
 
@@ -938,7 +938,7 @@ export function PartFini() {
           <p>
             Total : <M tex="2 \times 2 \times 2 \times 2 \times 2 = 2^5 = 32" /> stratégies !
             Exemple : « C en période 0 ; puis, en période 1, C si 2 a coopéré en période 0, T
-            sinon ». C'est la stratégie grim du § 3. Lister toutes les stratégies dans une matrice
+            sinon ». C'est la stratégie grim du § 3. Lister toutes les stratégies dans une matrice
             serait pénible : on raisonnera plutôt par backward induction.
           </p>
           <div className="mt-2 flex flex-wrap gap-1.5">
@@ -1106,7 +1106,7 @@ export function PartFini() {
         <p>Le slide 6 pose ensuite deux questions :</p>
         <UL>
           <li>
-            <strong>Y a‑t‑il d'autres ENPS ?</strong> (Réponse au § 4.)
+            <strong>Y a‑t‑il d'autres ENPS ?</strong> (Réponse au § 4.)
           </li>
           <li>
             <strong>
@@ -1351,7 +1351,7 @@ export function PartFini() {
         </Lead>
 
         <p className="mt-4">
-          Le slide 8 tire d'abord la leçon du § 3 : « il n'existe pas dans ce jeu de stratégie
+          Le slide 8 tire d'abord la leçon du § 3 : « il n'existe pas dans ce jeu de stratégie
           non-dominée qui puisse susciter la coopération ». Puis il généralise : lorsque le dilemme
           du prisonnier est répété un nombre fini de fois, il n'existe pas de stratégie
           « contingente à l'histoire du jeu » qui puisse susciter la coopération entre des joueurs
@@ -1420,7 +1420,7 @@ export function PartFini() {
             </>,
             <>
               <strong>Avant-dernière période :</strong> tout le monde sait que la dernière sera (T, T) quoi qu'il arrive. La suite ajoute donc la même valeur à chaque case, comme le{" "}
-              <M tex="+\,2\delta" /> du § 3. Ajouter la même valeur partout ne change aucune
+              <M tex="+\,2\delta" /> du § 3. Ajouter la même valeur partout ne change aucune
               meilleure réponse : le jeu réduit a le même EN, (T, T).
             </>,
             <>
@@ -1438,18 +1438,18 @@ export function PartFini() {
         <DominoBackward />
 
         <p>
-          <strong>Réponse à la question du § 3</strong> (slide 6 : « Y a‑t‑il d'autres ENPS ? ») :{" "}
+          <strong>Réponse à la question du § 3</strong> (slide 6 : « Y a‑t‑il d'autres ENPS ? ») :{" "}
           <strong>non</strong>. Le dilemme du prisonnier a un unique EN, donc, d'après le théorème,
           le jeu à deux périodes a un unique ENPS : <span className="whitespace-nowrap">(<M tex="s_1^*" />, <M tex="s_2^*" />)</span>, trahir
           à chaque période. Plus généralement, le théorème implique que le seul ENPS, lorsque le
           dilemme du prisonnier est répété un nombre fini de fois, est le suivant : les joueurs
           trahissent à chaque période (slide 9). (L'unicité suppose <M tex="\delta > 0" /> : voir
-          le cas limite <M tex="\delta = 0" /> du § 3.)
+          le cas limite <M tex="\delta = 0" /> du § 3.)
         </p>
         <p>
           Il n'existe donc <strong>aucune stratégie contingente à l'histoire</strong>, aussi
           maligne soit-elle, capable de faire coopérer des joueurs rationnels. La grim, ou
-          n'importe quelle autre stratégie qui punit (on verra le tit-for-tat au § 9) : rien n'y
+          n'importe quelle autre stratégie qui punit (on verra le tit-for-tat au § 9) : rien n'y
           fait, tout se fait dévorer par la dernière période.
         </p>
 
@@ -1459,7 +1459,7 @@ export function PartFini() {
             périodes futures soit <strong>toujours présente</strong>. En d'autres mots,{" "}
             <strong>les joueurs ne doivent pas pouvoir anticiper la fin du jeu</strong>. La
             coopération meurt dès que l'on peut compter les jours qui restent. C'est exactement ce
-            que change le § 5 : un nombre infini de périodes.
+            que change le § 5 : un nombre infini de périodes.
           </p>
         </Callout>
 

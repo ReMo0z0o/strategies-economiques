@@ -129,7 +129,7 @@ export function ProcurementGame() {
         <>
           Slides 34‑41. Le fonctionnaire demande une offre (U, branche « Une ») à la firme 1, ou deux offres (D, branche
           « Deux ») aux firmes 1 et 2, qui répondent alors en même temps. Prix haut H = 8, bas B = 6, coût 2, utilité 8.
-          Paiements (Fonctionnaire ; Firme 1 ; Firme 2).
+          Paiements (Fonctionnaire ; Firme 1 ; Firme 2).
         </>
       }
       controls={
@@ -191,7 +191,7 @@ export function ProcurementGame() {
             {"}"}
           </div>
           <div className="mt-1.5">
-            <P p={1}>Firme 1</P> (2 nœuds, 2 ensembles d'information) : {S1.length} stratégies
+            <P p={1}>Firme 1</P> (2 nœuds, 2 ensembles d'information) : {S1.length} stratégies
             <ul className="mt-0.5 space-y-0.5 pl-1 font-mono text-[13px]">
               {S1.map((s, i) => (
                 <li key={s.label} className={cn("rounded px-1", done && i === s1Star && "bg-amber-200")}>
@@ -202,7 +202,7 @@ export function ProcurementGame() {
             </ul>
           </div>
           <div className="mt-1.5">
-            <P p={2}>Firme 2</P> (2 nœuds, mais 1 seul ensemble d'information) : S<sub>2</sub> = {"{"}
+            <P p={2}>Firme 2</P> (2 nœuds, mais 1 seul ensemble d'information) : S<sub>2</sub> = {"{"}
             {S2.map((s, i) => (
               <span key={s.label}>
                 {i > 0 ? ", " : ""}
@@ -212,7 +212,7 @@ export function ProcurementGame() {
             {"}"}
           </div>
           <p className="mt-2 text-[12.5px] text-muted-foreground">
-            La firme 2 ne peut pas jouer « H si la firme 1 a joué H, B sinon » : elle ne voit pas le prix de la firme 1.
+            La firme 2 ne peut pas jouer « H si la firme 1 a joué H, B sinon » : elle ne voit pas le prix de la firme 1.
             {done ? " Surligné : l'ENPS." : ""}
           </p>
         </aside>
@@ -225,11 +225,11 @@ export function ProcurementGame() {
             <>
               <p>
                 <strong>Information complète, mais imparfaite.</strong> Tous connaissent la structure du jeu, les
-                stratégies et les payoffs de tous. Mais, au moment de choisir son prix, <P p={2}>la firme 2</P> ignore
-                le prix choisi par <P p={1}>la firme 1</P>.
+                stratégies et les payoffs de tous. Mais, au moment de choisir son prix, <P p={2}>la firme 2</P> ignore
+                le prix choisi par <P p={1}>la firme 1</P>.
               </p>
               <p className="mt-1">
-                Le <strong>pointillé</strong> relie les deux nœuds de la firme 2 : c'est son{" "}
+                Le <strong>pointillé</strong> relie les deux nœuds de la firme 2 : c'est son{" "}
                 <strong>ensemble d'information</strong>. Elle ne sait pas auquel des deux nœuds elle se trouve. Les deux
                 nœuds permettent donc les mêmes actions (H ou B).
               </p>
@@ -243,15 +243,15 @@ export function ProcurementGame() {
               </p>
               <ul className="my-1 list-disc space-y-0.5 pl-5">
                 <li>
-                  Nœud de la firme 1 après U : un seul nœud ⇒ <strong>sous-jeu suivant U</strong>.
+                  Nœud de la firme 1 après U : un seul nœud ⇒ <strong>sous-jeu suivant U</strong>.
                 </li>
                 <li>
-                  Nœud de la firme 1 après D : un seul nœud ⇒ <strong>sous-jeu suivant D</strong>. Il contient la
+                  Nœud de la firme 1 après D : un seul nœud ⇒ <strong>sous-jeu suivant D</strong>. Il contient la
                   décision des deux firmes, prises sans se voir : c'est un <strong>sous-jeu simultané</strong>.
                 </li>
                 <li>
-                  Nœuds de la firme 2 : leur ensemble d'information en contient <strong>deux</strong> ⇒ aucun sous-jeu
-                  ne commence là. Si on coupait l'arbre en l'un d'eux, la firme 2 « saurait » ce qu'a fait la firme 1,
+                  Nœuds de la firme 2 : leur ensemble d'information en contient <strong>deux</strong> ⇒ aucun sous-jeu
+                  ne commence là. Si on coupait l'arbre en l'un d'eux, la firme 2 « saurait » ce qu'a fait la firme 1,
                   ce qui est faux.
                 </li>
               </ul>
@@ -261,7 +261,7 @@ export function ProcurementGame() {
           {step === 2 ? (
             <>
               <p>
-                <strong>Sous-jeu suivant U</strong> : seule <P p={1}>la firme 1</P> joue, et elle le sait.
+                <strong>Sous-jeu suivant U</strong> : seule <P p={1}>la firme 1</P> joue, et elle le sait.
               </p>
               <ul className="my-1 space-y-0.5">
                 {actU.map((a, i) => (
@@ -273,7 +273,7 @@ export function ProcurementGame() {
               </ul>
               <p>
                 La stratégie (de sous-jeu) <P p={1}>{actU[1 - uBest]}</P> est dominée par <P p={1}>{actU[uBest]}</P> :
-                seule sollicitée, la firme 1 demande le prix haut.
+                seule sollicitée, la firme 1 demande le prix haut.
               </p>
             </>
           ) : null}
@@ -281,16 +281,16 @@ export function ProcurementGame() {
             <>
               <p>
                 <strong>Sous-jeu suivant D</strong> : les firmes choisissent en même temps. On l'écrit en forme normale
-                (firme 1 en lignes, firme 2 en colonnes) :
+                (firme 1 en lignes, firme 2 en colonnes) :
               </p>
               <SubMatrix full={full} d1={d1} d2={d2} rows={actD} />
               <ul className="my-1 space-y-0.5 text-[13.5px]">
                 <li>
-                  <P p={1}>Firme 1</P> : {actD[d1]} rapporte plus que {actD[1 - d1]} quoi que fasse la firme 2 (
+                  <P p={1}>Firme 1</P> : {actD[d1]} rapporte plus que {actD[1 - d1]} quoi que fasse la firme 2 (
                   {cells[0].map((_, j) => `${fmt(cells[d1][j][0])} > ${fmt(cells[1 - d1][j][0])}`).join(" et ")}).
                 </li>
                 <li>
-                  <P p={2}>Firme 2</P> : {actD[d2]} rapporte plus que {actD[1 - d2]} quoi que fasse la firme 1 (
+                  <P p={2}>Firme 2</P> : {actD[d2]} rapporte plus que {actD[1 - d2]} quoi que fasse la firme 1 (
                   {cells.map((_, i) => `${fmt(cells[i][d2][1])} > ${fmt(cells[i][1 - d2][1])}`).join(" et ")}).
                 </li>
               </ul>
@@ -369,10 +369,10 @@ function SubMatrix({ full, d1, d2, rows }: { full: number[][][]; d1: number; d2:
         <thead>
           <tr>
             <th className="pb-1 pr-2 text-right text-[12.5px] font-bold" style={{ color: COL[1] }}>
-              Firme 1 ↓
+              Firme 1 ↓
             </th>
             <th colSpan={2} className="pb-1 text-[12.5px] font-bold" style={{ color: COL[2] }}>
-              Firme 2
+              Firme 2
             </th>
           </tr>
           <tr>

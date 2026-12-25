@@ -72,7 +72,7 @@ export function PartBases() {
           </p>
           <p className="mt-2">
             <strong>Que doit-il cuisiner ?</strong> Impossible de répondre avec les outils de B1 : la moitié de la matrice est
-            inconnue. À la fin du § 5, tu sauras le calculer.
+            inconnue. À la fin du § 5, tu sauras le calculer.
           </p>
         </Callout>
 
@@ -184,8 +184,7 @@ export function PartBases() {
         <p>Dans la vraie vie, on connaît rarement les payoffs des autres :</p>
         <Ul>
           <li>
-            la compagnie aérienne ne sait pas si tu es prêt·e à payer 700 € ou 220 € pour un siège Premium (c'est l'exemple du
-            § 8) ;
+            la compagnie aérienne ne sait pas si tu es prêt·e à payer 700 € ou 220 € pour un siège Premium (c'est l'exemple du § 8) ;
           </li>
           <li>dans une enchère, tu ne sais pas combien l'objet vaut pour les autres ;</li>
           <li>quand tu négocies une voiture d'occasion, tu ne sais pas jusqu'où le vendeur peut baisser son prix.</li>
@@ -385,7 +384,7 @@ export function PartBases() {
         </p>
         <p>
           Ensuite, le joueur informé <strong>apprend le résultat</strong> du tirage. L'autre joueur, lui, sait seulement qu'un
-          tirage a eu lieu. Essaie avec les prisonniers du § 3 :
+          tirage a eu lieu. Essaie avec les prisonniers du § 3 :
         </p>
         <NatureDraw />
 
@@ -397,8 +396,8 @@ export function PartBases() {
           rows={[
             [
               <strong key="1">Les prisonniers (§ 3)</strong>,
-              <J1 key="2">prisonnier 1</J1>,
-              <J2 key="3">prisonnier 2</J2>,
+              <J1 key="2">prisonnier 1</J1>,
+              <J2 key="3">prisonnier 2</J2>,
               "égoïste ou altruiste",
               "0,8 et 0,2",
             ],
@@ -436,13 +435,13 @@ export function PartBases() {
           kicker="Teste-toi"
           question={
             <p>
-              La Nature vient de tirer le type du prisonnier 2 (égoïste avec 0,8, altruiste avec 0,2). Qui connaît le résultat
+              La Nature vient de tirer le type du prisonnier 2 (égoïste avec 0,8, altruiste avec 0,2). Qui connaît le résultat
               du tirage ?
             </p>
           }
           options={[
             {
-              text: <>Le prisonnier 2 uniquement. Le prisonnier 1 n'a que sa croyance (0,8 et 0,2).</>,
+              text: <>Le prisonnier 2 uniquement. Le prisonnier 1 n'a que sa croyance (0,8 et 0,2).</>,
               correct: true,
               explain: <>Oui : chacun connaît son propre type, les autres n'ont que des probabilités.</>,
             },
@@ -450,7 +449,7 @@ export function PartBases() {
               text: <>Personne : c'est le hasard.</>,
               explain: (
                 <>
-                  Le tirage est aléatoire, mais son <em>résultat</em> est connu de quelqu'un : le prisonnier 2 lui-même.
+                  Le tirage est aléatoire, mais son <em>résultat</em> est connu de quelqu'un : le prisonnier 2 lui-même.
                 </>
               ),
             },
@@ -465,8 +464,8 @@ export function PartBases() {
           ]}
           explanation={
             <p>
-              Ne confonds pas la composition du sac (connue de tous) et le jeton tiré (connu du seul prisonnier 2). Le
-              prisonnier 2 sait très bien si confesser lui pose un problème moral ou non. Le prisonnier 1 doit jouer sans le
+              Ne confonds pas la composition du sac (connue de tous) et le jeton tiré (connu du seul prisonnier 2). Le
+              prisonnier 2 sait très bien si confesser lui pose un problème moral ou non. Le prisonnier 1 doit jouer sans le
               savoir.
             </p>
           }
@@ -536,27 +535,27 @@ export function PartBases() {
         </p>
 
         <H4>
-          On rend le prisonnier 2 imprévisible <Slide n="4" />
+          On rend le prisonnier 2 imprévisible <Slide n="4" />
         </H4>
         <Ul>
           <li>
-            Le <J1>prisonnier 1</J1> est toujours <strong>égoïste</strong> : il ne regarde que ses mois de prison. Tout le monde
+            Le <J1>prisonnier 1</J1> est toujours <strong>égoïste</strong> : il ne regarde que ses mois de prison. Tout le monde
             le sait.
           </li>
           <li>
-            Le <J2>prisonnier 2</J2> peut être de deux types : <strong>égoïste</strong> (comme avant), ou{" "}
+            Le <J2>prisonnier 2</J2> peut être de deux types : <strong>égoïste</strong> (comme avant), ou{" "}
             <strong>altruiste</strong>. L'altruiste trouve immoral de confesser. S'il confesse, il en souffre autant que s'il
             faisait <strong>4 mois de prison en plus</strong>.
           </li>
           <li>
-            Le prisonnier 1 ne sait pas à qui il a affaire. Il sait qu'environ 80 % des criminels sont égoïstes et environ 20 %
+            Le prisonnier 1 ne sait pas à qui il a affaire. Il sait qu'environ 80 % des criminels sont égoïstes et environ 20 %
             altruistes. Sa <strong>croyance</strong> est donc : égoïste avec 0,8, altruiste avec 0,2.
           </li>
         </Ul>
 
         <Callout variant="intuition" title="D'où viennent les payoffs de l'altruiste ?">
           <p>
-            On prend la matrice de départ et on <strong>retire 4</strong> au prisonnier 2 chaque fois qu'il{" "}
+            On prend la matrice de départ et on <strong>retire 4</strong> au prisonnier 2 chaque fois qu'il{" "}
             <strong>confesse</strong> (la colonne de droite). Rien d'autre ne change :
           </p>
           <div className="mt-2 grid gap-1 text-center sm:grid-cols-2">
@@ -578,7 +577,7 @@ export function PartBases() {
             payoffs={cells(PD_SELFISH)}
             caption={
               <>
-                Si le prisonnier 2 est <strong>égoïste</strong> (probabilité 0,8).
+                Si le prisonnier 2 est <strong>égoïste</strong> (probabilité 0,8).
               </>
             }
           />
@@ -590,13 +589,13 @@ export function PartBases() {
             payoffs={cells(PD_ALTRUIST)}
             caption={
               <>
-                Si le prisonnier 2 est <strong>altruiste</strong> (probabilité 0,2).
+                Si le prisonnier 2 est <strong>altruiste</strong> (probabilité 0,2).
               </>
             }
           />
         </MatrixPair>
         <p>
-          Compare les deux matrices : les payoffs <J1>roses</J1> (prisonnier 1) sont <strong>identiques</strong>. Seuls deux
+          Compare les deux matrices : les payoffs <J1>roses</J1> (prisonnier 1) sont <strong>identiques</strong>. Seuls deux
           payoffs <J2>bleus</J2> ont changé.
         </p>
 
@@ -604,7 +603,7 @@ export function PartBases() {
           À toi de jouer <Slide n="5" />
         </H4>
         <p>
-          Le slide 5 pose deux questions. Vu sa croyance, quelle stratégie le prisonnier 1 doit-il choisir ? Et le prisonnier 2,
+          Le slide 5 pose deux questions. Vu sa croyance, quelle stratégie le prisonnier 1 doit-il choisir ? Et le prisonnier 2,
           s'il est égoïste ? et s'il est altruiste ? Réponds toi-même, une comparaison à la fois :
         </p>
         <PrisonerSolver />
@@ -628,8 +627,8 @@ export function PartBases() {
             </div>,
             <div key="3">
               <p>
-                <strong>Prisonnier 1.</strong> Si 2 se tait : <M tex="0 > -1" />, il confesse. Si 2 confesse :{" "}
-                <M tex="-6 > -9" />, il confesse. Confesser est <strong>dominante</strong>. Le type du prisonnier 2 n'a donc
+                <strong>Prisonnier 1.</strong> Si 2 se tait : <M tex="0 > -1" />, il confesse. Si 2 confesse :{" "}
+                <M tex="-6 > -9" />, il confesse. Confesser est <strong>dominante</strong>. Le type du prisonnier 2 n'a donc
                 aucune importance pour lui.
               </p>
             </div>,
@@ -642,7 +641,7 @@ export function PartBases() {
           </Profile>
           <p>
             Regarde la forme de la réponse : <strong>une</strong> action pour le prisonnier 1, qui n'a qu'un type, et{" "}
-            <strong>une action par type</strong> pour le prisonnier 2.
+            <strong>une action par type</strong> pour le prisonnier 2.
           </p>
         </Callout>
 
@@ -651,10 +650,10 @@ export function PartBases() {
         </p>
         <Ul>
           <li>
-            Confesser est la meilleure réponse du prisonnier 1 à la règle « Confesser si égoïste, Se taire si altruiste » ;
+            Confesser est la meilleure réponse du prisonnier 1 à la règle « Confesser si égoïste, Se taire si altruiste » ;
           </li>
           <li>
-            « Confesser si égoïste, Se taire si altruiste » est la meilleure réponse du prisonnier 2 à Confesser.
+            « Confesser si égoïste, Se taire si altruiste » est la meilleure réponse du prisonnier 2 à Confesser.
           </li>
         </Ul>
         <p>
@@ -666,7 +665,7 @@ export function PartBases() {
             🔎 Vérifier avec des payoffs attendus (calcul en plus, hors slides)
           </summary>
           <p className="mt-3">
-            Face à la règle du prisonnier 2, le prisonnier 1 rencontre un confesseur avec une probabilité de 0,8 et un silencieux
+            Face à la règle du prisonnier 2, le prisonnier 1 rencontre un confesseur avec une probabilité de 0,8 et un silencieux
             avec une probabilité de 0,2. Son payoff attendu, noté <M tex="E[\cdot]" />, vaut :
           </p>
           <MB tex="\begin{aligned} E[\text{Confesser}] &= 0{,}8 \times (-6) + 0{,}2 \times 0 = -4{,}8 \\ E[\text{Se taire}] &= 0{,}8 \times (-9) + 0{,}2 \times (-1) = -7{,}4 \end{aligned}" />
@@ -683,10 +682,10 @@ export function PartBases() {
           </p>
           <Ul>
             <li>
-              avec une probabilité de 0,8, le prisonnier 2 est égoïste : les deux confessent, 6 mois chacun ;
+              avec une probabilité de 0,8, le prisonnier 2 est égoïste : les deux confessent, 6 mois chacun ;
             </li>
             <li>
-              avec une probabilité de 0,2, il est altruiste : il se tait et fait 9 mois, le prisonnier 1 est libéré.
+              avec une probabilité de 0,2, il est altruiste : il se tait et fait 9 mois, le prisonnier 1 est libéré.
             </li>
           </Ul>
           <p>À l'examen, donne la stratégie complète, pas seulement ce qui arrive.</p>
@@ -697,7 +696,7 @@ export function PartBases() {
           id="q3"
           kicker="Teste-toi"
           question={
-            <p>Pourquoi le prisonnier 1 n'a‑t‑il pas eu besoin de sa croyance (0,8 et 0,2) pour choisir ?</p>
+            <p>Pourquoi le prisonnier 1 n'a‑t‑il pas eu besoin de sa croyance (0,8 et 0,2) pour choisir ?</p>
           }
           options={[
             {
@@ -705,10 +704,10 @@ export function PartBases() {
               explain: <>Non : il n'y a eu aucune compensation. Les probabilités n'ont tout simplement pas servi.</>,
             },
             {
-              text: <>Parce que le prisonnier 2 connaît son propre type.</>,
+              text: <>Parce que le prisonnier 2 connaît son propre type.</>,
               explain: (
                 <>
-                  C'est vrai, mais cela n'aide pas le prisonnier 1. Ce qui rend sa croyance inutile, c'est qu'il a une action
+                  C'est vrai, mais cela n'aide pas le prisonnier 1. Ce qui rend sa croyance inutile, c'est qu'il a une action
                   dominante.
                 </>
               ),
@@ -730,7 +729,7 @@ export function PartBases() {
           ]}
           explanation={
             <p>
-              Les payoffs du prisonnier 1 sont les mêmes dans les deux matrices, et Confesser y est dominante. C'est un cas
+              Les payoffs du prisonnier 1 sont les mêmes dans les deux matrices, et Confesser y est dominante. C'est un cas
               particulier : dans la bataille des sexes (§ 5), l'Homme n'aura pas d'action dominante, et sa croyance deviendra
               indispensable.
             </p>
@@ -740,7 +739,7 @@ export function PartBases() {
         <Must n={3}>
           <Ul>
             <li>
-              Écrire la deuxième matrice : retirer 4 au prisonnier 2 altruiste <strong>quand il confesse</strong> (−4 et −10).
+              Écrire la deuxième matrice : retirer 4 au prisonnier 2 altruiste <strong>quand il confesse</strong> (−4 et −10).
             </li>
             <li>
               Résoudre <strong>type par type</strong> : égoïste → Confesser, altruiste → Se taire (deux actions dominantes).
@@ -749,7 +748,7 @@ export function PartBases() {
               Écrire l'ENB en entier : (Confesser, (Confesser si égoïste, Se taire si altruiste)).
             </li>
             <li>
-              Expliquer pourquoi la croyance ne sert pas ici : Confesser est dominante pour le prisonnier 1.
+              Expliquer pourquoi la croyance ne sert pas ici : Confesser est dominante pour le prisonnier 1.
             </li>
           </Ul>
         </Must>

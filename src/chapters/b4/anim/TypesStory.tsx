@@ -58,7 +58,7 @@ export function TypesStory() {
   return (
     <InteractiveCard
       title="Du doute aux types : comment écrire « je ne connais pas tes payoffs » ?"
-      subtitle="Quatre étapes, sur la bataille des sexes du § 5."
+      subtitle="Quatre étapes, sur la bataille des sexes du § 5."
       footer={
         <>
           on ne supprime pas l'incertitude, on la <strong>décrit</strong> : une matrice par version possible de

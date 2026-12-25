@@ -240,7 +240,7 @@ export function PartRisque() {
           </p>
           <p>
             Pourquoi ? (explication, pas dans les slides) Le cas d'information parfaite est la situation de référence où le
-            principal observerait l'effort <M tex="e" /> (voir § 6). Il pourrait alors exiger
+            principal observerait l'effort <M tex="e" /> (voir § 6). Il pourrait alors exiger
             l'effort voulu contre un salaire fixe : l'agent ne porterait aucun risque, et il n'y
             aurait aucune compensation à payer. C'est parce que <M tex="e" /> est inobservable
             que le principal doit lier le salaire à <M tex="z" />, donc faire porter du risque à
@@ -412,7 +412,7 @@ export function PartRisque() {
           la solution : c'est là que la maîtrise se construit. Les exercices 1 et 2 reprennent
           les Cas 2 et 3 avec un autre coût d'effort, <M tex="c(e) = e^2" />. L'exercice 3 change
           l'utilité par défaut <M tex="\tilde{u}" />, et l'exercice 4 mobilise tout le chapitre.
-          Chaque solution suit la méthode des slides 10 à 18, résumée au § 9 : l'effort de
+          Chaque solution suit la méthode des slides 10 à 18, résumée au § 9 : l'effort de
           l'agent (③), sa décision de signer (②, la CP), puis le contrat du principal (①).
         </p>
 
@@ -630,8 +630,9 @@ export function PartRisque() {
                   <p>
                     L'ENPS, écrit comme au slide 18 :{" "}
                     <M tex="(s_p^*, s_a^*) =" />{" "}
+                    <M tex="(w^*(z) = -0{,}25 + z," />{" "}
                     <span className="whitespace-nowrap">
-                      <M tex="(w^*(z) = -0{,}25 + z,\ e^*(w) = \beta/2)" />.
+                      <M tex="e^*(w) = \beta/2)" />.
                     </span>
                   </p>
                 </>
@@ -804,7 +805,7 @@ export function PartRisque() {
                   </p>
                   <MB tex="\begin{aligned} U_p &= (1 - 0{,}4)\cdot 0{,}4 = 0{,}24 \\ U_a &= 0{,}4\cdot 0{,}4 - \frac{0{,}4^2}{2} \\ &= 0{,}16 - 0{,}08 = 0{,}08 \end{aligned}" />
                   <p>
-                    (Tu peux le vérifier dans le laboratoire à contrats du § 5, avec{" "}
+                    (Tu peux le vérifier dans le laboratoire à contrats du § 5, avec{" "}
                     <M tex="\alpha = 0" /> et <M tex="\beta = 0{,}4" />.)
                   </p>
                 </>
@@ -917,7 +918,7 @@ export function PartRisque() {
         <H4>La checklist des 12 points à maîtriser</H4>
         <p>
           Coche honnêtement. Un point est « maîtrisé » si tu peux l'expliquer à voix haute{" "}
-          <em>sans regarder le cours</em>. Si tu hésites, le § à revoir est indiqué entre
+          <em>sans regarder le cours</em>. Si tu hésites, le § à revoir est indiqué entre
           parenthèses.
         </p>
         <MasteryChecklist
@@ -1002,7 +1003,7 @@ export function PartRisque() {
         <p className="mt-8 text-center text-[12.5px] text-muted-foreground">
           Manuel interactif ECGEB366 · Chapitre B2.2 — Jeux séquentiels appliqués à la théorie
           des contrats (d'après les slides de B. Decerf). Formules vérifiées numériquement · La
-          fonction d'utilité et l'exemple chiffré du § 7 sont illustratifs.
+          fonction d'utilité et l'exemple chiffré du § 7 sont illustratifs.
         </p>
       </Section>
     </>

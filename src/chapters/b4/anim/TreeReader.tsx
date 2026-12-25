@@ -78,8 +78,7 @@ const STEPS: Array<{ title: string; text: ReactNode }> = [
     text: (
       <p>
         La Nature tire le type de la Femme : T1 avec 50 %, T2 avec 50 %. Elle n'a <strong>pas de payoff</strong> : elle ne
-        cherche rien, elle tire au sort. L'arbre se dédouble en deux « mondes ». Ce sont exactement les deux matrices du
-        § 5, dessinées côte à côte : seuls les payoffs bleus changent.
+        cherche rien, elle tire au sort. L'arbre se dédouble en deux « mondes ». Ce sont exactement les deux matrices du § 5, dessinées côte à côte : seuls les payoffs bleus changent.
       </p>
     ),
   },
@@ -109,7 +108,7 @@ const STEPS: Array<{ title: string; text: ReactNode }> = [
       <p>
         L'Homme joue Viande à ses deux nœuds. La Femme joue Rouge partout dans le monde T1, Blanc partout dans le monde T2.
         Selon le tirage, on arrive sur (2 ; 1) ou sur (0 ; 2). L'Homme obtient donc en moyenne 0,5 × 2 + 0,5 × 0 ={" "}
-        {fmt(manExpected(0, RULE, 0.5))}, comme au § 5. Change le tirage pour voir le chemin.
+        {fmt(manExpected(0, RULE, 0.5))}, comme au § 5. Change le tirage pour voir le chemin.
       </p>
     ),
   },

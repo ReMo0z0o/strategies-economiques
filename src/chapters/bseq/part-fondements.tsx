@@ -329,17 +329,17 @@ function S0() {
           Voter « utile », c'est voter pour un candidat qui n'est <strong>pas</strong> ton préféré,
           parce que tu penses que ce choix pèsera mieux sur le résultat final. Pour répondre, il
           faut se mettre à la place des autres et anticiper ce qu'ils feront <em>après</em> toi.
-          C'est exactement ce que ce chapitre t'apprend à faire. Réponse au § 5 :{" "}
+          C'est exactement ce que ce chapitre t'apprend à faire. Réponse au § 5 :{" "}
           <TheoryRef chapter="bseq" section="s5" />
         </p>
       </Callout>
 
       <Callout variant="exemple" title="Question 2 — que vont décider les deux firmes ? (slide 3)">
         <p>
-          La firme 2 est seule sur un marché (elle est en <strong>monopole</strong>). La firme 1
-          se demande si elle va entrer sur ce marché. Si elle entre, la firme 2 peut s'en
+          La firme 2 est seule sur un marché (elle est en <strong>monopole</strong>). La firme 1
+          se demande si elle va entrer sur ce marché. Si elle entre, la firme 2 peut s'en
           accommoder ou lancer une guerre des prix. La question du slide :{" "}
-          <em>« Qu'est-ce que chacune des firmes va décider ? »</em> On la traite au § 1.
+          <em>« Qu'est-ce que chacune des firmes va décider ? »</em> On la traite au § 1.
         </p>
       </Callout>
 
@@ -401,14 +401,14 @@ function S0() {
       <MiniTbl
         head={["§", "Ce qu'on y fait", "Slides"]}
         rows={[
-          ["§ 1", "Le jeu de l'entrée : deux EN, mais un seul est crédible", "3-6"],
-          ["§ 2", "Le cadre : information parfaite, forme étendue, arbre du jeu", "7-9"],
-          ["§ 3", "Les sous-jeux et l'équilibre de Nash parfait en sous-jeux (ENPS)", "10-12"],
-          ["§ 4", "La backward induction : la méthode pour trouver l'ENPS", "13-18"],
-          ["§ 5", "Application : les primaires et le vote stratégique", "19-25"],
-          ["§ 6", "Au labo : les vrais joueurs suivent-ils la théorie ?", "26-33"],
-          ["§ 7-8", "Information imparfaite : sous-jeux simultanés, stratégies mixtes", "34-42"],
-          ["§ 9-10", "Exercices récapitulatifs et checklist", "—"],
+          ["§ 1", "Le jeu de l'entrée : deux EN, mais un seul est crédible", "3‑6"],
+          ["§ 2", "Le cadre : information parfaite, forme étendue, arbre du jeu", "7‑9"],
+          ["§ 3", "Les sous-jeux et l'équilibre de Nash parfait en sous-jeux (ENPS)", "10‑12"],
+          ["§ 4", "La backward induction : la méthode pour trouver l'ENPS", "13‑18"],
+          ["§ 5", "Application : les primaires et le vote stratégique", "19‑25"],
+          ["§ 6", "Au labo : les vrais joueurs suivent-ils la théorie ?", "26‑33"],
+          ["§ 7‑8", "Information imparfaite : sous-jeux simultanés, stratégies mixtes", "34‑42"],
+          ["§ 9‑10", "Exercices récapitulatifs et checklist", "—"],
         ]}
       />
 
@@ -478,25 +478,25 @@ function S1() {
 
       <H4>L'histoire et son arbre (slide 3)</H4>
       <p>
-        Deux firmes sont en compétition pour un marché. La <P2>firme 2</P2> était jusque-là en
-        situation de <strong>monopole</strong> : elle était seule à vendre. La <P1>firme 1</P1>{" "}
-        se demande si elle va <strong>entrer</strong> sur ce marché. Si elle entre, la firme 2
+        Deux firmes sont en compétition pour un marché. La <P2>firme 2</P2> était jusque-là en
+        situation de <strong>monopole</strong> : elle était seule à vendre. La <P1>firme 1</P1>{" "}
+        se demande si elle va <strong>entrer</strong> sur ce marché. Si elle entre, la firme 2
         peut soit s'en <strong>accommoder</strong> (partager le marché sans réagir), soit se
         lancer dans une <strong>guerre des prix</strong> (casser ses prix pour faire mal à la
         nouvelle venue).
       </p>
       <p>
-        L'ordre compte : la firme 1 choisit d'abord. La firme 2 ne choisit qu'
-        <strong>après</strong>, et seulement si la firme 1 est entrée. On dessine cela avec un{" "}
+        L'ordre compte : la firme 1 choisit d'abord. La firme 2 ne choisit qu'
+        <strong>après</strong>, et seulement si la firme 1 est entrée. On dessine cela avec un{" "}
         <strong>arbre</strong>, qui se lit de haut en bas :
       </p>
 
       <TreeFigure
         caption={
           <>
-            Slide 3. La <P1>firme 1</P1> joue en premier. Si elle entre, la <P2>firme 2</P2> joue
-            à son tour. Sous chaque issue : le payoff de la firme 1 (rouge), puis celui de la
-            firme 2 (bleu).
+            Slide 3. La <P1>firme 1</P1> joue en premier. Si elle entre, la <P2>firme 2</P2> joue
+            à son tour. Sous chaque issue : le payoff de la firme 1 (rouge), puis celui de la
+            firme 2 (bleu).
           </>
         }
       >
@@ -549,20 +549,20 @@ function S1() {
       <p>Pour remplir le tableau, il faut savoir ce qu'est une stratégie de chaque firme.</p>
       <UL>
         <li>
-          <P1>Firme 1</P1> : elle a un seul choix à faire, donc deux stratégies, <strong>Entrer</strong>{" "}
+          <P1>Firme 1</P1> : elle a un seul choix à faire, donc deux stratégies, <strong>Entrer</strong>{" "}
           (E) ou <strong>Passer</strong> (P).
         </li>
         <li>
-          <P2>Firme 2</P2> : sa stratégie dit ce qu'elle fera <em>si</em> la firme 1 entre :{" "}
+          <P2>Firme 2</P2> : sa stratégie dit ce qu'elle fera <em>si</em> la firme 1 entre :{" "}
           <strong>Accommoder</strong> (A) ou <strong>Guerre</strong> (G). Elle a un plan même si,
-          au final, la firme 1 passe et que ce plan ne sert jamais.
+          au final, la firme 1 passe et que ce plan ne sert jamais.
         </li>
       </UL>
       <p>
-        Chaque case s'obtient en suivant l'arbre. (E, A) : la firme 1 entre, la firme 2 accommode,
-        on arrive à (2 ; 1). (E, G) : on arrive à (0 ; 0). (P, A) et (P, G) : la firme 1 passe, le
+        Chaque case s'obtient en suivant l'arbre. (E, A) : la firme 1 entre, la firme 2 accommode,
+        on arrive à (2 ; 1). (E, G) : on arrive à (0 ; 0). (P, A) et (P, G) : la firme 1 passe, le
         jeu s'arrête tout de suite, on arrive à (1 ; 2) <strong>dans les deux cas</strong>, car le
-        plan de la firme 2 n'est jamais exécuté.
+        plan de la firme 2 n'est jamais exécuté.
       </p>
 
       <PayoffMatrix
@@ -574,15 +574,15 @@ function S1() {
         interactive
         caption={
           <>
-            Slide 5 : la forme normale du jeu de l'entrée. Dans chaque case : payoff de la firme 1 ;
-            payoff de la firme 2. Clique pour révéler les meilleures réponses, puis les EN.
+            Slide 5 : la forme normale du jeu de l'entrée. Dans chaque case : payoff de la firme 1 ;
+            payoff de la firme 2. Clique pour révéler les meilleures réponses, puis les EN.
           </>
         }
       />
 
-      <Step n={1} title="Les meilleures réponses de la firme 1 : une par stratégie de la firme 2">
+      <Step n={1} title="Les meilleures réponses de la firme 1 : une par stratégie de la firme 2">
         <p>
-          On fixe la colonne (ce que fait la firme 2) et on compare les deux payoffs de la firme
+          On fixe la colonne (ce que fait la firme 2) et on compare les deux payoffs de la firme
           1, en rouge.
         </p>
         <div className="my-3 grid gap-2.5 sm:grid-cols-2">
@@ -591,7 +591,7 @@ function S1() {
         </div>
       </Step>
 
-      <Step n={2} title="Les meilleures réponses de la firme 2 : une par stratégie de la firme 1">
+      <Step n={2} title="Les meilleures réponses de la firme 2 : une par stratégie de la firme 1">
         <p>On fixe la ligne et on compare les deux payoffs de la firme 2, en bleu.</p>
         <div className="my-3 grid gap-2.5 sm:grid-cols-2">
           <BR who="la firme 2" side="col" against="Entrer" answer="Accommoder" nums="1 > 0" />
@@ -600,11 +600,11 @@ function S1() {
             side="col"
             against="Passer"
             answer="Accommoder et Guerre"
-            nums="2 = 2"
+            nums="2=2"
           />
         </div>
         <p>
-          Si la firme 1 passe, la firme 2 obtient 2 quoi qu'elle ait prévu. Les deux stratégies
+          Si la firme 1 passe, la firme 2 obtient 2 quoi qu'elle ait prévu. Les deux stratégies
           sont donc des meilleures réponses (égalité).
         </p>
       </Step>
@@ -619,7 +619,7 @@ function S1() {
           meilleure réponse à Passer (égalité 2 = 2). C'est aussi un EN.
         </p>
         <p className="text-[14.5px] text-muted-foreground">
-          Les deux autres cases ne sont pas des EN. En (P, A), la firme 1 regretterait : elle
+          Les deux autres cases ne sont pas des EN. En (P, A), la firme 1 regretterait : elle
           aurait 2 en entrant au lieu de 1. En (E, G), elle aurait 1 en passant au lieu de 0.
         </p>
       </Step>
@@ -633,9 +633,9 @@ function S1() {
 
       <H4>La réponse : (P, G) repose sur une menace non crédible (slide 6)</H4>
       <p>
-        Traduisons (P, G) en mots. La firme 2 dit : « si tu entres, je lance la guerre des prix ».
-        La firme 1 y croit et préfère passer. Sur le papier, personne ne regrette son choix. Mais
-        rappelle-toi l'ordre du jeu : la firme 2 <strong>voit</strong> ce que fait la firme 1
+        Traduisons (P, G) en mots. La firme 2 dit : « si tu entres, je lance la guerre des prix ».
+        La firme 1 y croit et préfère passer. Sur le papier, personne ne regrette son choix. Mais
+        rappelle-toi l'ordre du jeu : la firme 2 <strong>voit</strong> ce que fait la firme 1
         avant de jouer. Le slide 6 raisonne en trois temps.
       </p>
 
@@ -646,26 +646,26 @@ function S1() {
         </p>
       </Step>
 
-      <Step n={2} title="Mais, la firme 1 entrée, la firme 2 ne lancerait pas la guerre" hyp="H1">
+      <Step n={2} title="Mais, la firme 1 entrée, la firme 2 ne lancerait pas la guerre" hyp="H1">
         <p>
-          Si la firme 2 est rationnelle (H1), elle ne va pas lancer une Guerre si la firme 1
-          décide d'Entrer. En effet, la firme 2 observe l'action de la firme 1 avant de jouer, et
+          Si la firme 2 est rationnelle (H1), elle ne va pas lancer une Guerre si la firme 1
+          décide d'Entrer. En effet, la firme 2 observe l'action de la firme 1 avant de jouer, et
           Accommoder est la meilleure réponse à Entrer :
         </p>
         <p className="text-center">
           <M tex="u_2(\text{Accommoder}) = 1 \;>\; u_2(\text{Guerre}) = 0" />
         </p>
         <p className="text-[14.5px] text-muted-foreground">
-          Ici, <M tex="u_2" /> désigne le payoff de la firme 2, une fois que la firme 1 est
+          Ici, <M tex="u_2" /> désigne le payoff de la firme 2, une fois que la firme 1 est
           entrée.
         </p>
       </Step>
 
-      <Step n={3} title="La firme 1 le sait : la menace ne lui fait pas peur" hyp="H2">
+      <Step n={3} title="La firme 1 le sait : la menace ne lui fait pas peur" hyp="H2">
         <p>
-          Si la firme 1 pense que la firme 2 est rationnelle (H2), elle ne s'attend pas à ce que
-          la firme 2 fasse une Guerre : la menace n'est <strong>pas crédible</strong>. La firme 1
-          compare donc Entrer, qui lui rapportera 2 (la firme 2 accommodera), et Passer, qui lui
+          Si la firme 1 pense que la firme 2 est rationnelle (H2), elle ne s'attend pas à ce que
+          la firme 2 fasse une Guerre : la menace n'est <strong>pas crédible</strong>. La firme 1
+          compare donc Entrer, qui lui rapportera 2 (la firme 2 accommodera), et Passer, qui lui
           rapporte 1. Elle entre.
         </p>
       </Step>
@@ -674,17 +674,17 @@ function S1() {
         <p>
           Sur les deux EN, <strong>seul (E, A) sera observé</strong> si les firmes satisfont aux
           hypothèses H1 et H2. L'EN (P, G) n'est pas une bonne prédiction : il est basé sur une{" "}
-          <strong>menace non crédible</strong>, c'est-à-dire une menace que la firme 2 n'aurait
+          <strong>menace non crédible</strong>, c'est-à-dire une menace que la firme 2 n'aurait
           pas intérêt à exécuter le moment venu.
         </p>
       </Callout>
 
       <Callout variant="intuition" title="Pourquoi le tableau n'a rien vu ?">
         <p>
-          Dans la forme normale, la firme 2 choisit son plan « une fois pour toutes », comme si
-          elle le glissait dans une enveloppe avant de savoir ce que fait la firme 1. Sur la ligne
+          Dans la forme normale, la firme 2 choisit son plan « une fois pour toutes », comme si
+          elle le glissait dans une enveloppe avant de savoir ce que fait la firme 1. Sur la ligne
           Passer, menacer de la guerre ne lui coûte rien (2 = 2), puisque la menace n'est jamais
-          mise à exécution. Le tableau ne montre pas qu'une fois la firme 1 entrée, la firme 2{" "}
+          mise à exécution. Le tableau ne montre pas qu'une fois la firme 1 entrée, la firme 2{" "}
           <em>changerait d'avis</em>. L'arbre, lui, le montre : c'est pour cela qu'on a besoin
           de la forme étendue (§ 2).
         </p>
@@ -702,8 +702,8 @@ function S1() {
 
       <Callout variant="attention" title="Si tu relis le slide 6">
         <p>
-          Le slide contient deux coquilles. « La firme 1 ne devrait pas s'attendre à ce que la
-          firme 1 lance une Guerre » doit se lire « … que la <strong>firme 2</strong> lance une
+          Le slide contient deux coquilles. « La firme 1 ne devrait pas s'attendre à ce que la
+          firme 1 lance une Guerre » doit se lire « … que la <strong>firme 2</strong> lance une
           Guerre ». Et « Rentrer » veut dire « Entrer ».
         </p>
       </Callout>
@@ -711,16 +711,15 @@ function S1() {
       <H4>À toi d'explorer</H4>
       <p>
         Choisis un profil. Tu vois le plan de chaque firme dans l'arbre et dans le tableau, et
-        deux verdicts : est-ce un EN ? Et la stratégie de la firme 2 reste‑t‑elle un bon choix
-        une fois la firme 1 entrée ? (Ce second test porte un nom, l'ENPS : on le définit au
-        § 3.)
+        deux verdicts : est-ce un EN ? Et la stratégie de la firme 2 reste‑t‑elle un bon choix
+        une fois la firme 1 entrée ? (Ce second test porte un nom, l'ENPS : on le définit au § 3.)
       </p>
       <EntryGameExplorer />
 
       <p>
-        Le raisonnement du slide 6 part de la <strong>fin</strong> du jeu (la firme 2) et remonte
-        vers le début (la firme 1). Le voici joué pas à pas. Cette façon de raisonner s'appelle la{" "}
-        <strong>backward induction</strong> ; on la généralise au § 4.
+        Le raisonnement du slide 6 part de la <strong>fin</strong> du jeu (la firme 2) et remonte
+        vers le début (la firme 1). Le voici joué pas à pas. Cette façon de raisonner s'appelle la{" "}
+        <strong>backward induction</strong> ; on la généralise au § 4.
       </p>
       <EntryBackward />
 
@@ -735,20 +734,20 @@ function S1() {
       <Quiz
         scope="bseq"
         id="fond-q1"
-        question={<>Dans l'EN (P, G), pourquoi la firme 2 ne regrette‑t‑elle pas son plan « Guerre » ?</>}
+        question={<>Dans l'EN (P, G), pourquoi la firme 2 ne regrette‑t‑elle pas son plan « Guerre » ?</>}
         options={[
           {
             text: <>Parce que la guerre lui rapporte plus que l'accommodement.</>,
             explain: (
               <>
-                Non : si la firme 1 entrait, la guerre lui rapporterait 0 contre 1 en accommodant.
+                Non : si la firme 1 entrait, la guerre lui rapporterait 0 contre 1 en accommodant.
               </>
             ),
           },
           {
             text: (
               <>
-                Parce que la firme 1 passe : le plan n'est jamais exécuté et la firme 2 obtient 2
+                Parce que la firme 1 passe : le plan n'est jamais exécuté et la firme 2 obtient 2
                 quoi qu'elle ait prévu.
               </>
             ),
@@ -761,11 +760,11 @@ function S1() {
             ),
           },
           {
-            text: <>Parce que la guerre fait peur à la firme 1.</>,
+            text: <>Parce que la guerre fait peur à la firme 1.</>,
             explain: (
               <>
-                C'est la raison pour laquelle la <em>firme 1</em> ne regrette pas de passer. La
-                question porte sur la firme 2.
+                C'est la raison pour laquelle la <em>firme 1</em> ne regrette pas de passer. La
+                question porte sur la firme 2.
               </>
             ),
           },
@@ -781,7 +780,7 @@ function S1() {
             text: <>H1 seulement.</>,
             explain: (
               <>
-                H1 dit que la firme 2 accommoderait si la firme 1 entrait. Mais pour que la firme 1
+                H1 dit que la firme 2 accommoderait si la firme 1 entrait. Mais pour que la firme 1
                 entre, il faut encore qu'elle <em>le sache</em> : c'est H2.
               </>
             ),
@@ -791,8 +790,8 @@ function S1() {
             correct: true,
             explain: (
               <>
-                Oui. H1 : la firme 2, rationnelle, accommoderait. H2 : la firme 1 sait que la
-                firme 2 est rationnelle, donc elle ne croit pas à la menace et entre.
+                Oui. H1 : la firme 2, rationnelle, accommoderait. H2 : la firme 1 sait que la
+                firme 2 est rationnelle, donc elle ne croit pas à la menace et entre.
               </>
             ),
           },
@@ -852,7 +851,7 @@ function S2() {
                 <strong>certaines</strong> actions de certains de leurs adversaires.
               </>
             ),
-            extra: <>Jeu de l'entrée : la firme 2 connaît l'action de la firme 1.</>,
+            extra: <>Jeu de l'entrée : la firme 2 connaît l'action de la firme 1.</>,
           },
           {
             tag: "Nouveau : plus fort que « complète »",
@@ -867,7 +866,7 @@ function S2() {
             ),
             extra: (
               <>
-                Jeu de l'entrée : la firme 2 sait ce qu'a fait la firme 1 avant de choisir son
+                Jeu de l'entrée : la firme 2 sait ce qu'a fait la firme 1 avant de choisir son
                 action.
               </>
             ),
@@ -894,7 +893,7 @@ function S2() {
         <p>
           Exemples illustratifs : aux échecs, tu vois tout l'échiquier, l'information est
           parfaite. Dans un jeu simultané de B1, tu connais les payoffs de tous (information
-          complète), mais pas le choix de l'autre : l'information n'est pas parfaite. Au § 7, tu
+          complète), mais pas le choix de l'autre : l'information n'est pas parfaite. Au § 7, tu
           verras un jeu séquentiel où une firme ne voit pas l'offre de l'autre : information
           complète mais <strong>imparfaite</strong> : <TheoryRef chapter="bseq" section="s7" />
         </p>
@@ -914,8 +913,8 @@ function S2() {
         </li>
       </UL>
       <p>
-        Fais le test avec le tableau 2 × 2 du § 1. Imagine que la firme 2 doive annoncer
-        « Accommoder » ou « Guerre » sous enveloppe, <em>sans</em> savoir si la firme 1 est
+        Fais le test avec le tableau 2 × 2 du § 1. Imagine que la firme 2 doive annoncer
+        « Accommoder » ou « Guerre » sous enveloppe, <em>sans</em> savoir si la firme 1 est
         entrée. Ce serait un autre jeu (simultané), et pourtant le tableau serait exactement le
         même. Le tableau ne peut donc pas faire la différence entre les deux situations.
       </p>
@@ -944,7 +943,7 @@ function S2() {
         <p>Les nœuds de l'arbre sont de trois sortes :</p>
         <UL>
           <li>
-            le <strong>nœud de départ</strong> : la première position, où le joueur 1 choisit une
+            le <strong>nœud de départ</strong> : la première position, où le joueur 1 choisit une
             action ;
           </li>
           <li>
@@ -965,11 +964,11 @@ function S2() {
       <p>Sur le jeu de l'entrée (slide 9), on trouve :</p>
       <UL>
         <li>
-          <strong>le nœud de départ</strong>, où la firme 1 choisit entre ses deux actions,
+          <strong>le nœud de départ</strong>, où la firme 1 choisit entre ses deux actions,
           Entrer et Passer ;
         </li>
         <li>
-          <strong>un nœud intermédiaire</strong>, où la firme 2 choisit entre ses deux actions,
+          <strong>un nœud intermédiaire</strong>, où la firme 2 choisit entre ses deux actions,
           Accommoder et Guerre ;
         </li>
         <li>
@@ -999,8 +998,8 @@ function S2() {
           </li>
           <li>
             <strong>Que rapporte chaque fin ?</strong> Sous chaque nœud final, les payoffs dans
-            l'ordre des joueurs : celui du joueur 1 en premier (en haut, en rouge), puis celui du
-            joueur 2 (en bleu).
+            l'ordre des joueurs : celui du joueur 1 en premier (en haut, en rouge), puis celui du
+            joueur 2 (en bleu).
           </li>
         </OL>
         <p>
@@ -1077,8 +1076,8 @@ function S2() {
             correct: true,
             explain: (
               <>
-                Oui (slide 9) : (1 ; 2) si la firme 1 passe, (2 ; 1) si elle entre et que la
-                firme 2 accommode, (0 ; 0) en cas de guerre.
+                Oui (slide 9) : (1 ; 2) si la firme 1 passe, (2 ; 1) si elle entre et que la
+                firme 2 accommode, (0 ; 0) en cas de guerre.
               </>
             ),
           },
@@ -1088,7 +1087,7 @@ function S2() {
               <>
                 Piège ! Le tableau a 4 cases mais l'arbre n'a que 3 fins : (P, A) et (P, G)
                 mènent au <em>même</em> résultat (1 ; 2). Plusieurs profils peuvent mener au même
-                résultat : on y revient au § 4 (slide 18).
+                résultat : on y revient au § 4 (slide 18).
               </>
             ),
           },
@@ -1126,7 +1125,7 @@ function S3() {
   return (
     <Section id="s3" kicker="§ 3" title="Sous-jeux et équilibre de Nash parfait en sous-jeux (ENPS)">
       <Lead>
-        Au § 1, on a écarté (P, G) avec un raisonnement en mots. Le cours en fait un outil
+        Au § 1, on a écarté (P, G) avec un raisonnement en mots. Le cours en fait un outil
         précis : on découpe l'arbre en morceaux, les <strong>sous-jeux</strong>, et on exige que
         les stratégies restent de bons choix dans <strong>chacun</strong> d'eux. On obtient
         l'équilibre de Nash parfait en sous-jeux (ENPS).
@@ -1167,18 +1166,18 @@ function S3() {
         <li>un nœud final n'ouvre pas de sous-jeu : plus personne n'y joue ;</li>
         <li>
           dans un jeu à information parfaite, <strong>chaque nœud non final</strong> ouvre un
-          sous-jeu. Au § 7, avec l'information imparfaite, la définition sera précisée.
+          sous-jeu. Au § 7, avec l'information imparfaite, la définition sera précisée.
         </li>
       </UL>
       <p>
         Dans le jeu de l'entrée, il y a deux nœuds non finaux. Le seul sous-jeu différent du jeu
-        complet commence donc au nœud où la firme 2 choisit son action (slide 10) :
+        complet commence donc au nœud où la firme 2 choisit son action (slide 10) :
       </p>
 
       <TreeFigure
         caption={
           <>
-            Slide 10. Le sous-jeu encadré commence au nœud de la <P2>firme 2</P2> et contient
+            Slide 10. Le sous-jeu encadré commence au nœud de la <P2>firme 2</P2> et contient
             tout ce qui suit : ses deux actions et les deux nœuds finaux.
           </>
         }
@@ -1192,16 +1191,16 @@ function S3() {
       </TreeFigure>
 
       <p>
-        Pour t'entraîner : le jeu du slide 14 (qu'on étudie au § 4) a trois nœuds non finaux,
+        Pour t'entraîner : le jeu du slide 14 (qu'on étudie au § 4) a trois nœuds non finaux,
         x₀, x₁ et x₂. Il a donc <strong>trois</strong> sous-jeux : le jeu complet (qui commence
-        en x₀), celui qui commence en x₁, et celui qui commence en x₂. Ils sont emboîtés comme des
+        en x₀), celui qui commence en x₁, et celui qui commence en x₂. Ils sont emboîtés comme des
         poupées russes :
       </p>
 
       <TreeFigure
         caption={
           <>
-            Le jeu du slide 14. Le sous-jeu qui commence en x₁ contient celui qui commence en x₂.
+            Le jeu du slide 14. Le sous-jeu qui commence en x₁ contient celui qui commence en x₂.
             Le troisième sous-jeu est le jeu complet.
           </>
         }
@@ -1234,7 +1233,7 @@ function S3() {
       <OL>
         <li>
           <strong>Test du jeu complet</strong> : le profil est-il un EN ? (On le lit dans la forme
-          normale, comme au § 1.)
+          normale, comme au § 1.)
         </li>
         <li>
           <strong>Test des sous-jeux</strong> : dans chaque sous-jeu, ce que les stratégies
@@ -1243,13 +1242,13 @@ function S3() {
       </OL>
       <p className="text-[14.5px] text-muted-foreground">
         Astuce : dans un sous-jeu où <strong>un seul</strong> joueur joue (comme celui de la
-        firme 2), « former un EN » veut simplement dire que ce joueur y choisit sa meilleure
+        firme 2), « former un EN » veut simplement dire que ce joueur y choisit sa meilleure
         action.
       </p>
 
       <Step n={1} title="(E, A) passe les deux tests : c'est un ENPS">
         <p>
-          Test du jeu complet : (E, A) est un EN (§ 1). Test du sous-jeu : la firme 2 y joue
+          Test du jeu complet : (E, A) est un EN (§ 1). Test du sous-jeu : la firme 2 y joue
           Accommoder, qui lui rapporte 1 au lieu de 0 avec Guerre. C'est sa meilleure action. Les
           deux tests sont passés.
         </p>
@@ -1260,14 +1259,14 @@ function S3() {
           Test du jeu complet : (P, G) est un EN (§ 1). Mais l'équilibre (P, G) n'est pas parfait
           en sous-jeux, car Guerre n'est pas un équilibre de Nash dans le sous-jeu :{" "}
           <strong>Guerre est une stratégie dominée dans le sous-jeu</strong> (slide 11). Dans ce
-          sous-jeu, la firme 2 obtient 0 avec Guerre et 1 avec Accommoder.
+          sous-jeu, la firme 2 obtient 0 avec Guerre et 1 avec Accommoder.
         </p>
       </Step>
 
       <TreeFigure
         caption={
           <>
-            Slide 11. Le sous-jeu, vu tout seul : la <P2>firme 2</P2> compare 1 (Accommoder) et
+            Slide 11. Le sous-jeu, vu tout seul : la <P2>firme 2</P2> compare 1 (Accommoder) et
             0 (Guerre). Guerre est dominée.
           </>
         }
@@ -1281,7 +1280,7 @@ function S3() {
 
       <Callout variant="intuition" title="Le test du sous-jeu, c'est le test « et si on y était vraiment ? »">
         <p>
-          Avec (P, G), la firme 1 passe : le nœud de la firme 2 n'est <strong>jamais
+          Avec (P, G), la firme 1 passe : le nœud de la firme 2 n'est <strong>jamais
           atteint</strong>. Le test du jeu complet ne regarde donc jamais ce qui s'y passerait.
           Le test des sous-jeux, lui, pose la question : « si la partie arrivait là, ce plan
           serait-il encore un bon choix ? ». Une menace, c'est justement un plan pour un endroit
@@ -1298,20 +1297,20 @@ function S3() {
           ["(P, G)", <YesNo key="1" ok />, <YesNo key="2" ok={false}>Guerre : 0 &lt; 1</YesNo>, <YesNo key="3" ok={false} />],
           [
             "(E, G)",
-            <YesNo key="1" ok={false}>la firme 1 préfère passer</YesNo>,
+            <YesNo key="1" ok={false}>la firme 1 préfère passer</YesNo>,
             <YesNo key="2" ok={false}>Guerre : 0 &lt; 1</YesNo>,
             <YesNo key="3" ok={false} />,
           ],
           [
             "(P, A)",
-            <YesNo key="1" ok={false}>la firme 1 préfère entrer</YesNo>,
+            <YesNo key="1" ok={false}>la firme 1 préfère entrer</YesNo>,
             <YesNo key="2" ok>Accommoder : 1 &gt; 0</YesNo>,
             <YesNo key="3" ok={false} />,
           ],
         ]}
       />
       <p>
-        Regarde (P, A) : la firme 2 y a un bon plan, mais la firme 1 regrette de passer. Il faut
+        Regarde (P, A) : la firme 2 y a un bon plan, mais la firme 1 regrette de passer. Il faut
         donc bien <strong>les deux</strong> tests.
       </p>
 
@@ -1345,7 +1344,7 @@ function S3() {
           <li>
             L'ENPS n'est pas un équilibre « à côté » des EN : c'est un EN qui passe un test de
             plus. Pour le trouver, tu peux partir des EN et les tester un par un… ou utiliser la
-            backward induction du § 4, plus rapide.
+            backward induction du § 4, plus rapide.
           </li>
           <li>
             Le test porte sur <strong>tous</strong> les sous-jeux, y compris ceux qui ne sont pas
@@ -1365,7 +1364,7 @@ function S3() {
         question={<>Le profil (P, A) est-il un ENPS du jeu de l'entrée ?</>}
         options={[
           {
-            text: <>Oui, car Accommoder est la meilleure action de la firme 2 dans le sous-jeu.</>,
+            text: <>Oui, car Accommoder est la meilleure action de la firme 2 dans le sous-jeu.</>,
             explain: (
               <>
                 Le test du sous-jeu est passé, mais il faut aussi que le profil soit un EN du jeu
@@ -1374,11 +1373,11 @@ function S3() {
             ),
           },
           {
-            text: <>Non, car ce n'est même pas un EN : la firme 1 gagnerait à entrer.</>,
+            text: <>Non, car ce n'est même pas un EN : la firme 1 gagnerait à entrer.</>,
             correct: true,
             explain: (
               <>
-                Oui. Si la firme 2 accommode, entrer rapporte 2 à la firme 1, contre 1 en passant.
+                Oui. Si la firme 2 accommode, entrer rapporte 2 à la firme 1, contre 1 en passant.
                 Un profil qui n'est pas un EN ne peut pas être un ENPS.
               </>
             ),
@@ -1395,14 +1394,14 @@ function S3() {
         id="fond-q6"
         question={
           <>
-            Combien de sous-jeux le jeu du slide 14 (nœuds x₀, x₁, x₂ et quatre nœuds finaux)
+            Combien de sous-jeux le jeu du slide 14 (nœuds x₀, x₁, x₂ et quatre nœuds finaux)
             compte‑t‑il, en comptant le jeu complet ?
           </>
         }
         options={[
           {
             text: <>2</>,
-            explain: <>Tu as oublié le jeu complet : lui aussi est un sous-jeu (il commence en x₀).</>,
+            explain: <>Tu as oublié le jeu complet : lui aussi est un sous-jeu (il commence en x₀).</>,
           },
           {
             text: <>3</>,
@@ -1504,46 +1503,45 @@ function S4() {
       <H4>Le jeu des slides 14 à 18</H4>
       <p>
         La question du slide 14 : <em>« D'après la méthode de backward induction, quelle action
-        le joueur 1 va‑t‑il prendre dans le jeu suivant ? »</em>
+        le joueur 1 va‑t‑il prendre dans le jeu suivant ? »</em>
       </p>
 
       <TreeFigure
         caption={
           <>
-            Slide 14. Le <P1>joueur 1</P1> joue en x₀ et, si la partie y arrive, en x₂. Le{" "}
-            <P2>joueur 2</P2> joue en x₁. Sous chaque nœud final : payoff du joueur 1, puis du
-            joueur 2.
+            Slide 14. Le <P1>joueur 1</P1> joue en x₀ et, si la partie y arrive, en x₂. Le{" "}
+            <P2>joueur 2</P2> joue en x₁. Sous chaque nœud final : payoff du joueur 1, puis du
+            joueur 2.
           </>
         }
       >
         <GameTreeSvg game={EX} ariaLabel="Arbre du jeu des slides 14 à 18" />
       </TreeFigure>
 
-      <p>Lisons l'arbre avec les quatre questions du § 2 :</p>
+      <p>Lisons l'arbre avec les quatre questions du § 2 :</p>
       <UL>
         <li>
-          en <strong>x₀</strong>, le <P1>joueur 1</P1> choisit C (continuer) ou D (arrêter : on
+          en <strong>x₀</strong>, le <P1>joueur 1</P1> choisit C (continuer) ou D (arrêter : on
           obtient (2 ; 0)) ;
         </li>
         <li>
-          en <strong>x₁</strong>, le <P2>joueur 2</P2> choisit E (continuer vers x₂) ou F
+          en <strong>x₁</strong>, le <P2>joueur 2</P2> choisit E (continuer vers x₂) ou F
           (arrêter : (3 ; 1)) ;
         </li>
         <li>
-          en <strong>x₂</strong>, le <P1>joueur 1</P1> rejoue : G donne (1 ; 2), H donne (0 ; 0).
+          en <strong>x₂</strong>, le <P1>joueur 1</P1> rejoue : G donne (1 ; 2), H donne (0 ; 0).
         </li>
       </UL>
       <p>
-        Avant de lire la suite, fais ton pronostic : le joueur 1 va‑t‑il jouer C ou D ? On est
-        tenté de répondre C, pour viser (3 ; 1), le meilleur payoff du joueur 1…
+        Avant de lire la suite, fais ton pronostic : le joueur 1 va‑t‑il jouer C ou D ? On est
+        tenté de répondre C, pour viser (3 ; 1), le meilleur payoff du joueur 1…
       </p>
 
       <H4>Avant tout : une stratégie n'est pas une action (slide 15)</H4>
       <p>
         Le slide 15 commence par identifier les EN du jeu. Pour écrire sa forme normale, il faut
-        les stratégies. Or le <P1>joueur 1</P1> doit choisir une action au nœud x₀{" "}
-        <strong>et</strong> au nœud x₂, et le <P2>joueur 2</P2> doit choisir une action au nœud
-        x₁.
+        les stratégies. Or le <P1>joueur 1</P1> doit choisir une action au nœud x₀{" "}
+        <strong>et</strong> au nœud x₂, et le <P2>joueur 2</P2> doit choisir une action au nœud x₁.
       </p>
 
       <Callout variant="definition" title="Stratégie dans un jeu séquentiel (slide 15)">
@@ -1558,8 +1556,8 @@ function S4() {
             qui ne seront jamais atteints</strong> étant donné ses propres actions.
           </li>
           <li>
-            Exemple pour le joueur 1 : D n'est pas une stratégie, mais <strong>DG</strong>, qui
-            signifie « D en x₀ et G en x₂ », est une stratégie.
+            Exemple pour le joueur 1 : D n'est pas une stratégie, mais <strong>DG</strong>, qui
+            signifie « D en x₀ et G en x₂ », est une stratégie.
           </li>
         </UL>
       </Callout>
@@ -1568,22 +1566,22 @@ function S4() {
         <p>
           Image illustrative : tu dois partir et quelqu'un jouera à ta place, sans pouvoir
           t'appeler. Tu lui laisses un mode d'emploi qui couvre <strong>tous</strong> les cas :
-          « en x₀, joue D ; et si jamais on arrive en x₂, joue G ». C'est ta stratégie, DG.
+          « en x₀, joue D ; et si jamais on arrive en x₂, joue G ». C'est ta stratégie, DG.
         </p>
         <p className="mt-2">
           Pourquoi préciser x₂ alors qu'avec D on n'y arrive jamais ? Pour deux raisons. Pour
-          juger si le choix du joueur 2 est bon, il faut savoir ce que le joueur 1 ferait en x₂.
+          juger si le choix du joueur 2 est bon, il faut savoir ce que le joueur 1 ferait en x₂.
           Et le test de l'ENPS (§ 3) vérifie <em>tous</em> les sous-jeux, y compris celui qui
-          commence en x₂.
+          commence en x₂.
         </p>
       </Callout>
 
       <p>
-        Le joueur 1 a 2 actions en x₀ et 2 actions en x₂. Il a donc{" "}
-        <M tex="2 \times 2 = 4" /> stratégies : <strong>CG, CH, DG et DH</strong>. Le joueur 2
+        Le joueur 1 a 2 actions en x₀ et 2 actions en x₂. Il a donc{" "}
+        <M tex="2 \times 2 = 4" /> stratégies : <strong>CG, CH, DG et DH</strong>. Le joueur 2
         n'a qu'un nœud, avec 2 actions : ses stratégies sont <strong>E et F</strong>. En
         général, le nombre de stratégies d'un joueur est le <strong>produit</strong> des nombres
-        d'actions à chacun de ses nœuds (au § 7, avec l'information imparfaite, on dira : à chacun
+        d'actions à chacun de ses nœuds (au § 7, avec l'information imparfaite, on dira : à chacun
         de ses ensembles d'information).
       </p>
       <MiniTbl
@@ -1603,19 +1601,19 @@ function S4() {
 
       <H4>Étape 1 : la forme normale et ses trois EN (slide 16)</H4>
       <p>
-        Pour remplir chaque case, on part de x₀ et on suit les plans des deux joueurs jusqu'à un
+        Pour remplir chaque case, on part de x₀ et on suit les plans des deux joueurs jusqu'à un
         nœud final :
       </p>
       <UL>
         <li>
-          (CG, E) : C mène en x₁, E mène en x₂, G mène à <strong>(1 ; 2)</strong> ;
+          (CG, E) : C mène en x₁, E mène en x₂, G mène à <strong>(1 ; 2)</strong> ;
         </li>
         <li>
           (CH, E) : C, puis E, puis H mène à <strong>(0 ; 0)</strong> ;
         </li>
         <li>
           (CG, F) et (CH, F) : C, puis F arrête le jeu à <strong>(3 ; 1)</strong>. Le plan du
-          joueur 1 en x₂ ne sert pas ;
+          joueur 1 en x₂ ne sert pas ;
         </li>
         <li>
           (DG, ·) et (DH, ·) : D arrête tout de suite le jeu à <strong>(2 ; 0)</strong>, quoi que
@@ -1633,12 +1631,12 @@ function S4() {
         caption={
           <>
             Slide 16 : la forme normale du jeu. Les payoffs associés aux meilleures réponses sont
-            soulignés. Dans chaque case : payoff du joueur 1 ; payoff du joueur 2.
+            soulignés. Dans chaque case : payoff du joueur 1 ; payoff du joueur 2.
           </>
         }
       />
 
-      <Step n={1} title="Les meilleures réponses du joueur 1 (on compare dans chaque colonne)">
+      <Step n={1} title="Les meilleures réponses du joueur 1 (on compare dans chaque colonne)">
         <div className="my-2 grid gap-2.5 sm:grid-cols-2">
           <BR
             who="le joueur 1"
@@ -1657,7 +1655,7 @@ function S4() {
         </div>
       </Step>
 
-      <Step n={2} title="Les meilleures réponses du joueur 2 (on compare dans chaque ligne)">
+      <Step n={2} title="Les meilleures réponses du joueur 2 (on compare dans chaque ligne)">
         <div className="my-2 grid gap-2.5 sm:grid-cols-2">
           <BR who="le joueur 2" side="col" against="CG" answer="E" nums="2\ \text{(E)} > 1\ \text{(F)}" />
           <BR who="le joueur 2" side="col" against="CH" answer="F" nums="1\ \text{(F)} > 0\ \text{(E)}" />
@@ -1677,7 +1675,7 @@ function S4() {
           />
         </div>
         <p>
-          Contre DG ou DH, le joueur 2 ne joue jamais (le jeu s'arrête en x₀) : il obtient 0 quoi
+          Contre DG ou DH, le joueur 2 ne joue jamais (le jeu s'arrête en x₀) : il obtient 0 quoi
           qu'il ait prévu. E et F sont toutes deux des meilleures réponses.
         </p>
       </Step>
@@ -1688,9 +1686,9 @@ function S4() {
           <strong>(DG, E)</strong>, <strong>(DH, E)</strong> et <strong>(CH, F)</strong>.
         </p>
         <p className="text-[14.5px] text-muted-foreground">
-          Les autres cases échouent. En (CG, F), le joueur 2 gagnerait à passer à E (2 &gt; 1). En
-          (DG, F) ou (DH, F), le joueur 1 gagnerait à passer à CG ou CH (3 &gt; 2). En (CG, E) et
-          (CH, E), le joueur 1 gagnerait à passer à DG ou DH (2 &gt; 1 et 2 &gt; 0).
+          Les autres cases échouent. En (CG, F), le joueur 2 gagnerait à passer à E (2 &gt; 1). En
+          (DG, F) ou (DH, F), le joueur 1 gagnerait à passer à CG ou CH (3 &gt; 2). En (CG, E) et
+          (CH, E), le joueur 1 gagnerait à passer à DG ou DH (2 &gt; 1 et 2 &gt; 0).
         </p>
       </Step>
 
@@ -1699,19 +1697,19 @@ function S4() {
           « D'un point de vue efficacité, le résultat associé à (DG, E) est dominé par celui
           associé à (CH, F). » En effet, (DG, E) mène à (2 ; 0) et (CH, F) mène à (3 ; 1) : les{" "}
           <strong>deux</strong> joueurs y gagnent (3 &gt; 2 pour le joueur 1, 1 &gt; 0 pour le
-          joueur 2). Retiens ce détail : il va devenir un petit paradoxe.
+          joueur 2). Retiens ce détail : il va devenir un petit paradoxe.
         </p>
       </Callout>
 
       <H4>Étape 2 : le raisonnement de backward induction (slide 17)</H4>
       <p>
         On applique maintenant la méthode du slide 13 : on part du dernier sous-jeu (x₂) et on
-        remonte jusqu'à x₀. Les trois étapes ci-dessous suivent le slide 17 mot à mot.
+        remonte jusqu'à x₀. Les trois étapes ci-dessous suivent le slide 17 mot à mot.
       </p>
 
-      <Step n={1} title="Sous-jeu qui débute en x₂ : le joueur 1 joue G" hyp="H1">
+      <Step n={1} title="Sous-jeu qui débute en x₂ : le joueur 1 joue G" hyp="H1">
         <p>
-          Dans le sous-jeu débutant au nœud x₂, si le joueur 1 est rationnel (H1), il jouera{" "}
+          Dans le sous-jeu débutant au nœud x₂, si le joueur 1 est rationnel (H1), il jouera{" "}
           <strong>G</strong>.
         </p>
         <p className="text-center">
@@ -1719,14 +1717,14 @@ function S4() {
         </p>
       </Step>
 
-      <Step n={2} title="Sous-jeu qui débute en x₁ : le joueur 2 joue E" hyp="H2.1">
+      <Step n={2} title="Sous-jeu qui débute en x₁ : le joueur 2 joue E" hyp="H2.1">
         <p>
-          Dans le sous-jeu débutant au nœud x₁, si le joueur 2 pense que le joueur 1 est rationnel
-          (H2.1), alors le joueur 2 anticipe que jouer E lui rapportera un payoff de 2 (vu que le
-          joueur 1 fera alors G).
+          Dans le sous-jeu débutant au nœud x₁, si le joueur 2 pense que le joueur 1 est rationnel
+          (H2.1), alors le joueur 2 anticipe que jouer E lui rapportera un payoff de 2 (vu que le
+          joueur 1 fera alors G).
         </p>
         <p>
-          Étant donné cette anticipation, si le joueur 2 est rationnel, il fera <strong>E</strong>{" "}
+          Étant donné cette anticipation, si le joueur 2 est rationnel, il fera <strong>E</strong>{" "}
           plutôt que F (qui amène un payoff de seulement 1).
         </p>
         <p className="text-center">
@@ -1734,14 +1732,14 @@ function S4() {
         </p>
       </Step>
 
-      <Step n={3} title="Nœud initial x₀ : le joueur 1 joue D" hyp="H2.2">
+      <Step n={3} title="Nœud initial x₀ : le joueur 1 joue D" hyp="H2.2">
         <p>
-          Au nœud initial x₀, si le joueur 1 pense que le joueur 2 pense que le joueur 1 est
-          rationnel (H2.2), alors le joueur 1 anticipe que jouer C lui rapportera un payoff de 1
-          (vu que le joueur 2 fera alors E et qu'ensuite il fera G).
+          Au nœud initial x₀, si le joueur 1 pense que le joueur 2 pense que le joueur 1 est
+          rationnel (H2.2), alors le joueur 1 anticipe que jouer C lui rapportera un payoff de 1
+          (vu que le joueur 2 fera alors E et qu'ensuite il fera G).
         </p>
         <p>
-          Étant donné cette anticipation, si le joueur 1 est rationnel, il fera <strong>D</strong>{" "}
+          Étant donné cette anticipation, si le joueur 1 est rationnel, il fera <strong>D</strong>{" "}
           (qui amène un payoff de 2) plutôt que C.
         </p>
         <p className="text-center">
@@ -1752,11 +1750,11 @@ function S4() {
       <Callout variant="retiens" title="Conclusion du slide 17">
         <p>
           ⇒ Le seul des trois EN à être parfait en sous-jeux est <strong>(DG, E)</strong>. Le
-          joueur 1 joue D en x₀ (et prévoit G en x₂), le joueur 2 prévoit E en x₁.
+          joueur 1 joue D en x₀ (et prévoit G en x₂), le joueur 2 prévoit E en x₁.
         </p>
         <p className="mt-2">
-          Réponse à la question du slide 14 : le joueur 1 joue <strong>D</strong>. Le pronostic
-          « C, pour viser (3 ; 1) » était faux : pour obtenir 3, il faudrait que le joueur 2 joue
+          Réponse à la question du slide 14 : le joueur 1 joue <strong>D</strong>. Le pronostic
+          « C, pour viser (3 ; 1) » était faux : pour obtenir 3, il faudrait que le joueur 2 joue
           F, et il ne le fera pas.
         </p>
       </Callout>
@@ -1766,16 +1764,16 @@ function S4() {
         title={<>Pourquoi H2.2 en <span className="normal-case">x₀</span>, et pas H2.1 ?</>}
       >
         <p>
-          En x₀, le joueur 1 doit prévoir ce que fera le joueur 2 en x₁. Or le choix du joueur 2
-          repose lui-même sur ce qu'il prévoit du joueur 1 en x₂. Le joueur 1 doit donc savoir que
-          le joueur 2 sait que lui, le joueur 1, est rationnel : « je sais que tu sais que je suis
+          En x₀, le joueur 1 doit prévoir ce que fera le joueur 2 en x₁. Or le choix du joueur 2
+          repose lui-même sur ce qu'il prévoit du joueur 1 en x₂. Le joueur 1 doit donc savoir que
+          le joueur 2 sait que lui, le joueur 1, est rationnel : « je sais que tu sais que je suis
           rationnel », c'est H2.2.
         </p>
         <p className="mt-2">
           Règle pratique : <strong>à chaque nœud qu'on remonte, on ajoute un niveau à H2</strong>.
           Dernier nœud : H1. Un cran plus haut : H2.1. Encore un cran : H2.2. Dans le jeu de
           l'entrée, il n'y a que deux nœuds : H1 pour la firme 2, puis H2 (son premier niveau,
-          H2.1) pour la firme 1.
+          H2.1) pour la firme 1.
         </p>
       </Callout>
 
@@ -1784,11 +1782,11 @@ function S4() {
 
       <H4>Pourquoi les deux autres EN ne sont pas parfaits en sous-jeux</H4>
       <p>
-        On peut le vérifier avec la définition du § 3 : chacun échoue dans le sous-jeu qui
-        commence en x₂.
+        On peut le vérifier avec la définition du § 3 : chacun échoue dans le sous-jeu qui
+        commence en x₂.
       </p>
       <MiniTbl
-        head={["EN", <>Le joueur 1 prévoit en <X>x₂</X>…</>, <>Dans le sous-jeu en <X>x₂</X></>, "ENPS ?"]}
+        head={["EN", <>Le joueur 1 prévoit en <X>x₂</X>…</>, <>Dans le sous-jeu en <X>x₂</X></>, "ENPS ?"]}
         rows={[
           ["(DG, E)", "G", <YesNo key="a" ok>meilleure action : 1 &gt; 0</YesNo>, <YesNo key="b" ok />],
           ["(DH, E)", "H", <YesNo key="a" ok={false}>H rapporte 0 &lt; 1</YesNo>, <YesNo key="b" ok={false} />],
@@ -1796,17 +1794,16 @@ function S4() {
         ]}
       />
       <p>
-        Regarde (CH, F) de près : le joueur 2 joue F parce que le plan du joueur 1 prévoit H en
-        x₂. C'est comme si le joueur 1 menaçait : « si tu joues E, je jouerai H et tu auras 0 ».
-        Mais arrivé en x₂, le joueur 1 aurait intérêt à jouer G (1 &gt; 0). C'est une{" "}
-        <strong>menace non crédible</strong>, exactement comme la guerre des prix du § 1.
+        Regarde (CH, F) de près : le joueur 2 joue F parce que le plan du joueur 1 prévoit H en x₂. C'est comme si le joueur 1 menaçait : « si tu joues E, je jouerai H et tu auras 0 ».
+        Mais arrivé en x₂, le joueur 1 aurait intérêt à jouer G (1 &gt; 0). C'est une{" "}
+        <strong>menace non crédible</strong>, exactement comme la guerre des prix du § 1.
       </p>
 
       <Callout variant="intuition" title="Le petit paradoxe de l'efficacité">
         <p>
           (CH, F) donnerait (3 ; 1), mieux pour <em>les deux</em> joueurs que le (2 ; 0) de
-          l'ENPS. Pourquoi ne l'atteignent-ils pas ? Parce que (3 ; 1) n'existe que si le joueur 2
-          croit à la menace H. Le joueur 1 aimerait bien qu'il y croie, mais elle n'est pas
+          l'ENPS. Pourquoi ne l'atteignent-ils pas ? Parce que (3 ; 1) n'existe que si le joueur 2
+          croit à la menace H. Le joueur 1 aimerait bien qu'il y croie, mais elle n'est pas
           crédible. Résultat : des joueurs parfaitement rationnels, qui se savent rationnels,
           aboutissent à un résultat moins efficace. Tu retrouveras cette idée au labo, avec le jeu
           du centipède : <TheoryRef chapter="bseq" section="s6" />
@@ -1827,27 +1824,27 @@ function S4() {
           [
             "(DG, F)",
             "(2 ; 0)",
-            <YesNo key="a" ok={false}>le joueur 1 aurait 3 avec CG ou CH</YesNo>,
+            <YesNo key="a" ok={false}>le joueur 1 aurait 3 avec CG ou CH</YesNo>,
             <YesNo key="b" ok={false} />,
           ],
           [
             "(DH, E)",
             "(2 ; 0)",
             <YesNo key="a" ok />,
-            <YesNo key="b" ok={false}>H non optimal en x₂</YesNo>,
+            <YesNo key="b" ok={false}>H non optimal en x₂</YesNo>,
           ],
           [
             "(DH, F)",
             "(2 ; 0)",
-            <YesNo key="a" ok={false}>le joueur 1 aurait 3 avec CG ou CH</YesNo>,
+            <YesNo key="a" ok={false}>le joueur 1 aurait 3 avec CG ou CH</YesNo>,
             <YesNo key="b" ok={false} />,
           ],
         ]}
       />
       <p>
-        Les quatre profils commencent par D : la partie s'arrête en x₀ et le reste des plans ne
-        sert pas. Pourtant ils ne se valent pas : c'est justement ce reste (ce qui est prévu en x₁
-        et en x₂) qui décide si le profil est un EN, et s'il est un ENPS.
+        Les quatre profils commencent par D : la partie s'arrête en x₀ et le reste des plans ne
+        sert pas. Pourtant ils ne se valent pas : c'est justement ce reste (ce qui est prévu en x₁
+        et en x₂) qui décide si le profil est un EN, et s'il est un ENPS.
       </p>
 
       <Callout variant="examen" title="Piège d'examen : un ENPS s'écrit comme un profil">
@@ -1859,7 +1856,7 @@ function S4() {
             ✗ « L'ENPS est D. » C'est une <strong>action</strong> d'un seul joueur.
           </li>
           <li>
-            ✓ « L'ENPS est (DG, E) ; le joueur 1 joue D et le résultat est (2 ; 0). » Le profil
+            ✓ « L'ENPS est (DG, E) ; le joueur 1 joue D et le résultat est (2 ; 0). » Le profil
             d'abord, puis, si tu veux, le chemin et le résultat.
           </li>
         </UL>
@@ -1871,19 +1868,19 @@ function S4() {
         <OL>
           <li>
             <strong>Repère les derniers sous-jeux</strong> : ceux dont toutes les arêtes mènent à
-            des nœuds finaux (ici, celui qui débute en x₂).
+            des nœuds finaux (ici, celui qui débute en x₂).
           </li>
           <li>
             <strong>Résous chacun avec H1</strong> : nomme le nœud et le joueur, compare ses
-            payoffs avec les chiffres. « Dans le sous-jeu débutant en x₂, si le joueur 1 est
+            payoffs avec les chiffres. « Dans le sous-jeu débutant en x₂, si le joueur 1 est
             rationnel (H1), il joue G (1 &gt; 0). »
           </li>
           <li>
             <strong>Remplace ce sous-jeu par le résultat prédit</strong> (on obtient un « jeu
             réduit ») et remonte d'un nœud. Cite l'hypothèse avec un niveau de plus (H2.1, puis
-            H2.2…), écris ce que le joueur anticipe et pourquoi, puis compare. « Si le joueur 2
-            pense que le joueur 1 est rationnel (H2.1), il anticipe que E lui rapportera 2 (le
-            joueur 1 fera G) ; rationnel, il fait E plutôt que F (1). »
+            H2.2…), écris ce que le joueur anticipe et pourquoi, puis compare. « Si le joueur 2
+            pense que le joueur 1 est rationnel (H2.1), il anticipe que E lui rapportera 2 (le
+            joueur 1 fera G) ; rationnel, il fait E plutôt que F (1). »
           </li>
           <li>
             <strong>Continue jusqu'au nœud initial.</strong>
@@ -1891,7 +1888,7 @@ function S4() {
           <li>
             <strong>Conclus par le profil complet</strong> : pour chaque joueur, une action à{" "}
             <em>chacun</em> de ses nœuds, même ceux qui ne sont pas atteints. « ENPS : (DG, E). »
-            Puis, à part : « le joueur 1 joue D, le résultat est (2 ; 0). »
+            Puis, à part : « le joueur 1 joue D, le résultat est (2 ; 0). »
           </li>
           <li>
             <strong>Si on te demande aussi les EN</strong> : liste les stratégies (plans
@@ -1906,11 +1903,11 @@ function S4() {
         <UL>
           <li>
             <strong>Confondre action et stratégie</strong> : « D » est une action ; la stratégie
-            est « DG » (D en x₀, G en x₂).
+            est « DG » (D en x₀, G en x₂).
           </li>
           <li>
-            <strong>Oublier les nœuds non atteints</strong> : la stratégie du joueur 1 doit dire
-            ce qu'il ferait en x₂, même s'il joue D.
+            <strong>Oublier les nœuds non atteints</strong> : la stratégie du joueur 1 doit dire
+            ce qu'il ferait en x₂, même s'il joue D.
           </li>
           <li>
             <strong>Donner un résultat au lieu d'un profil</strong> : (2 ; 0) n'est pas un ENPS ;
@@ -1918,7 +1915,7 @@ function S4() {
           </li>
           <li>
             <strong>Croire que tout EN est une bonne prédiction</strong> : (DH, E) et (CH, F) sont
-            des EN, mais ils reposent sur un plan non crédible en x₂.
+            des EN, mais ils reposent sur un plan non crédible en x₂.
           </li>
         </UL>
       </Callout>
@@ -1926,13 +1923,13 @@ function S4() {
       <Quiz
         scope="bseq"
         id="fond-q7"
-        question={<>Combien de stratégies le joueur 1 a‑t‑il dans le jeu du slide 14 ?</>}
+        question={<>Combien de stratégies le joueur 1 a‑t‑il dans le jeu du slide 14 ?</>}
         options={[
           {
             text: <>2 : C et D.</>,
             explain: (
               <>
-                Ce sont ses actions en x₀. Mais il joue aussi en x₂ : une stratégie doit préciser
+                Ce sont ses actions en x₀. Mais il joue aussi en x₂ : une stratégie doit préciser
                 les deux nœuds.
               </>
             ),
@@ -1942,14 +1939,14 @@ function S4() {
             explain: (
               <>
                 Piège ! « D » seul n'est pas une stratégie : même s'il joue D, le plan doit dire ce
-                qu'il ferait en x₂. D'où DG et DH.
+                qu'il ferait en x₂. D'où DG et DH.
               </>
             ),
           },
           {
             text: <>4 : CG, CH, DG et DH.</>,
             correct: true,
-            explain: <>Oui : 2 actions en x₀ × 2 actions en x₂ = 4 plans d'action complets.</>,
+            explain: <>Oui : 2 actions en x₀ × 2 actions en x₂ = 4 plans d'action complets.</>,
           },
         ]}
       />
@@ -1965,14 +1962,14 @@ function S4() {
           },
           {
             text: <>D</>,
-            explain: <>C'est une action du joueur 1 en x₀, pas un profil de stratégies.</>,
+            explain: <>C'est une action du joueur 1 en x₀, pas un profil de stratégies.</>,
           },
           {
             text: <>(DG, E)</>,
             correct: true,
             explain: (
               <>
-                Oui : la stratégie du joueur 1 (D en x₀, G en x₂) et celle du joueur 2 (E en x₁).
+                Oui : la stratégie du joueur 1 (D en x₀, G en x₂) et celle du joueur 2 (E en x₁).
               </>
             ),
           },
@@ -1980,7 +1977,7 @@ function S4() {
             text: <>(DG, F)</>,
             explain: (
               <>
-                Il mène bien à (2 ; 0), mais ce n'est même pas un EN : face à F, le joueur 1
+                Il mène bien à (2 ; 0), mais ce n'est même pas un EN : face à F, le joueur 1
                 gagnerait 3 avec CG ou CH.
               </>
             ),
@@ -2000,14 +1997,14 @@ function S4() {
           {
             text: (
               <>
-                Parce que, dans le sous-jeu qui débute en x₂, H n'est pas la meilleure action du
-                joueur 1 (0 &lt; 1).
+                Parce que, dans le sous-jeu qui débute en x₂, H n'est pas la meilleure action du
+                joueur 1 (0 &lt; 1).
               </>
             ),
             correct: true,
             explain: (
               <>
-                Oui. Le joueur 2 ne joue F que parce qu'il croit que le joueur 1 jouerait H en x₂ :
+                Oui. Le joueur 2 ne joue F que parce qu'il croit que le joueur 1 jouerait H en x₂ :
                 c'est une menace non crédible.
               </>
             ),

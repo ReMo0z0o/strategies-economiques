@@ -291,7 +291,7 @@ export function PartEnb() {
       {/* ============================================================ */}
       <Section id="s6" kicker="§ 6" title="L'équilibre de Nash bayésien (ENB)">
         <Lead>
-          Tu as déjà trouvé deux ENB, aux § 3 et 5. Il reste à écrire la <strong>définition exacte</strong> et à la comprendre
+          Tu as déjà trouvé deux ENB, aux § 3 et 5. Il reste à écrire la <strong>définition exacte</strong> et à la comprendre
           mot par mot.
         </Lead>
 
@@ -309,10 +309,10 @@ export function PartEnb() {
         <p>Le slide 20 répond en une seule longue phrase :</p>
         <p className="my-3 rounded-xl border-l-4 border-indigo-300 bg-muted/40 px-4 py-3 italic">
           Dans le profil (S₁, S₂), la stratégie S₁ est une meilleure réponse à S₂ si les actions prévues par S₁ pour le type du
-          joueur 1 maximisent les payoffs attendus de 1, étant donné la croyance de 1 sur le type de 2, et étant donné la règle
+          joueur 1 maximisent les payoffs attendus de 1, étant donné la croyance de 1 sur le type de 2, et étant donné la règle
           d'action de 2.
         </p>
-        <p>Découpons-la en quatre morceaux, avec l'Homme dans le rôle du joueur 1 :</p>
+        <p>Découpons-la en quatre morceaux, avec l'Homme dans le rôle du joueur 1 :</p>
         <Tbl
           left
           phone="cards"
@@ -320,7 +320,7 @@ export function PartEnb() {
           head={["Le morceau", "En clair", "Pour l'Homme (§ 5)"]}
           rows={[
             [
-              <strong key="1">« les actions prévues par S₁ pour le type du joueur 1 »</strong>,
+              <strong key="1">« les actions prévues par S₁ pour le type du joueur 1 »</strong>,
               "on vérifie l'action de chaque type, un type à la fois",
               "un seul type : on vérifie Viande",
             ],
@@ -552,7 +552,7 @@ export function PartEnb() {
           ]}
         />
         <p>
-          On retrouve le § 4 : « un plan d'action complet spécifie l'action choisie dans <strong>chaque ensemble
+          On retrouve le § 4 : « un plan d'action complet spécifie l'action choisie dans <strong>chaque ensemble
           d'information</strong> » (slide 19).
         </p>
 

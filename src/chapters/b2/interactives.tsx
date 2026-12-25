@@ -1705,7 +1705,7 @@ export function QuizDiagnostic() {
           ) : weak === 0 ? (
             <div className="rounded-xl border-l-4 border-emerald-500 bg-emerald-50 px-4 py-3 text-[14px] text-emerald-900">
               <strong>Aucune faiblesse détectée sur les quiz répondus 🎉</strong> Passe aux
-              exercices résolus du §8 pour consolider, et vérifie la checklist ci-dessus.
+              exercices résolus du §8 pour consolider, et vérifie la checklist ci-dessus.
             </div>
           ) : null}
           {rows.map((r) => {

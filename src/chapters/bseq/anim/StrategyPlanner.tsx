@@ -236,14 +236,14 @@ export function StrategyPlanner() {
       }
       controls={
         <>
-          {nodeControl("x0", <span style={{ color: COL[0] }}>Joueur 1 en x₀</span>)}
-          {nodeControl("x2", <span style={{ color: COL[0] }}>Joueur 1 en x₂</span>)}
-          {nodeControl("x1", <span style={{ color: COL[1] }}>Joueur 2 en x₁</span>)}
+          {nodeControl("x0", <span style={{ color: COL[0] }}>Joueur 1 en x₀</span>)}
+          {nodeControl("x2", <span style={{ color: COL[0] }}>Joueur 1 en x₂</span>)}
+          {nodeControl("x1", <span style={{ color: COL[1] }}>Joueur 2 en x₁</span>)}
         </>
       }
       footer={
         <>
-          D n'est pas une stratégie du joueur 1 : DG (« D en x₀, G en x₂ ») en est une (slide 15).
+          D n'est pas une stratégie du joueur 1 : DG (« D en x₀, G en x₂ ») en est une (slide 15).
           J1 a donc 2 × 2 = 4 stratégies et J2 en a 2 : la forme normale a 8 cases. Quand J1 joue D,
           le chemin s'arrête tout de suite, mais changer G ↔ H ou E ↔ F change le <em>profil</em>{" "}
           sans changer le <em>résultat</em> : c'est la remarque du slide 18, et c'est là que se
@@ -461,14 +461,14 @@ function NFTable({
               className="p-1 text-left align-bottom text-[11.5px] font-bold uppercase leading-tight"
               style={{ color: COL[0] }}
             >
-              Joueur 1 ↓
+              Joueur 1 ↓
             </th>
             <th
               colSpan={nf.cols.length}
               className="p-1 text-center text-[11.5px] font-bold uppercase"
               style={{ color: COL[1] }}
             >
-              Joueur 2 →
+              Joueur 2 →
             </th>
           </tr>
           <tr>

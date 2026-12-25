@@ -209,7 +209,7 @@ export function PartFondements() {
 
         <H4>Le fil rouge : le jeu du rendez-vous (slide 5)</H4>
         <p>
-          Avant les grands problèmes, un petit jeu très simple. Il va nous suivre de § 1 à § 4 :
+          Avant les grands problèmes, un petit jeu très simple. Il va nous suivre de § 1 à § 4 :
           lis-le attentivement, on va le « traduire en mathématiques » juste après.
         </p>
         <Callout variant="exemple" title="📜 L'histoire">
@@ -238,7 +238,7 @@ export function PartFondements() {
           </p>
         </Callout>
         <p>
-          Si la réponse ne saute pas aux yeux, c'est normal : c'est tout l'objet des § 1 à § 4. On
+          Si la réponse ne saute pas aux yeux, c'est normal : c'est tout l'objet des § 1 à § 4. On
           va d'abord transformer l'histoire en un <strong>jeu</strong> (§ 1), la résumer dans un
           tableau (§ 2), puis faire des hypothèses sur la façon dont les joueurs raisonnent : H1 en
           § 3, H2 en § 4. La réponse tombera en § 4.
@@ -453,7 +453,7 @@ export function PartFondements() {
         <Callout variant="intuition" title="🔗 Rappel du chapitre A1">
           <p>
             « Payoff = utilité du résultat » : c'est la fonction d'utilité de A1. Et l'
-            <strong>Hypothèse 1</strong> du § 3 (les joueurs sont rationnels) est exactement la
+            <strong>Hypothèse 1</strong> du § 3 (les joueurs sont rationnels) est exactement la
             rationalité de A1 : choisir ce qui maximise son utilité. La nouveauté n'est pas le
             comportement du joueur, c'est que son payoff dépend <em>aussi des autres</em>.
           </p>
@@ -495,7 +495,7 @@ export function PartFondements() {
             <M tex="(s_i, s_{-i})" /> est une simple façon d'écrire : on met « le joueur dont on
             parle » devant. Mais dans la matrice et dans les payoffs du slide 7, l'ordre reste{" "}
             <strong>(choix de Vous, choix d'Amie)</strong>. Ainsi <M tex="u_A(H, R)" /> se lit « payoff de ton amie quand <em>toi</em> tu joues H et <em>elle</em> R ». C'est ce qui
-            permet de lire les vérifications du § 3 sans se tromper.
+            permet de lire les vérifications du § 3 sans se tromper.
           </p>
         </Callout>
 
@@ -669,22 +669,22 @@ export function PartFondements() {
         <p>La forme normale résume les composantes d'un jeu simultané :</p>
         <ul className={UL}>
           <li>
-            <strong>les joueurs</strong> : le <span className="font-bold text-rose-700">joueur 1</span>{" "}
+            <strong>les joueurs</strong> : le <span className="font-bold text-rose-700">joueur 1</span>{" "}
             (en rouge, ici <em>Vous</em>) est écrit à gauche, le{" "}
-            <span className="font-bold text-sky-700">joueur 2</span> (en bleu, ici <em>Amie</em>)
+            <span className="font-bold text-sky-700">joueur 2</span> (en bleu, ici <em>Amie</em>)
             en haut ;
           </li>
           <li>
-            chaque <strong>ligne</strong> correspond à une stratégie différente du joueur 1 ;
+            chaque <strong>ligne</strong> correspond à une stratégie différente du joueur 1 ;
           </li>
           <li>
-            chaque <strong>colonne</strong> correspond à une stratégie différente du joueur 2 ;
+            chaque <strong>colonne</strong> correspond à une stratégie différente du joueur 2 ;
           </li>
           <li>
             la <strong>matrice des payoffs</strong> précise, pour chaque profil de stratégies
             (chaque « case »), le payoff de chaque joueur :{" "}
-            <span className="font-bold text-rose-700">payoff du joueur 1</span> ;{" "}
-            <span className="font-bold text-sky-700">payoff du joueur 2</span>.{" "}
+            <span className="font-bold text-rose-700">payoff du joueur 1</span> ;{" "}
+            <span className="font-bold text-sky-700">payoff du joueur 2</span>.{" "}
             <em>Toujours dans cet ordre.</em>
           </li>
         </ul>
@@ -784,7 +784,7 @@ export function PartFondements() {
         <p>
           Attention à la forme du schéma : H2 et H3 sont deux ajouts <strong>séparés</strong> à
           H1, pas les marches d'un escalier. L'équilibre de Nash repose sur H1 et H3, pas sur H2
-          (on y reviendra en § 6). Les § 3 et § 4 traitent les deux premières cartes.
+          (on y reviendra en § 6). Les § 3 et § 4 traitent les deux premières cartes.
         </p>
       </Section>
 
@@ -955,13 +955,13 @@ export function PartFondements() {
           <ProofStep n={2} title="Prisonnier 1, si l'autre confesse">
             <p>
               Confesser lui rapporte 1, Nier 0 : <M tex="u_1(C, C) = 1 > u_1(N, C) = 0" /> ✔. Donc
-              Confesser est dominante pour le prisonnier 1.
+              Confesser est dominante pour le prisonnier 1.
             </p>
           </ProofStep>
-          <ProofStep n={3} title="Prisonnier 2 : même raisonnement">
+          <ProofStep n={3} title="Prisonnier 2 : même raisonnement">
             <p>
               Le jeu est symétrique (les deux prisonniers sont dans la même situation) : Confesser
-              est aussi dominante pour le prisonnier 2.
+              est aussi dominante pour le prisonnier 2.
             </p>
           </ProofStep>
           <ProofStep n={4} title="Conclusion (slide 15)" tag="H1">
@@ -1257,7 +1257,7 @@ export function PartFondements() {
           <p>
             La définition formelle utilise <M tex="\ge" /> : une <strong>égalité</strong> est
             permise face à certains choix des autres. Tu en verras une dans le jeu à trois
-            stratégies ci-dessous, et c'est grâce à elle que l'élimination du § 4 fonctionne.
+            stratégies ci-dessous, et c'est grâce à elle que l'élimination du § 4 fonctionne.
           </p>
         </Callout>
         <p>
@@ -1280,7 +1280,7 @@ export function PartFondements() {
           rows={["H", "M", "B"]}
           cols={["g", "m", "d"]}
           payoffs={G3_CELLS}
-          caption={<>Le jeu à trois stratégies (slide 20). Il servira d'exemple au § 4.</>}
+          caption={<>Le jeu à trois stratégies (slide 20). Il servira d'exemple au § 4.</>}
         />
         <p>
           Pour <span className="font-bold text-sky-700">P2</span>, la stratégie <strong>d</strong>{" "}
@@ -1369,7 +1369,7 @@ export function PartFondements() {
 
         <H4>Pourquoi une deuxième hypothèse ? (slide 21)</H4>
         <p>
-          Le jeu à trois stratégies du § 3 montre que la notion de stratégie <em>dominée</em>{" "}
+          Le jeu à trois stratégies du § 3 montre que la notion de stratégie <em>dominée</em>{" "}
           permet d'« éliminer » plus de stratégies que celle de stratégie <em>dominante</em> : P2
           n'a pas de stratégie dominante, mais on peut quand même rayer d. Pourtant, dans
           beaucoup de jeux, cela ne suffit pas pour une prédiction précise, car beaucoup des
@@ -1450,7 +1450,7 @@ export function PartFondements() {
           </ProofStep>
           <ProofStep n={2} title="Pour ton amie, R est dominée par H">
             <p>
-              Vérifié au § 3 : <M tex="0 > -4" /> si tu joues H, et <M tex="-2 > -3" /> si tu
+              Vérifié au § 3 : <M tex="0 > -4" /> si tu joues H, et <M tex="-2 > -3" /> si tu
               joues R.
             </p>
           </ProofStep>
@@ -1493,7 +1493,7 @@ export function PartFondements() {
         <ProofSteps>
           <ProofStep n={0} tag="H1" title="Départ : d est dominée par m, donc P2 ne la jouera pas">
             <p>
-              Vu au § 3 : face à H, M et B, la colonne m rapporte à P2 au moins autant que d (
+              Vu au § 3 : face à H, M et B, la colonne m rapporte à P2 au moins autant que d (
               <M tex="0 \ge 0" />, <M tex="2 > 0" />, <M tex="4 > 0" />
               ). Un P2 rationnel ne joue pas d. À ce stade, aucune stratégie de P1 n'est dominée.
             </p>
@@ -1598,7 +1598,7 @@ export function PartFondements() {
         </Callout>
         <p>
           Petit aperçu : le jeu 2×2 qui survit a exactement la structure de la{" "}
-          <strong>bataille des sexes</strong> du § 5 (slide 27), avec les mêmes nombres 4 ; 2,
+          <strong>bataille des sexes</strong> du § 5 (slide 27), avec les mêmes nombres 4 ; 2,
           0 ; 0, 0 ; 0 et 2 ; 4. Tu y verras que, parmi ces quatre PSS, seuls (H, g) et (B, m)
           sont des équilibres de Nash.
         </p>
@@ -1902,13 +1902,13 @@ function MatrixAnatomy() {
         <div className="max-w-full overflow-x-auto">
           <div className="inline-block rounded-2xl border bg-card px-2 py-3 shadow-sm sm:p-4">
             <div className="mb-1.5 flex items-center justify-center gap-1.5 text-xs font-bold uppercase tracking-wider text-sky-700">
-              <Marker n={2} className="bg-sky-600" /> Amie (joueur 2)
+              <Marker n={2} className="bg-sky-600" /> Amie (joueur 2)
             </div>
             <div className="flex items-center gap-2">
               <div className="flex shrink-0 flex-col items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-rose-700">
                 <Marker n={1} className="bg-rose-600" />
                 <span style={{ writingMode: "vertical-rl", transform: "rotate(180deg)" }}>
-                  Vous (joueur 1)
+                  Vous (joueur 1)
                 </span>
               </div>
               <table className="border-collapse">
@@ -1965,14 +1965,14 @@ function MatrixAnatomy() {
           <li className="flex gap-2">
             <Marker n={1} className="mt-0.5 bg-rose-600" />
             <span>
-              <strong>Vous</strong> (joueur 1) choisissez la <strong>ligne</strong> : Heure ou
+              <strong>Vous</strong> (joueur 1) choisissez la <strong>ligne</strong> : Heure ou
               Retard.
             </span>
           </li>
           <li className="flex gap-2">
             <Marker n={2} className="mt-0.5 bg-sky-600" />
             <span>
-              <strong>Amie</strong> (joueur 2) choisit la <strong>colonne</strong>.
+              <strong>Amie</strong> (joueur 2) choisit la <strong>colonne</strong>.
             </span>
           </li>
           <li className="flex gap-2">

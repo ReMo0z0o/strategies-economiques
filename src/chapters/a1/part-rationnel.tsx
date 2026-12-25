@@ -358,7 +358,7 @@ export function PartRationnel() {
           </li>
           <li>
             L'<strong>approche comportementale</strong> (les sections suivantes, numérotées à
-            nouveau à partir de § 1) confronte ensuite ce modèle aux vrais humains : leurs écarts
+            nouveau à partir de § 1) confronte ensuite ce modèle aux vrais humains : leurs écarts
             sont systématiques… et prévisibles.
           </li>
         </ul>
@@ -871,7 +871,7 @@ export function PartRationnel() {
             ou −10, 0 et 50 : même classement, donc mêmes préférences. Un panier noté 13 n'est{" "}
             <em>pas</em> « 2,6 fois plus agréable » qu'un panier noté 5 ; il est juste{" "}
             <strong>préféré</strong>. Conséquence pratique : une utilité <em>négative</em>, ou un
-            morceau d'utilité négatif, ne pose aucun problème (sur l'île, au § 6, le terme{" "}
+            morceau d'utilité négatif, ne pose aucun problème (sur l'île, au § 6, le terme{" "}
             <M tex="a \ln l" /> sera négatif dès que <M tex="l < 1" />).
           </p>
         </Callout>
@@ -1006,7 +1006,7 @@ export function PartRationnel() {
           maximum, on dérive <M tex="\mathcal{L}" /> par rapport à chacune des trois variables et
           on pose chaque dérivée égale à zéro (au sommet, « ça ne monte plus »). On note{" "}
           <M tex="U_{m1}" /> et <M tex="U_{m2}" /> les <strong>utilités marginales</strong> :
-          de combien l'utilité augmente si on ajoute une petite unité du bien 1 ou du bien 2 (ce
+          de combien l'utilité augmente si on ajoute une petite unité du bien 1 ou du bien 2 (ce
           sont les dérivées de <M tex="U" />).
         </p>
 
@@ -1057,7 +1057,7 @@ export function PartRationnel() {
         <Callout variant="definition" title="Les deux taux d'échange">
           <p>
             <strong>Le TMS (à gauche)</strong> = le taux d'échange <em>subjectif</em>, dans la tête
-            de la personne : « combien d'unités du bien 2 suis-je prêt à céder pour 1 unité de plus
+            de la personne : « combien d'unités du bien 2 suis-je prêt à céder pour 1 unité de plus
             du bien 1, sans changer ma satisfaction ? ». Sur le graphique, c'est la{" "}
             <strong>valeur absolue de la pente</strong> de la courbe d'indifférence (la pente
             elle-même est négative).
@@ -1076,7 +1076,7 @@ export function PartRationnel() {
         <Callout variant="exemple" title="Le TMS en chiffres, pour notre travailleur">
           <p>
             Prenons un travailleur avec <M tex="U(l, c) = c + 0{,}5 \ln l" /> (la forme qu'on
-            retrouvera sur l'île au § 6), salaire brut <M tex="s = 2" />, taxe{" "}
+            retrouvera sur l'île au § 6), salaire brut <M tex="s = 2" />, taxe{" "}
             <M tex="t = 0{,}2" />, revenu hors travail <M tex="M = 0{,}5" /> et <M tex="L = 1" />.
             Ici <M tex="U_{ml} = 0{,}5/l" /> (l'utilité marginale du loisir) et <M tex="U_{mc} = 1" /> (l'utilité marginale de la consommation), donc{" "}
             <M tex="\text{TMS} = 0{,}5/l" />. Le prix du loisir est le salaire net{" "}
@@ -1269,12 +1269,12 @@ export function PartRationnel() {
 
         <p>
           La question précise du slide 23 est : <strong>quel niveau de taxation{" "}
-          <M tex="t \in [0, 1]" /> choisir ?</strong> On applique la méthode du § 1 en deux
+          <M tex="t \in [0, 1]" /> choisir ?</strong> On applique la méthode du § 1 en deux
           temps :
         </p>
         <ol className="my-3 list-decimal space-y-1.5 pl-6">
           <li>
-            <strong>Analyse positive</strong> (ce § 6) : pour chaque niveau de taxe, prédire
+            <strong>Analyse positive</strong> (ce § 6) : pour chaque niveau de taxe, prédire
             l'allocation qui en résulte ;
           </li>
           <li>
@@ -1481,7 +1481,7 @@ export function PartRationnel() {
 
         <H4>L'offre de travail optimale (slide 25)</H4>
         <p>
-          On applique la condition de tangence du § 5 avec les deux biens « loisir » et
+          On applique la condition de tangence du § 5 avec les deux biens « loisir » et
           « consommation ». Quatre lignes suffisent :
         </p>
 
@@ -1564,7 +1564,7 @@ export function PartRationnel() {
             hauts salaires arrêtent à leur tour dès <M tex="t = 1 - a/s_H = 0{,}9" />.
           </p>
           <p className="mt-2">
-            Même logique pour le travailleur seul des § 2 et § 5 (<M tex="s = 2" />,{" "}
+            Même logique pour le travailleur seul des § 2 et § 5 (<M tex="s = 2" />,{" "}
             <M tex="a = 0{,}5" />) : <M tex="l^* = 0{,}5/1{,}6 = 0{,}3125" /> à{" "}
             <M tex="t = 0{,}2" />, et solution en coin <M tex="l^* = 1" /> dès{" "}
             <M tex="t \ge 1 - a/s = 0{,}75" />.
@@ -1775,7 +1775,7 @@ export function PartRationnel() {
               au-delà d'un certain niveau de taxation, augmenter la taxe n'est plus dans l'intérêt
               des travailleurs à bas salaire
             </em>{"\u00a0"}
-            ». Ce seuil, noté <M tex="t^*_{UB}" /> au § 7 (slide 38), est{" "}
+            ». Ce seuil, noté <M tex="t^*_{UB}" /> au § 7 (slide 38), est{" "}
             <strong>encore plus bas que <M tex="t^*_M" /></strong> (0,5 contre 0,646 avec nos
             chiffres) : à <M tex="t^*_M" />, une hausse de taxe ne rapporte plus rien de plus en{" "}
             <M tex="M(t)" />, mais elle continue de rogner le salaire net des bas salaires — ils y
@@ -1931,7 +1931,7 @@ export function PartRationnel() {
           <p>
             <M tex="U_H(t)" /> et <M tex="U_B(t)" /> donnent la{" "}
             <strong>satisfaction finale de chaque groupe quand l'État choisit la taxe t</strong>,
-            réactions des travailleurs comprises. C'est exactement ce dont l'analyse normative du § 7 aura besoin pour comparer les taxes.
+            réactions des travailleurs comprises. C'est exactement ce dont l'analyse normative du § 7 aura besoin pour comparer les taxes.
           </p>
         </Callout>
 

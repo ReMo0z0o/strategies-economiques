@@ -253,7 +253,7 @@ export function PartSynthese() {
         <Quiz
           scope="a1"
           id="q11"
-          kicker="Exercice 1 · QCM — positif ou normatif"
+          kicker="Exercice 1 · QCM — positif ou normatif"
           question={
             <>
               « Une taxe de 50 % ferait baisser le nombre d'heures travaillées de 12 %. » Cette
@@ -639,7 +639,7 @@ export function PartSynthese() {
         <Quiz
           scope="a1"
           id="q12"
-          kicker="Exercice 5 · QCM — efficacité de Pareto"
+          kicker="Exercice 5 · QCM — efficacité de Pareto"
           question={
             <>
               On partage 10 unités entre 3 personnes (chacune ne pense qu'à sa propre
@@ -882,7 +882,7 @@ export function PartSynthese() {
         <Quiz
           scope="a1"
           id="q13"
-          kicker="Exercice 8 · QCM — quel biais ?"
+          kicker="Exercice 8 · QCM — quel biais ?"
           question={
             <>
               Marc a un abonnement de salle de sport à 50 €/mois qu'il n'utilise quasiment jamais.
@@ -938,7 +938,7 @@ export function PartSynthese() {
         <Quiz
           scope="a1"
           id="q14"
-          kicker="Exercice 9 · QCM — quel biais ?"
+          kicker="Exercice 9 · QCM — quel biais ?"
           question={
             <>
               Une mutuelle vante un dépistage en disant «{"\u00a0"}

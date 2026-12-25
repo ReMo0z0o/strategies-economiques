@@ -55,7 +55,7 @@ const GAMES: Record<"entree" | "s4", Game> = {
   },
   s4: {
     chip: "Jeu du § 4 (slide 14)",
-    title: "Jeu du § 4",
+    title: "Jeu du § 4",
     who: ["le joueur 1", "le joueur 2"],
     game: {
       players: [
@@ -158,7 +158,7 @@ export function TreeAnatomy() {
     body = (
       <>
         <Def src="slide 8">
-          Le <strong>nœud de départ</strong> : la première position où le joueur 1 choisit une
+          Le <strong>nœud de départ</strong> : la première position où le joueur 1 choisit une
           action.
         </Def>
         <p className="mt-2">
@@ -251,13 +251,13 @@ export function TreeAnatomy() {
           {gid === "entree" ? (
             <>
               {" "}
-              Le seul sous-jeu différent du jeu complet commence au nœud où la firme 2 choisit son
+              Le seul sous-jeu différent du jeu complet commence au nœud où la firme 2 choisit son
               action (slide 10).
             </>
           ) : (
             <>
               {" "}
-              Le sous-jeu en x₂ est lui-même contenu dans celui en x₁ : les sous-jeux s'emboîtent.
+              Le sous-jeu en x₂ est lui-même contenu dans celui en x₁ : les sous-jeux s'emboîtent.
             </>
           )}
         </p>

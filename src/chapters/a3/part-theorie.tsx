@@ -391,7 +391,7 @@ export function PartTheorie() {
             <li>
               <strong>continues</strong> : deux alternatives très proches (par ex. 3 M€ et
               2,99 M€) sont jugées presque aussi désirables. Pas de saut brusque. On s'en servira
-              au § 6.
+              au § 6.
             </li>
           </ul>
           <p>
@@ -415,7 +415,7 @@ export function PartTheorie() {
           <em>proportionnellement</em> à sa probabilité. Si une réalisation vaut 10 « points »
           pour toi et que sa probabilité passe de 20 % à 40 %, sa contribution passe de{" "}
           <M tex="0{,}2 \times 10 = 2" /> à <M tex="0{,}4 \times 10 = 4" /> : elle double, ni
-          plus ni moins. C'est pour cela qu'au § 4, la valeur d'une alternative risquée sera une
+          plus ni moins. C'est pour cela qu'au § 4, la valeur d'une alternative risquée sera une
           simple moyenne pondérée par les probabilités :{" "}
           <M tex="\pi\, u(y) + (1-\pi)\, u(x)" />.
         </p>
@@ -548,7 +548,7 @@ export function PartTheorie() {
             évalue une <em>alternative risquée entière</em> : c'est la moyenne pondérée des{" "}
             <M tex="u" />. On calcule <M tex="u" /> <em>d'abord</em> sur chaque réalisation, on
             pondère <em>ensuite</em>. L'erreur classique est de faire l'inverse :{" "}
-            <M tex="u(\mathrm{VMA}) \ne U(a)" /> en général — tout le § 5 et le § 6 reposent sur
+            <M tex="u(\mathrm{VMA}) \ne U(a)" /> en général — tout le § 5 et le § 6 reposent sur
             cette différence !
           </p>
         </Callout>
@@ -590,7 +590,7 @@ export function PartTheorie() {
           </p>
           <p>
             → Sarah préfère <strong>l'action</strong>. Sa fonction est linéaire : elle classe les
-            actifs exactement comme la VMA (37 = 2 × 18,5 et 32 = 2 × 16). On verra au § 5
+            actifs exactement comme la VMA (37 = 2 × 18,5 et 32 = 2 × 16). On verra au § 5
             qu'elle est <strong>neutre au risque</strong> : le risque ne compte pas pour elle —
             ce qui ne veut pas dire qu'elle « aime » le risque.
           </p>
@@ -839,8 +839,7 @@ export function PartTheorie() {
           <ProofStep n={1} title="Point de départ : la définition de la neutralité">
             <p>
               L'individu est neutre, donc indifférent entre <M tex="a" /> et <M tex="a'" /> :{" "}
-              <M tex="U(a) = U(a')" />. On écrit chaque utilité espérée avec la formule (1) du
-              § 4 (chaque réalisation a la probabilité ½) :
+              <M tex="U(a) = U(a')" />. On écrit chaque utilité espérée avec la formule (1) du § 4 (chaque réalisation a la probabilité ½) :
             </p>
             <MB tex="\tfrac{1}{2}\,u(y) + \tfrac{1}{2}\,u(x) = \tfrac{1}{2}\,u(y+z) + \tfrac{1}{2}\,u(x-z)" />
           </ProofStep>
@@ -1056,7 +1055,7 @@ export function PartTheorie() {
           <M tex="u(w) = u(\mathrm{VMA}(a_r)) = U(a_s)" />. Courbe concave ⇒ la corde passe{" "}
           <em>sous</em> la courbe ⇒ <M tex="U(a_r) < u(\mathrm{VMA}(a_r))" /> : c'est
           exactement l'inégalité de la preuve. Avance l'animation étape par étape (les dernières
-          étapes, <M tex="C(a_r)" /> et PRM, sont expliquées au § 6).
+          étapes, <M tex="C(a_r)" /> et PRM, sont expliquées au § 6).
         </p>
 
         <WidgetChordCurve />
@@ -1147,7 +1146,7 @@ export function PartTheorie() {
         </Lead>
 
         <p>
-          Rappel des notations du § 5 : <M tex="a_s" /> est l'<strong>actif sûr</strong> (il
+          Rappel des notations du § 5 : <M tex="a_s" /> est l'<strong>actif sûr</strong> (il
           rapporte <M tex="w" /> à coup sûr) et <M tex="a_r" /> l'<strong>actif risqué</strong>{" "}
           (<M tex="w+z" /> ou <M tex="w-z" />, à 50/50), de même VMA <M tex="w" />.
         </p>
@@ -1156,7 +1155,7 @@ export function PartTheorie() {
         <ProofSteps>
           <ProofStep n={1} title="À VMA égale, l'averse prend le sûr">
             <p>
-              C'est le théorème du § 5 : <M tex="U(a_s) > U(a_r)" /> quand les deux actifs ont
+              C'est le théorème du § 5 : <M tex="U(a_s) > U(a_r)" /> quand les deux actifs ont
               la même VMA.
             </p>
           </ProofStep>
@@ -1243,14 +1242,14 @@ export function PartTheorie() {
           </ol>
           <p>
             Jean n'achèterait donc pas l'action plus de 12,25 $ (<M tex="p \le C" />), alors
-            qu'elle vaut 18,5 $ en moyenne. Cohérent avec le § 4 : 16 $ sûrs (l'obligation)
+            qu'elle vaut 18,5 $ en moyenne. Cohérent avec le § 4 : 16 $ sûrs (l'obligation)
             valent plus pour lui que 12,25 $ sûrs, donc il préfère l'obligation.
           </p>
         </Callout>
 
         <p>
           Le graphique ci-dessous est <strong>LE graphique du chapitre</strong> (slides 21 et
-          23) : apprends à le reconstruire les yeux fermés. C'est le même qu'au § 5, cette fois
+          23) : apprends à le reconstruire les yeux fermés. C'est le même qu'au § 5, cette fois
           jusqu'au bout. La corde relie les deux réalisations ; son point du milieu donne
           l'utilité espérée <M tex="U(a_r)" />. De là, on se déplace{" "}
           <strong>horizontalement</strong> jusqu'à la courbe : le point atteint a pour abscisse{" "}

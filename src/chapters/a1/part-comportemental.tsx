@@ -204,7 +204,7 @@ export function PartComportemental() {
             <strong>n'est pas aléatoire</strong> : cette direction est{" "}
             <strong>prédictible</strong>. C'est ce qui transforme « les gens font des erreurs »
             (banal) en une vraie science : on peut anticiper l'erreur, la mesurer, et même
-            concevoir des politiques qui en tiennent compte (voir § 7).
+            concevoir des politiques qui en tiennent compte (voir § 7).
           </p>
         </Callout>
 
@@ -1236,7 +1236,7 @@ export function PartComportemental() {
               body: (
                 <>
                   Documenter des déviations <strong>systématiques</strong>. C'est ce qu'on a fait
-                  aux § 2 à 5 (calculatrice, bière, cinéma, ticket, antidote, maladie).
+                  aux § 2 à 5 (calculatrice, bière, cinéma, ticket, antidote, maladie).
                 </>
               ),
             },

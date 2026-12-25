@@ -204,8 +204,8 @@ function ContractLine() {
   const w = (z: number) => a + b * z;
   const formula =
     b === 0
-      ? `w(z) = ${texNum(a)}`
-      : `w(z) = ${a === 0 ? "" : `${texNum(a)} + `}${b === 1 ? "" : `${texNum(b)}\\,`}z`;
+      ? `w(z)=${texNum(a)}`
+      : `w(z)=${a === 0 ? "" : `${texNum(a)} + `}${b === 1 ? "" : `${texNum(b)}\\,`}z`;
   const family =
     b === 0
       ? "β = 0 : salaire fixe, la forme du Cas 1"
@@ -387,14 +387,14 @@ export function PartModele() {
         <MiniTbl
           head={["§", "Ce qu'on y fait", "Slides"]}
           rows={[
-            ["§ 1", "L'histoire du commercial : principal, agent, information asymétrique, aléa moral", "2-4"],
-            ["§ 2", "Le modèle principal-agent : technologie, contrat, payoffs, timing", "5-8"],
-            ["§ 3", "Cas 1 : le salaire fixe", "9-11"],
-            ["§ 4", "Cas 2 : le salaire proportionnel, et pourquoi il n'est pas efficace", "12-14"],
-            ["§ 5", "Cas 3 : le salaire linéaire, la CP, la CI et la franchise", "15-19"],
+            ["§ 1", "L'histoire du commercial : principal, agent, information asymétrique, aléa moral", "2‑4"],
+            ["§ 2", "Le modèle principal-agent : technologie, contrat, payoffs, timing", "5‑8"],
+            ["§ 3", "Cas 1 : le salaire fixe", "9‑11"],
+            ["§ 4", "Cas 2 : le salaire proportionnel, et pourquoi il n'est pas efficace", "12‑14"],
+            ["§ 5", "Cas 3 : le salaire linéaire, la CP, la CI et la franchise", "15‑19"],
             ["§ 6", "Les trois contrats côte à côte", "20"],
-            ["§ 7", "Et si l'agent est averse au risque ?", "21-22"],
-            ["§ 8-9", "Exercices résolus, puis bilan", "—"],
+            ["§ 7", "Et si l'agent est averse au risque ?", "21‑22"],
+            ["§ 8‑9", "Exercices résolus, puis bilan", "—"],
           ]}
         />
 
@@ -420,7 +420,7 @@ export function PartModele() {
               pour le principal.
             </li>
             <li>
-              <strong>A3 — Décision sous incertitude :</strong> la VMA (slide 5) et, au § 7,
+              <strong>A3 — Décision sous incertitude :</strong> la VMA (slide 5) et, au § 7,
               l'utilité de Bernoulli concave, l'équivalent certain et la prime de risque minimale
               (S4 slides 22‑23).
             </li>
@@ -591,7 +591,7 @@ export function PartModele() {
           </p>
           <p className="mt-2">
             Retiens le mot <strong>optimal</strong>. Le but n'est pas de faire travailler le
-            commercial le plus possible. Au § 5, on verra que l'effort optimal est celui qui rend
+            commercial le plus possible. Au § 5, on verra que l'effort optimal est celui qui rend
             le « gâteau » à partager le plus gros, et que ce n'est pas l'effort maximal.
           </p>
         </Callout>
@@ -744,7 +744,7 @@ export function PartModele() {
             principal <strong>observe</strong> pour fixer le salaire. Il ne voit pas l'effort
             (slide 3). Quand les slides 20 et 22 parleront du « cas d'information parfaite », il
             s'agira du cas de référence où le principal <em>observerait</em> l'effort. Même mot,
-            deux sens : ne les mélange pas. Le § 6 y revient en détail.
+            deux sens : ne les mélange pas. Le § 6 y revient en détail.
           </p>
           <p className="mt-2">
             <TheoryRef chapter="bseq" section="s2" label="Le cadre : information parfaite" />
@@ -936,7 +936,7 @@ export function PartModele() {
             calcul, tu pourras le remplacer par 0.
           </p>
         </Callout>
-        <Callout variant="exemple" title="🔁 Retour aux deux commerciaux du § 1">
+        <Callout variant="exemple" title="🔁 Retour aux deux commerciaux du § 1">
           <p>
             Avec la formule <M tex="z = e + x" /> et des chiffres illustratifs : un gros effort{" "}
             <M tex="e = 1" /> avec de la malchance <M tex="x = -0{,}4" /> donne{" "}
@@ -952,7 +952,7 @@ export function PartModele() {
           Un contrat est défini par le salaire <M tex="w = w(z)" />, « qui relie le montant{" "}
           <M tex="w" /> payé par le principal à l'agent au résultat <M tex="z" /> » (slide 6).
           Pourquoi <M tex="w" /> ne dépend-il que de <M tex="z" /> ? Parce que <M tex="z" /> est
-          la seule chose observée (slide 3, voir le § 1). Par simplicité, on ne considère que des{" "}
+          la seule chose observée (slide 3, voir le § 1). Par simplicité, on ne considère que des{" "}
           <strong>contrats linéaires</strong> :
         </p>
         <FormulaBox tex="w(z) = \alpha + \beta z" label="Contrat linéaire" />
@@ -992,7 +992,7 @@ export function PartModele() {
         <H4>Ingrédient 3 — les fonctions de payoff (slide 7)</H4>
         <p>
           Le principal est <strong>neutre au risque</strong> (dans tout le chapitre). L'agent
-          l'est aussi, pour commencer (slide 7) ; au § 7, il deviendra averse au risque. Être
+          l'est aussi, pour commencer (slide 7) ; au § 7, il deviendra averse au risque. Être
           neutre au risque, c'est ne s'intéresser qu'aux espérances. Exemple illustratif : pour
           un agent neutre au risque, un salaire de 0,4 ou de 0,6 avec une chance sur deux vaut
           exactement autant qu'un salaire certain de 0,5.
@@ -1080,7 +1080,7 @@ export function PartModele() {
           <p>
             Remarque : <M tex="U_p + U_a = 0{,}375 = E(z) - c(e)" />. Le salaire ne fait que
             passer d'une poche à l'autre : le contrat partage le gâteau, l'effort décide de sa
-            taille. Le § 5 exploitera cette idée.
+            taille. Le § 5 exploitera cette idée.
           </p>
         </Callout>
 

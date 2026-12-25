@@ -424,7 +424,7 @@ export function PartSynthese() {
                 <>
                   Non : un averse au risque peut accepter du risque. Il achète un actif risqué si
                   son prix est assez bas (<M tex="p \le C(a_r)" />, § 6) ; l'investisseur{" "}
-                  <M tex="\ln w" /> du § 7 place A* = 124 € dans le projet risqué. Fatou et
+                  <M tex="\ln w" /> du § 7 place A* = 124 € dans le projet risqué. Fatou et
                   Hicham, eux, gardent volontairement une partie du risque sur leur vélo
                   (assurance partielle, § 9).
                 </>

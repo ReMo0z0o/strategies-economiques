@@ -305,11 +305,11 @@ export function TwoPeriodExplorer() {
 
   return (
     <InteractiveCard
-      title="Deux périodes : trois stratégies du joueur 2 face à grim (slide 7)"
+      title="Deux périodes : trois stratégies du joueur 2 face à grim (slide 7)"
       subtitle={
         <>
-          Le joueur 1 joue grim <M tex="s^G_1" />. Payoff total{" "}
-          <M tex="\Pi_2 = \pi_0 + \delta\,\pi_1" /> du joueur 2 pour chacune des trois stratégies
+          Le joueur 1 joue grim <M tex="s^G_1" />. Payoff total{" "}
+          <M tex="\Pi_2 = \pi_0 + \delta\,\pi_1" /> du joueur 2 pour chacune des trois stratégies
           du slide 7, en fonction du facteur d'escompte <M tex="\delta" />.
         </>
       }

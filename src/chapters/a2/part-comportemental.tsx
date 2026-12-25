@@ -185,7 +185,7 @@ export function PartComportemental() {
       {/* ============================================================ */}
       <Section id="selfcontrole" kicker="§ 5" title="Les problèmes de self-contrôle">
         <Lead>
-          Le modèle rationnel des § 2 à § 4 suppose qu'on suit à la lettre le plan qu'on s'est fixé.
+          Le modèle rationnel des § 2 à § 4 suppose qu'on suit à la lettre le plan qu'on s'est fixé.
           Dans la vraie vie, on dit « j'épargnerai plus demain »… et le lendemain, on repousse
           encore. On va mettre le modèle rationnel en défaut avec une expérience toute simple — à
           laquelle tu vas participer — puis construire le modèle qui l'explique : le modèle (β, δ).
@@ -409,14 +409,14 @@ export function PartComportemental() {
             .
           </p>
           <p className="mt-2">
-            Garde ce mystère en tête : le modèle (β, δ) va le résoudre au § 6.
+            Garde ce mystère en tête : le modèle (β, δ) va le résoudre au § 6.
           </p>
         </Callout>
 
         <H3>Le modèle (β, δ) de O'Donoghue &amp; Rabin (2001)</H3>
         <p>
           Comment traduire « moins patient pour le futur immédiat » en formule ? O'Donoghue et Rabin
-          (2001) gardent l'utilité escomptée du § 3 et ajoutent{" "}
+          (2001) gardent l'utilité escomptée du § 3 et ajoutent{" "}
           <strong>un seul nouveau paramètre</strong>, <M tex="\beta" /> (« bêta »). L'idée : tout ce
           qui n'est pas « maintenant » reçoit un rabot supplémentaire <M tex="\beta" />, en plus de
           l'escompte habituel <M tex="\delta" />.
@@ -1004,7 +1004,7 @@ export function PartComportemental() {
 
         <H3>Application : actifs illiquides et emprunts</H3>
         <p>
-          Le slide 31 applique le modèle (β, δ) au mystère de Laibson et al. du § 5. Un individu
+          Le slide 31 applique le modèle (β, δ) au mystère de Laibson et al. du § 5. Un individu
           ayant un problème de self-contrôle doit répartir sa consommation entre deux périodes, 1 et
           2. Il peut faire deux opérations potentiellement coûteuses :{" "}
           <strong>acheter des actifs illiquides</strong> (un placement bloqué, impossible à revendre
@@ -1429,7 +1429,7 @@ export function PartComportemental() {
 
         <Callout variant="exemple" title="Le mystère de Laibson et al. (2009) résolu">
           <p>
-            Retour au mystère du § 5 : une dette sur carte de crédit de ≈ 12 % du revenu annuel{" "}
+            Retour au mystère du § 5 : une dette sur carte de crédit de ≈ 12 % du revenu annuel{" "}
             <strong>et</strong> des actifs illiquides de ≈ 216 % du revenu annuel vers 50 ans. Le
             modèle (β, δ) l'explique (slide 40). Notre analyse des trois cas stylisés montre qu'il
             est <strong>raisonnable</strong> pour un individu sophistiqué de détenir des actifs
@@ -1461,7 +1461,7 @@ export function PartComportemental() {
         title="Politiques comportementales sur l'épargne : les « nudges »"
       >
         <Lead>
-          On revient à la question de départ : comment lutter contre le manque d'épargne volontaire ? Le § 4 proposait un levier « rationnel » : subventionner l'épargne. Les slides 41 et 42
+          On revient à la question de départ : comment lutter contre le manque d'épargne volontaire ? Le § 4 proposait un levier « rationnel » : subventionner l'épargne. Les slides 41 et 42
           présentent deux politiques <em>comportementales</em>, qui s'appuient sur nos problèmes de
           self-contrôle au lieu de les ignorer — sans jamais forcer personne.
         </Lead>
@@ -1637,7 +1637,7 @@ export function PartComportemental() {
               text: <>Parce que le rendement de l'épargne a été augmenté en parallèle.</>,
               explain: (
                 <>
-                  Non : ce serait le levier « rationnel » du § 4 (le subside <M tex="s" />, qui
+                  Non : ce serait le levier « rationnel » du § 4 (le subside <M tex="s" />, qui
                   augmente le taux <M tex="r" />
                   ). Ici, aucun paramètre économique ne change — seulement l'option cochée d'avance.
                 </>

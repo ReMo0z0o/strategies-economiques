@@ -110,7 +110,7 @@ export function PartContrats() {
             Le cours étudie d'abord un agent <strong>neutre au risque</strong>. S'il refuse le
             contrat, il obtient une <strong>utilité par défaut</strong>{" "}
             <M tex="\tilde{u} = 0" /> (slide 9). On compare trois ensembles de contrats. Retiens
-            dès maintenant leur verdict&nbsp;: les §&nbsp;3 à 5 le démontrent.
+            dès maintenant leur verdict&nbsp;: les §&nbsp;3 à 5 le démontrent.
           </p>
           <UL>
             <li>
@@ -128,22 +128,22 @@ export function PartContrats() {
           </UL>
           <p>
             Un effort est <em>efficace</em> quand il crée le plus de valeur possible, une fois son
-            coût déduit. On verra au §&nbsp;5 que c'est <span className="whitespace-nowrap"><M tex="e = 1" />.</span>
+            coût déduit. On verra au §&nbsp;5 que c'est <span className="whitespace-nowrap"><M tex="e = 1" />.</span>
           </p>
           <p className="mt-2">
             Pour chaque cas, on cherche l'<strong>ENPS</strong> du jeu séquentiel par{" "}
-            <strong>backward induction</strong> (slide 9), avec la méthode du §&nbsp;2&nbsp;:{" "}
+            <strong>backward induction</strong> (slide 9), avec la méthode du §&nbsp;2&nbsp;:{" "}
             <strong>③</strong> l'effort de l'agent, <strong>②</strong> sa décision de signer (la
             CP), <strong>①</strong> le contrat du principal. Comme dans les slides, chaque cas est
             rédigé en deux problèmes&nbsp;: l'<strong>étape A</strong> est celui de l'agent (③),
             l'<strong>étape B</strong> celui du principal (①), dans lequel entre la décision de
             signer (②). Le lecteur «&nbsp;L'arbre du jeu et sa résolution par backward
-            induction&nbsp;» du §&nbsp;2 rejoue ces étapes pour les trois cas.{" "}
+            induction&nbsp;» du §&nbsp;2 rejoue ces étapes pour les trois cas.{" "}
             <TheoryRef chapter="bseq" section="s4" />
           </p>
         </Callout>
 
-        <H4>Les outils des trois cas (rappel du §&nbsp;2)</H4>
+        <H4>Les outils des trois cas (rappel du §&nbsp;2)</H4>
         <UL>
           <li>
             Le résultat&nbsp;: <span className="whitespace-nowrap"><M tex="z = e + x" />,</span> où la chance <M tex="x" /> vaut zéro en moyenne,{" "}
@@ -796,7 +796,7 @@ export function PartContrats() {
               <p>
                 Le principal anticipe donc la meilleure réponse de l'agent{" "}
                 <M tex="e^*(\alpha, \beta) = \beta" /> (slide 15). Le fixe n'a aucun effet sur
-                l'effort&nbsp;: seul le bonus compte. C'est ce que montrait l'explorateur du §&nbsp;4.
+                l'effort&nbsp;: seul le bonus compte. C'est ce que montrait l'explorateur du §&nbsp;4.
               </p>
             </>,
           ]}
@@ -1344,7 +1344,7 @@ export function PartContrats() {
             <span className="whitespace-nowrap"><M tex="e" />,</span> il pourrait exiger l'effort qui maximise le gâteau, <span className="whitespace-nowrap"><M tex="e = 1" />,</span>{" "}
             et payer juste le coût de cet effort, <M tex="w = c(1) = 0{,}5" /> (CP saturée). Son
             profit serait <M tex="E(z) - w = 1 - 0{,}5 = 0{,}5" />, le gâteau maximal{" "}
-            <M tex="S(1)" /> du §&nbsp;5.
+            <M tex="S(1)" /> du §&nbsp;5.
           </p>
           <UL>
             <li>
@@ -1448,7 +1448,7 @@ export function PartContrats() {
           </p>
           <p className="mt-2">
             Tant que l'agent est neutre au risque, cela lui est égal&nbsp;: seule compte la moyenne,{" "}
-            <span className="whitespace-nowrap"><M tex="E(w - c) = 0" />.</span> Mais s'il n'aime pas le risque&nbsp;? C'est le §&nbsp;7.
+            <span className="whitespace-nowrap"><M tex="E(w - c) = 0" />.</span> Mais s'il n'aime pas le risque&nbsp;? C'est le §&nbsp;7.
           </p>
         </Callout>
 

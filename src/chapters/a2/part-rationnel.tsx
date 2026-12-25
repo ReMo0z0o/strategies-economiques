@@ -330,7 +330,7 @@ export function PartRationnel() {
           <M tex="\sqrt{100} + \sqrt{0} = 10" />, alors que{" "}
           <M tex="\sqrt{50} + \sqrt{50} \approx 7{,}07 + 7{,}07 \approx 14{,}1" />. Même total
           consommé (100), mais bien plus de satisfaction quand on répartit. Cette idée — qu'on préfère <strong>répartir</strong> plutôt que concentrer
-          — est le moteur du « lissage de la consommation » qu'on verra au § 4.
+          — est le moteur du « lissage de la consommation » qu'on verra au § 4.
         </p>
 
         <Callout variant="retiens" title="Récapitulatif de la boîte à outils">
@@ -749,7 +749,7 @@ export function PartRationnel() {
           où <M tex="c_t" /> est la consommation de la période <M tex="t" />, pour{" "}
           <M tex="t \in \{0, 1, \dots, T\}" />. <M tex="T" /> est la dernière période ; on peut
           même avoir <M tex="T = \infty" /> (une suite sans fin). Sa valeur présente se calcule
-          avec la boussole du § 1 : chaque consommation est ramenée à aujourd'hui en divisant par{" "}
+          avec la boussole du § 1 : chaque consommation est ramenée à aujourd'hui en divisant par{" "}
           <M tex="(1+r)" /> autant de fois qu'il y a de périodes d'attente.
         </p>
         <FormulaBox
@@ -763,7 +763,7 @@ export function PartRationnel() {
           <MB tex="\begin{aligned} 10 + \frac{11}{1{,}1} + \frac{12{,}1}{1{,}1^2} &= 10 + \frac{11}{1{,}1} + \frac{12{,}1}{1{,}21} \\ &= 10 + 10 + 10 = 30 \end{aligned}" />
           <p>
             Les 12,1 de la période 2 attendent deux périodes : on divise deux fois par 1,1. Avec
-            deux périodes seulement (<M tex="T = 1" />), on retrouve la formule du § 2.
+            deux périodes seulement (<M tex="T = 1" />), on retrouve la formule du § 2.
           </p>
         </Callout>
 
@@ -830,7 +830,7 @@ export function PartRationnel() {
               période.
             </strong>{" "}
             Le plan que tu trouves optimal aujourd'hui reste le meilleur demain, parmi les
-            programmes encore accessibles. Retiens bien cette propriété : au § 5, le double choix
+            programmes encore accessibles. Retiens bien cette propriété : au § 5, le double choix
             A1 + B2 de l'expérience « 100 € maintenant ou 110 € dans une semaine » la viole
             exactement.
           </p>
@@ -1048,7 +1048,7 @@ export function PartRationnel() {
             On retrouve la formule : <M tex="4{,}23 = 0{,}9 \times 4{,}7" />. Repousser le
             programme d'une période lui fait perdre 10 % de son score (la fraction{" "}
             <M tex="1 - \delta" />
-            ). Attention : « impatient » ne veut pas dire « tout consommer tout de suite ». Au § 4,
+            ). Attention : « impatient » ne veut pas dire « tout consommer tout de suite ». Au § 4,
             tu verras que la concavité de <M tex="u" /> pousse au contraire à étaler sa
             consommation.
           </p>
@@ -1181,7 +1181,7 @@ export function PartRationnel() {
         <p>
           Le cours ajoute une hypothèse : l'utilité marginale de la consommation est{" "}
           <strong>décroissante</strong>, autrement dit <M tex="u" /> est concave (
-          <M tex="u'' < 0" />, voir § 1). Conséquence : on déteste les extrêmes, et l'individu tend
+          <M tex="u'' < 0" />, voir § 1). Conséquence : on déteste les extrêmes, et l'individu tend
           à <strong>lisser</strong> sa consommation dans le temps, c'est-à-dire à la répartir entre
           les périodes pour qu'aucune ne soit famélique. C'est pourquoi l'impatience due à
           l'escompte (§ 3) <strong>n'implique pas</strong> de consommer toute la dotation en période 0, même quand le taux d'intérêt est nul (<M tex="r = 0" />).
@@ -1536,7 +1536,7 @@ export function PartRationnel() {
 
         <H3>Et donc : comment inciter à épargner (réponse rationnelle)</H3>
         <p>
-          On revient à la question du § 0 : sur base de notre modèle, comment inciter des individus
+          On revient à la question du § 0 : sur base de notre modèle, comment inciter des individus
           rationnels à épargner davantage pour leur retraite ? Il faut pousser <M tex="c_0^*" /> vers
           le bas et <M tex="c_1^*" /> vers le haut. Quels leviers ?
         </p>
@@ -1596,7 +1596,7 @@ export function PartRationnel() {
         <Callout variant="attention" title="Garde ça en tête pour la suite">
           Tout ce qui précède suppose des gens{" "}
           <strong>parfaitement rationnels et stationnaires</strong>. Mais dans la vraie vie ? On se
-          dit « j'épargnerai plus <em>demain</em> »… et demain, on craque. Le § 5 (les problèmes de
+          dit « j'épargnerai plus <em>demain</em> »… et demain, on craque. Le § 5 (les problèmes de
           self-contrôle) s'attaque à ce décalage entre le plan et l'action.
         </Callout>
       </Section>
