@@ -94,7 +94,7 @@ export function EnbSolver() {
       <div key={3 + m}>
         <p>
           On passe à l'Homme. La Femme suit la règle {ruleText}. S'il cuisine <strong>{MAN[m]}</strong>, il tombe sur la case
-          ({MAN[m]}, {WOMAN[rule[0]]}) si elle est T1, et sur la case ({MAN[m]}, {WOMAN[rule[1]]}) si elle est T2 :
+          ({MAN[m]},&nbsp;{WOMAN[rule[0]]}) si elle est T1, et sur la case ({MAN[m]},&nbsp;{WOMAN[rule[1]]}) si elle est T2 :
         </p>
         <p className="my-1.5 overflow-x-auto text-center">
           <M tex={expectedTex(m)} />

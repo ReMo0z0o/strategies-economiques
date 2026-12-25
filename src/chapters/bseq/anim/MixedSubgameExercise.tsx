@@ -21,6 +21,7 @@ import {
   type GTNode,
 } from "@/chapters/shared/gametree";
 import { C, Dot, Frame, GuideV, Label, PlotSvg, curvePath, fmt, makePlot, type Plot } from "@/chapters/shared/plot";
+import { useCompact } from "@/chapters/shared/use-compact";
 import { cn } from "@/lib/utils";
 
 const COL = [GT_COLORS[0], GT_COLORS[1], GT_COLORS[2]];
@@ -210,7 +211,14 @@ function EUPlot({
   aria: string;
 }) {
   const ymax = Math.max(...lines.flatMap((l) => [l.f(0), l.f(1)]));
-  const p: Plot = makePlot({ w: 320, h: 230, x: [0, 1], y: [0, Math.ceil(ymax)], pL: 34, pR: 14, pT: 26, pB: 40 });
+  const compact = useCompact();
+  const p: Plot = makePlot({
+    ...(compact ? { w: 282, h: 222, pL: 28, pR: 12 } : { w: 320, h: 230, pL: 34, pR: 14 }),
+    x: [0, 1],
+    y: [0, Math.ceil(ymax)],
+    pT: 26,
+    pB: 40,
+  });
   const yt = Array.from({ length: Math.ceil(ymax) + 1 }, (_, k) => k);
   const vals = lines.map((l) => l.f(x));
   const best = Math.abs(vals[0] - vals[1]) < EPS ? -1 : vals[0] > vals[1] ? 0 : 1;
@@ -222,7 +230,8 @@ function EUPlot({
           <>
             <GuideV p={p} x={cross} y={lines[0].f(cross)} color={C.gold} />
             <Dot p={p} x={cross} y={lines[0].f(cross)} fill={C.gold} r={5} />
-            <Label p={p} x={cross} y={lines[0].f(cross)} color={C.gold} anchor="middle" dy={-10} size={12.5}>
+            {/* sous le croisement, à gauche du pointillé : aucune droite ne passe là */}
+            <Label p={p} x={cross} y={0} color={C.gold} anchor="end" dx={-5} dy={-6} size={12.5}>
               {xName} = {frac(cross)}
             </Label>
           </>
@@ -419,8 +428,11 @@ export function MixedSubgameExercise() {
         </div>
         <p className="mt-1">
           Avec In, J1 ne gagne quelque chose que dans {j1Cells.length === 1 ? "la case" : "les cases"}{" "}
-          {j1Cells.map((c) => `(${ROWS[c.i]}, ${COLS[c.j]})`).join(", ")} : u<sub>1</sub>(In) = {j1Formula} = {fmt(j1Cells[0]?.u ?? 0)} ×{" "}
-          {fmt(p)} × {fmt(q)} = <strong>{fmt(expect[0])}</strong>, contre <strong>{fmt(OUT[0])}</strong> avec Out.
+          {j1Cells.map((c) => `(${ROWS[c.i]},\u00a0${COLS[c.j]})`).join(", ")} : u<sub>1</sub>(In) = <span className="whitespace-nowrap">{j1Formula}</span>{" "}
+          <span className="whitespace-nowrap">
+            = {fmt(j1Cells[0]?.u ?? 0)} × {fmt(p)} × {fmt(q)}
+          </span>{" "}
+          = <strong>{fmt(expect[0])}</strong>, contre <strong>{fmt(OUT[0])}</strong> avec Out.
         </p>
         <div className="mt-2 space-y-1">
           {[
@@ -454,7 +466,7 @@ export function MixedSubgameExercise() {
           </div>
         ) : (
           <p className="mt-2 text-[13px] text-muted-foreground">
-            Attention : ce calcul n'a de sens pour l'ENPS que si (p, q) est un équilibre du sous-jeu ({j2Ok && j3Ok ? "c'est le cas ✓" : "ce n'est pas le cas ici"}).
+            Attention : ce calcul n'a de sens pour l'ENPS que si (p, q) est un équilibre du sous-jeu ({j2Ok && j3Ok ? "c'est le cas ✓" : "ce n'est pas le cas ici"}).
             Clique « Placer l'équilibre ».
           </p>
         )}

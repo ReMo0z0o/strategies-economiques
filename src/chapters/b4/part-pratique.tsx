@@ -104,7 +104,7 @@ export function PartPratique() {
             [
               <strong key="1">L'avion</strong>,
               <span key="2">
-                screening (500, 200) si <M tex="\lambda < 1/3" />, P_B à 700 si <M tex="\lambda > 1/3" />
+                screening (500, 200) si <M tex="\lambda < 1/3" />, P<sub>B</sub> à 700 si <M tex="\lambda > 1/3" />
               </span>,
               <span key="3">
                 <M tex="100 + 250\,\lambda" /> contre <M tex="550\,\lambda" />
@@ -426,7 +426,7 @@ export function PartPratique() {
               ),
             },
             {
-              title: "c) La croyance a-t-elle servi ?",
+              title: "c) La croyance a‑t‑elle servi ?",
               content: (
                 <>
                   <p>
@@ -724,7 +724,7 @@ export function PartPratique() {
           }
           options={[
             {
-              text: <>P_B, le Premium seul à 700 € : 137,5 €.</>,
+              text: <>P<sub>B</sub>, le Premium seul à 700 € : 137,5 €.</>,
               explain: (
                 <>
                   Le calcul est juste <M tex="(550/4 = 137{,}5)" />, mais le screening rapporte plus.

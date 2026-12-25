@@ -177,7 +177,7 @@ export function StrategyPlanner() {
   const path = playPath(GAME, choice);
   const outcome = path.leaf?.payoffs ?? [];
   const reached = (id: string) => path.ids.includes(id);
-  const prof = (a: number, b: number) => `(${nf.rows[a].label}, ${nf.cols[b].label})`;
+  const prof = (a: number, b: number) => `(${nf.rows[a].label},\u00a0${nf.cols[b].label})`;
   const isEN = (a: number, b: number) => ne.eq.some(([x, y]) => x === a && y === b);
   const isSPNE = (a: number, b: number) => a === spne[0] && b === spne[1];
 

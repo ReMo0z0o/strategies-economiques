@@ -689,7 +689,7 @@ export function PartSynthese() {
           }
           steps={[
             {
-              title: "(a) Ce qu'il veut de loin — critère ex-ante",
+              title: "(a) Ce qu'il veut de loin — critère ex‑ante",
               content: (
                 <p>
                   Vu de <M tex="t=0" />, il veut boire si <M tex="b_1 + \delta b_2 > 0" /> :{" "}

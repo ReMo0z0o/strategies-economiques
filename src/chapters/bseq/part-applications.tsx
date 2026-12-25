@@ -51,28 +51,17 @@ function Step({ n, title, children }: { n: ReactNode; title: ReactNode; children
   );
 }
 
-/** Tableau compact (largeur minimale réglable) pour les petites grilles de chiffres. */
-function MiniTbl({
-  head,
-  rows,
-  minW = 0,
-}: {
-  head: ReactNode[];
-  rows: ReactNode[][];
-  minW?: number;
-}) {
+/** Tableau compact pour les petites grilles de chiffres. */
+function MiniTbl({ head, rows }: { head: ReactNode[]; rows: ReactNode[][] }) {
   return (
     <div className="my-5 overflow-x-auto rounded-xl border">
-      <table
-        className="w-full border-collapse text-[14.5px]"
-        style={minW ? { minWidth: minW } : undefined}
-      >
+      <table className="w-full border-collapse text-[14.5px]">
         <thead>
           <tr className="bg-muted/60">
             {head.map((h, i) => (
               <th
                 key={i}
-                className="px-3 py-2 text-left text-[12px] font-bold uppercase tracking-wide text-muted-foreground"
+                className="px-3 py-2 text-left text-[12px] max-[23.75rem]:px-2 font-bold uppercase tracking-wide text-muted-foreground"
               >
                 {h}
               </th>
@@ -83,7 +72,7 @@ function MiniTbl({
           {rows.map((r, i) => (
             <tr key={i} className="border-t">
               {r.map((c, j) => (
-                <td key={j} className="px-3 py-2 align-top tabular-nums">
+                <td key={j} className="px-3 py-2 align-top tabular-nums max-[23.75rem]:px-2">
                   {c}
                 </td>
               ))}
@@ -337,7 +326,6 @@ export function PartApplications() {
           </p>
           <MiniTbl
             head={["Nominés", "Préférence de E", "Élu"]}
-            minW={300}
             rows={[
               [<><K c="G" /> et <K c="D" /></>, <M key="m" tex="G \succ_E D" />, <K key="k" c="G" />],
               [<><K c="g" /> et <K c="D" /></>, <M key="m" tex="g \succ_E D" />, <K key="k" c="g" />],

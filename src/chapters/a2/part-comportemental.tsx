@@ -852,7 +852,7 @@ export function PartComportemental() {
           }
           steps={[
             {
-              title: "(a) Ce qu'il souhaite en t = 0 — critère ex-ante",
+              title: "(a) Ce qu'il souhaite en t = 0 — critère ex‑ante",
               content: (
                 <>
                   <p>

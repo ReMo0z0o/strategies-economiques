@@ -92,8 +92,8 @@ export function EntryBackward() {
   const fits = (s: GTStrategy) => Object.entries(s.choice).every(([id, k]) => bi[id] === k);
   const sr = nf.rows.findIndex(fits);
   const sc = nf.cols.findIndex(fits);
-  const spne = `(${short(nf.rows[sr])}, ${short(nf.cols[sc])})`;
-  const enList = eq.map(([i, j]) => `(${short(nf.rows[i])}, ${short(nf.cols[j])})`);
+  const spne = `(${short(nf.rows[sr])},\u00a0${short(nf.cols[sc])})`;
+  const enList = eq.map(([i, j]) => `(${short(nf.rows[i])},\u00a0${short(nf.cols[j])})`);
   const others = enList.filter((e) => e !== spne);
   const outcome = playPath(GAME, bi).leaf?.payoffs ?? [];
 

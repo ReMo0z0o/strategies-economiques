@@ -57,7 +57,7 @@ const initials = (s: GTStrategy) => s.actions.map((a) => a[0]).join("");
 const GAMES: Record<"entree" | "s4", Game> = {
   entree: {
     chip: "Jeu de l'entrée",
-    title: "Jeu de l'entrée (slides 3-11)",
+    title: "Jeu de l'entrée (slides 3‑11)",
     who: ["la firme 1", "la firme 2"],
     short: initials,
     game: {
@@ -79,7 +79,7 @@ const GAMES: Record<"entree" | "s4", Game> = {
   },
   s4: {
     chip: "Jeu du § 4",
-    title: "Jeu du § 4 (slides 14-18)",
+    title: "Jeu du § 4 (slides 14‑18)",
     who: ["J1", "J2"],
     short: (s) => s.label,
     game: {
@@ -212,7 +212,7 @@ function analyse(G: Game): Analysis {
         key: `${i},${j}`,
         i,
         j,
-        name: `(${G.short(r)}, ${G.short(c)})`,
+        name: `(${G.short(r)},\u00a0${G.short(c)})`,
         choice,
         outcome: nf.cells[i][j],
         isEN,
@@ -323,10 +323,10 @@ const TALL: Geom = {
     [273, 162, "O"],
     [317, 255, "O"],
     [335, 295, "O"],
-    [53, 321, "O"],
+    [42, 325, "O"],
     [298, 347, "O"],
     [111, 417, "O"],
-    [244, 399, "O"],
+    [256, 414, "O"],
     [189, 440, "O"],
     [216, 176, "E"],
     [115, 214, "E"],
@@ -704,7 +704,7 @@ export function SpneVenn() {
             x={x}
             y={y}
             textAnchor="middle"
-            fontSize={13.5}
+            fontSize={geo === TALL ? 14.2 : 13.5}
             fontWeight={600}
             style={{ fill: C.ink }}
           >
@@ -725,7 +725,7 @@ export function SpneVenn() {
             x={x}
             y={y}
             textAnchor="middle"
-            fontSize={14}
+            fontSize={geo === TALL ? 14.2 : 14}
             fontWeight={700}
             style={{ fill: Z_COLOR[z], stroke: HALO }}
             strokeWidth={3}
@@ -763,7 +763,7 @@ export function SpneVenn() {
                     x={lp.x}
                     y={lp.y}
                     textAnchor={lp.textAnchor}
-                    fontSize={13}
+                    fontSize={geo === TALL ? 14.2 : 13}
                     fontWeight={d.z === "S" ? 800 : 600}
                     style={{ fill: d.z === "S" ? Z_COLOR.S : C.ink, stroke: HALO }}
                     strokeWidth={3.5}
@@ -798,7 +798,7 @@ export function SpneVenn() {
               <p>
                 <strong>① Tous les profils.</strong> {G.who[0] === "J1" ? "J1" : "La firme 1"} a{" "}
                 {a.nf.rows.length} stratégies et {G.who[1] === "J2" ? "J2" : "la firme 2"} en a{" "}
-                {a.nf.cols.length} : {a.nf.rows.length} × {a.nf.cols.length} = {a.profiles.length}{" "}
+                {a.nf.cols.length} : {a.nf.rows.length}&nbsp;×&nbsp;{a.nf.cols.length}&nbsp;=&nbsp;{a.profiles.length}{" "}
                 profils, une case de la forme normale chacun. Reste à les trier.
               </p>
             ) : step === 1 ? (

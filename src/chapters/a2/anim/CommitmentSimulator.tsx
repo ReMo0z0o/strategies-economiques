@@ -139,7 +139,7 @@ const BANNER: Record<PresetKey, { title: string; text: ReactNode }> = {
     text: "Actif coûteux, emprunt impossible. Supposons qu'il achète a = 4,5.",
   },
   cas3: {
-    title: "Cas 3 (slides 38-39) : p = 0 et r = 0,5.",
+    title: "Cas 3 (slides 38‑39) : p = 0 et r = 0,5.",
     text: "Actif non coûteux, emprunt possible. Supposons qu'il achète a = 4,5.",
   },
 };

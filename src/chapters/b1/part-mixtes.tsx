@@ -780,7 +780,7 @@ export function PartMixtes() {
             c'est la méthode à utiliser à l'examen.
           </p>
         </Step>
-        <Callout variant="examen" title="Le piège n° 1 : qui donne quoi ?">
+        <Callout variant="examen" title="Le piège n° 1 : qui donne quoi ?">
           <p>
             L'indifférence de l'<strong>attaquant</strong> utilise <em>ses</em> payoffs mais ne
             contient que <M tex="q" /> : elle détermine la stratégie du <strong>gardien</strong>. Et
@@ -1340,7 +1340,7 @@ export function PartMixtes() {
               ),
             },
             {
-              title: "c) La garantie est-elle versée ? Et (R, R) ?",
+              title: "c) La garantie est-elle versée ? Et (R, R) ?",
               content: (
                 <>
                   <p>

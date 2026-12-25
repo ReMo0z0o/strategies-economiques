@@ -748,7 +748,7 @@ export function PartPratique() {
               ),
             },
             {
-              title: "Payoff de s₂ᴳ face à s₁ᴳ : 4 + 4δ",
+              title: "Payoff de s₂ᴳ face à s₁ᴳ : 4 + 4δ",
               content: (
                 <p>
                   Période 0 : les deux coopèrent (grim commence toujours par C) ⇒{" "}
@@ -758,7 +758,7 @@ export function PartPratique() {
               ),
             },
             {
-              title: "Payoff de s₂ (trahir les deux périodes) : 6 + 2δ",
+              title: "Payoff de s₂ (trahir les deux périodes) : 6 + 2δ",
               content: (
                 <p>
                   Période 0 : 2 trahit pendant que 1 coopère ⇒ <M tex="\pi_0 = 6" />. Période 1 :
@@ -768,7 +768,7 @@ export function PartPratique() {
               ),
             },
             {
-              title: "Payoff de s₂′ (coopérer, puis trahir) : 4 + 6δ",
+              title: "Payoff de s₂′ (coopérer, puis trahir) : 4 + 6δ",
               content: (
                 <p>
                   Période 0 : les deux coopèrent ⇒ <M tex="\pi_0 = 4" />. Période 1 : 1 n'a rien à
@@ -1076,7 +1076,7 @@ export function PartPratique() {
           }
           steps={[
             {
-              title: "Affirmation 1 — la patience sauve-t-elle l'horizon fini ?",
+              title: "Affirmation 1 — la patience sauve‑t‑elle l'horizon fini ?",
               content: (
                 <p>
                   <strong>FAUX.</strong> 100 est un nombre fini et le dilemme du prisonnier a un
@@ -1116,7 +1116,7 @@ export function PartPratique() {
               ),
             },
             {
-              title: "Affirmation 4 — Tit-for-Tat a-t-elle battu tout le monde ?",
+              title: "Affirmation 4 — Tit-for-Tat a‑t‑elle battu tout le monde ?",
               content: (
                 <p>
                   <strong>FAUX.</strong> Le gagnant est la stratégie au payoff moyen le plus élevé

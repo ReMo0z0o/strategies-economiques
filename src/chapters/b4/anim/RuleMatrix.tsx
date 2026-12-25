@@ -122,8 +122,8 @@ export function RuleMatrix() {
         }
       >
         <p>
-          Avec T1, on tombe sur ({MAN[r]}, {WOMAN[rule[0]]}) : payoffs {fmt(BOS_T1[r][rule[0]][0])} ; {fmt(BOS_T1[r][rule[0]][1])}.
-          Avec T2, sur ({MAN[r]}, {WOMAN[rule[1]]}) : payoffs {fmt(BOS_T2[r][rule[1]][0])} ; {fmt(BOS_T2[r][rule[1]][1])}. On fait
+          Avec T1, on tombe sur ({MAN[r]},&nbsp;{WOMAN[rule[0]]}) : payoffs {fmt(BOS_T1[r][rule[0]][0])} ; {fmt(BOS_T1[r][rule[0]][1])}.
+          Avec T2, sur ({MAN[r]},&nbsp;{WOMAN[rule[1]]}) : payoffs {fmt(BOS_T2[r][rule[1]][0])} ; {fmt(BOS_T2[r][rule[1]][1])}. On fait
           la moyenne :
         </p>
         <div className="mt-1.5 grid gap-1 text-center">

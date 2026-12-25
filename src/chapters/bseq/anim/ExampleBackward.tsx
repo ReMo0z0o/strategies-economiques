@@ -94,7 +94,7 @@ export function ExampleBackward() {
   const nf = useMemo(() => normalForm2(GAME), []);
   const eq = useMemo(() => pureNash(nf.cells).eq, [nf]);
 
-  const prof = (i: number, j: number) => `(${nf.rows[i].label}, ${nf.cols[j].label})`;
+  const prof = (i: number, j: number) => `(${nf.rows[i].label},\u00a0${nf.cols[j].label})`;
   const sr = nf.rows.findIndex((s) => fits(s, bi));
   const sc = nf.cols.findIndex((s) => fits(s, bi));
   const spne = prof(sr, sc);

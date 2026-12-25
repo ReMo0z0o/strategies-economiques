@@ -886,7 +886,7 @@ function mutualSentence(g: GameDef, nash: Set<string>): ReactNode {
     );
   }
   const pair = ([r, c]: [number, number]) => `${g.rows[r]} et ${g.cols[c]}`;
-  const prof = ([r, c]: [number, number]) => `(${g.rs[r]}, ${g.cs[c]})`;
+  const prof = ([r, c]: [number, number]) => `(${g.rs[r]},\u00a0${g.cs[c]})`;
   return (
     <>
       {pair(cells[0])} sont des meilleures réponses mutuelles

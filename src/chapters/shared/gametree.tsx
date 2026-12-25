@@ -18,10 +18,12 @@
  * Tout est calculé à partir des paiements : aucune solution n'est écrite à la
  * main, ce qui garantit que la figure et le texte concordent.
  */
-import { useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { InteractiveCard, ChoiceChips } from "@/components/course/Interactive";
 import { C, fmt } from "./plot";
+import { withSub } from "./sub";
+import { useCompact } from "./use-compact";
 
 /* ------------------------------------------------------------------ */
 /* Modèle                                                              */
@@ -326,6 +328,8 @@ export interface TreeLayoutOpts {
   leafGap?: number;
   /** écart vertical entre deux niveaux */
   levelGap?: number;
+  /** centipède : distance du tout dernier nœud, en fraction de `leafGap` (défaut : 0,75) */
+  lastGap?: number;
   /** « down » (arbre classique) ou « comb » (centipède : nœuds en ligne, arrêts vers le bas) */
   orientation?: "down" | "comb";
 }
@@ -344,11 +348,12 @@ export function layoutTree(game: GTGame, opts: TreeLayoutOpts = {}): Map<string,
   const levelGap = opts.levelGap ?? 78;
   const pos = new Map<string, Pos>();
   if (opts.orientation === "comb") {
+    const last = opts.lastGap ?? 0.75;
     // centipède : la branche qui continue reste sur la ligne, l'autre descend
     let x = 0;
     const walk = (n: GTNodeOrLeaf, parent?: string, via?: number) => {
       if (n.kind === "leaf") {
-        pos.set(n.id, { x: x + leafGap * 0.75, y: 0, depth: 0, parent, via });
+        pos.set(n.id, { x: x + leafGap * last, y: 0, depth: 0, parent, via });
         return;
       }
       pos.set(n.id, { x, y: 0, depth: 0, parent, via });
@@ -361,7 +366,7 @@ export function layoutTree(game: GTGame, opts: TreeLayoutOpts = {}): Map<string,
       const nx = n.moves[cont >= 0 ? cont : n.moves.length - 1];
       x += leafGap;
       if (cont >= 0) walk(nx.to, n.id, cont);
-      else pos.set(nx.to.id, { x: x - leafGap * 0.25, y: 0, depth: 0, parent: n.id, via: n.moves.length - 1 });
+      else pos.set(nx.to.id, { x: x - leafGap * (1 - last), y: 0, depth: 0, parent: n.id, via: n.moves.length - 1 });
     };
     walk(game.root);
     return pos;
@@ -411,6 +416,8 @@ export interface GameTreeSvgProps {
   /** nœud dont le sous-jeu est encadré (pointillés) */
   focus?: string;
   focusLabel?: string;
+  /** même titre en plus court, utilisé sur téléphone */
+  focusShort?: string;
   /** sous-jeux remplacés par leur profil de paiements (« jeu réduit ») */
   collapsed?: Record<string, number[]>;
   /** branches cliquables : nœud concerné + rappel */
@@ -427,7 +434,7 @@ export interface GameTreeSvgProps {
    */
   infoLabelPos?: InfoLabelPos | Record<string, InfoLabelPos>;
   /** encadrés supplémentaires autour de sous-arbres (ex. sous-jeux simultanés) */
-  boxes?: Array<{ root: string; label: string; color?: string; /** marge autour du sous-arbre (défaut : 14) */ pad?: number }>;
+  boxes?: Array<{ root: string; label: string; /** titre plus court, sur téléphone */ short?: string; color?: string; /** marge autour du sous-arbre (défaut : 14) */ pad?: number }>;
   /** afficher le nom du joueur à côté de CHAQUE nœud (par défaut : une fois par niveau) */
   labelAll?: boolean;
   ariaLabel: string;
@@ -438,6 +445,31 @@ export interface GameTreeSvgProps {
 const FONT = 13;
 /** largeur approximative d'un texte (police sans empattement, gras) */
 const textW = (s: string, size = FONT) => s.length * size * 0.68;
+/** même chose, lettre par lettre : plus juste, pour ne pas perdre de place sur téléphone */
+const textWFine = (s: string, size = FONT) =>
+  [...s].reduce(
+    (a, c) => a + (/[ijl.,;:'’\s]/.test(c) ? 0.3 : /[frt()-]/.test(c) ? 0.42 : /[A-Zmw]/.test(c) ? 0.76 : 0.63),
+    0,
+  ) * size;
+
+/** Largeur (px) dont dispose le dessin dans son cadre, suivie quand le cadre change ; 0 tant qu'elle est inconnue. */
+function useRoom(on: boolean) {
+  const ref = useRef<SVGSVGElement>(null);
+  const [room, setRoom] = useState(0);
+  useEffect(() => {
+    const box = ref.current?.parentElement;
+    if (!on || !box) return;
+    const measure = () => {
+      const st = getComputedStyle(box);
+      setRoom(Math.max(0, box.clientWidth - parseFloat(st.paddingLeft) - parseFloat(st.paddingRight)));
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(box);
+    return () => ro.disconnect();
+  }, [on]);
+  return { ref, room };
+}
 
 interface TextSpec {
   x: number;
@@ -447,38 +479,49 @@ interface TextSpec {
   size?: number;
 }
 
-function extent(t: TextSpec): [number, number] {
-  const w = textW(t.text, t.size);
+function extent(t: TextSpec, fine = false): [number, number] {
+  const w = (fine ? textWFine : textW)(t.text, t.size);
   if (t.anchor === "start") return [t.x, t.x + w];
   if (t.anchor === "end") return [t.x - w, t.x];
   return [t.x - w / 2, t.x + w / 2];
 }
 
-/** Arbre de jeu en SVG (forme étendue), lisible sur téléphone. */
-export function GameTreeSvg({
+interface GeometryInput extends Pick<GameTreeSvgProps, "game" | "layout" | "focus"> {
+  chosen: Record<string, number>;
+  showPath: boolean;
+  focusLabel: string;
+  collapsed: Record<string, number[]>;
+  ringLeaves: string[];
+  infoLabels: Record<string, string>;
+  infoLabelPos: InfoLabelPos | Record<string, InfoLabelPos>;
+  boxes: NonNullable<GameTreeSvgProps["boxes"]>;
+  labelAll: boolean;
+  /** version téléphone : marges plus étroites, largeur des textes calculée au plus juste */
+  phone: boolean;
+}
+
+/** Place de chaque élément de l'arbre (nœuds, étiquettes, encadrés) et cadre du dessin. */
+function treeGeometry({
   game,
   layout,
-  chosen = {},
-  dimOthers = false,
-  showPath = false,
+  chosen,
+  showPath,
   focus,
-  focusLabel = "Sous-jeu",
-  collapsed = {},
-  pick,
-  ringLeaves = [],
-  infoLabels = {},
-  infoLabelPos = "right",
-  boxes = [],
-  labelAll = false,
-  emphasizeEdges = false,
-  ariaLabel,
-  maxW = 560,
-  className,
-}: GameTreeSvgProps) {
-  const pos = useMemo(() => layoutTree(game, layout), [game, layout]);
-  const all = useMemo(() => preorder(game.root), [game]);
+  focusLabel,
+  collapsed,
+  ringLeaves,
+  infoLabels,
+  infoLabelPos,
+  boxes,
+  labelAll,
+  phone,
+}: GeometryInput) {
+  const pos = layoutTree(game, layout);
+  const all = preorder(game.root);
   const nPay = game.players.length;
   const comb = layout?.orientation === "comb";
+  const small = phone ? FONT : 12; // noms de nœuds et titres d'encadrés
+  const width = (t: TextSpec) => extent(t, phone);
   const posOf = (key: string): InfoLabelPos =>
     typeof infoLabelPos === "string" ? infoLabelPos : (infoLabelPos[key] ?? "right");
 
@@ -529,7 +572,12 @@ export function GameTreeSvg({
       const my = (p.y + q.y) / 2;
       let spec: TextSpec;
       if (comb) {
-        spec = q.y > p.y ? { x: p.x - 7, y: my + 4, anchor: "end", text: m.action } : { x: mx, y: p.y + 18, anchor: "middle", text: m.action };
+        // « arrêter » à droite de sa branche, « passer » près du nœud de départ :
+        // le cadre d'un sous-jeu ne traverse ainsi aucune étiquette
+        spec =
+          q.y > p.y
+            ? { x: p.x + 7, y: my + 8, anchor: "start", text: m.action }
+            : { x: p.x + (q.x - p.x) * 0.42, y: p.y + 18, anchor: "middle", text: m.action };
       } else if (left) spec = { x: mx - 7, y: my - 2, anchor: "end", text: m.action };
       else if (right) spec = { x: mx + 7, y: my - 2, anchor: "start", text: m.action };
       else spec = { x: mx + 7, y: my, anchor: "start", text: m.action };
@@ -563,10 +611,25 @@ export function GameTreeSvg({
       const off = ringLeaves.includes(n.id) ? 16 : 11; // laisse la place au cercle
       nodeLabels.set(n.id, {
         main: { x: onLeft ? p.x - off : p.x + off, y: p.y + 4, anchor: onLeft ? "end" : "start", text: pname },
-        sub: n.name ? { x: onLeft ? p.x + 10 : p.x - 10, y: p.y - 6, anchor: onLeft ? "start" : "end", text: n.name, size: 12 } : undefined,
+        sub: n.name ? { x: onLeft ? p.x + 10 : p.x - 10, y: p.y - 6, anchor: onLeft ? "start" : "end", text: n.name, size: small } : undefined,
       });
     }
   }
+
+  // ---- libellés des ensembles d'information --------------------------------
+  const infoTexts = new Map<string, TextSpec>();
+  infoGroups.forEach((ns, key) => {
+    if (ns.length < 2 || !infoLabels[key]) return;
+    const pts = ns.map((n) => pos.get(n.id)!).sort((u, v) => u.x - v.x);
+    const a = pts[0];
+    const b = pts[pts.length - 1];
+    infoTexts.set(
+      key,
+      posOf(key) === "middle"
+        ? { x: (a.x + b.x) / 2, y: b.y - 7, anchor: "middle", text: infoLabels[key] }
+        : { x: b.x + (ringLeaves.includes(ns[ns.length - 1].id) ? 16 : 12), y: b.y + 4, anchor: "start", text: infoLabels[key] },
+    );
+  });
 
   // ---- boîte englobante (étiquettes comprises) -----------------------------
   let minX = Infinity;
@@ -576,61 +639,173 @@ export function GameTreeSvg({
     minX = Math.min(minX, a);
     maxX = Math.max(maxX, b);
   };
+  /** demi-largeur occupée par un nœud ou par la colonne de ses paiements */
+  const half = (n: GTNodeOrLeaf) => {
+    if (!phone) return 14;
+    const vals = collapsed[n.id] ?? (n.kind === "leaf" && !n.hidePayoffs ? n.payoffs : []);
+    const ring = ringLeaves.includes(n.id) || pathLeaf === n.id;
+    return Math.max(ring ? 13 : 8, ...vals.map((v) => textWFine(fmt(v)) / 2 + 2));
+  };
   for (const n of visible) {
     const p = pos.get(n.id)!;
-    grow([p.x - 14, p.x + 14]);
+    grow([p.x - half(n), p.x + half(n)]);
     maxY = Math.max(maxY, bottomOf(n));
-    if (n.kind === "leaf" && n.caption) grow(extent({ x: p.x, y: 0, anchor: "middle", text: n.caption }));
+    if (n.kind === "leaf" && n.caption) grow(width({ x: p.x, y: 0, anchor: "middle", text: n.caption }));
   }
-  edgeLabels.forEach((t) => grow(extent(t)));
+  edgeLabels.forEach((t) => grow(width(t)));
   nodeLabels.forEach((l) => {
-    grow(extent(l.main));
-    if (l.sub) grow(extent(l.sub));
+    grow(width(l.main));
+    if (l.sub) grow(width(l.sub));
   });
-  infoGroups.forEach((ns, key) => {
-    if (ns.length < 2 || !infoLabels[key] || posOf(key) === "middle") return;
-    const b = ns.map((n) => pos.get(n.id)!).sort((u, v) => u.x - v.x)[ns.length - 1];
-    grow(extent({ x: b.x + 12, y: 0, anchor: "start", text: infoLabels[key] }));
+  infoTexts.forEach((t, key) => {
+    if (t.anchor === "middle") return;
+    const ns = infoGroups.get(key)!;
+    // sur ordinateur, le cadre ne dépend pas du cercle posé autour du nœud
+    const shift = !phone && ringLeaves.includes(ns[ns.length - 1].id) ? 4 : 0;
+    grow(width({ ...t, x: t.x - shift }));
   });
 
-  const subBox = (rootId: string, pad = 14) => {
+  const subBox = (rootId: string, pad = 14, title = "", titleEnd: "left" | "right" = "left") => {
     const ids = subtreeIds(game.root, rootId);
     const pts = visible.filter((n) => ids.has(n.id));
     const xs: number[] = [];
     pts.forEach((n) => {
       const p = pos.get(n.id)!;
-      xs.push(p.x - 10, p.x + 10);
+      const h = phone ? Math.min(10, half(n)) : 10;
+      xs.push(p.x - h, p.x + h);
     });
     edgeLabels.forEach((t, key) => {
-      if (ids.has(key.split(":")[0])) {
-        const [a, b] = extent(t);
-        xs.push(a, b);
-      }
+      if (ids.has(key.split(":")[0])) xs.push(...width(t));
     });
     nodeLabels.forEach((l, id) => {
-      if (ids.has(id)) {
-        const [a, b] = extent(l.main);
-        xs.push(a, b);
-      }
+      if (ids.has(id)) xs.push(...width(l.main));
     });
     // le nom du joueur de la racine est écrit AU-DESSUS du nœud : la boîte doit l'englober
     const top = Math.min(...pts.map((n) => pos.get(n.id)!.y)) - (comb || rootId === game.root.id ? 32 : 16);
     const bottom = Math.max(...pts.map((n) => bottomOf(n))) + 22;
-    return { x: Math.min(...xs) - pad, y: top, w: Math.max(...xs) - Math.min(...xs) + 2 * pad, h: bottom - top };
+    const m = comb ? (phone ? 5 : 8) : phone ? pad * 0.6 : pad;
+    let x = Math.min(...xs) - m;
+    let w = Math.max(...xs) - Math.min(...xs) + 2 * m;
+    // téléphone, centipède : la boîte n'est jamais plus étroite que son titre
+    const need = (phone || comb) && title ? textWFine(title, small) + 16 : 0;
+    if (need > w) {
+      if (titleEnd === "right" && !comb) x -= need - w; // centipède : à gauche, il y a d'autres nœuds
+      w = need;
+    }
+    return { x, y: top, w, h: bottom - top };
   };
-  for (const { root: b, pad } of [...boxes, ...(focus ? [{ root: focus, pad: undefined }] : [])]) {
-    if (hidden.has(b) || !findNode(game.root, b)) continue;
-    const r = subBox(b, pad);
+  const frames = [
+    ...boxes.map((b) => ({ ...b, label: (phone && b.short) || b.label, end: "left" as const })),
+    ...(focus ? [{ root: focus, label: focusLabel, pad: undefined, end: "right" as const }] : []),
+  ].filter((b) => !hidden.has(b.root) && findNode(game.root, b.root));
+  for (const b of frames) {
+    const r = subBox(b.root, b.pad, b.label, b.end);
     grow([r.x - 2, r.x + r.w + 2]);
     maxY = Math.max(maxY, r.y + r.h + 2);
   }
 
-  minX -= 6;
-  maxX += 6;
-  const minY = -36;
-  maxY += 8;
+  /** nombre de textes qui se touchent ou qui sont traversés par une branche (téléphone seulement) */
+  const clashes = () => {
+    const rects: Array<[number, number, number, number]> = [];
+    const add = (t: TextSpec) => {
+      const [a, b] = width(t);
+      rects.push([a, b, t.y - 10, t.y + 3]);
+    };
+    edgeLabels.forEach(add);
+    nodeLabels.forEach((l) => {
+      add(l.main);
+      if (l.sub) add(l.sub);
+    });
+    infoTexts.forEach(add);
+    const segs: Array<[number, number, number, number]> = [];
+    for (const n of visible) {
+      const p = pos.get(n.id)!;
+      if (payLines(n)) rects.push([p.x - half(n) + 2, p.x + half(n) - 2, p.y + 8, bottomOf(n)]);
+      if (n.kind === "node" && !collapsed[n.id])
+        n.moves.forEach((m) => {
+          const q = pos.get(m.to.id)!;
+          segs.push([p.x, p.y, q.x, q.y]);
+        });
+    }
+    let c = 0;
+    // deux encadrés voisins (dont aucun ne contient l'autre) ne doivent pas se recouvrir
+    frames.forEach((f, i) => {
+      const r = subBox(f.root, f.pad, f.label, f.end);
+      for (const g of frames.slice(i + 1)) {
+        if (subtreeIds(game.root, f.root).has(g.root) || subtreeIds(game.root, g.root).has(f.root)) continue;
+        const o = subBox(g.root, g.pad, g.label, g.end);
+        if (r.x < o.x + o.w + 3 && o.x < r.x + r.w + 3) c += 1;
+      }
+    });
+    rects.forEach((r, i) => {
+      for (const o of rects.slice(i + 1)) if (r[0] < o[1] + 4 && o[0] < r[1] + 4 && r[2] < o[3] && o[2] < r[3]) c += 1;
+      for (const [x1, y1, x2, y2] of segs) {
+        // la branche passe-t-elle dans le rectangle ? (à la hauteur du texte)
+        const ya = Math.max(r[2], Math.min(y1, y2));
+        const yb = Math.min(r[3], Math.max(y1, y2));
+        if (ya > yb || y1 === y2) continue;
+        const at = (y: number) => x1 + ((x2 - x1) * (y - y1)) / (y2 - y1);
+        const a = Math.min(at(ya), at(yb));
+        const b = Math.max(at(ya), at(yb));
+        if (a < r[1] + 2 && b > r[0] - 2) c += 1;
+      }
+    });
+    return c;
+  };
+
+  const side = phone ? 2 : 6;
+  minX -= side;
+  maxX += side;
+  const minY = phone ? -30 : -36;
+  maxY += phone ? 4 : 8;
   const W = maxX - minX;
   const H = maxY - minY;
+  return { pos, visible, hidden, pathEdges, pathLeaf, infoGroups, infoTexts, edgeLabels, nodeLabels, subBox, small, clashes, minX, minY, W, H };
+}
+
+/**
+ * Arbre de jeu en SVG (forme étendue), lisible sur téléphone : là, l'arbre se
+ * resserre de lui-même jusqu'à tenir dans la largeur de l'écran, pour que ses
+ * textes gardent une taille lisible (au moins 11 px).
+ */
+export function GameTreeSvg({
+  game,
+  layout,
+  chosen = {},
+  dimOthers = false,
+  showPath = false,
+  focus,
+  focusLabel: focusTitle = "Sous-jeu",
+  focusShort,
+  collapsed = {},
+  pick,
+  ringLeaves = [],
+  infoLabels = {},
+  infoLabelPos = "right",
+  boxes = [],
+  labelAll = false,
+  emphasizeEdges = false,
+  ariaLabel,
+  maxW = 560,
+  className,
+}: GameTreeSvgProps) {
+  const phone = useCompact();
+  const { ref, room } = useRoom(phone);
+  const focusLabel = (phone && focusShort) || focusTitle;
+  const build = (lay: TreeLayoutOpts | undefined) =>
+    treeGeometry({ game, layout: lay, chosen, showPath, focus, focusLabel, collapsed, ringLeaves, infoLabels, infoLabelPos, boxes, labelAll, phone });
+  let geo = build(layout);
+  if (phone) {
+    const target = (room || 284) / 0.88;
+    const start = geo.clashes();
+    const base = layout?.leafGap ?? (layout?.orientation === "comb" ? 78 : 70);
+    for (let gap = base - 2; geo.W > target && gap >= 28; gap -= 2) {
+      const next = build({ ...layout, leafGap: gap });
+      if (next.clashes() > start) break;
+      geo = next;
+    }
+  }
+  const { pos, visible, hidden, pathEdges, pathLeaf, infoGroups, infoTexts, edgeLabels, nodeLabels, subBox, small, minX, minY, W, H } = geo;
 
   // halo couleur de fond de carte (lisible en mode clair comme en mode sombre)
   const halo = { style: { stroke: "var(--color-card, #fff)" }, strokeWidth: 3, paintOrder: "stroke" as const };
@@ -653,6 +828,7 @@ export function GameTreeSvg({
 
   return (
     <svg
+      ref={ref}
       viewBox={`${minX} ${minY} ${W} ${H}`}
       className={cn("mx-auto block h-auto w-full", className)}
       style={{ maxWidth: Math.min(maxW, W * 1.2) }}
@@ -663,24 +839,25 @@ export function GameTreeSvg({
       {/* encadrés (sous-jeux) */}
       {boxes.map((b, i) => {
         if (hidden.has(b.root) || !findNode(game.root, b.root)) return null;
-        const r = subBox(b.root, b.pad);
+        const title = (phone && b.short) || b.label;
+        const r = subBox(b.root, b.pad, title);
         const col = b.color ?? C.sky;
         return (
           <g key={`box${i}`}>
             <rect x={r.x} y={r.y} width={r.w} height={r.h} rx={12} fill={col} fillOpacity={0.06} stroke={col} strokeDasharray="6 4" strokeWidth={1.4} />
-            <text x={r.x + 8} y={r.y + r.h - 7} fontSize={12} fontWeight={700} fill={col}>
-              {b.label}
+            <text x={r.x + 8} y={r.y + r.h - 7} fontSize={small} fontWeight={700} fill={col}>
+              {title}
             </text>
           </g>
         );
       })}
       {focus && !hidden.has(focus) && findNode(game.root, focus)
         ? (() => {
-            const r = subBox(focus);
+            const r = subBox(focus, undefined, focusLabel, "right");
             return (
               <g>
                 <rect x={r.x} y={r.y} width={r.w} height={r.h} rx={14} fill={C.gold} fillOpacity={0.08} stroke={C.gold} strokeDasharray="7 5" strokeWidth={1.8} />
-                <text x={r.x + r.w - 8} y={r.y + r.h - 7} textAnchor="end" fontSize={12} fontWeight={700} fill={C.gold} {...halo}>
+                <text x={r.x + r.w - 8} y={r.y + r.h - 7} textAnchor="end" fontSize={small} fontWeight={700} fill={C.gold} {...halo}>
                   {focusLabel}
                 </text>
               </g>
@@ -694,20 +871,21 @@ export function GameTreeSvg({
         const pts = ns.map((n) => pos.get(n.id)!).sort((a, b) => a.x - b.x);
         const a = pts[0];
         const b = pts[pts.length - 1];
+        const t = infoTexts.get(key);
         return (
           <g key={`is-${key}`}>
             <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={C.ink} strokeWidth={1.6} strokeDasharray="6 5" />
-            {infoLabels[key] ? (
+            {t ? (
               <text
-                x={posOf(key) === "middle" ? (a.x + b.x) / 2 : b.x + (ringLeaves.includes(ns[ns.length - 1].id) ? 16 : 12)}
-                y={posOf(key) === "middle" ? b.y - 7 : b.y + 4}
-                textAnchor={posOf(key) === "middle" ? "middle" : "start"}
+                x={t.x}
+                y={t.y}
+                textAnchor={t.anchor}
                 fontSize={FONT}
                 fontWeight={700}
                 fill={game.players[ns[0].player]?.color ?? C.ink}
                 {...halo}
               >
-                {infoLabels[key]}
+                {t.text}
               </text>
             ) : null}
           </g>
@@ -740,7 +918,7 @@ export function GameTreeSvg({
                 strokeLinecap="round"
               />
               <text x={t.x} y={t.y} textAnchor={t.anchor} fontSize={FONT} fontWeight={isChosen ? 800 : 600} fill={color} {...halo}>
-                {m.action}
+                {withSub(m.action, true)}
               </text>
               {pickable ? (
                 <line
@@ -813,7 +991,7 @@ export function GameTreeSvg({
                     {lab.main.text}
                   </text>
                   {lab.sub ? (
-                    <text x={lab.sub.x} y={lab.sub.y} textAnchor={lab.sub.anchor} fontSize={12} fontStyle="italic" fill={C.soft} {...halo}>
+                    <text x={lab.sub.x} y={lab.sub.y} textAnchor={lab.sub.anchor} fontSize={small} fontStyle="italic" fill={C.soft} {...halo}>
                       <SubName name={lab.sub.text} />
                     </text>
                   ) : null}
@@ -995,7 +1173,8 @@ export function BackwardInductionPlayer({
         dimOthers
         showPath={done}
         focus={cur?.nodeId}
-        focusLabel="Sous-jeu étudié"
+        focusLabel={layout?.orientation === "comb" ? "Sous-jeu" : "Sous-jeu étudié"}
+        focusShort="Sous-jeu"
         collapsed={collapsed}
         infoLabels={infoLabels}
         pick={guessing && curNode ? { nodeId: curNode.id, onPick: (p) => setGuess({ step: k, pick: p }) } : undefined}

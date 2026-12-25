@@ -502,7 +502,7 @@ function sName(g: Game, i: 0 | 1, s: number): string {
   return i === 0 ? g.rows[s] : g.cols[s];
 }
 function prof(g: Game, r: number, c: number): string {
-  return `(${g.rs[r]}, ${g.cs[c]})`;
+  return `(${g.rs[r]},\u00a0${g.cs[c]})`;
 }
 function listProfiles(g: Game, keys: Key[]): string {
   if (keys.length === 0) return "—";

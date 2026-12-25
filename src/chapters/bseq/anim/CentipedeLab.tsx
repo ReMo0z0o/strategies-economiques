@@ -9,7 +9,7 @@
  * Choix et issues CALCULÉS (backwardInduction, playPath) ; seuls les
  * pourcentages 15 % / 85 % viennent des slides.
  */
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { InteractiveCard, ChoiceChips } from "@/components/course/Interactive";
 import {
   BackwardInductionPlayer,
@@ -29,6 +29,7 @@ import {
   type GTNodeOrLeaf,
 } from "@/chapters/shared/gametree";
 import { fmt } from "@/chapters/shared/plot";
+import { useCompact } from "@/chapters/shared/use-compact";
 
 const PLAYERS = [
   { name: "J1", color: GT_COLORS[0] },
@@ -73,22 +74,9 @@ const GAME = build(false);
 /** même jeu, avec la part de la classe sous les feuilles */
 const LAB_GAME = build(true);
 const LAYOUT = { orientation: "comb" as const, leafGap: 64, levelGap: 74 };
-const LAYOUT_N = { orientation: "comb" as const, leafGap: 46, levelGap: 66 };
+const LAYOUT_N = { ...LAYOUT, levelGap: 66, lastGap: 1 };
 const LAB_LAYOUT = { orientation: "comb" as const, leafGap: 84, levelGap: 78 };
-const LAB_LAYOUT_N = { orientation: "comb" as const, leafGap: 48, levelGap: 70 };
-
-/** écran étroit (téléphone) : arbre resserré pour rester lisible */
-function useNarrow() {
-  const [narrow, setNarrow] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia("(max-width: 639px)");
-    const on = () => setNarrow(mq.matches);
-    on();
-    mq.addEventListener("change", on);
-    return () => mq.removeEventListener("change", on);
-  }, []);
-  return narrow;
-}
+const LAB_LAYOUT_N = { ...LAB_LAYOUT, levelGap: 70, lastGap: 1 };
 
 function Act({ p, a }: { p: number; a: string }) {
   return <strong style={{ color: PLAYERS[p].color }}>{a}</strong>;
@@ -104,7 +92,7 @@ export function CentipedeLab() {
       .map((n) => [n.id, 1]),
   );
   const [path, setPath] = useState<"enps" | "passe">("enps");
-  const narrow = useNarrow();
+  const narrow = useCompact(); // téléphone : l'arbre est moins haut (il se resserre de lui-même en largeur)
 
   // issues successives le long du jeu (arrêt au nœud i, puis fin)
   const outcomes = [...STOPS, END];

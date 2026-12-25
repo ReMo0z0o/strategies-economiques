@@ -362,7 +362,7 @@ export function PartComportemental() {
         <CardGrid
           items={[
             {
-              title: "Utilité d'acquisition / de consommation",
+              title: "Utilité d'acquisition / de consommation",
               body: (
                 <>
                   C'est le <strong>surplus du consommateur</strong> au sens de la théorie

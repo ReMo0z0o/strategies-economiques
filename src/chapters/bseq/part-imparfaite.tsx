@@ -838,8 +838,8 @@ function SectionMarchePublic() {
           infoLabels={{ f2: "Firme 2" }}
           infoLabelPos="middle"
           boxes={[
-            { root: "u", label: "Sous-jeu suivant U" },
-            { root: "d", label: "Sous-jeu suivant D (simultané)", color: "#a16207" },
+            { root: "u", label: "Sous-jeu suivant U", short: "Sous-jeu U" },
+            { root: "d", label: "Sous-jeu suivant D (simultané)", short: "Sous-jeu D (simultané)", color: "#a16207" },
           ]}
           ariaLabel="Arbre du marché public avec deux encadrés : le sous-jeu qui suit Une (firme 1 seule) et le sous-jeu simultané qui suit Deux."
         />
@@ -1573,7 +1573,7 @@ function SectionExercices() {
                   />
                 </TreeFigure>
                 <p>
-                  ENPS : <strong>(Be, cg)</strong>, résultat (2 ; 1). Note que l'ENPS contient e et
+                  ENPS : <strong>(Be, cg)</strong>, résultat (2 ; 1). Note que l'ENPS contient e et
                   c, deux actions qui ne sont jamais jouées : un ENPS dit aussi ce qui se passerait
                   hors du chemin suivi.
                 </p>
@@ -1587,21 +1587,21 @@ function SectionExercices() {
                 <p>
                   Le résultat (2 ; 1) est atteint dès que J1 joue B en <M tex="x_0" /> et J2 joue g
                   en <span className="whitespace-nowrap"><M tex="x_2" />.</span> Ce que prévoient leurs stratégies ailleurs n'y change rien. Il
-                  y a donc <strong>4 profils</strong> : (Be, cg), (Be, dg), (Bf, cg), (Bf, dg).
+                  y a donc <strong>4 profils</strong> : (Be, cg), (Be, dg), (Bf, cg), (Bf, dg).
                 </p>
                 <UL>
                   <li>
-                    <strong>(Be, cg)</strong> : EN, et c'est l'ENPS.
+                    <strong>(Be, cg)</strong> : EN, et c'est l'ENPS.
                   </li>
                   <li>
-                    <strong>(Bf, cg)</strong> : EN (aucun joueur ne gagne à dévier seul : avec cg, A
+                    <strong>(Bf, cg)</strong> : EN (aucun joueur ne gagne à dévier seul : avec cg, A
                     ne rapporte que 1 à J1), mais <strong>pas ENPS</strong>. Dans le sous-jeu qui
                     commence en <span className="whitespace-nowrap"><M tex="x_3" />,</span> f rapporte 0 à J1 au lieu de 4 : ce n'est pas un EN
                     de ce sous-jeu. Comme <M tex="x_3" /> n'est jamais atteint, ce mauvais plan ne
                     coûte rien dans le jeu complet.
                   </li>
                   <li>
-                    <strong>(Be, dg)</strong> et <strong>(Bf, dg)</strong> : <strong>pas des EN</strong>.
+                    <strong>(Be, dg)</strong> et <strong>(Bf, dg)</strong> : <strong>pas des EN</strong>.
                     Si J2 prévoit d en <span className="whitespace-nowrap"><M tex="x_1" />,</span> J1 gagne à dévier vers Ae : A, puis d, puis
                     e lui rapporte 4 au lieu de 2.
                   </li>
@@ -1612,7 +1612,7 @@ function SectionExercices() {
         ]}
         result={
           <p>
-            4 stratégies pour chacun, 16 profils. ENPS : (Be, cg), résultat (2 ; 1). Quatre profils
+            4 stratégies pour chacun, 16 profils. ENPS : (Be, cg), résultat (2 ; 1). Quatre profils
             mènent à ce résultat, deux sont des EN, un seul est l'ENPS (même idée qu'au slide 18).
           </p>
         }
@@ -1660,7 +1660,7 @@ function SectionExercices() {
                 </p>
                 <MB tex="S_2 = \{ac,\ ad,\ bc,\ bd\}" />
                 <p>
-                  Pour remplir une case, on suit l'arbre. Exemple : (G, bc) : J1 joue G, J2 répond
+                  Pour remplir une case, on suit l'arbre. Exemple : (G, bc) : J1 joue G, J2 répond
                   par la première lettre de son plan, b, donc (0 ; 0). La seconde lettre (c) ne sert
                   pas, car le nœud qui suit D n'est pas atteint.
                 </p>
@@ -1702,7 +1702,7 @@ function SectionExercices() {
                 </p>
                 <p>
                   Les cases où les deux se croisent sont les EN :{" "}
-                  <strong>(G, ac)</strong>, <strong>(G, ad)</strong> et <strong>(D, bc)</strong>.
+                  <strong>(G, ac)</strong>, <strong>(G, ad)</strong> et <strong>(D, bc)</strong>.
                   D'après le théorème du slide 5, ce sont aussi les EN du jeu séquentiel. Vérifie
                   avec les boutons :
                 </p>
@@ -1736,7 +1736,7 @@ function SectionExercices() {
               <p>
                 Après G, J2 compare a (1) et b (0) : il joue a (H1). Après D, il compare c (2) et d
                 (1) : il joue c (H1). J1 anticipe (H2.1) : G lui rapporte 3, D lui rapporte 2. Il
-                joue G. ENPS : <strong>(G, ac)</strong>, résultat (3 ; 1).
+                joue G. ENPS : <strong>(G, ac)</strong>, résultat (3 ; 1).
               </p>
             ),
           },
@@ -1745,16 +1745,16 @@ function SectionExercices() {
             content: (
               <>
                 <p>
-                  <strong>(D, bc) : la menace non crédible.</strong> J2 « menace » de jouer b si J1
+                  <strong>(D, bc) : la menace non crédible.</strong> J2 « menace » de jouer b si J1
                   joue G, ce qui leur donnerait 0 à tous les deux. Face à cette menace, J1 préfère D
                   (2 &gt; 0), et J2 obtient 2 au lieu de 1. Mais la menace n'est pas crédible : si J1
                   jouait vraiment G, J2 rationnel jouerait a (1 &gt; 0). Dans le sous-jeu qui suit
-                  G, b n'est pas un EN : (D, bc) n'est donc pas parfait en sous-jeux. C'est
+                  G, b n'est pas un EN : (D, bc) n'est donc pas parfait en sous-jeux. C'est
                   exactement le (P, G) du jeu de l'entrée.
                 </p>
                 <p>
-                  <strong>(G, ad) : même résultat que l'ENPS, mais pas ENPS.</strong> Il mène à
-                  (3 ; 1), comme (G, ac). Mais le plan de J2 prévoit d après D, alors que c lui
+                  <strong>(G, ad) : même résultat que l'ENPS, mais pas ENPS.</strong> Il mène à
+                  (3 ; 1), comme (G, ac). Mais le plan de J2 prévoit d après D, alors que c lui
                   rapporterait 2 au lieu de 1. Dans le sous-jeu qui suit D, d n'est pas un EN. Ce
                   nœud n'étant pas atteint, l'erreur ne se voit pas dans le jeu complet.
                 </p>
@@ -1764,8 +1764,8 @@ function SectionExercices() {
         ]}
         result={
           <p>
-            3 EN : (G, ac), (G, ad), (D, bc). Seul (G, ac) est un ENPS. (D, bc) repose sur la menace
-            non crédible « b si G » ; (G, ad) contient un choix irrationnel hors du chemin suivi.
+            3 EN : (G, ac), (G, ad), (D, bc). Seul (G, ac) est un ENPS. (D, bc) repose sur la menace
+            non crédible « b si G » ; (G, ad) contient un choix irrationnel hors du chemin suivi.
           </p>
         }
       />
@@ -1803,8 +1803,7 @@ function SectionExercices() {
             content: (
               <p>
                 J1 décide en <M tex="x_0" /> et en <M tex="x_3" /> : <M tex="2 \times 2 = 4" />{" "}
-                stratégies (Ae, Af, Be, Bf). J2 n'a qu'un nœud (<span className="whitespace-nowrap"><M tex="x_1" />)</span> : 2 stratégies (a,
-                b). J3 aussi (<span className="whitespace-nowrap"><M tex="x_2" />)</span> : 2 stratégies (g, d).
+                stratégies (Ae, Af, Be, Bf). J2 n'a qu'un nœud (<span className="whitespace-nowrap"><M tex="x_1" />)</span> : 2 stratégies (a, b). J3 aussi (<span className="whitespace-nowrap"><M tex="x_2" />)</span> : 2 stratégies (g, d).
               </p>
             ),
           },
@@ -1939,7 +1938,7 @@ function SectionExercices() {
                   La firme 1 a deux ensembles d'information (le départ, et après Entrer) :{" "}
                   <M tex="2 \times 2 = 4" /> stratégies.
                 </p>
-                <MB tex="S_1 = \{(\text{Passer}, X),\ (\text{Passer}, Y),\ (\text{Entrer}, X),\ (\text{Entrer}, Y)\}" />
+                <MB tex="\begin{aligned} S_1 = \{\,&(\text{Passer}, X),\ (\text{Passer}, Y), \\ &(\text{Entrer}, X),\ (\text{Entrer}, Y)\,\} \end{aligned}" />
                 <p>
                   La firme 2 a un seul ensemble d'information : <span className="whitespace-nowrap"><M tex="S_2 = \{x, y\}" />.</span>
                 </p>
@@ -1984,22 +1983,22 @@ function SectionExercices() {
             ),
           },
           {
-            title: "c) Piste 1 : le sous-jeu joue (X, x)",
+            title: "c) Piste 1 : le sous-jeu joue (X, x)",
             content: (
               <p>
                 Le sous-jeu est remplacé par (4 ; 1). Au départ, la firme 1 compare Entrer (4) et
-                Passer (2) : elle entre. <strong>ENPS n° 1</strong> :{" "}
+                Passer (2) : elle entre. <strong>ENPS n° 1</strong> :{" "}
                 <span className="whitespace-nowrap"><M tex="s_1 = (\text{Entrer}, X)" />,</span> <span className="whitespace-nowrap"><M tex="s_2 = x" />.</span> Résultat (4 ; 1).
               </p>
             ),
           },
           {
-            title: "c) Piste 2 : le sous-jeu joue (Y, y)",
+            title: "c) Piste 2 : le sous-jeu joue (Y, y)",
             content: (
               <>
                 <p>
                   Le sous-jeu est remplacé par (1 ; 3). La firme 1 compare Entrer (1) et Passer (2) :
-                  elle passe. <strong>ENPS n° 2</strong> : <span className="whitespace-nowrap"><M tex="s_1 = (\text{Passer}, Y)" />,</span>{" "}
+                  elle passe. <strong>ENPS n° 2</strong> : <span className="whitespace-nowrap"><M tex="s_1 = (\text{Passer}, Y)" />,</span>{" "}
                   <span className="whitespace-nowrap"><M tex="s_2 = y" />.</span> Résultat (2 ; 4).
                 </p>
                 <p>
@@ -2027,8 +2026,8 @@ function SectionExercices() {
                 <p>
                   Payoff espéré de la firme 1 dans le sous-jeu : <M tex="4 \times \tfrac15 = 0{,}8" />{" "}
                   (même chose avec Y : <span className="whitespace-nowrap"><M tex="1 - \tfrac15 = 0{,}8" />).</span> Au départ :{" "}
-                  <span className="whitespace-nowrap"><M tex="2 > 0{,}8" />,</span> elle passe. <strong>ENPS n° 3</strong> :{" "}
-                  <span className="whitespace-nowrap"><M tex="s_1 = (\text{Passer} ;\ X \text{ avec proba } 3/4)" />,</span>{" "}
+                  <span className="whitespace-nowrap"><M tex="2 > 0{,}8" />,</span> elle passe. <strong>ENPS n° 3</strong> :{" "}
+                  <M tex="s_1 = (\text{Passer} ;" />{" "}<span className="whitespace-nowrap"><M tex="X \text{ avec proba } 3/4)" />,</span>{" "}
                   <span className="whitespace-nowrap"><M tex="s_2 = x \text{ avec proba } 1/5" />.</span>
                 </p>
               </>
@@ -2231,8 +2230,8 @@ function SectionExercices() {
                   <span className="whitespace-nowrap"><M tex="2 + 2 + 2 = 6" />.</span>
                 </p>
                 <p>
-                  <strong>f) Faux.</strong> Un même résultat peut être atteint par plusieurs profils : au slide 18, le résultat (2 ; 0) est atteint par (DG, E), (DG, F), (DH, E) et
-                  (DH, F).
+                  <strong>f) Faux.</strong> Un même résultat peut être atteint par plusieurs profils : au slide 18, le résultat (2 ; 0) est atteint par (DG, E), (DG, F), (DH, E) et
+                  (DH, F).
                 </p>
               </>
             ),
@@ -2372,14 +2371,14 @@ function SectionChecklist() {
             text: "Parce que, dans le sous-jeu qui suit Entrer, Guerre n'est pas un EN : la firme 2 préfère Accommoder.",
             correct: true,
             explain:
-              "Oui (slide 11) : Guerre est dominée dans ce sous-jeu (0 < 1). La menace de guerre n'est pas crédible.",
+              "Oui (slide 11) : Guerre est dominée dans ce sous-jeu (0 < 1). La menace de guerre n'est pas crédible.",
           },
           {
-            text: "Parce que (P, G) n'est pas un équilibre de Nash.",
+            text: "Parce que (P, G) n'est pas un équilibre de Nash.",
             explain: "Si : c'est un EN de la forme normale (slide 5). Il n'est simplement pas parfait en sous-jeux.",
           },
           {
-            text: "Parce que la firme 1 y gagne moins qu'en (E, A).",
+            text: "Parce que la firme 1 y gagne moins qu'en (E, A).",
             explain:
               "Ce n'est pas le critère : un ENPS se reconnaît à ce que les stratégies forment un EN dans chaque sous-jeu.",
           },
@@ -2414,7 +2413,7 @@ function SectionChecklist() {
             text: "Pour d, qui n'est pas son favori.",
             correct: true,
             explain:
-              "S'il votait D, le militant de Gauche répondrait G et l'Électeur élirait G, le pire candidat pour lui. Avec d, g est élu, ce qu'il préfère à G (slides 24-25).",
+              "S'il votait D, le militant de Gauche répondrait G et l'Électeur élirait G, le pire candidat pour lui. Avec d, g est élu, ce qu'il préfère à G (slides 24‑25).",
           },
           {
             text: "Pour D, son candidat favori.",

@@ -662,7 +662,7 @@ export function PartFondements() {
         <Lead>
           La <strong>forme normale</strong> d'un jeu, c'est sa fiche d'identité : un tableau qui
           résume d'un coup d'œil les joueurs, leurs stratégies et tous les payoffs. C'est l'outil
-          n° 1 du chapitre : si tu sais le lire les yeux fermés, toute la suite devient facile.
+          n° 1 du chapitre : si tu sais le lire les yeux fermés, toute la suite devient facile.
         </Lead>
 
         <H4>Les règles de lecture (slide 8)</H4>

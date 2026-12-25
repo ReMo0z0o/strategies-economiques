@@ -267,7 +267,7 @@ function BackwardTwoPeriods() {
                   key={a + b}
                   className="rounded-full border bg-background px-2.5 py-1 text-[12.5px] tabular-nums"
                 >
-                  après ({a}, {b}) → (2 ; 2)
+                  après ({a},&nbsp;{b}) → (2 ; 2)
                 </span>
               ))}
             </div>

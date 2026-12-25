@@ -276,7 +276,7 @@ export function EntryGameExplorer() {
     () =>
       ([[0, 0], [1, 1], [0, 1], [1, 0]] as const).map(([i, j]) => ({
         value: `${i}-${j}`,
-        label: `(${short(nf.rows[i])}, ${short(nf.cols[j])})`,
+        label: `(${short(nf.rows[i])},\u00a0${short(nf.cols[j])})`,
       })),
     [nf],
   );
@@ -287,7 +287,7 @@ export function EntryGameExplorer() {
   const choice: Choice = { ...row.choice, ...col.choice };
   const path = playPath(GAME, choice);
   const outcome = path.leaf?.payoffs ?? [];
-  const prof = `(${short(row)}, ${short(col)})`;
+  const prof = `(${short(row)},\u00a0${short(col)})`;
 
   // EN : jeu complet ; ENPS : EN dans chaque sous-jeu (le jeu complet compris)
   const checks = DECISION_NODES.map((n) => checkSubgame(n, choice));
@@ -300,7 +300,7 @@ export function EntryGameExplorer() {
   const bi = useMemo(() => choicesOf(backwardInduction(GAME)), []);
   const spneRow = nf.rows.findIndex((s) => Object.entries(s.choice).every(([id, k]) => bi[id] === k));
   const spneCol = nf.cols.findIndex((s) => Object.entries(s.choice).every(([id, k]) => bi[id] === k));
-  const spneName = `(${short(nf.rows[spneRow])}, ${short(nf.cols[spneCol])})`;
+  const spneName = `(${short(nf.rows[spneRow])},\u00a0${short(nf.cols[spneCol])})`;
 
   const f2 = DECISION_NODES.find((n) => n.player === 1)!;
   const f2Reached = path.ids.includes(f2.id);
@@ -424,7 +424,7 @@ export function EntryGameExplorer() {
                   <span className="font-semibold text-emerald-700">est bien une meilleure réponse ✓</span>
                 ) : (
                   <span className="font-semibold text-rose-700">
-                    n'en est pas une ({fmt(vals[choice[c.node.id]].v)} &lt; {fmt(best)}) ✗
+                    n'en est pas une ({fmt(vals[choice[c.node.id]].v)}&nbsp;&lt;&nbsp;{fmt(best)}) ✗
                   </span>
                 )}
               </p>

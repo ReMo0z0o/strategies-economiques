@@ -669,7 +669,7 @@ export function GameTreeTimeline() {
       {/* le plan (β, α) : chaque cas = un ensemble de contrats (slide 9) */}
       <div className="mt-4">
         <div className="mb-1 text-[13px] font-semibold">
-          Les contrats du Cas {cas} dans le plan (β, α)
+          Les contrats du Cas {cas} dans le plan (β, α)
         </div>
         <PlotSvg p={p} label={`Plan des contrats : bonus β en abscisse, partie fixe α en ordonnée, Cas ${cas}`}>
           {cas === "3" ? (
@@ -735,7 +735,7 @@ export function GameTreeTimeline() {
             contrats possibles du Cas {cas} : {K.set}
           </span>
           {step === "3" ? (
-            <span>③ En chaque contrat (β, α), l'agent choisit {cas === "1" ? "e* = 0" : "e* = β"}.</span>
+            <span>③ En chaque contrat (β, α), l'agent choisit {cas === "1" ? "e* = 0" : "e* = β"}.</span>
           ) : null}
           {showCP ? (
             <span className="inline-flex items-center gap-2">
@@ -1095,7 +1095,7 @@ export function ContractLab() {
     tone = "warn";
     msg = (
       <>
-        🚫 <strong>L'agent refuse le contrat !</strong> Avec ce couple (α, β), son utilité
+        🚫 <strong>L'agent refuse le contrat !</strong> Avec ce couple (α, β), son utilité
         espérée serait {fmt(uaRaw)} {"<"} ũ = 0. La contrainte de participation est violée :
         personne ne gagne rien. Remonte α ou β.
       </>

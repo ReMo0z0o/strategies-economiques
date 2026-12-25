@@ -13,6 +13,7 @@ import {
   SliderControl,
   ChoiceChips,
 } from "@/components/course/Interactive";
+import { withSub } from "../shared/sub";
 import { useCompact } from "../shared/use-compact";
 
 /* ------------------------------------------------------------------ */
@@ -1545,7 +1546,7 @@ function ProspectPanel({
           anchor={wref > 400 ? "start" : "end"}
           fill={GOLD}
         >
-          w_ref
+          {withSub("w_ref", true)}
         </HaloText>
         <Dot p={p} x={W_SURE} y={uL} fill={RED} r={5} />
         <Dot p={p} x={W_SURE} y={uS} fill={GREEN} r={5} />
@@ -1581,19 +1582,19 @@ export function WidgetProspect() {
   return (
     <InteractiveCard
       title="Widget 5 · Rationnel contre perspectives : les étrennes"
-      subtitle="Les deux versions de l'expérience mènent aux MÊMES richesses finales : 400 € certains (option sûre) ou 300 € / 500 € à pile ou face (loterie). Seul le point de référence w_ref change. Premier panneau : l'Econo de la théorie rationnelle (u(w) = √w) ; second panneau : l'Humain de la théorie des perspectives (u(w, w_ref) = √(w − w_ref) au-dessus de w_ref, −2·√(w_ref − w) en dessous)."
+      subtitle={withSub("Les deux versions de l'expérience mènent aux MÊMES richesses finales : 400 € certains (option sûre) ou 300 € / 500 € à pile ou face (loterie). Seul le point de référence w_ref change. Premier panneau : l'Econo de la théorie rationnelle (u(w) = √w) ; second panneau : l'Humain de la théorie des perspectives (u(w, w_ref) = √(w − w_ref) au-dessus de w_ref, −2·√(w_ref − w) en dessous).")}
       controls={
         <ChoiceChips
           label="Point de référence (étrennes reçues)"
           value={frame}
           onChange={setFrame}
           options={[
-            { value: "A", label: "A · w_ref = 300 €" },
-            { value: "B", label: "B · w_ref = 500 €" },
+            { value: "A", label: withSub("A · w_ref = 300 €") },
+            { value: "B", label: withSub("B · w_ref = 500 €") },
           ]}
         />
       }
-      footer="Théorie rationnelle : changer w_ref ne change rien — la courbe ne bouge pas et l'option sûre gagne toujours (20 > 19,84). Théorie des perspectives : toute la courbe glisse avec w_ref : la même richesse finale de 400 € est un gain de 100 € (partie concave) avec w_ref = 300 €, puis une perte de 100 € (partie convexe) avec w_ref = 500 €. Le verdict s'inverse."
+      footer={withSub("Théorie rationnelle : changer w_ref ne change rien — la courbe ne bouge pas et l'option sûre gagne toujours (20 > 19,84). Théorie des perspectives : toute la courbe glisse avec w_ref : la même richesse finale de 400 € est un gain de 100 € (partie concave) avec w_ref = 300 €, puis une perte de 100 € (partie convexe) avec w_ref = 500 €. Le verdict s'inverse.")}
     >
       <div className="grid gap-4 sm:grid-cols-2">
         <ProspectPanel
@@ -1606,7 +1607,7 @@ export function WidgetProspect() {
           aria="Théorie rationnelle : courbe u(w) = √w lisse, qui ne bouge pas quand le point de référence change"
         />
         <ProspectPanel
-          title="Théorie des perspectives · u(w, w_ref)"
+          title={withSub("Théorie des perspectives · u(w, w_ref)")}
           f={fPro}
           yr={[-36, 20]}
           yticks={[-30, -20, -10, 0, 10]}
@@ -1622,7 +1623,7 @@ export function WidgetProspect() {
             value: `sûr ${fmt(rS, 2)} > loterie ${fmt(rL, 2)} → sûr (A et B)`,
           },
           {
-            label: `Perspectives (w_ref = ${wref} €) :`,
+            label: withSub(`Perspectives (w_ref = ${wref} €) :`),
             value: `sûr ${fmt(pS, 2).replace("-", "−")} ${sureWins ? ">" : "<"} loterie ${fmt(pL, 2).replace("-", "−")}`,
           },
           {
@@ -1632,12 +1633,12 @@ export function WidgetProspect() {
           },
         ]}
       />
-      <WidgetMsg>{msg}</WidgetMsg>
+      <WidgetMsg>{withSub(msg)}</WidgetMsg>
       <WidgetMsg>
         Aversion à la perte (slide 41) : à écart égal du point de référence, une perte pèse deux
         fois plus qu'un gain. Avec cette fonction, 100 € de gain valent √100 = +10, 100 € de perte
         valent −2·√100 = −20 ; pour le premier euro : +1 contre −2. D'où le coude de la courbe des
-        perspectives en w_ref (aucun coude pour la courbe rationnelle : une seule tangente, comme
+        perspectives en w<sub>ref</sub> (aucun coude pour la courbe rationnelle : une seule tangente, comme
         au slide 40).
       </WidgetMsg>
     </InteractiveCard>

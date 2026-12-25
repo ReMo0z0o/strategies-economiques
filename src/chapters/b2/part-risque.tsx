@@ -580,7 +580,7 @@ export function PartRisque() {
               ),
             },
             {
-              title: "La CP saturée (slides 16-17)",
+              title: "La CP saturée (slides 16‑17)",
               content: (
                 <>
                   <p>
@@ -841,7 +841,7 @@ export function PartRisque() {
               ),
             },
             {
-              title: "c) Ce qui change avec un agent averse au risque (slides 21-22)",
+              title: "c) Ce qui change avec un agent averse au risque (slides 21‑22)",
               content: (
                 <p>
                   La franchise (<M tex="\beta = 1" />) fait porter à l'agent tout le risque lié à{" "}

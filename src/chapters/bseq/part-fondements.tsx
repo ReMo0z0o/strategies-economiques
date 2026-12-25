@@ -197,7 +197,7 @@ function MiniTbl({ head, rows }: { head: ReactNode[]; rows: ReactNode[][] }) {
             {head.map((h, i) => (
               <th
                 key={i}
-                className="px-2.5 py-2 text-left text-[11.5px] font-bold uppercase tracking-wide text-muted-foreground sm:px-3.5"
+                className="px-2.5 py-2 text-left text-[11.5px] max-[23.75rem]:px-2 font-bold uppercase tracking-wide text-muted-foreground sm:px-3.5"
               >
                 {h}
               </th>
@@ -208,7 +208,7 @@ function MiniTbl({ head, rows }: { head: ReactNode[]; rows: ReactNode[][] }) {
           {rows.map((r, i) => (
             <tr key={i} className="border-t">
               {r.map((c, j) => (
-                <td key={j} className="px-2.5 py-2 align-top sm:px-3.5">
+                <td key={j} className="px-2.5 py-2 align-top max-[23.75rem]:px-2 sm:px-3.5">
                   {c}
                 </td>
               ))}

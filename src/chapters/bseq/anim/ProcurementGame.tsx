@@ -112,14 +112,14 @@ export function ProcurementGame() {
       : step === 1
         ? {
             boxes: [
-              { root: "u", label: "Sous-jeu suivant U" },
-              { root: "d", label: "Sous-jeu suivant D", color: "#a16207" },
+              { root: "u", label: "Sous-jeu suivant U", short: "Sous-jeu U" },
+              { root: "d", label: "Sous-jeu suivant D", short: "Sous-jeu D", color: "#a16207" },
             ],
           }
         : step === 2
-          ? { focus: "u", focusLabel: "Sous-jeu suivant U", chosen: { u: uBest }, dimOthers: true }
+          ? { focus: "u", focusLabel: "Sous-jeu suivant U", focusShort: "Sous-jeu U", chosen: { u: uBest }, dimOthers: true }
           : step === 3
-            ? { focus: "d", focusLabel: "Sous-jeu suivant D", chosen: { d: d1, d2h: d2, d2b: d2 }, dimOthers: true }
+            ? { focus: "d", focusLabel: "Sous-jeu suivant D", focusShort: "Sous-jeu D", chosen: { d: d1, d2h: d2, d2b: d2 }, dimOthers: true }
             : { collapsed: { u: red[0], d: red[1] }, chosen: { f: fBest }, dimOthers: true, showPath: true };
 
   return (
@@ -295,7 +295,7 @@ export function ProcurementGame() {
                 </li>
               </ul>
               <p>
-                Chaque firme a une stratégie strictement dominante : ({actD[d1]}, {actD[d2]}) est un{" "}
+                Chaque firme a une stratégie strictement dominante : ({actD[d1]},&nbsp;{actD[d2]}) est un{" "}
                 <strong>ESD</strong> (équilibre en stratégies dominantes)
                 {ne.length === 1 ? ", donc aussi le seul EN du sous-jeu" : ""}. Issue : <PayoffChip game={GAME} value={dVal} />. La concurrence fait baisser
                 les prix.
