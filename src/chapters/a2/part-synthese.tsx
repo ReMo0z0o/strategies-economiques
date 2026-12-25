@@ -245,7 +245,7 @@ export function PartSynthese() {
               body: (
                 <>
                   <strong>Option par défaut</strong> (Madrian et Shea, 2001) : seule l'option
-                  cochée d'avance change (0 % → 3 %), et la <em>part des employés</em> qui
+                  cochée d'avance change (0 % → 3 %), et la <em>part des employés</em> qui
                   épargnent pour leur retraite passe de 50 % à 86 %. Le même biais de self-contrôle
                   (procrastination naïve) est retourné contre le manque d'épargne.{" "}
                   <strong>SmarTplan</strong> (Save More Tomorrow, Thaler et Benartzi, 2004) : le{" "}

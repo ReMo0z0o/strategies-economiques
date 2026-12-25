@@ -147,7 +147,7 @@ export function BudgetExplorer() {
         {/* ordonnée à l'origine */}
         <circle cx={X(0)} cy={Y(wealth)} r="4.5" fill="#e11d48" />
         <text x={X(0) + 10} y={Y(wealth) - 8} fontSize="12.5" fill="#be123c" fontWeight="600">
-          s(1−t)L + M = {fmt(wealth)}
+          s(1−t)L + M = {fmt(wealth)}
         </text>
         {/* étiquettes */}
         <text x={X(0.16)} y={Y(0.28)} fontSize="12.5" fill="#4338ca" fontWeight="600">
@@ -324,7 +324,7 @@ export function LaborSupplyExplorer() {
           </text>
         ) : (
           <Label p={p} x={leisure} y={cStar} dx={9} dy={-12} size={14} color={C.green}>
-            {`l* = ${pfmt(leisure, 4)}`}
+            {`l* = ${pfmt(leisure, 4)}`}
           </Label>
         )}
       </PlotSvg>

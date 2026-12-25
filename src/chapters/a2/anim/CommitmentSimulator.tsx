@@ -246,7 +246,7 @@ function Frise({ res, a, p, r, plan }: { res: T1Result; a: number; p: number; r:
 
   const label = plan
     ? "Frise du programme prévu en t = 0 : coffre vide, 9 en poche en t = 1, consommation prévue 4,5 en t = 1, épargne 4,5 sans intérêt, consommation prévue 4,5 en t = 2."
-    : `Frise : en t = 0, revenu 9 et coffre a = ${fmt(a, 2)} ; en t = 1, ${fmt(cash, 3)} en poche${
+    : `Frise : en t = 0, revenu 9 et coffre a = ${fmt(a, 2)} ; en t = 1, ${fmt(cash, 3)} en poche${
         borrow ? `, emprunt ${fmt(e, 3)}` : ""
       }, consommation ${fmt(c1, 3)}${save ? `, épargne ${fmt(s, 3)}` : ""} ; en t = 2, le coffre libère ${fmt(
         libere,
@@ -281,8 +281,8 @@ function Frise({ res, a, p, r, plan }: { res: T1Result; a: number; p: number; r:
           : !finite
             ? "emprunt impossible (r = ∞)"
             : borrow
-              ? `banque : taux r = ${rTxt}`
-              : `banque (r = ${rTxt}) : il n'emprunte pas`}
+              ? `banque : taux r = ${rTxt}`
+              : `banque (r = ${rTxt}) : il n'emprunte pas`}
       </Txt>
       {borrow ? (
         <g>
@@ -400,7 +400,7 @@ function Frise({ res, a, p, r, plan }: { res: T1Result; a: number; p: number; r:
         strokeDasharray={locked ? undefined : "4 4"}
       />
       <Txt x={271} y={VY + 17.5} color={locked ? C.ink : C.soft} weight={locked ? 600 : 500}>
-        {locked ? `coffre bloqué (actif illiquide) : a = ${fmt(a, 2)}` : "coffre vide (a = 0)"}
+        {locked ? `coffre bloqué (actif illiquide) : a = ${fmt(a, 2)}` : "coffre vide (a = 0)"}
       </Txt>
       {locked ? (
         <g>
@@ -434,7 +434,7 @@ function Ledger({ res, a, p, r, plan }: { res: T1Result; a: number; p: number; r
   const noLoan = plan
     ? "aucun emprunt prévu"
     : Number.isFinite(r)
-      ? `n'emprunte pas (r = ${fmt(r, 2)})`
+      ? `n'emprunte pas (r = ${fmt(r, 2)})`
       : "emprunt impossible (r = ∞)";
   const rows: Array<{ t: number; lines: LedgerLine[] }> = [
     {
@@ -442,7 +442,7 @@ function Ledger({ res, a, p, r, plan }: { res: T1Result; a: number; p: number; r
       lines: [
         { amt: "+9", text: "revenu m", color: C.sky },
         ...(locked ? [{ amt: `−${fmt(a, 2)}`, text: "bloqué dans le coffre : a", color: C.gold }] : []),
-        { amt: `= ${fmt(cash, 3)}`, text: "reste en poche : m − a", color: C.sky, total: true },
+        { amt: `= ${fmt(cash, 3)}`, text: "reste en poche : m − a", color: C.sky, total: true },
       ],
     },
     {
@@ -450,12 +450,12 @@ function Ledger({ res, a, p, r, plan }: { res: T1Result; a: number; p: number; r
       lines: [
         { amt: `+${fmt(cash, 3)}`, text: "en poche : m − a", color: C.sky },
         borrow
-          ? { amt: `+${fmt(e, 3)}`, text: `emprunt e (taux r = ${fmt(r, 2)})`, color: C.red }
+          ? { amt: `+${fmt(e, 3)}`, text: `emprunt e (taux r = ${fmt(r, 2)})`, color: C.red }
           : { amt: "·", text: noLoan, color: C.soft },
         ...(save
           ? [{ amt: `−${fmt(s, 3)}`, text: `${plan ? "épargne prévue" : "épargne"} s (sans intérêt)`, color: C.sky }]
           : []),
-        { amt: `= ${fmt(c1, 3)}`, text: plan ? "consommation prévue c₁" : "consomme c₁", color: C.blue, total: true },
+        { amt: `= ${fmt(c1, 3)}`, text: plan ? "consommation prévue c₁" : "consomme c₁", color: C.blue, total: true },
       ],
     },
     {
@@ -478,8 +478,8 @@ function Ledger({ res, a, p, r, plan }: { res: T1Result; a: number; p: number; r
             ]
           : []),
         ...(save ? [{ amt: `+${fmt(s, 3)}`, text: "épargne récupérée", color: C.sky }] : []),
-        ...(borrow ? [{ amt: `−${fmt(remb, 3)}`, text: "rembourse e(1 + r)", color: C.red }] : []),
-        { amt: `= ${fmt(c2, 3)}`, text: plan ? "consommation prévue c₂" : "consomme c₂", color: C.blue, total: true },
+        ...(borrow ? [{ amt: `−${fmt(remb, 3)}`, text: "rembourse e(1 + r)", color: C.red }] : []),
+        { amt: `= ${fmt(c2, 3)}`, text: plan ? "consommation prévue c₂" : "consomme c₂", color: C.blue, total: true },
       ],
     },
   ];
@@ -881,7 +881,7 @@ export function CommitmentSimulator() {
       {/* ---------------- décision du moi de t = 1 ---------------- */}
       <div className="mt-2 rounded-xl border bg-card px-3.5 py-3 text-[14px] leading-relaxed">
         <div className="mb-1 font-bold">
-          {plan ? "Ce que prévoit le moi de t = 0" : "Ce que décide le moi de t = 1 (il maximise ln c₁ + β ln c₂)"}
+          {plan ? "Ce que prévoit le moi de t = 0" : "Ce que décide le moi de t = 1 (il maximise ln c₁ + β ln c₂)"}
         </div>
         <Explain res={res} a={a} p={p} r={r} plan={plan} />
       </div>

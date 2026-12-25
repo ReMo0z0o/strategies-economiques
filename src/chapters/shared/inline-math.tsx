@@ -92,15 +92,18 @@ const MIN_TAIL = 3;
 function piecesOf(tex: string): string[] {
   const pieces = [{ plain: "", tied: "" }];
   let depth = 0;
+  let paren = 0; // dans une parenthèse : ni découpe, ni passage à la ligne
   for (let i = 0; i < tex.length; ) {
     const rest = tex.slice(i);
     const last = pieces[pieces.length - 1];
-    const relation = depth === 0 ? RELATION.exec(rest) : null;
+    const relation = depth === 0 && paren === 0 ? RELATION.exec(rest) : null;
     const operator = depth === 0 && !relation ? OPERATOR.exec(rest) : null;
     const token = relation?.[0] ?? operator?.[0] ?? COMMAND.exec(rest)?.[0] ?? rest[0];
     if (token === "{") depth++;
     if (token === "}") depth--;
-    last.plain += token;
+    if (depth === 0 && /^(?:[([]|\\\{)$/.test(token)) paren++;
+    if (depth === 0 && /^(?:[)\]]|\\\})$/.test(token)) paren = Math.max(0, paren - 1);
+    last.plain += operator && paren > 0 ? `${token}\\nobreak ` : token;
     last.tied += operator ? `${token}\\nobreak ` : token;
     if (relation) pieces.push({ plain: "", tied: "" });
     i += token.length;

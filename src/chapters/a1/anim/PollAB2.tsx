@@ -287,12 +287,12 @@ const DEMO: PollAB2Props = {
   options: ["Oui, je marche 20 minutes", "Non, j'achète ici"],
   measure: "Part des étudiants qui disent que le trajet vaut la peine",
   statA: {
-    version: "Version A · 15\u00a0€ → 10\u00a0€",
+    version: "Version A · 15\u00a0€ → 10\u00a0€",
     value: 82,
     label: "disent que le trajet vaut la peine",
   },
   statB: {
-    version: "Version B · 200\u00a0€ → 195\u00a0€",
+    version: "Version B · 200\u00a0€ → 195\u00a0€",
     value: 25,
     label: "disent que le trajet vaut la peine",
   },

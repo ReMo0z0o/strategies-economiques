@@ -228,7 +228,7 @@ export function TangencyExplorer() {
         {/* droite de budget */}
         <path d={curvePath(p, budget, 0, 1, 2)} stroke={C.red} strokeWidth={3} fill="none" />
         <Label p={p} x={0.5} y={budget(0.5)} dx={6} dy={-10} color={C.red} size={compact ? 13 : 14}>
-          {compact ? "c = 0,5 + 1,6 (1 − l)" : "budget : c = 0,5 + 1,6 (1 − l)"}
+          {compact ? "c = 0,5 + 1,6 (1 − l)" : "budget : c = 0,5 + 1,6 (1 − l)"}
         </Label>
         {/* courbe d'indifférence par le panier */}
         <path d={curvePath(p, (x) => U - A * Math.log(x), 0.02, 1.12, 220)} stroke={atStar ? C.green : C.blue} strokeWidth={2.6} fill="none" />

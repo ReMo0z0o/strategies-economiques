@@ -166,7 +166,7 @@ function AntidotePanel() {
     <PlotSvg
       p={p}
       maxW={400}
-      label="Antidote, même risque de 1 sur 1000&nbsp;: disposition à payer moyenne 127 018 euros, disposition à accepter moyenne 437 857 euros, soit 3,45 fois plus."
+      label="Antidote, même risque de 1 sur 1000&nbsp;: disposition à payer moyenne 127 018 euros, disposition à accepter moyenne 437 857 euros, soit 3,45 fois plus."
     >
       <Frame
         p={p}

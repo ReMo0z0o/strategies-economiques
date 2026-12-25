@@ -1487,7 +1487,7 @@ export function PartComportemental() {
         <p>
           Les plans disponibles, l'effort pour en changer (un coup de fil ou un formulaire) et la
           liberté de partir sont identiques ;{" "}
-          <strong>seule l'option par défaut a changé (0 % → 3 %)</strong>. Résultat : la part des
+          <strong>seule l'option par défaut a changé (0 % → 3 %)</strong>. Résultat : la part des
           employés qui épargnent pour leur retraite passe de 50 % à 86 % (+36 points de
           pourcentage).
         </p>
@@ -1537,7 +1537,7 @@ export function PartComportemental() {
         </Callout>
         <Callout variant="exemple" title="Dates fixes ou augmentations ? (chiffres illustratifs)">
           <p>
-            Salaire de 2 000 € et taux d'épargne de 3,5 % : il reste{" "}
+            Salaire de 2 000 € et taux d'épargne de 3,5 % : il reste{" "}
             <M tex="2000 \times 0{,}965 = 1930" /> € après épargne.
           </p>
           <ul className="mt-2 list-disc space-y-1.5 pl-6">
@@ -1548,16 +1548,16 @@ export function PartComportemental() {
             </li>
             <li>
               <strong>SmarTplan</strong> : l'épargne ne passe à 5 % qu'au moment d'une augmentation,
-              disons à 2 060 €. Il reste <M tex="2060 \times 0{,}95 = 1957" /> € : plus qu'avant
-              (1 930 €).
+              disons à 2 060 €. Il reste <M tex="2060 \times 0{,}95 = 1957" /> € : plus qu'avant
+              (1 930 €).
             </li>
           </ul>
         </Callout>
 
         <AvantApres />
         <Callout variant="attention" title="Deux chiffres à ne pas confondre">
-          <strong>50 % → 86 %</strong> est une <em>part d'employés</em> : combien de personnes
-          épargnent pour leur retraite (option par défaut). <strong>3,5 % → 13,6 %</strong> est un{" "}
+          <strong>50 % → 86 %</strong> est une <em>part d'employés</em> : combien de personnes
+          épargnent pour leur retraite (option par défaut). <strong>3,5 % → 13,6 %</strong> est un{" "}
           <em>taux d'épargne</em> : quelle part de leur salaire les participants épargnent
           (SmarTplan).
         </Callout>
@@ -1602,7 +1602,7 @@ export function PartComportemental() {
                 <>
                   Non : changer de plan est libre et ne demande qu'un coup de fil ou un formulaire.
                   C'est justement ce qui rend le résultat si frappant : seule l'option par défaut a
-                  changé (0 % → 3 %).
+                  changé (0 % → 3 %).
                 </>
               ),
             },

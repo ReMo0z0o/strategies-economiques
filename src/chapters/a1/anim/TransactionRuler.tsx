@@ -236,7 +236,7 @@ export function TransactionRuler() {
           />
           <Dot p={p} x={15} y={SAVING / 15} fill={C.green} />
           <Label p={p} x={15} y={SAVING / 15} dx={9} dy={4} size={13} color={C.green}>
-            A : 15&nbsp;€ → 33&nbsp;%
+            A : 15&nbsp;€ → 33&nbsp;%
           </Label>
           <Dot p={p} x={200} y={SAVING / 200} fill={C.soft} />
           <Label
@@ -249,7 +249,7 @@ export function TransactionRuler() {
             size={13}
             color={C.soft}
           >
-            B : 200&nbsp;€ → 2,5&nbsp;%
+            B : 200&nbsp;€ → 2,5&nbsp;%
           </Label>
           <Dot p={p} x={P} y={share} fill={C.blue} r={6} />
         </PlotSvg>

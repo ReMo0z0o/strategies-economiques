@@ -313,8 +313,8 @@ export function PartComportemental() {
           question="Prends-tu la peine de faire le trajet à pied jusqu'à ce magasin ?"
           options={[<>Oui, le déplacement vaut la peine</>, <>Non, ça ne vaut pas la peine</>]}
           measure="Part des étudiants qui disent que le déplacement vaut la peine"
-          statA={{ version: "Version A · 15 € → 10 €", value: 82, label: "disent que ça vaut la peine" }}
-          statB={{ version: "Version B · 200 € → 195 €", value: 25, label: "disent que ça vaut la peine" }}
+          statA={{ version: "Version A · 15 € → 10 €", value: 82, label: "disent que ça vaut la peine" }}
+          statB={{ version: "Version B · 200 € → 195 €", value: 25, label: "disent que ça vaut la peine" }}
           bias="utilité de transaction"
           explanation={
             <>
@@ -1312,15 +1312,15 @@ export function PartComportemental() {
             rows={[
               [
                 <strong key="r">Cible de revenus</strong>,
-                <>10 h → 200 €</>,
-                <>5 h → 200 €</>,
-                <>15 h → 400 €</>,
+                <>10 h → 200 €</>,
+                <>5 h → 200 €</>,
+                <>15 h → 400 €</>,
               ],
               [
                 <strong key="r">Heures inversées</strong>,
-                <>5 h → 100 €</>,
-                <>10 h → 400 €</>,
-                <>15 h → 500 €</>,
+                <>5 h → 100 €</>,
+                <>10 h → 400 €</>,
+                <>15 h → 500 €</>,
               ],
             ]}
           />

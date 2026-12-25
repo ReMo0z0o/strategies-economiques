@@ -169,7 +169,7 @@ export function DiscountWeights() {
             format={(v) => fmt(v, 2)}
           />
           <ChoiceChips<View>
-            label="D'où regarde-t-on ?"
+            label="D'où regarde‑t‑on ?"
             value={view}
             onChange={setView}
             options={[
@@ -200,7 +200,7 @@ export function DiscountWeights() {
       <PlotSvg
         p={p}
         maxW={560}
-        label={`Poids des périodes 0 à ${tMax}, vu depuis t = ${now} : barres grises du modèle rationnel et barres colorées du modèle bêta-delta avec bêta = ${fmt(beta, 2)} et delta = ${fmt(delta, 2)}`}
+        label={`Poids des périodes 0 à ${tMax}, vu depuis t = ${now} : barres grises du modèle rationnel et barres colorées du modèle bêta-delta avec bêta = ${fmt(beta, 2)} et delta = ${fmt(delta, 2)}`}
       >
         {/* colonne du présent */}
         <rect
@@ -216,7 +216,7 @@ export function DiscountWeights() {
           p={p}
           xticks={bars.map((b) => b.t)}
           yticks={[0, 0.25, 0.5, 0.75, 1]}
-          xfmt={(t) => `t = ${t}`}
+          xfmt={(t) => `t = ${t}`}
           ylabel="poids"
         />
         {bars.map((b) =>

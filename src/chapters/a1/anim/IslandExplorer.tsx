@@ -324,7 +324,7 @@ function OneTaxView({ t, presetNote, narrow }: { t: number; presetNote: ReactNod
   return (
     <PlotSvg
       p={p}
-      label={`Allocation sur l'île pour un taux de taxe t = ${fmt(t, 2)} : droites de budget des hauts et bas salaires, courbes d'indifférence tangentes et point de dotation ω = (1, M(t)).`}
+      label={`Allocation sur l'île pour un taux de taxe t = ${fmt(t, 2)} : droites de budget des hauts et bas salaires, courbes d'indifférence tangentes et point de dotation ω = (1, M(t)).`}
     >
       {/* droites de budget à t = 0 (repère fantôme) */}
       {ghost ? (
@@ -509,7 +509,7 @@ function SixView({ reveal, narrow }: { reveal: Reveal; narrow: boolean }) {
             strokeWidth={1}
           />
           <text x={xEnd + 12} y={labY[i] + 4.5} fontSize={13} fontWeight={600} fill={k.color}>
-            <Sym base="U" sub={k.group} size={13} rest={`(${k.tName}) = ${fmt(k.a.U, 3)}`} />
+            <Sym base="U" sub={k.group} size={13} rest={`(${k.tName}) = ${fmt(k.a.U, 3)}`} />
           </text>
         </g>
       ))}
@@ -575,7 +575,7 @@ function OneTaxReadout({ t }: { t: number }) {
         <div className="min-w-0 rounded-lg border bg-background px-2 py-1.5 sm:px-3" style={{ borderLeft: `4px solid ${C.ink}` }}>
           <div className="mb-1 font-bold leading-tight">Transfert</div>
           <Row k={<M tex="M(t)" />} v={fmt(Mt, 3)} />
-          <Row k={<M tex="t^*_M" />} v={`≈ ${fmt(T_M, 3)}`} />
+          <Row k={<M tex="t^*_M" />} v={`≈ ${fmt(T_M, 3)}`} />
           <div className="mt-1 leading-snug text-muted-foreground">
             {t < 0.005 ? (
               "Pas de taxe : personne ne reçoit rien."
@@ -653,8 +653,8 @@ function SixReadout({ reveal }: { reveal: Reveal }) {
         <li>Plus une courbe est haute, plus l'utilité est grande : on lit le classement de haut en bas.</li>
         {reveal !== "1" ? (
           <li>
-            De <M tex="t = 0" /> à <M tex="t_1 = 0{,}3" /> : les hauts salaires perdent (3,349 → 3,013), les bas
-            salaires gagnent (1,604 → 1,868) : la redistribution les aide.
+            De <M tex="t = 0" /> à <M tex="t_1 = 0{,}3" /> : les hauts salaires perdent (3,349 → 3,013), les bas
+            salaires gagnent (1,604 → 1,868) : la redistribution les aide.
           </li>
         ) : (
           <li>

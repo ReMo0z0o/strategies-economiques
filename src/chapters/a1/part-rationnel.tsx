@@ -1404,7 +1404,7 @@ export function PartRationnel() {
           caption={<>c'est son nouveau « revenu hors travail » : il dépend maintenant de la taxe</>}
         />
 
-        <Callout variant="exemple" title="En chiffres : une taxe de 50 % et 1 000 travailleurs">
+        <Callout variant="exemple" title="En chiffres : une taxe de 50 % et 1 000 travailleurs">
           <p>
             Prenons <M tex="t = 0{,}5" /> et <M tex="N = 1\,000" /> travailleurs (500 de chaque
             type). Supposons que les hauts salaires travaillent 0,8 (gardent{" "}
@@ -1990,8 +1990,7 @@ export function PartRationnel() {
         </p>
         <ul className="my-3 list-disc space-y-1.5 pl-6">
           <li>
-            de <M tex="0" /> à <M tex="t_1" />, les bas salaires <strong>gagnent</strong> (1,604 →
-            1,868) et les hauts salaires perdent (3,349 → 3,013) : c'est la redistribution ;
+            de <M tex="0" /> à <M tex="t_1" />, les bas salaires <strong>gagnent</strong> (1,604 → 1,868) et les hauts salaires perdent (3,349 → 3,013) : c'est la redistribution ;
           </li>
           <li>
             à <M tex="t_2" />, <strong>tout le monde</strong> est moins bien qu'à{" "}

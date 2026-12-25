@@ -183,7 +183,7 @@ export function PreferenceReversal() {
             min={0}
             max={D_MAX}
             step={1}
-            format={(v) => `D = ${D_MAX - v}`}
+            format={(v) => `D = ${D_MAX - v}`}
           />
           <div className="flex flex-wrap items-center gap-2 sm:col-span-2 lg:col-span-3">
             <button

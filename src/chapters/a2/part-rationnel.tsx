@@ -549,7 +549,7 @@ export function PartRationnel() {
         <FormulaBox
           tex="c_0^{\max} = m_0 + \frac{m_1}{1+r}"
           label="Valeur présente de la dotation"
-          caption="Le maximum consommable en période 0 = tout aujourd'hui, en empruntant à fond sur demain."
+          caption="Le maximum consommable en période 0 = tout aujourd'hui, en empruntant à fond sur demain."
         />
         <p>
           Symétriquement, le maximum consommable en période 1 = ton <M tex="m_1" />{" "}
@@ -559,9 +559,9 @@ export function PartRationnel() {
         <FormulaBox
           tex="c_1^{\max} = (1+r)\,m_0 + m_1"
           label="Valeur future de la dotation"
-          caption="Le maximum consommable en période 1 = tout reporté à demain, en épargnant à fond aujourd'hui."
+          caption="Le maximum consommable en période 1 = tout reporté à demain, en épargnant à fond aujourd'hui."
         />
-        <Callout variant="exemple" title="Avec l'exemple fil rouge (dotation (8 ; 4), taux de 25 %)">
+        <Callout variant="exemple" title="Avec l'exemple fil rouge (dotation (8 ; 4), taux de 25 %)">
           <ul className="list-disc space-y-1.5 pl-5">
             <li>
               <strong>Valeur présente :</strong>{" "}
@@ -603,7 +603,7 @@ export function PartRationnel() {
           tex="(1+r)\,c_0 + c_1 \;\le\; (1+r)\,m_0 + m_1"
           label="Forme « valeur future »"
         />
-        <Callout variant="exemple" title="Test : ces programmes sont-ils accessibles ? (dotation (8 ; 4), taux de 25 %)">
+        <Callout variant="exemple" title="Test : ces programmes sont-ils accessibles ? (dotation (8 ; 4), taux de 25 %)">
           La contrainte s'écrit <M tex="1{,}25\,c_0 + c_1 \le 14" />.
           <ul className="mt-2 list-disc space-y-1.5 pl-5">
             <li>
@@ -1382,7 +1382,7 @@ export function PartRationnel() {
             .
           </MiniCard>
         </CardGrid>
-        <Callout variant="exemple" title="En chiffres : les trois préréglages du widget (utilité racine carrée, dotation (8 ; 4))">
+        <Callout variant="exemple" title="En chiffres : les trois préréglages du widget (utilité racine carrée, dotation (8 ; 4))">
           <DataTbl
             minW={480}
             phone="flip"

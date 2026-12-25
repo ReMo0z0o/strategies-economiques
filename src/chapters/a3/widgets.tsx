@@ -13,6 +13,7 @@ import {
   SliderControl,
   ChoiceChips,
 } from "@/components/course/Interactive";
+import { useCompact } from "../shared/use-compact";
 
 /* ------------------------------------------------------------------ */
 /* Helpers numériques (identiques au manuel source)                    */
@@ -23,11 +24,11 @@ export function fmt(v: number, d = 2): string {
   if (!Number.isFinite(v)) return "—";
   let s = v.toFixed(d);
   if (d > 0) s = s.replace(/\.?0+$/, "");
-  return s.replace(".", ",");
+  return s.replace(".", ",").replace("-", "−");
 }
 
 export function eur(v: number, d = 2): string {
-  return `${fmt(v, d)} €`;
+  return `${fmt(v, d)} €`;
 }
 
 type Fn = (w: number) => number;
@@ -56,6 +57,11 @@ const RED = "#e11d48";
 const BLUE = "#4f46e5";
 const GOLD = "#d97706";
 const GUIDE = "#a1a1aa";
+
+/** Taille des textes des graphiques : un peu plus grande sur téléphone, où le repère est réduit. */
+function useTextSize(): number {
+  return useCompact() ? 12.5 : 12;
+}
 
 interface PlotCfg {
   w?: number;
@@ -138,6 +144,7 @@ function Frame({
 }) {
   const xAxisY = crossAxes && p.y0 < 0 && p.y1 > 0 ? p.Y(0) : p.h - p.pB;
   const yAxisX = crossAxes && p.x0 < 0 && p.x1 > 0 ? p.X(0) : p.pL;
+  const size = useTextSize();
   return (
     <g>
       {(yticks ?? []).map((t) => (
@@ -151,7 +158,7 @@ function Frame({
             strokeWidth={1}
             opacity={0.3}
           />
-          <text x={p.pL - 7} y={p.Y(t) + 4} textAnchor="end" fontSize={12} fill={SOFT}>
+          <text x={p.pL - 7} y={p.Y(t) + 4} textAnchor="end" fontSize={size} fill={SOFT}>
             {yfmt ? yfmt(t) : String(t)}
           </text>
         </g>
@@ -166,7 +173,7 @@ function Frame({
             stroke={SOFT}
             strokeWidth={1.2}
           />
-          <text x={p.X(t)} y={p.h - p.pB + 18} textAnchor="middle" fontSize={12} fill={SOFT}>
+          <text x={p.X(t)} y={p.h - p.pB + 18} textAnchor="middle" fontSize={size} fill={SOFT}>
             {xfmt ? xfmt(t) : String(t)}
           </text>
         </g>
@@ -185,7 +192,7 @@ function Frame({
           x={p.w - p.pR}
           y={p.h - 8}
           textAnchor="end"
-          fontSize={12}
+          fontSize={size}
           fontWeight={600}
           fill={SOFT}
         >
@@ -193,7 +200,7 @@ function Frame({
         </text>
       ) : null}
       {ylabel ? (
-        <text x={p.pL} y={p.pT - 5} textAnchor="start" fontSize={12} fontWeight={600} fill={SOFT}>
+        <text x={p.pL} y={p.pT - 5} textAnchor="start" fontSize={size} fontWeight={600} fill={SOFT}>
           {ylabel}
         </text>
       ) : null}
@@ -251,7 +258,6 @@ function HaloText({
   y,
   children,
   anchor = "start",
-  size = 12,
   weight = 600,
   fill = INK,
 }: {
@@ -259,10 +265,10 @@ function HaloText({
   y: number;
   children: ReactNode;
   anchor?: "start" | "middle" | "end";
-  size?: number;
   weight?: number;
   fill?: string;
 }) {
+  const size = useTextSize();
   return (
     <text
       x={x}
@@ -397,7 +403,7 @@ export function PollCard({
               <div className="mt-1.5 animate-in fade-in slide-in-from-top-1">
                 <div className="flex items-baseline justify-between text-xs font-medium text-muted-foreground">
                   <span>Réponses des étudiants du cours</span>
-                  <span className="font-bold tabular-nums text-foreground">{opt.pct} %</span>
+                  <span className="font-bold tabular-nums text-foreground">{opt.pct} %</span>
                 </div>
                 <div className="mt-1 h-2 overflow-hidden rounded-full bg-muted">
                   <div
@@ -414,7 +420,7 @@ export function PollCard({
               <div key={`rb${i}`} className="animate-in fade-in slide-in-from-top-1">
                 <div className="flex items-baseline justify-between text-xs font-medium text-muted-foreground">
                   <span>{b.label}</span>
-                  <span className="font-bold tabular-nums text-foreground">{b.pct} %</span>
+                  <span className="font-bold tabular-nums text-foreground">{b.pct} %</span>
                 </div>
                 <div className="mt-1 h-2 overflow-hidden rounded-full bg-muted">
                   <div
@@ -444,21 +450,81 @@ export function PollCard({
 /* Arbre de décision de l'épargnant (SVG statique du source)           */
 /* ------------------------------------------------------------------ */
 
+/** Téléphone : le même arbre, de haut en bas. */
+function DecisionTreeNarrow() {
+  const text = { fontSize: 13, fill: INK } as const;
+  return (
+    <svg
+      viewBox="0 0 320 252"
+      className="mx-auto block h-auto w-full max-w-[420px]"
+      role="img"
+      aria-label="Arbre de décision de l'épargnant : action risquée ou obligation certaine"
+    >
+      <text x={160} y={14} textAnchor="middle" {...text} fontWeight={600}>
+        Épargnant <tspan fontWeight={400} fill={SOFT}>· 15 $</tspan>
+      </text>
+      <path d="M155 38 L112 112" stroke={SOFT} strokeWidth={1.6} fill="none" />
+      <path d="M165 38 L266 116 L266 186" stroke={SOFT} strokeWidth={1.6} fill="none" />
+      <circle cx={160} cy={32} r={9} fill={GREEN} />
+      <text x={124} y={66} textAnchor="end" {...text}>
+        achète une
+      </text>
+      <text x={116} y={82} textAnchor="end" {...text}>
+        action
+      </text>
+      <text x={218} y={62} {...text}>
+        achète une
+      </text>
+      <text x={238} y={78} {...text}>
+        obligation
+      </text>
+      <path d="M108 122 L56 186" stroke={RED} strokeWidth={1.8} fill="none" />
+      <path d="M112 122 L166 186" stroke={RED} strokeWidth={1.8} fill="none" />
+      <circle cx={110} cy={117} r={6} fill={RED} />
+      <text x={74} y={150} textAnchor="end" {...text} fill={SOFT}>
+        proba 50 %
+      </text>
+      <text x={148} y={150} {...text} fill={SOFT}>
+        proba 50 %
+      </text>
+      <text x={50} y={204} textAnchor="middle" {...text} fill={SOFT}>
+        bons résultats
+      </text>
+      <text x={162} y={204} textAnchor="middle" {...text} fill={SOFT}>
+        mauvais résultats
+      </text>
+      <text x={266} y={204} textAnchor="middle" {...text} fill={SOFT}>
+        certain
+      </text>
+      <text x={50} y={226} textAnchor="middle" {...text} fontSize={14} fontWeight={600}>
+        Π₁ = 36 $
+      </text>
+      <text x={162} y={226} textAnchor="middle" {...text} fontSize={14} fontWeight={600}>
+        Π₂ = 1 $
+      </text>
+      <text x={266} y={226} textAnchor="middle" {...text} fontSize={14} fontWeight={600}>
+        Π₃ = 16 $
+      </text>
+    </svg>
+  );
+}
+
 export function DecisionTree() {
+  const compact = useCompact();
   return (
     <figure className="my-6 rounded-2xl border bg-card p-4">
-      <svg
+      {compact ? <DecisionTreeNarrow /> : <svg
         viewBox="0 0 660 250"
         className="mx-auto block h-auto w-full max-w-[620px]"
         role="img"
-        aria-label="Arbre de décision de l'épargnant : action risquée ou obligation certaine"
+        aria-label="Arbre de décision de l'épargnant : action risquée ou obligation certaine"
       >
         <circle cx={60} cy={125} r={9} fill={GREEN} />
-        <text x={60} y={155} textAnchor="middle" fontSize={14} fontWeight={600} fill={INK}>
+        <text x={48} y={155} textAnchor="middle" fontSize={14} fontWeight={600} fill={INK}>
           Épargnant
         </text>
-        <text x={60} y={172} textAnchor="middle" fontSize={12.5} fill={SOFT}>
-          15 $
+        <text x={48} y={172} textAnchor="middle" fontSize={12.5} fill={SOFT}>
+          15 $
         </text>
         <path d="M69 118 L235 62" stroke={SOFT} strokeWidth={1.6} fill="none" />
         <path d="M69 132 L235 195" stroke={SOFT} strokeWidth={1.6} fill="none" />
@@ -473,12 +539,12 @@ export function DecisionTree() {
           achète une action
         </text>
         <text
-          x={150}
-          y={188}
+          x={160}
+          y={192}
           textAnchor="middle"
           fontSize={14}
           fill={INK}
-          transform="rotate(20 150 188)"
+          transform="rotate(20 160 192)"
         >
           achète une obligation
         </text>
@@ -486,24 +552,24 @@ export function DecisionTree() {
         <path d="M249 56 L430 28" stroke={RED} strokeWidth={1.8} fill="none" />
         <path d="M249 64 L430 96" stroke={RED} strokeWidth={1.8} fill="none" />
         <text x={330} y={26} textAnchor="middle" fontSize={12.5} fill={SOFT}>
-          proba 50 % · bons résultats
+          proba 50 % · bons résultats
         </text>
-        <text x={330} y={102} textAnchor="middle" fontSize={12.5} fill={SOFT}>
-          proba 50 % · mauvais résultats
+        <text x={322} y={112} textAnchor="middle" fontSize={12.5} fill={SOFT}>
+          proba 50 % · mauvais résultats
         </text>
         <text x={445} y={32} fontSize={14} fontWeight={600} fill={INK}>
-          Π₁ = 36 $
+          Π₁ = 36 $
         </text>
         <text x={445} y={100} fontSize={14} fontWeight={600} fill={INK}>
-          Π₂ = 1 $
+          Π₂ = 1 $
         </text>
         <path d="M243 197 L430 197" stroke={SOFT} strokeWidth={1.6} fill="none" />
         <text x={445} y={201} fontSize={14} fontWeight={600} fill={INK}>
-          Π₃ = 16 $ (certain)
+          Π₃ = 16 $ (certain)
         </text>
-      </svg>
+      </svg>}
       <figcaption className="mt-2 text-center text-[13px] text-muted-foreground">
-        Le nœud vert est un <strong>choix</strong> de l'épargnant ; le nœud rouge est un tirage du{" "}
+        Le nœud vert est un <strong>choix</strong> de l'épargnant ; le nœud rouge est un tirage du{" "}
         <strong>hasard</strong>. Au moment de choisir, il ne sait pas quelle branche rouge se
         réalisera.
       </figcaption>
@@ -522,24 +588,40 @@ export function WidgetVMA() {
   const pi = piPct / 100;
   const vma = pi * y + (1 - pi) * x;
 
-  const p = makePlot({ w: 640, h: 190, pT: 26, pB: 40, x: [0, 55], y: [0, 1] });
-  const baseY = p.Y(0.32);
+  const compact = useCompact();
+  const p = makePlot(
+    compact
+      ? { w: 320, h: 196, pL: 23, pR: 16, pT: 22, pB: 40, x: [0, 55], y: [0, 1] }
+      : { w: 640, h: 190, pT: 26, pB: 40, x: [0, 55], y: [0, 1] },
+  );
+  const textSize = useTextSize();
+  /** x et y proches sur téléphone : leurs étiquettes s'écartent. */
+  const close = p.X(y) - p.X(x) < 44;
+  /** Garde une étiquette centrée dans le cadre. */
+  const inside = (cx: number, half: number) => Math.max(half, Math.min(p.w - half, cx));
+  const baseY = p.Y(0.4);
   const rx = 5 + 16 * Math.sqrt(1 - pi);
   const ry = 5 + 16 * Math.sqrt(pi);
   const cx = p.X(vma);
   const r = 8;
+  const vmaX = inside(cx, 40);
+  /** Un disque se trouve sous l'étiquette « VMA = … » : elle descend d'un cran. */
+  const under = [
+    [p.X(x), rx],
+    [p.X(y), ry],
+  ].some(([c, rad]) => rad > 10 && Math.abs(c - vmaX) < rad + 38);
 
   const verdict =
     Math.abs(vma - 16) < 1e-9
-      ? "VMA égale à l'obligation (16 $)"
+      ? "VMA égale à l'obligation (16 $)"
       : vma > 16
-        ? "VMA > 16 $ : l'action bat l'obligation en moyenne"
-        : "VMA < 16 $ : ici même la moyenne perd contre l'obligation";
+        ? "VMA > 16 $ : l'action bat l'obligation en moyenne"
+        : "VMA < 16 $ : ici même la moyenne perd contre l'obligation";
 
   return (
     <InteractiveCard
       title="Widget 1 · La VMA, un barycentre"
-      subtitle="La VMA est le centre de gravité des deux réalisations : plus π est grand, plus elle est attirée vers y. La taille des disques représente le poids (la probabilité) de chaque réalisation."
+      subtitle="La VMA est le centre de gravité des deux réalisations : plus π est grand, plus elle est attirée vers y. La taille des disques représente le poids (la probabilité) de chaque réalisation."
       controls={
         <>
           <SliderControl
@@ -549,7 +631,7 @@ export function WidgetVMA() {
             min={0}
             max={100}
             step={5}
-            format={(v) => `${v} %`}
+            format={(v) => `${v} %`}
           />
           <SliderControl
             label="y (réalisation haute)"
@@ -569,7 +651,7 @@ export function WidgetVMA() {
           />
         </>
       }
-      footer="Mets π à 0 % puis à 100 % : la VMA glisse de x jusqu'à y. Cherche ensuite une combinaison où la VMA tombe exactement sur 16 $ — l'action et l'obligation deviennent alors équivalentes… en moyenne seulement. (Valeurs de départ = slide 7 : action 36 $ ou 1 $ avec ½ chacune, obligation 16 $.)"
+      footer="Mets π à 0 % puis à 100 % : la VMA glisse de x jusqu'à y. Cherche ensuite une combinaison où la VMA tombe exactement sur 16 $ — l'action et l'obligation deviennent alors équivalentes… en moyenne seulement. (Valeurs de départ = slide 7 : action 36 $ ou 1 $ avec ½ chacune, obligation 16 $.)"
     >
       <PlotSvg p={p} label="La VMA comme barycentre des deux réalisations">
         <Frame p={p} xticks={[0, 10, 16, 20, 30, 40, 50]} xlabel="valeur monétaire ($)" />
@@ -578,35 +660,40 @@ export function WidgetVMA() {
         {/* obligation 16 $ */}
         <line
           x1={p.X(16)}
-          y1={baseY - 26}
+          y1={baseY - 42}
           x2={p.X(16)}
           y2={baseY + 16}
           stroke={GUIDE}
           strokeWidth={1.1}
           strokeDasharray="4 4"
         />
-        <text x={p.X(16)} y={baseY + 30} textAnchor="middle" fontSize={12} fill={INK}>
-          obligation 16 $
+        <text x={p.X(16)} y={baseY - 47} textAnchor="middle" fontSize={textSize} fill={INK}>
+          obligation 16 $
         </text>
         {/* disques proportionnels aux probabilités */}
         <circle cx={p.X(x)} cy={baseY} r={rx} fill={RED} opacity={0.85} />
         <circle cx={p.X(y)} cy={baseY} r={ry} fill={GREEN} opacity={0.85} />
-        <text x={p.X(x)} y={baseY - rx - 7} textAnchor="middle" fontSize={12} fill={INK}>
+        <HaloText
+          x={close ? p.X(x) + 9 : inside(p.X(x), 18)}
+          y={baseY - rx - 7}
+          anchor={close ? "end" : "middle"}
+          weight={400}
+        >
           x = {fmt(x, 0)}
-        </text>
-        <text x={p.X(y)} y={baseY - ry - 7} textAnchor="middle" fontSize={12} fill={INK}>
+        </HaloText>
+        <HaloText x={close ? p.X(y) - 9 : p.X(y)} y={baseY - ry - 7} anchor={close ? "start" : "middle"} weight={400}>
           y = {fmt(y, 0)}
-        </text>
+        </HaloText>
         {/* losange VMA */}
         <path
           d={`M${cx} ${baseY - r}L${cx + r} ${baseY}L${cx} ${baseY + r}L${cx - r} ${baseY}Z`}
           fill={BLUE}
         />
         <text
-          x={cx}
-          y={baseY + r + 16}
+          x={vmaX}
+          y={baseY + (under ? 36 : 24)}
           textAnchor="middle"
-          fontSize={12}
+          fontSize={textSize}
           fontWeight={600}
           fill={INK}
         >
@@ -617,15 +704,15 @@ export function WidgetVMA() {
         chips={[
           {
             label: "VMA =",
-            value: `${fmt(pi, 2)} × ${fmt(y, 0)} $ + ${fmt(1 - pi, 2)} × ${fmt(x, 0)} $ = ${fmt(vma, 2)} $`,
+            value: `${fmt(pi, 2)} × ${fmt(y, 0)} $ + ${fmt(1 - pi, 2)} × ${fmt(x, 0)} $ = ${fmt(vma, 2)} $`,
           },
-          { label: "Verdict :", value: verdict, hi: true },
+          { label: "Verdict :", value: verdict, hi: true },
         ]}
       />
       <WidgetMsg>
-        Remarque : l'obligation certaine (16 $) est un cas particulier d'actif « risqué » avec une
-        seule réalisation de probabilité 1. Avec les valeurs du slide (π = 50 %, y = 36 $, x = 1 $),
-        VMA = 0,5 × 36 + 0,5 × 1 = 18,5 $ &gt; 16 $.
+        Remarque : l'obligation certaine (16 $) est un cas particulier d'actif « risqué » avec une
+        seule réalisation de probabilité 1. Avec les valeurs du slide (π = 50 %, y = 36 $, x = 1 $),
+        VMA = 0,5 × 36 + 0,5 × 1 = 18,5 $ &gt; 16 $.
       </WidgetMsg>
     </InteractiveCard>
   );
@@ -638,7 +725,7 @@ export function WidgetVMA() {
 type Attitude = "averse" | "neutre" | "affine";
 
 const ATTITUDES: Record<Attitude, { f: Fn; inv: Fn; lab: string }> = {
-  averse: { f: (w) => Math.sqrt(w), inv: (t) => t * t, lab: "u(w) = √w" },
+  averse: { f: (w) => Math.sqrt(w), inv: (t) => t * t, lab: "u(w) = √w" },
   neutre: { f: (w) => w / 20, inv: (t) => 20 * t, lab: "u(w) = w/20" },
   affine: { f: (w) => (w * w) / 8000, inv: (t) => Math.sqrt(8000 * t), lab: "u(w) = w²/8000" },
 };
@@ -678,8 +765,27 @@ export function WidgetChordCurve() {
   const prm = W - C;
   const gap = uW - Uv;
   const ymax = u.f(420) * 1.06;
-  const p = makePlot({ w: 520, h: 380, pL: 62, pR: 14, pT: 20, pB: 48, x: [0, 420], y: [0, ymax] });
+  const compact = useCompact();
+  const textSize = useTextSize();
+  const p = makePlot(
+    compact
+      ? { w: 320, h: 330, pL: 52, pR: 10, pT: 20, pB: 48, x: [0, 420], y: [0, ymax] }
+      : { w: 520, h: 380, pL: 62, pR: 14, pT: 20, pB: 48, x: [0, 420], y: [0, ymax] },
+  );
   const bottom = p.h - p.pB;
+  /** petit z sur téléphone : w − z et w + z s'écartent de w */
+  const tight = compact && z < 40;
+  /** Ce que l'écart u(w) − U(aᵣ) veut dire, à côté de l'accolade dorée. */
+  const gapText =
+    att === "neutre"
+      ? compact
+        ? ["aucun écart :", "le risque", "ne coûte rien"]
+        : ["aucun écart :", "le risque ne coûte rien"]
+      : ["ce que le risque", att === "averse" ? "coûte en utilité" : "rapporte en utilité"];
+  // affinité sur téléphone : le texte va au-dessus de la corde, à gauche (le bas est pris par la PRM)
+  const gapLeft = compact && att === "affine";
+  const gapX = gapLeft ? p.X(W) + 4 : p.X(W) + 14;
+  const gapY = gapLeft ? p.Y(Math.max(uW, Uv)) - 38 : p.Y(Math.min(uW, Uv)) + 17;
   const xMove = W + (C - W) * slide;
 
   /* étiquettes de l'axe vertical, écartées si elles se chevauchent */
@@ -700,37 +806,37 @@ export function WidgetChordCurve() {
   const steps: Array<[string, string]> = [
     [
       "La courbe et l'actif risqué",
-      `La courbe ${u.lab} est ${shape}. L'actif risqué aᵣ donne w − z = ${lo} € ou w + z = ${hi} €, avec ½ chacun : sa VMA vaut w = ${W} €.`,
+      `La courbe ${u.lab} est ${shape}. L'actif risqué aᵣ donne w − z = ${lo} € ou w + z = ${hi} €, avec ½ chacun : sa VMA vaut w = ${W} €.`,
     ],
     [
       "L'utilité des deux issues",
-      `On lit sur la courbe l'utilité de chaque issue : u(w − z) = u(${lo}) ≈ ${f2(uLo)} et u(w + z) = u(${hi}) ≈ ${f2(uHi)}.`,
+      `On lit sur la courbe l'utilité de chaque issue : u(w − z) = u(${lo}) ≈ ${f2(uLo)} et u(w + z) = u(${hi}) ≈ ${f2(uHi)}.`,
     ],
     [
       "La corde et son milieu",
-      `La corde relie ces deux points. Son milieu, à la verticale de w, vaut ½·u(w − z) + ½·u(w + z) = U(aᵣ) ≈ ${f2(Uv)} : c'est l'utilité espérée de l'actif risqué.`,
+      `La corde relie ces deux points. Son milieu, à la verticale de w, vaut ½·u(w − z) + ½·u(w + z) = U(aᵣ) ≈ ${f2(Uv)} : c'est l'utilité espérée de l'actif risqué.`,
     ],
     [
       "u(w) = u(VMA(aᵣ))",
-      `Le point de la courbe à la verticale de w donne u(w) = u(VMA(aᵣ)) ≈ ${f2(uW)} : l'utilité de la VMA reçue sans risque. ` +
+      `Le point de la courbe à la verticale de w donne u(w) = u(VMA(aᵣ)) ≈ ${f2(uW)} : l'utilité de la VMA reçue sans risque. ` +
         (att === "averse"
-          ? `Il est AU-DESSUS du milieu de la corde : l'écart ≈ ${f2(gap)} est ce que le risque coûte en utilité. C'est ça, l'aversion au risque : U(aᵣ) < u(VMA(aᵣ)).`
+          ? `Il est AU-DESSUS du milieu de la corde : l'écart ≈ ${f2(gap)} est ce que le risque coûte en utilité. C'est ça, l'aversion au risque : U(aᵣ) < u(VMA(aᵣ)).`
           : att === "neutre"
-            ? "Il est confondu avec le milieu de la corde : le risque ne coûte rien."
-            : `Il est EN DESSOUS du milieu de la corde : ici le risque rapporte de l'utilité (écart ≈ ${f2(-gap)}).`),
+            ? "Il est confondu avec le milieu de la corde : le risque ne coûte rien."
+            : `Il est EN DESSOUS du milieu de la corde : ici le risque rapporte de l'utilité (écart ≈ ${f2(-gap)}).`),
     ],
     [
       "L'équivalent certain C(aᵣ)",
-      `Quelle somme SÛRE donne autant d'utilité que l'actif risqué ? On part de U(aᵣ) et on glisse horizontalement jusqu'à la courbe : on tombe en C(aᵣ) ≈ ${fmt(C, 1)} €, défini par U(aᵣ) = u(C(aᵣ)).`,
+      `Quelle somme SÛRE donne autant d'utilité que l'actif risqué ? On part de U(aᵣ) et on glisse horizontalement jusqu'à la courbe : on tombe en C(aᵣ) ≈ ${fmt(C, 1)} €, défini par U(aᵣ) = u(C(aᵣ)).`,
     ],
     [
       "La prime de risque minimale",
-      `PRM(aᵣ) = VMA(aᵣ) − C(aᵣ) ≈ ${W} − ${fmt(C, 1)} = ${fmt(prm, 1)} €. ` +
+      `PRM(aᵣ) = VMA(aᵣ) − C(aᵣ) ≈ ${W} − ${fmt(C, 1)} = ${fmt(prm, 1)} €. ` +
         (prm > 0.05
-          ? "Il n'achète l'actif risqué que si son prix p ≤ C(aᵣ) (slide 23)."
+          ? "Il n'achète l'actif risqué que si son prix p ≤ C(aᵣ) (slide 23)."
           : prm < -0.05
-            ? "Elle est négative : cet individu paierait pour AJOUTER du risque."
-            : "Elle est nulle : seul le barycentre (la VMA) compte."),
+            ? "Elle est négative : cet individu paierait pour AJOUTER du risque."
+            : "Elle est nulle : seul le barycentre (la VMA) compte."),
     ],
   ];
   const btn =
@@ -738,8 +844,8 @@ export function WidgetChordCurve() {
 
   return (
     <InteractiveCard
-      title="Widget 2 · Le graphique clé : corde contre courbe"
-      subtitle="Slides 21 et 23, construits pas à pas. Actif risqué aᵣ : w − z ou w + z à pile ou face, autour de w = 220 €. Clique sur « Étape suivante », puis fais varier z."
+      title="Widget 2 · Le graphique clé : corde contre courbe"
+      subtitle="Slides 21 et 23, construits pas à pas. Actif risqué aᵣ : w − z ou w + z à pile ou face, autour de w = 220 €. Clique sur « Étape suivante », puis fais varier z."
       controls={
         <>
           <div className="flex flex-wrap items-center gap-2">
@@ -760,7 +866,7 @@ export function WidgetChordCurve() {
             min={20}
             max={160}
             step={5}
-            format={(v) => `${v} €`}
+            format={(v) => `${v} €`}
           />
           <ChoiceChips
             label="Attitude"
@@ -774,7 +880,7 @@ export function WidgetChordCurve() {
           />
         </>
       }
-      footer="Quand z augmente, l'écart u(VMA) − U(aᵣ) grandit, donc la PRM aussi (avec √w : 17,8 € pour z = 120, 34,5 € pour z = 160). Avec une droite (neutre), la corde est sur la courbe : PRM = 0. Avec une courbe convexe (affinité), la PRM devient négative."
+      footer="Quand z augmente, l'écart u(VMA) − U(aᵣ) grandit, donc la PRM aussi (avec √w : 17,8 € pour z = 120, 34,5 € pour z = 160). Avec une droite (neutre), la corde est sur la courbe : PRM = 0. Avec une courbe convexe (affinité), la PRM devient négative."
     >
       <div className="mb-2 min-h-[4.5rem] rounded-lg border border-dashed bg-muted/40 px-3 py-2 text-[14px] leading-relaxed">
         <b>
@@ -782,23 +888,23 @@ export function WidgetChordCurve() {
         </b>{" "}
         — {steps[step - 1][1]}
       </div>
-      <PlotSvg p={p} label="Corde contre courbe : utilité espérée, équivalent certain et prime de risque minimale" maxW={620}>
+      <PlotSvg p={p} label="Corde contre courbe : utilité espérée, équivalent certain et prime de risque minimale" maxW={620}>
         <Frame p={p} xlabel="w (€)" ylabel={u.lab} />
         {/* étape 1 : courbe et issues sur l'axe */}
         <path d={curvePath(p, u.f, 2, 420)} fill="none" stroke={BLUE} strokeWidth={2.8} />
         {[lo, W, hi].map((v) => (
           <line key={v} x1={p.X(v)} y1={bottom} x2={p.X(v)} y2={bottom + 5} stroke={SOFT} strokeWidth={1.2} />
         ))}
-        <text x={p.X(lo)} y={bottom + 17} textAnchor="middle" fontSize={12} fill={INK}>
+        <text x={p.X(lo) + (tight ? 2 : 0)} y={bottom + 17} textAnchor={tight ? "end" : "middle"} fontSize={textSize} fill={INK}>
           w−z
         </text>
-        <text x={p.X(W)} y={bottom + 17} textAnchor="middle" fontSize={12} fill={INK}>
+        <text x={p.X(W)} y={bottom + 17} textAnchor="middle" fontSize={textSize} fill={INK}>
           w
         </text>
-        <text x={p.X(hi)} y={bottom + 17} textAnchor="middle" fontSize={12} fill={INK}>
+        <text x={p.X(hi) - (tight ? 2 : 0)} y={bottom + 17} textAnchor={tight ? "start" : "middle"} fontSize={textSize} fill={INK}>
           w+z
         </text>
-        <text x={p.X(W)} y={bottom + 31} textAnchor="middle" fontSize={12} fill={INK}>
+        <text x={p.X(W)} y={bottom + 31} textAnchor="middle" fontSize={textSize} fill={INK}>
           = VMA(aᵣ)
         </text>
         {/* étape 2 : u(w−z) et u(w+z) */}
@@ -831,16 +937,22 @@ export function WidgetChordCurve() {
                 <line x1={p.X(W) + 4} y1={p.Y(Uv)} x2={p.X(W) + 8} y2={p.Y(Uv)} />
               </g>
             ) : null}
-            <HaloText x={p.X(W) + 14} y={p.Y(Math.min(uW, Uv)) + 17} fill={GOLD}>
-              {att === "averse" ? "ce que le risque" : att === "neutre" ? "aucun écart :" : "ce que le risque"}
-            </HaloText>
-            <HaloText x={p.X(W) + 14} y={p.Y(Math.min(uW, Uv)) + 31} fill={GOLD}>
-              {att === "averse" ? "coûte en utilité" : att === "neutre" ? "le risque ne coûte rien" : "rapporte en utilité"}
-            </HaloText>
+            {gapText.map((line, i) => (
+              <HaloText key={line} x={gapX} y={gapY + 14 * i} anchor={gapLeft ? "end" : "start"} fill={GOLD}>
+                {line}
+              </HaloText>
+            ))}
             <Dot p={p} x={W} y={uW} fill={BLUE} r={5} />
-            <HaloText x={p.X(W) - 8} y={p.Y(uW) - 8} anchor="end" fill={BLUE}>
-              u(w) = u(VMA(aᵣ))
-            </HaloText>
+            {compact ? (
+              // « u(w) » est déjà écrit sur l'axe, juste à gauche
+              <HaloText x={p.pL + 6} y={p.Y(uW) + (att === "affine" ? 15 : -6)} fill={BLUE}>
+                = u(VMA(aᵣ))
+              </HaloText>
+            ) : (
+              <HaloText x={p.X(W) - 8} y={p.Y(uW) - 8} anchor="end" fill={BLUE}>
+                u(w) = u(VMA(aᵣ))
+              </HaloText>
+            )}
           </g>
         ) : null}
         {step >= 3 ? <Dot p={p} x={W} y={Uv} fill={RED} r={5} /> : null}
@@ -855,8 +967,8 @@ export function WidgetChordCurve() {
                 <HaloText x={p.X(C) + (prm >= 0 ? -5 : 5)} y={bottom - 6} anchor={prm >= 0 ? "end" : "start"} fill={GREEN}>
                   C(aᵣ)
                 </HaloText>
-                <HaloText x={p.pL + 6} y={p.Y(Uv) + 15} fill={RED}>
-                  U(aᵣ) = u(C(aᵣ))
+                <HaloText x={p.pL + 6} y={p.Y(Uv) + (compact && att === "affine" ? -6 : 15)} fill={RED}>
+                  {compact ? "= u(C(aᵣ))" : "U(aᵣ) = u(C(aᵣ))"}
                 </HaloText>
               </g>
             ) : null}
@@ -879,7 +991,7 @@ export function WidgetChordCurve() {
             {Math.abs(l.ty - l.y) > 1 ? (
               <line x1={p.pL - 4} y1={l.ty - 4} x2={p.pL} y2={l.y} stroke={l.color} strokeWidth={0.8} />
             ) : null}
-            <text x={p.pL - 6} y={l.ty + 4} textAnchor="end" fontSize={12} fontWeight={600} fill={l.color}>
+            <text x={p.pL - 6} y={l.ty + 4} textAnchor="end" fontSize={textSize} fontWeight={600} fill={l.color}>
               {l.text}
             </text>
           </g>
@@ -896,7 +1008,7 @@ export function WidgetChordCurve() {
           ...(step >= 3 ? [{ label: "U(aᵣ) =", value: f2(Uv) }] : []),
           ...(step >= 4 ? [{ label: "u(w) = u(VMA) =", value: f2(uW) }] : []),
           ...(step >= 5 ? [{ label: "C(aᵣ) =", value: eur(C, 1) }] : []),
-          ...(step >= 6 ? [{ label: "PRM = VMA − C =", value: eur(prm, 1), hi: true }] : []),
+          ...(step >= 6 ? [{ label: "PRM = VMA − C =", value: eur(prm, 1), hi: true }] : []),
           { label: "VMA = w =", value: eur(W, 0) },
         ]}
       />
@@ -938,7 +1050,12 @@ export function WidgetInvest() {
   const corner = Astar > 159.5;
 
   /* gauche : les deux scénarios */
-  const p = makePlot({ w: 520, h: 300, x: [0, 160], y: [0, 690] });
+  const compact = useCompact();
+  const p = makePlot(
+    compact
+      ? { w: 320, h: 280, pL: 34, pR: 14, pT: 24, x: [0, 160], y: [0, 750] }
+      : { w: 520, h: 300, x: [0, 160], y: [0, 690] },
+  );
   /* droite : la colline U(A) */
   let Umin = Infinity;
   let Umax = -Infinity;
@@ -952,28 +1069,36 @@ export function WidgetInvest() {
     if (d < dmin) dmin = d;
     if (d > dmax) dmax = d;
   }
-  const pad = (Umax - Umin) * 0.12 + 1e-6;
-  const q = makePlot({ w: 520, h: 280, pL: 60, x: [0, 160], y: [Umin - pad, Umax + pad] });
+  const pad = (Umax - Umin) * (compact ? 0.2 : 0.12) + 1e-6;
+  const q = makePlot(
+    compact
+      ? { w: 320, h: 240, pL: 34, pR: 14, pT: 22, x: [0, 160], y: [Umin - pad, Umax + pad] }
+      : { w: 520, h: 280, pL: 60, x: [0, 160], y: [Umin - pad, Umax + pad] },
+  );
   /* sous la colline : la pente ∂U/∂A */
   const dpad = (dmax - dmin) * 0.14;
-  const r = makePlot({ w: 520, h: 210, pL: 60, pT: 20, x: [0, 160], y: [dmin - dpad, dmax + dpad] });
+  const r = makePlot(
+    compact
+      ? { w: 320, h: 200, pL: 34, pR: 14, pT: 22, x: [0, 160], y: [dmin - dpad, dmax + dpad] }
+      : { w: 520, h: 210, pL: 60, pT: 20, x: [0, 160], y: [dmin - dpad, dmax + dpad] },
+  );
 
   const sign =
     Math.abs(dNow) < 2e-4
-      ? "≈ 0 : on est au sommet de la colline"
+      ? "≈ 0 : on est au sommet de la colline"
       : dNow > 0
-        ? "> 0 : investir un euro de plus fait monter U"
-        : "< 0 : investir un euro de moins fait monter U";
+        ? "> 0 : investir un euro de plus fait monter U"
+        : "< 0 : investir un euro de moins fait monter U";
 
   const msg =
     kind === "sqrt"
-      ? "Avec u = √w, la pente ∂U/∂A reste positive sur tout [0 ; 160] (encore +0,0203 en A = 160) : chaque euro de plus fait monter U, donc le sommet est au bord, A* = 160 € (solution en coin : il investit tout). Normal : chaque euro investi rapporte en moyenne 2,86 € (0,7 × 4 + 0,3 × 0,2), soit un gain net moyen de 1,86 €, et √w est moins averse au risque que ln w."
-      : `Avec u = ln w (plus averse), la pente s'annule à l'intérieur : 2,1/(160 + 3A) = 0,24/(160 − 0,8A) ⇒ 336 − 1,68A = 38,4 + 0,72A ⇒ 2,4A = 297,6 ⇒ A* = ${fmt(Astar, 0)} € (y = 532 €, x = 60,8 €). Avant 124, ∂U/∂A > 0 ; après, ∂U/∂A < 0. Il garde ${fmt(160 - Astar, 0)} € « qui dorment » : voilà le mystère du § 1 expliqué rationnellement — plus d'aversion ⇒ plus d'argent au repos.`;
+      ? "Avec u = √w, la pente ∂U/∂A reste positive sur tout [0 ; 160] (encore +0,0203 en A = 160) : chaque euro de plus fait monter U, donc le sommet est au bord, A* = 160 € (solution en coin : il investit tout). Normal : chaque euro investi rapporte en moyenne 2,86 € (0,7 × 4 + 0,3 × 0,2), soit un gain net moyen de 1,86 €, et √w est moins averse au risque que ln w."
+      : `Avec u = ln w (plus averse), la pente s'annule à l'intérieur : 2,1/(160 + 3A) = 0,24/(160 − 0,8A) ⇒ 336 − 1,68A = 38,4 + 0,72A ⇒ 2,4A = 297,6 ⇒ A* = ${fmt(Astar, 0)} € (y = 532 €, x = 60,8 €). Avant 124, ∂U/∂A > 0 ; après, ∂U/∂A < 0. Il garde ${fmt(160 - Astar, 0)} € « qui dorment » : voilà le mystère du § 1 expliqué rationnellement — plus d'aversion ⇒ plus d'argent au repos.`;
 
   return (
     <InteractiveCard
       title="Widget 3 · Trouver A* à la main"
-      subtitle="Slide 27. En haut : les deux scénarios du portefeuille (le projet réussit avec 70 % : chaque euro investi devient 4 € ; il échoue avec 30 % : chaque euro devient 0,20 €). Au milieu : la « colline » d'utilité espérée U(A). En bas : sa pente ∂U/∂A, sur le même axe. Déplace Â et cherche le sommet, puis change la fonction u."
+      subtitle="Slide 27. En haut : les deux scénarios du portefeuille (le projet réussit avec 70 % : chaque euro investi devient 4 € ; il échoue avec 30 % : chaque euro devient 0,20 €). Au milieu : la « colline » d'utilité espérée U(A). En bas : sa pente ∂U/∂A, sur le même axe. Déplace Â et cherche le sommet, puis change la fonction u."
       controls={
         <>
           <ChoiceChips
@@ -982,7 +1107,7 @@ export function WidgetInvest() {
             onChange={setKind}
             options={[
               { value: "sqrt", label: "u = √w" },
-              { value: "ln", label: "u = ln w (plus averse)" },
+              { value: "ln", label: "u = ln w (plus averse)" },
             ]}
           />
           <SliderControl
@@ -992,11 +1117,11 @@ export function WidgetInvest() {
             min={0}
             max={160}
             step={2}
-            format={(v) => `${v} €`}
+            format={(v) => `${v} €`}
           />
         </>
       }
-      footer="Le sommet de la colline est exactement là où la pente ∂U/∂A coupe zéro. Avec √w, la pente reste positive jusqu'au bord : A* = 160 € (tout investir). Avec ln w, plus concave, elle coupe zéro en A* = 124 € et 36 € restent « au repos ». Plus l'aversion est forte, plus A* recule."
+      footer="Le sommet de la colline est exactement là où la pente ∂U/∂A coupe zéro. Avec √w, la pente reste positive jusqu'au bord : A* = 160 € (tout investir). Avec ln w, plus concave, elle coupe zéro en A* = 124 € et 36 € restent « au repos ». Plus l'aversion est forte, plus A* recule."
     >
       <div className="space-y-3">
         <PlotSvg p={p} label="Les deux scénarios du portefeuille selon le montant investi" maxW={560}>
@@ -1009,12 +1134,23 @@ export function WidgetInvest() {
           />
           <line x1={p.X(0)} y1={p.Y(yOf(0))} x2={p.X(160)} y2={p.Y(yOf(160))} stroke={GREEN} strokeWidth={2.6} />
           <line x1={p.X(0)} y1={p.Y(xOf(0))} x2={p.X(160)} y2={p.Y(xOf(160))} stroke={RED} strokeWidth={2.6} />
-          <HaloText x={p.X(158)} y={p.Y(640) - 10} anchor="end" fill={GREEN}>
-            Projet réussit (70 %) : y = 160 + 3A
+          <HaloText x={p.X(142)} y={p.Y(640) - 10} anchor="end" fill={GREEN}>
+            Projet réussit (70 %) : y = 160 + 3A
           </HaloText>
-          <HaloText x={p.X(30)} y={p.Y(xOf(30)) - 9} fill={RED}>
-            Projet échoue (30 %) : x = 160 − 0,8A
-          </HaloText>
+          {compact ? (
+            <>
+              <HaloText x={p.X(158)} y={p.Y(xOf(158)) - 48} anchor="end" fill={RED}>
+                Projet échoue (30 %) :
+              </HaloText>
+              <HaloText x={p.X(158)} y={p.Y(xOf(158)) - 33} anchor="end" fill={RED}>
+                x = 160 − 0,8A
+              </HaloText>
+            </>
+          ) : (
+            <HaloText x={p.X(30)} y={p.Y(xOf(30)) - 9} fill={RED}>
+              Projet échoue (30 %) : x = 160 − 0,8A
+            </HaloText>
+          )}
           <GuideH p={p} y={y} xr={A} />
           <GuideH p={p} y={x} xr={A} />
           <GuideV p={p} x={A} ytop={y} />
@@ -1026,30 +1162,37 @@ export function WidgetInvest() {
           <HaloText x={p.X(A) - 7} y={p.Y(x) + 16} anchor="end" fill={RED}>
             x
           </HaloText>
-          <HaloText x={p.X(A) + 6} y={p.h - p.pB - 6} fill={INK}>
+          <HaloText x={p.X(A) + (compact ? 4 : 6)} y={p.h - p.pB - 6} fill={INK}>
             Â
           </HaloText>
         </PlotSvg>
         <div className="space-y-3">
           <PlotSvg p={q} label="La colline d'utilité espérée U(A)" maxW={560}>
-            <Frame p={q} xticks={[0, 40, 80, 120, 160]} xlabel="A investi (€)" ylabel="U(A) = 0,7·u(y) + 0,3·u(x)" />
+            <Frame p={q} xticks={[0, 40, 80, 120, 160]} xlabel="A investi (€)" ylabel="U(A) = 0,7·u(y) + 0,3·u(x)" />
             <path d={curvePath(q, UF, 0, 160)} fill="none" stroke={BLUE} strokeWidth={2.8} />
             <GuideV p={q} x={Astar} ytop={UF(Astar)} />
             <Dot p={q} x={Astar} y={UF(Astar)} fill={GOLD} r={6} />
-            <HaloText
-              x={q.X(Astar) + (corner ? -8 : 0)}
-              y={q.Y(UF(Astar)) + (corner ? 22 : -12)}
-              anchor={corner ? "end" : "middle"}
-            >
-              A* = {fmt(Astar, 0)}
-              {corner ? " (solution en coin)" : ""}
-            </HaloText>
+            {corner ? (
+              // sous la courbe, sur deux lignes : à côté du point, le texte la couperait
+              <>
+                <HaloText x={q.X(Astar) - 8} y={q.Y(UF(Astar)) + 42} anchor="end">
+                  A* = {fmt(Astar, 0)}
+                </HaloText>
+                <HaloText x={q.X(Astar) - 8} y={q.Y(UF(Astar)) + 57} anchor="end">
+                  (solution en coin)
+                </HaloText>
+              </>
+            ) : (
+              <HaloText x={q.X(Astar)} y={q.Y(UF(Astar)) - 12} anchor="middle">
+                A* = {fmt(Astar, 0)}
+              </HaloText>
+            )}
             <Dot p={q} x={A} y={Uv} fill={INK} r={4.5} />
           </PlotSvg>
           <p className="text-center text-[13px] font-semibold text-foreground">
             {kind === "sqrt"
-              ? "Pente ∂U/∂A = 0,7·3/(2√(160 + 3A)) − 0,3·0,8/(2√(160 − 0,8A))"
-              : "Pente ∂U/∂A = 0,7·3/(160 + 3A) − 0,3·0,8/(160 − 0,8A)"}
+              ? "Pente ∂U/∂A = 0,7·3/(2√(160 + 3A)) − 0,3·0,8/(2√(160 − 0,8A))"
+              : "Pente ∂U/∂A = 0,7·3/(160 + 3A) − 0,3·0,8/(160 − 0,8A)"}
           </p>
           <PlotSvg p={r} label="La pente de la colline, dérivée de U par rapport à A" maxW={560}>
             <Frame p={r} xticks={[0, 40, 80, 120, 160]} yticks={[0]} xlabel="A investi (€)" ylabel="∂U/∂A" />
@@ -1059,7 +1202,7 @@ export function WidgetInvest() {
             {!corner ? (
               <>
                 <Dot p={r} x={Astar} y={0} fill={GOLD} r={5} />
-                <HaloText x={r.X(Astar)} y={r.Y(0) - 10} anchor="middle" fill={GOLD}>
+                <HaloText x={r.X(Astar)} y={r.Y(0) + (A < Astar ? 19 : -10)} anchor="middle" fill={GOLD}>
                   0 en A* = {fmt(Astar, 0)}
                 </HaloText>
               </>
@@ -1084,7 +1227,7 @@ export function WidgetInvest() {
           { label: "x (échec) =", value: eur(x, 1) },
           { label: "VMA du portefeuille =", value: eur(vma, 1) },
           { label: "U(Â) =", value: fmt(Uv, 3) },
-          { label: `∂U/∂A en Â = ${A} €`, value: sign, hi: true },
+          { label: `∂U/∂A en Â = ${A} €`, value: sign, hi: true },
         ]}
       />
       <WidgetMsg>{msg}</WidgetMsg>
@@ -1116,7 +1259,12 @@ export function WidgetInsurance() {
   if (UF(70) >= UF(Cstar)) Cstar = 70;
   if (UF(0) > UF(Cstar)) Cstar = 0;
 
-  const p = makePlot({ w: 520, h: 300, x: [0, 70], y: [0, 110] });
+  const compact = useCompact();
+  const p = makePlot(
+    compact
+      ? { w: 320, h: 280, pL: 34, pR: 14, pT: 24, x: [0, 70], y: [0, 118] }
+      : { w: 520, h: 300, x: [0, 70], y: [0, 118] },
+  );
 
   let Umin = Infinity;
   let Umax = -Infinity;
@@ -1125,8 +1273,12 @@ export function WidgetInsurance() {
     if (v < Umin) Umin = v;
     if (v > Umax) Umax = v;
   }
-  const pad = (Umax - Umin) * 0.15 + 1e-9;
-  const q = makePlot({ w: 520, h: 280, pL: 60, x: [0, 70], y: [Umin - pad, Umax + pad] });
+  const pad = (Umax - Umin) * (compact ? 0.24 : 0.15) + 1e-9;
+  const q = makePlot(
+    compact
+      ? { w: 320, h: 240, pL: 34, pR: 14, pT: 22, x: [0, 70], y: [Umin - pad, Umax + pad] }
+      : { w: 520, h: 280, pL: 60, x: [0, 70], y: [Umin - pad, Umax + pad] },
+  );
 
   // Graduations calculées : point d'assurance complète (C = 70) et C* réel.
   const meet = 100 - 70 * pr; // 72 € à 0,40 ; 79 € à 0,30
@@ -1136,20 +1288,20 @@ export function WidgetInsurance() {
   const yS = yOf(Cstar);
   const xS = xOf(Cstar);
   const optLabel = hichamSlide
-    ? "C* = 39,6 € · y* = 84,2 € · x* = 53,8 € · VMA = 75,1 € (slide 35)"
-    : `C* = ${eur(Cstar, 1)} · y* = ${eur(yS, 1)} · x* = ${eur(xS, 1)} · VMA = ${eur(0.7 * yS + 0.3 * xS, 1)}`;
+    ? "C* = 39,6 € · y* = 84,2 € · x* = 53,8 € · VMA = 75,1 € (slide 35)"
+    : `C* = ${eur(Cstar, 1)} · y* = ${eur(yS, 1)} · x* = ${eur(xS, 1)} · VMA = ${eur(0.7 * yS + 0.3 * xS, 1)}`;
 
   const msg =
     pr === 0.4
       ? kind === "sqrt"
-        ? "Au prix de marché (0,40 € par € couvert, plus cher que le prix juste 0,30 €), Fatou couvre C* = 14,8 € (slide 35 : y* = 94,1 €, x* = 38,9 €, VMA = 77,5 €). Elle accepte de perdre un peu de VMA (77,5 € au lieu de 79 € sans assurance) pour adoucir le scénario « vol »."
-        : "Hicham (ln w) est plus averse au risque que Fatou : au même prix, il couvre beaucoup plus, C* = 39,6 € selon le slide 35. Calcul exact de la condition ∂U/∂C = 0 : 0,28/y = 0,18/x ⇒ 0,24C = 9,6 ⇒ C* = 40 €, d'où y* = 84 €, x* = 54 €, VMA = 75 € (avec C = 39,6 on trouverait VMA = 75,04 €, pas 75,1 €). À l'examen, cite les valeurs du slide : les deux désignent le même optimum."
-      : "Prix actuariellement juste (0,30 € = 30 % de risque de vol × 1 €) : le sommet saute à C* = 70 € = valeur du vélo, pour Fatou COMME pour Hicham. Les deux droites se rejoignent à 79 € : même richesse avec ou sans vol, plus aucun risque. C'est le résultat du slide 32 : au prix juste, l'individu averse s'assure complètement.";
+        ? "Au prix de marché (0,40 € par € couvert, plus cher que le prix juste 0,30 €), Fatou couvre C* = 14,8 € (slide 35 : y* = 94,1 €, x* = 38,9 €, VMA = 77,5 €). Elle accepte de perdre un peu de VMA (77,5 € au lieu de 79 € sans assurance) pour adoucir le scénario « vol »."
+        : "Hicham (ln w) est plus averse au risque que Fatou : au même prix, il couvre beaucoup plus, C* = 39,6 € selon le slide 35. Calcul exact de la condition ∂U/∂C = 0 : 0,28/y = 0,18/x ⇒ 0,24C = 9,6 ⇒ C* = 40 €, d'où y* = 84 €, x* = 54 €, VMA = 75 € (avec C = 39,6 on trouverait VMA = 75,04 €, pas 75,1 €). À l'examen, cite les valeurs du slide : les deux désignent le même optimum."
+      : "Prix actuariellement juste (0,30 € = 30 % de risque de vol × 1 €) : le sommet saute à C* = 70 € = valeur du vélo, pour Fatou COMME pour Hicham. Les deux droites se rejoignent à 79 € : même richesse avec ou sans vol, plus aucun risque. C'est le résultat du slide 32 : au prix juste, l'individu averse s'assure complètement.";
 
   return (
     <InteractiveCard
       title="Widget 4 · Le choix d'assurance de Fatou et Hicham"
-      subtitle="Déplace la couverture C, change d'individu, puis passe au prix actuariellement juste (0,30 €) et regarde C* sauter à 70 € — le théorème en action."
+      subtitle="Déplace la couverture C, change d'individu, puis passe au prix actuariellement juste (0,30 €) et regarde C* sauter à 70 € — le théorème en action."
       controls={
         <>
           <ChoiceChips
@@ -1158,16 +1310,16 @@ export function WidgetInsurance() {
             onChange={setKind}
             options={[
               { value: "sqrt", label: "Fatou · √w" },
-              { value: "ln", label: "Hicham · ln w" },
+              { value: "ln", label: "Hicham · ln w" },
             ]}
           />
           <ChoiceChips
-            label="Prix par € couvert"
+            label="Prix par € couvert"
             value={price}
             onChange={setPrice}
             options={[
-              { value: "0.4", label: "0,40 € (marché)" },
-              { value: "0.3", label: "0,30 € (juste)" },
+              { value: "0.4", label: "0,40 € (marché)" },
+              { value: "0.3", label: "0,30 € (juste)" },
             ]}
           />
           <SliderControl
@@ -1177,11 +1329,11 @@ export function WidgetInsurance() {
             min={0}
             max={70}
             step={1}
-            format={(v) => `${v} €`}
+            format={(v) => `${v} €`}
           />
         </>
       }
-      footer="Au prix de marché (0,40 €), Fatou couvre 14,8 € et Hicham 39,6 € (≈ 40 €) : plus d'aversion ⇒ plus de couverture. Au prix juste (0,30 €), C* = 70 € pour les deux (assurance complète) et les deux droites se rejoignent à 79 €."
+      footer="Au prix de marché (0,40 €), Fatou couvre 14,8 € et Hicham 39,6 € (≈ 40 €) : plus d'aversion ⇒ plus de couverture. Au prix juste (0,30 €), C* = 70 € pour les deux (assurance complète) et les deux droites se rejoignent à 79 €."
     >
       <div className="space-y-3">
         <PlotSvg p={p} label="Les deux scénarios du portefeuille selon la couverture C" maxW={560}>
@@ -1209,15 +1361,15 @@ export function WidgetInsurance() {
             stroke={RED}
             strokeWidth={2.6}
           />
-          <HaloText x={p.X(3)} y={p.Y(yOf(3)) - 10} fill={GREEN}>
-            Pas de vol (70 %) : y = 100 − {fmt(pr, 1)}C
+          <HaloText x={p.X(3)} y={p.Y(yOf(3)) - 22} fill={GREEN}>
+            Pas de vol (70 %) : y = 100 − {fmt(pr, 1)}C
           </HaloText>
-          <HaloText x={p.X(3)} y={p.Y(xOf(3)) + 20} fill={RED}>
-            Vol (30 %) : x = 30 + {fmt(1 - pr, 1)}C
+          <HaloText x={p.X(compact ? 5 : 3)} y={p.Y(xOf(3)) + 20} fill={RED}>
+            Vol (30 %) : x = 30 + {fmt(1 - pr, 1)}C
           </HaloText>
           <line x1={p.X(70)} y1={p.pT} x2={p.X(70)} y2={p.h - p.pB} stroke={GUIDE} strokeDasharray="4 4" />
           <Dot p={p} x={70} y={meet} fill={INK} r={4} />
-          <HaloText x={p.X(70) - 6} y={p.Y(meet) - 28} anchor="end" size={12}>
+          <HaloText x={p.X(70) - 6} y={p.Y(meet) - (compact && pr === 0.4 ? 45 : 40)} anchor="end">
             assurance complète
           </HaloText>
           <GuideH p={p} y={y} xr={C} />
@@ -1237,21 +1389,14 @@ export function WidgetInsurance() {
             p={q}
             xticks={[0, 20, 40, 60, 70]}
             xlabel="couverture C (€)"
-            ylabel="U(C) = 0,7·u(y) + 0,3·u(x)"
+            ylabel="U(C) = 0,7·u(y) + 0,3·u(x)"
           />
           <path d={curvePath(q, UF, 0, 70)} fill="none" stroke={BLUE} strokeWidth={2.8} />
           <GuideV p={q} x={Cstar} ytop={UF(Cstar)} />
           <Dot p={q} x={Cstar} y={UF(Cstar)} fill={GOLD} r={6} />
-          <text
-            x={q.X(Cstar)}
-            y={q.Y(UF(Cstar)) - 12}
-            textAnchor="middle"
-            fontSize={12}
-            fontWeight={600}
-            fill={INK}
-          >
-            C* = {hichamSlide ? "39,6 (exact : 40)" : fmt(Cstar, 1)}
-          </text>
+          <HaloText x={Math.min(q.X(Cstar), q.w - 28)} y={q.Y(UF(Cstar)) - 12} anchor="middle">
+            C* = {hichamSlide ? "39,6 (exact : 40)" : fmt(Cstar, 1)}
+          </HaloText>
           <Dot p={q} x={C} y={Uv} fill={INK} r={4.5} />
         </PlotSvg>
       </div>
@@ -1261,7 +1406,7 @@ export function WidgetInsurance() {
           { label: "x (vol) =", value: eur(x, 1) },
           { label: "VMA du portefeuille =", value: eur(vma, 1) },
           { label: "U(C) =", value: fmt(Uv, 3) },
-          { label: "Optimum :", value: optLabel, hi: true },
+          { label: "Optimum :", value: optLabel, hi: true },
         ]}
       />
       <WidgetMsg>{msg}</WidgetMsg>
@@ -1306,7 +1451,12 @@ function ProspectPanel({
   kinked: boolean;
   aria: string;
 }) {
-  const p = makePlot({ w: 340, h: 300, pL: 40, pR: 12, pT: 16, pB: 40, x: [200, 600], y: yr });
+  const p = makePlot(
+    useCompact()
+      ? { w: 320, h: 285, pL: 34, pR: 12, pT: 16, pB: 40, x: [200, 600], y: yr }
+      : { w: 340, h: 300, pL: 40, pR: 12, pT: 16, pB: 40, x: [200, 600], y: yr },
+  );
+  const textSize = useTextSize();
   const uS = f(W_SURE);
   const uL = 0.5 * f(W_LO) + 0.5 * f(W_HI);
   const uRef = f(wref);
@@ -1330,11 +1480,11 @@ function ProspectPanel({
               opacity={0.07}
             />
             {wref > 260 ? (
-              <HaloText x={p.pL + 5} y={top + 14} fill={RED} size={12}>
+              <HaloText x={p.pL + 5} y={top + 14} fill={RED}>
                 pertes
               </HaloText>
             ) : null}
-            <HaloText x={p.w - p.pR - 5} y={bottom - 8} anchor="end" fill={GREEN} size={12}>
+            <HaloText x={p.w - p.pR - 5} y={bottom - 8} anchor="end" fill={GREEN}>
               gains
             </HaloText>
             <line x1={p.pL} y1={p.Y(0)} x2={p.w - p.pR} y2={p.Y(0)} stroke={GUIDE} strokeDasharray="2 3" />
@@ -1344,10 +1494,10 @@ function ProspectPanel({
           p={p}
           xticks={[200, 300, 400, 500, 600]}
           yticks={yticks}
-          xfmt={(t) => (t === 200 || t === 600 ? String(t) : `${t} €`)}
+          xfmt={(t) => (t === 200 || t === 600 ? String(t) : `${t} €`)}
           yfmt={(t) => fmt(t, 0)}
         />
-        <text x={p.w - p.pR} y={p.h - 6} textAnchor="end" fontSize={12} fontWeight={600} fill={SOFT}>
+        <text x={p.w - p.pR} y={p.h - 6} textAnchor="end" fontSize={textSize} fontWeight={600} fill={SOFT}>
           w (€)
         </text>
         {/* repères des richesses finales 300, 400, 500 € */}
@@ -1394,16 +1544,15 @@ function ProspectPanel({
           y={p.Y(uRef) + (kinked ? (wref > 400 ? -9 : 18) : 18)}
           anchor={wref > 400 ? "start" : "end"}
           fill={GOLD}
-          size={12}
         >
           w_ref
         </HaloText>
         <Dot p={p} x={W_SURE} y={uL} fill={RED} r={5} />
         <Dot p={p} x={W_SURE} y={uS} fill={GREEN} r={5} />
-        <HaloText x={p.X(W_SURE) + 8} y={p.Y(uS) + (sureHigher ? -8 : 16)} fill={GREEN} size={12}>
+        <HaloText x={p.X(W_SURE) + 8} y={p.Y(uS) + (sureHigher ? -8 : 16)} fill={GREEN}>
           sûr {fmt(uS, 2).replace("-", "−")}
         </HaloText>
-        <HaloText x={p.X(W_SURE) + 8} y={p.Y(uL) + (sureHigher ? 16 : -8)} fill={RED} size={12}>
+        <HaloText x={p.X(W_SURE) + 8} y={p.Y(uL) + (sureHigher ? 16 : -8)} fill={RED}>
           loterie {fmt(uL, 2).replace("-", "−")}
         </HaloText>
       </PlotSvg>
@@ -1426,35 +1575,35 @@ export function WidgetProspect() {
 
   const msg =
     frame === "A"
-      ? `Étrennes A (w_ref = 300 €) : 400 € = gain de 100 €, 500 € = gain de 200 €, 300 € = rien. Tout se joue côté gains, où la courbe est concave : la corde passe sous la courbe. Sûr : √100 = 10 ; loterie : ½·√200 + ½·0 ≈ ${fmt(pL, 2)}. L'option sûre gagne, comme dans l'amphi (68 % choisissent A1).`
-      : `Étrennes B (w_ref = 500 €) : 400 € = perte de 100 €, 300 € = perte de 200 €, 500 € = rien. Tout se joue côté pertes, où la courbe est convexe : la corde passe AU-DESSUS de la courbe. Sûr : −2·√100 = −20 ; loterie : ½·(−2·√200) + ½·0 ≈ ${fmt(pL, 2).replace("-", "−")}. La loterie gagne, comme dans l'amphi (28 % seulement choisissent B1, donc 72 % la loterie).`;
+      ? `Étrennes A (w_ref = 300 €) : 400 € = gain de 100 €, 500 € = gain de 200 €, 300 € = rien. Tout se joue côté gains, où la courbe est concave : la corde passe sous la courbe. Sûr : √100 = 10 ; loterie : ½·√200 + ½·0 ≈ ${fmt(pL, 2)}. L'option sûre gagne, comme dans l'amphi (68 % choisissent A1).`
+      : `Étrennes B (w_ref = 500 €) : 400 € = perte de 100 €, 300 € = perte de 200 €, 500 € = rien. Tout se joue côté pertes, où la courbe est convexe : la corde passe AU-DESSUS de la courbe. Sûr : −2·√100 = −20 ; loterie : ½·(−2·√200) + ½·0 ≈ ${fmt(pL, 2).replace("-", "−")}. La loterie gagne, comme dans l'amphi (28 % seulement choisissent B1, donc 72 % la loterie).`;
 
   return (
     <InteractiveCard
-      title="Widget 5 · Rationnel contre perspectives : les étrennes"
-      subtitle="Les deux versions de l'expérience mènent aux MÊMES richesses finales : 400 € certains (option sûre) ou 300 € / 500 € à pile ou face (loterie). Seul le point de référence w_ref change. Premier panneau : l'Econo de la théorie rationnelle (u(w) = √w) ; second panneau : l'Humain de la théorie des perspectives (u(w, w_ref) = √(w − w_ref) au-dessus de w_ref, −2·√(w_ref − w) en dessous)."
+      title="Widget 5 · Rationnel contre perspectives : les étrennes"
+      subtitle="Les deux versions de l'expérience mènent aux MÊMES richesses finales : 400 € certains (option sûre) ou 300 € / 500 € à pile ou face (loterie). Seul le point de référence w_ref change. Premier panneau : l'Econo de la théorie rationnelle (u(w) = √w) ; second panneau : l'Humain de la théorie des perspectives (u(w, w_ref) = √(w − w_ref) au-dessus de w_ref, −2·√(w_ref − w) en dessous)."
       controls={
         <ChoiceChips
           label="Point de référence (étrennes reçues)"
           value={frame}
           onChange={setFrame}
           options={[
-            { value: "A", label: "A · w_ref = 300 €" },
-            { value: "B", label: "B · w_ref = 500 €" },
+            { value: "A", label: "A · w_ref = 300 €" },
+            { value: "B", label: "B · w_ref = 500 €" },
           ]}
         />
       }
-      footer="Théorie rationnelle : changer w_ref ne change rien — la courbe ne bouge pas et l'option sûre gagne toujours (20 > 19,84). Théorie des perspectives : toute la courbe glisse avec w_ref : la même richesse finale de 400 € est un gain de 100 € (partie concave) avec w_ref = 300 €, puis une perte de 100 € (partie convexe) avec w_ref = 500 €. Le verdict s'inverse."
+      footer="Théorie rationnelle : changer w_ref ne change rien — la courbe ne bouge pas et l'option sûre gagne toujours (20 > 19,84). Théorie des perspectives : toute la courbe glisse avec w_ref : la même richesse finale de 400 € est un gain de 100 € (partie concave) avec w_ref = 300 €, puis une perte de 100 € (partie convexe) avec w_ref = 500 €. Le verdict s'inverse."
     >
       <div className="grid gap-4 sm:grid-cols-2">
         <ProspectPanel
-          title="Théorie rationnelle · u(w) = √w"
+          title="Théorie rationnelle · u(w) = √w"
           f={fRat}
           yr={[13, 25.5]}
           yticks={[15, 20, 25]}
           wref={wref}
           kinked={false}
-          aria="Théorie rationnelle : courbe u(w) = √w lisse, qui ne bouge pas quand le point de référence change"
+          aria="Théorie rationnelle : courbe u(w) = √w lisse, qui ne bouge pas quand le point de référence change"
         />
         <ProspectPanel
           title="Théorie des perspectives · u(w, w_ref)"
@@ -1463,21 +1612,21 @@ export function WidgetProspect() {
           yticks={[-30, -20, -10, 0, 10]}
           wref={wref}
           kinked
-          aria="Théorie des perspectives : courbe concave au-dessus du point de référence, convexe en dessous, avec un coude au point de référence"
+          aria="Théorie des perspectives : courbe concave au-dessus du point de référence, convexe en dessous, avec un coude au point de référence"
         />
       </div>
       <ChipRow
         chips={[
           {
-            label: "Rationnel :",
+            label: "Rationnel :",
             value: `sûr ${fmt(rS, 2)} > loterie ${fmt(rL, 2)} → sûr (A et B)`,
           },
           {
-            label: `Perspectives (w_ref = ${wref} €) :`,
+            label: `Perspectives (w_ref = ${wref} €) :`,
             value: `sûr ${fmt(pS, 2).replace("-", "−")} ${sureWins ? ">" : "<"} loterie ${fmt(pL, 2).replace("-", "−")}`,
           },
           {
-            label: "Verdict de l'Humain :",
+            label: "Verdict de l'Humain :",
             value: sureWins ? "l'option sûre" : "la loterie",
             hi: true,
           },
@@ -1485,11 +1634,11 @@ export function WidgetProspect() {
       />
       <WidgetMsg>{msg}</WidgetMsg>
       <WidgetMsg>
-        Aversion à la perte (slide 41) : à écart égal du point de référence, une perte pèse deux
-        fois plus qu'un gain. Avec cette fonction, 100 € de gain valent √100 = +10, 100 € de perte
-        valent −2·√100 = −20 ; pour le premier euro : +1 contre −2. D'où le coude de la courbe des
-        perspectives en w_ref (aucun coude pour la courbe rationnelle : une seule tangente, comme
-        au slide 40).
+        Aversion à la perte (slide 41) : à écart égal du point de référence, une perte pèse deux
+        fois plus qu'un gain. Avec cette fonction, 100 € de gain valent √100 = +10, 100 € de perte
+        valent −2·√100 = −20 ; pour le premier euro : +1 contre −2. D'où le coude de la courbe des
+        perspectives en w_ref (aucun coude pour la courbe rationnelle : une seule tangente, comme
+        au slide 40).
       </WidgetMsg>
     </InteractiveCard>
   );
@@ -1551,11 +1700,9 @@ export function WidgetRepeatBet() {
   const gmax = G * n;
   const step = G + L;
 
+  const compact = useCompact();
   const p = makePlot({
-    w: 520,
-    h: 270,
-    pL: 46,
-    pR: 14,
+    ...(compact ? { w: 320, h: 250, pL: 14, pR: 14 } : { w: 520, h: 270, pL: 46, pR: 14 }),
     pT: 24,
     pB: 40,
     x: [gmin - step * 0.6, gmax + step * 0.6],
@@ -1572,7 +1719,11 @@ export function WidgetRepeatBet() {
   }
 
   // Petit graphe : P(perte) en fonction de n
-  const q = makePlot({ w: 520, h: 210, pL: 46, pR: 14, pT: 22, pB: 38, x: [0, REPEAT_NMAX + 1], y: [0, 55] });
+  const q = makePlot(
+    compact
+      ? { w: 320, h: 210, pL: 40, pR: 10, pT: 22, pB: 38, x: [0, REPEAT_NMAX + 1], y: [0, 55] }
+      : { w: 520, h: 210, pL: 46, pR: 14, pT: 22, pB: 38, x: [0, REPEAT_NMAX + 1], y: [0, 55] },
+  );
   const allPts = LOSS_CURVE.map((v, i) => `${q.X(i + 1).toFixed(1)},${q.Y(100 * v).toFixed(1)}`).join(" ");
   const triPts = LOSS_CURVE.map((v, i) => [i + 1, v] as const)
     .filter(([m]) => m % 3 === 0)
@@ -1582,26 +1733,26 @@ export function WidgetRepeatBet() {
 
   let msg: string;
   if (thaler) {
-    msg = `Thaler (slide 48) : 23 projets indépendants qui rapportent +2 M$ ou font perdre 1 M$, à pile ou face. Pris un par un, chacun fait peur (50 % de risque de perdre 1 M$) : seuls 3 cadres sur 23 l'acceptent. Pris ensemble : VMA = 23 × 0,5 = 11,5 M$ et P(perte sur l'ensemble) = ${fmt(100 * ploss, 2)} % < 5 %. Le CEO, qui regarde le portefeuille entier, veut les 23 projets.`;
+    msg = `Thaler (slide 48) : 23 projets indépendants qui rapportent +2 M$ ou font perdre 1 M$, à pile ou face. Pris un par un, chacun fait peur (50 % de risque de perdre 1 M$) : seuls 3 cadres sur 23 l'acceptent. Pris ensemble : VMA = 23 × 0,5 = 11,5 M$ et P(perte sur l'ensemble) = ${fmt(100 * ploss, 2)} % < 5 %. Le CEO, qui regarde le portefeuille entier, veut les 23 projets.`;
   } else if (n === 1) {
-    msg = "Proposition A, un pari isolé : 50 % de risque de perdre 5 €. Avec une aversion à la perte (pertes comptées deux fois), sa valeur perçue est ½ × 10 − 2 × ½ × 5 = 0 € : aucun attrait. C'est le cadrage étroit : on juge ce pari seul, sans penser aux autres.";
+    msg = "Proposition A, un pari isolé : 50 % de risque de perdre 5 €. Avec une aversion à la perte (pertes comptées deux fois), sa valeur perçue est ½ × 10 − 2 × ½ × 5 = 0 € : aucun attrait. C'est le cadrage étroit : on juge ce pari seul, sans penser aux autres.";
   } else if (n % 3 === 0) {
-    msg = `n = ${n} est un multiple de 3 : avec exactement ${n / 3} pile${n / 3 > 1 ? "s" : ""}, on gagne 15 × ${n / 3} − 5 × ${n} = 0 € (barre grise, probabilité ${fmt(100 * pzero, 1)} %). Ce cas n'est pas une perte, d'où un creux : P(perte) = ${fmt(100 * ploss, 1)} %.`;
+    msg = `n = ${n} est un multiple de 3 : avec exactement ${n / 3} pile${n / 3 > 1 ? "s" : ""}, on gagne 15 × ${n / 3} − 5 × ${n} = 0 € (barre grise, probabilité ${fmt(100 * pzero, 1)} %). Ce cas n'est pas une perte, d'où un creux : P(perte) = ${fmt(100 * ploss, 1)} %.`;
   } else if (n % 3 === 1) {
     const k0 = (n - 1) / 3;
     msg =
-      `P(perte) remonte (${fmt(100 * ploss, 1)} %) : avec ${k0} pile${k0 > 1 ? "s" : ""}, on avait 0 € avec un pari de moins ; avec ce pari en plus (face), ce cas devient une perte de 5 €.` +
+      `P(perte) remonte (${fmt(100 * ploss, 1)} %) : avec ${k0} pile${k0 > 1 ? "s" : ""}, on avait 0 € avec un pari de moins ; avec ce pari en plus (face), ce cas devient une perte de 5 €.` +
       (n === 10
-        ? " C'est la proposition B : VMA = 25 €, mais P(perte) = 17,2 %, PLUS qu'avec 3 paris (12,5 %). La baisse n'est nette que sur les multiples de 3 ou pour de grands n."
+        ? " C'est la proposition B : VMA = 25 €, mais P(perte) = 17,2 %, PLUS qu'avec 3 paris (12,5 %). La baisse n'est nette que sur les multiples de 3 ou pour de grands n."
         : "");
   } else {
-    msg = `Avec ${n} paris : VMA = ${eur(vma, 1)} et P(perte) = ${fmt(100 * ploss, 1)} %. Aucun gain nul n'est possible ici (n n'est pas un multiple de 3).`;
+    msg = `Avec ${n} paris : VMA = ${eur(vma, 1)} et P(perte) = ${fmt(100 * ploss, 1)} %. Aucun gain nul n'est possible ici (n n'est pas un multiple de 3).`;
   }
 
   return (
     <InteractiveCard
       title="Widget 6 · Répéter un pari favorable"
-      subtitle="Pari du slide 44 : pile, tu gagnes 10 € ; face, tu perds 5 €. Proposition A = 1 pari, proposition B = 10 paris. En haut : la distribution du gain total (vert : gain, gris : gain nul, rouge : perte). En bas : la probabilité de finir en perte pour n = 1 à 30."
+      subtitle="Pari du slide 44 : pile, tu gagnes 10 € ; face, tu perds 5 €. Proposition A = 1 pari, proposition B = 10 paris. En haut : la distribution du gain total (vert : gain, gris : gain nul, rouge : perte). En bas : la probabilité de finir en perte pour n = 1 à 30."
       controls={
         <>
           <ChoiceChips
@@ -1609,8 +1760,8 @@ export function WidgetRepeatBet() {
             value={mode}
             onChange={setMode}
             options={[
-              { value: "piece", label: "Pièce : +10 € / −5 €" },
-              { value: "thaler", label: "Thaler : 23 projets +2 M$ / −1 M$" },
+              { value: "piece", label: "Pièce : +10 € / −5 €" },
+              { value: "thaler", label: "Thaler : 23 projets +2 M$ / −1 M$" },
             ]}
           />
           {!thaler ? (
@@ -1626,7 +1777,7 @@ export function WidgetRepeatBet() {
           ) : null}
         </>
       }
-      footer="La VMA grimpe régulièrement (2,5 € par pari), mais P(perte) fait un zigzag : un creux pour n = 3, 6, 9… (un gain nul y est possible), un pic juste après. Sur les multiples de 3, elle baisse régulièrement (12,5 % → 10,9 % → 9,0 %…) et elle tend vers 0 quand n devient grand (2,1 % à n = 30)."
+      footer="La VMA grimpe régulièrement (2,5 € par pari), mais P(perte) fait un zigzag : un creux pour n = 3, 6, 9… (un gain nul y est possible), un pic juste après. Sur les multiples de 3, elle baisse régulièrement (12,5 % → 10,9 % → 9,0 %…) et elle tend vers 0 quand n devient grand (2,1 % à n = 30)."
     >
       <PlotSvg p={p} label="Distribution du gain total pour n paris répétés" maxW={620}>
         <Frame
@@ -1634,7 +1785,7 @@ export function WidgetRepeatBet() {
           xticks={xticks}
           xfmt={(t) => fmt(t, 0)}
           xlabel={thaler ? "gain total (M$)" : "gain total (€)"}
-          ylabel="probabilité"
+          ylabel={compact ? "probabilité (en %)" : "probabilité"}
         />
         {gains.map((g, k) => {
           const prK = probs[k];
@@ -1645,34 +1796,37 @@ export function WidgetRepeatBet() {
           return (
             <g key={k}>
               <rect x={x0} y={y0} width={bw} height={hh} rx={2} fill={fill} opacity={0.85} />
-              {!thaler && n <= 6 ? (
-                <text x={p.X(g)} y={y0 - 6} textAnchor="middle" fontSize={12} fill={INK}>
-                  {fmt(prK * 100, 1)} %
-                </text>
-              ) : null}
             </g>
           );
         })}
         <line x1={p.X(0)} y1={p.pT} x2={p.X(0)} y2={p.h - p.pB} stroke={GUIDE} strokeWidth={1.1} strokeDasharray="4 4" />
+        {!thaler && n <= 6
+          ? gains.map((g, k) => (
+              <HaloText key={k} x={p.X(g)} y={p.Y(probs[k]) - 6} anchor="middle" weight={400}>
+                {fmt(probs[k] * 100, 1)}
+                {compact ? "" : " %"}
+              </HaloText>
+            ))
+          : null}
       </PlotSvg>
       <ChipRow
         chips={[
-          { label: `VMA totale = ${thaler ? "23 × 0,5" : `2,5 × ${n}`} =`, value: money(vma, 2) },
-          { label: "P(finir en perte) =", value: `${fmt(ploss * 100, thaler ? 2 : 1)} %`, hi: true },
-          ...(pzero > 0 ? [{ label: "P(gain nul) =", value: `${fmt(pzero * 100, 1)} %` }] : []),
-          { label: "Valeur perçue si pertes × 2 :", value: money(perceived, 2) },
+          { label: `VMA totale = ${thaler ? "23 × 0,5" : `2,5 × ${n}`} =`, value: money(vma, 2) },
+          { label: "P(finir en perte) =", value: `${fmt(ploss * 100, thaler ? 2 : 1)} %`, hi: true },
+          ...(pzero > 0 ? [{ label: "P(gain nul) =", value: `${fmt(pzero * 100, 1)} %` }] : []),
+          { label: "Valeur perçue si pertes × 2 :", value: money(perceived, 2) },
         ]}
       />
       <WidgetMsg>{msg}</WidgetMsg>
       <p className="mt-4 mb-1 text-center text-[13px] font-semibold text-foreground">
         Probabilité de finir en perte selon le nombre de paris n
       </p>
-      <PlotSvg p={q} label="Probabilité de finir en perte en fonction du nombre de paris : zigzag qui tend vers zéro" maxW={620}>
+      <PlotSvg p={q} label="Probabilité de finir en perte en fonction du nombre de paris : zigzag qui tend vers zéro" maxW={620}>
         <Frame
           p={q}
           xticks={[1, 3, 6, 9, 12, 15, 18, 21, 24, 27, 30]}
           yticks={[0, 10, 20, 30, 40, 50]}
-          yfmt={(t) => `${t} %`}
+          yfmt={(t) => `${t} %`}
           xlabel="n"
         />
         <polyline points={allPts} fill="none" stroke={SOFT} strokeWidth={1.2} />
@@ -1694,13 +1848,13 @@ export function WidgetRepeatBet() {
           anchor={n < 20 ? "start" : "end"}
           fill={BLUE}
         >
-          n = {n} : {fmt(pNow, thaler ? 2 : 1)} %
+          n = {n} : {fmt(pNow, thaler ? 2 : 1)} %
         </HaloText>
       </PlotSvg>
       <p className="mt-1 text-center text-[12.5px] leading-snug text-muted-foreground">
-        Points dorés : n multiple de 3. Repères : n = 3 → 12,5 % ; n = 10 (proposition B) → 17,2 % ;
-        n = 20 → 5,8 % ; n = 30 → 2,1 %.
-        {thaler ? " Thaler a le même rapport 2 contre 1 (+2 / −1) que la pièce (+10 / −5) : la courbe est la même, n = 23 → 4,66 %." : ""}
+        Points dorés : n multiple de 3. Repères : n = 3 → 12,5 % ; n = 10 (proposition B) → 17,2 % ;
+        n = 20 → 5,8 % ; n = 30 → 2,1 %.
+        {thaler ? " Thaler a le même rapport 2 contre 1 (+2 / −1) que la pièce (+10 / −5) : la courbe est la même, n = 23 → 4,66 %." : ""}
       </p>
     </InteractiveCard>
   );
@@ -1724,14 +1878,14 @@ export function MasteryChecklist({ items }: { items: ReactNode[] }) {
 
   return (
     <div className="my-6">
-      <div className="mb-3 flex items-center justify-between text-sm font-semibold text-muted-foreground">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-sm font-semibold text-muted-foreground">
         <span className="flex items-center gap-1.5">
-          <CheckCheck className="h-4 w-4" aria-hidden />
+          <CheckCheck className="h-4 w-4 shrink-0" aria-hidden />
           Coche honnêtement — tout ce qui reste décoché te dit où retourner
         </span>
         <span className="tabular-nums">
           {done.size} / {items.length} points maîtrisés
-          {done.size === items.length ? " — chapitre bouclé !" : ""}
+          {done.size === items.length ? " — chapitre bouclé !" : ""}
         </span>
       </div>
       <div className="grid gap-2">

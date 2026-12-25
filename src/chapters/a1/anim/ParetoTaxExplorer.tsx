@@ -294,7 +294,7 @@ function ParetoPlot({ t, an, narrow }: { t: number; an: Analysis; narrow: boolea
   return (
     <PlotSvg
       p={p}
-      label={`Utilités des hauts et des bas salaires en fonction de la taxe ; taux candidat t = ${fmt(t, 2)}.`}
+      label={`Utilités des hauts et des bas salaires en fonction de la taxe ; taux candidat t = ${fmt(t, 2)}.`}
     >
       {/* zone Pareto-dominée par t*_UB : des hachures (et non un aplat) pour que les zones
           du taux candidat gardent leur couleur là où elles la recouvrent */}
@@ -452,7 +452,7 @@ function ParetoPlot({ t, an, narrow }: { t: number; an: Analysis; narrow: boolea
       </text>
       <Txt x={cX} y={row2} color={C.ink} size={14.5}>
         {isStar1 ? (
-          <Sym base="t" sup="*" sub="1" size={14.5} rest={` = ${fmt(t, 2)}`} />
+          <Sym base="t" sup="*" sub="1" size={14.5} rest={` = ${fmt(t, 2)}`} />
         ) : (
           <>
             <tspan fontStyle="italic">t</tspan> = {fmt(t, 2)}
@@ -568,7 +568,7 @@ export function ParetoTaxExplorer() {
 
   return (
     <InteractiveCard
-      title="Quels taux le critère de Pareto élimine-t-il ?"
+      title="Quels taux le critère de Pareto élimine‑t‑il ?"
       subtitle={
         <>
           Utilités <M tex="U_H(t)" /> et <M tex="U_B(t)" /> de la slide 31 (allocation de chaque groupe, réaction à la

@@ -840,8 +840,8 @@ export function EulerPlayground() {
                     ? `épargne ${fmtFr(sav)}`
                     : `emprunt ${fmtFr(-sav)}`
                   : sav > 0
-                    ? `épargne = m₀ − c₀* = ${fmtFr(sav)}`
-                    : `emprunt = c₀* − m₀ = ${fmtFr(-sav)}`}
+                    ? `épargne = m₀ − c₀* = ${fmtFr(sav)}`
+                    : `emprunt = c₀* − m₀ = ${fmtFr(-sav)}`}
               </HaloText>
             </g>
           )}
