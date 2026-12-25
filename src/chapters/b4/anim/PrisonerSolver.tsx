@@ -145,7 +145,7 @@ export function PrisonerSolver() {
         <p className="my-2 text-center text-[15.5px] font-bold">
           ( <span className="text-rose-700">{PD_ACTIONS[dominantOf(2)!]}</span> ,{" "}
           <span className="text-sky-700">
-            ({PD_ACTIONS[dominantOf(0)!]} si égoïste, {PD_ACTIONS[dominantOf(1)!].toLowerCase()} si altruiste)
+            ({PD_ACTIONS[dominantOf(0)!]} si égoïste, {PD_ACTIONS[dominantOf(1)!]} si altruiste)
           </span>{" "}
           )
         </p>

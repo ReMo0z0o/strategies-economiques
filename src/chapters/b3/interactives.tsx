@@ -21,7 +21,7 @@ import { useState, type ReactNode } from "react";
 import { CheckCircle2, RotateCcw, Vote } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ChoiceChips, InteractiveCard, SliderControl } from "@/components/course/Interactive";
-import { M } from "@/components/course/Math";
+import { M } from "../shared/inline-math";
 
 /* ------------------------------------------------------------------ */
 /* Helpers partagés                                                    */
@@ -144,8 +144,8 @@ export function PollTwoDays() {
       </div>
       <p className="course-prose mt-2 text-[15px] font-medium">
         Le festival dure exactement <strong>2 jours</strong>, et tout le monde le sait. La menace
-        « si tu trahis, je te punirai demain » suffira-t-elle à faire coopérer deux joueurs
-        rationnels ?
+        « si tu trahis, je te punirai demain » suffira-t-elle à faire coopérer deux joueurs
+        rationnels ?
       </p>
       <div className="mt-3 grid gap-2">
         {POLL_OPTIONS.map((opt, i) => (
@@ -178,10 +178,10 @@ export function PollTwoDays() {
         </button>
       ) : (
         <div className="course-prose mt-3 rounded-xl bg-violet-50 px-4 py-3 text-[15px] text-violet-950 animate-in fade-in slide-in-from-top-1">
-          Réponse (surprenante) : <strong>non, jamais</strong> — et même pas « ça dépend de{" "}
-          <M tex="\delta" /> » ! Avec un nombre <em>fini</em> et connu de jours, la coopération
-          s'effondre quel que soit <M tex="\delta" /> (§ 3–4). La coopération ne devient possible
-          que si les joueurs ne peuvent pas anticiper la fin du jeu (§ 5–7). C'est tout l'enjeu du
+          Réponse (surprenante) : <strong>non, jamais</strong> — et même pas « ça dépend de{" "}
+          <M tex="\delta" /> » ! Avec un nombre <em>fini</em> et connu de jours, la coopération
+          s'effondre quel que soit <M tex="\delta" /> (§ 3–4). La coopération ne devient possible
+          que si les joueurs ne peuvent pas anticiper la fin du jeu (§ 5–7). C'est tout l'enjeu du
           chapitre.
         </div>
       )}
@@ -218,7 +218,7 @@ export function TwoPeriodExplorer() {
   const who =
     Math.abs(tt - ct) < 0.005 ? (
       <>
-        l'une ou l'autre (<M tex="s_2" /> et <M tex="s'_2" /> rapportent autant)
+        l'une ou l'autre <M tex="(s_2" /> et <M tex="s'_2" /> rapportent autant)
       </>
     ) : tt > ct ? (
       <>
@@ -234,12 +234,12 @@ export function TwoPeriodExplorer() {
 
   return (
     <InteractiveCard
-      title="Deux périodes : trois stratégies du joueur 2 face à grim (slide 7)"
+      title="Deux périodes : trois stratégies du joueur 2 face à grim (slide 7)"
       subtitle={
         <>
           Le joueur 1 joue grim <M tex="s^G_1" />. Payoff total{" "}
           <M tex="\Pi_2 = \pi_0 + \delta\,\pi_1" /> du joueur 2 pour chacune des trois stratégies
-          du slide 7, en fonction du facteur d'escompte <M tex="\delta" />.
+          du slide 7, en fonction du facteur d'escompte <M tex="\delta" />.
         </>
       }
       controls={
@@ -259,11 +259,11 @@ export function TwoPeriodExplorer() {
       }
       footer={
         <>
-          Bouge <M tex="\delta" /> de 0 à 1 : la droite verte (<M tex="s^G_2" />) reste toujours
+          Bouge <M tex="\delta" /> de 0 à 1 : la droite verte <M tex="(s^G_2)" /> reste toujours
           sous la plus haute des deux autres. Il existe donc toujours une déviation strictement
           plus rentable. Pour <M tex="\delta < 0{,}5" />, c'est <M tex="s_2" /> (trahir dès la
-          période 0) ; pour <M tex="\delta > 0{,}5" />, c'est <M tex="s'_2" /> (coopérer, puis
-          trahir en période 1). La raison (slide 8) : en période 1, il n'y a plus de période
+          période 0) ; pour <M tex="\delta > 0{,}5" />, c'est <M tex="s'_2" /> (coopérer, puis
+          trahir en période 1). La raison (slide 8) : en période 1, il n'y a plus de période
           suivante, donc plus de punition possible, et trahir y rapporte toujours plus que
           coopérer.
         </>
@@ -273,7 +273,7 @@ export function TwoPeriodExplorer() {
         <Readout
           label={
             <>
-              <M tex="s^G_2" /> : C puis C =
+              <M tex="s^G_2" /> : C puis C =
             </>
           }
           value={fr(gg)}
@@ -282,7 +282,7 @@ export function TwoPeriodExplorer() {
         <Readout
           label={
             <>
-              <M tex="s_2" /> : T puis T =
+              <M tex="s_2" /> : T puis T =
             </>
           }
           value={fr(tt)}
@@ -291,7 +291,7 @@ export function TwoPeriodExplorer() {
         <Readout
           label={
             <>
-              <M tex="s'_2" /> : C puis T =
+              <M tex="s'_2" /> : C puis T =
             </>
           }
           value={fr(ct)}
@@ -366,9 +366,9 @@ export function TwoPeriodExplorer() {
 
       <Verdict tone="bad">
         Dévier rapporte <strong>{fr(best)}</strong> contre <strong>{fr(gg)}</strong> pour{" "}
-        <M tex="s^G_2" /> : la meilleure déviation est {who}. Et c'est vrai pour tout{" "}
-        <M tex="\delta \in [0, 1]" /> : <M tex="s^G_2" /> n'est jamais une meilleure réponse à{" "}
-        <M tex="s^G_1" />, donc <M tex="(s^G_1, s^G_2)" /> n'est pas un ENPS (slide 8).
+        <M tex="s^G_2" /> : la meilleure déviation est {who}. Et c'est vrai pour tout{" "}
+        <M tex="\delta \in [0, 1]" /> : <M tex="s^G_2" /> n'est jamais une meilleure réponse à{" "}
+        <M tex="s^G_1" />, donc <M tex="(s^G_1, s^G_2)" /> n'est pas un ENPS (slide 8).
       </Verdict>
     </InteractiveCard>
   );
@@ -427,10 +427,10 @@ export function GeometricSeriesExplorer() {
       }
       subtitle={
         <>
-          Chaque barre vaut <M tex="\delta^t \cdot a" /> : le payoff <M tex="a" /> de la période{" "}
-          <M tex="t" />, escompté (vu depuis la période 0). La ligne dorée cumule les barres : elle
+          Chaque barre vaut <M tex="\delta^t \cdot a" /> : le payoff <M tex="a" /> de la période{" "}
+          <M tex="t" />, escompté (vu depuis la période 0). La ligne dorée cumule les barres : elle
           s'approche de la somme <M tex="\sum_{t=0}^{\infty} \delta^t a = \tfrac{a}{1-\delta}" /> du
-          slide 10.
+          slide 10.
         </>
       }
       controls={
@@ -465,12 +465,12 @@ export function GeometricSeriesExplorer() {
       }
       footer={
         <>
-          Monte <M tex="\delta" /> : les barres rétrécissent moins vite et la somme grimpe (à{" "}
+          Monte <M tex="\delta" /> : les barres rétrécissent moins vite et la somme grimpe (à{" "}
           <M tex="\delta = 0{,}9" />, recevoir 4 à chaque période vaut{" "}
           <M tex="\tfrac{4}{1-0{,}9} = 40" />
-          ). C'est ça, la patience : le futur pèse lourd. Pour <M tex="\delta \le 0{,}7" />, les
+          ). C'est ça, la patience : le futur pèse lourd. Pour <M tex="\delta \le 0{,}7" />, les
           15 premières périodes donnent déjà plus de 99 % du total. Quand <M tex="\delta" />{" "}
-          approche 1, il en faut beaucoup plus : à <M tex="\delta = 0{,}9" />, elles n'en donnent
+          approche 1, il en faut beaucoup plus : à <M tex="\delta = 0{,}9" />, elles n'en donnent
           que 79 %.
         </>
       }
@@ -560,22 +560,22 @@ export function GeometricSeriesExplorer() {
       </svg>
 
       <div className="mt-3 flex flex-wrap gap-2.5">
-        <Readout label="Somme des 15 premières périodes :" value={fr(partial)} accent={COL.amber} />
+        <Readout label="Somme des 15 premières périodes :" value={fr(partial)} accent={COL.amber} />
         <Readout
           label={
             <>
-              Formule <M tex="a/(1-\delta)" /> :
+              Formule <M tex="a/(1-\delta)" /> :
             </>
           }
           value={fr(full)}
           accent={COL.purple}
         />
         <Readout
-          label="Part du total déjà atteinte :"
+          label="Part du total déjà atteinte :"
           value={shareTxt}
           note={
             <>
-              <M tex="1 - \delta^{15}" /> : ce que les 15 premières périodes apportent
+              <M tex="1 - \delta^{15}" /> : ce que les 15 premières périodes apportent
             </>
           }
         />
@@ -630,10 +630,10 @@ export function ThresholdDuel() {
 
   return (
     <InteractiveCard
-      title="Coopérer ou trahir ? Le duel des deux payoffs"
+      title="Coopérer ou trahir ? Le duel des deux payoffs"
       subtitle={
         <>
-          Le cœur du chapitre (slide 14) : <M tex="\tfrac{4}{1-\delta}" /> (coopérer pour
+          Le cœur du chapitre (slide 14) : <M tex="\tfrac{4}{1-\delta}" /> (coopérer pour
           toujours) contre <M tex="6 + \delta\tfrac{2}{1-\delta}" /> (trahir maintenant, puis subir
           la punition de grim).
         </>
@@ -657,10 +657,10 @@ export function ThresholdDuel() {
         <>
           Les deux courbes se croisent exactement en <M tex="\delta = 0{,}5" /> (où les deux
           valent 8). À gauche, la tentation immédiate (6) l'emporte. À droite, recevoir 4 pour toujours
-          pèse plus lourd : à <M tex="\delta = 0{,}9" />, coopérer vaut 40 contre 24 pour trahir.
-          La 3ᵉ tuile montre l'écart : il change de signe exactement en{" "}
+          pèse plus lourd : à <M tex="\delta = 0{,}9" />, coopérer vaut 40 contre 24 pour trahir.
+          La 3ᵉ tuile montre l'écart : il change de signe exactement en{" "}
           <M tex="\delta = \tfrac12" />. Au-delà, la coopération est <em>possible</em>, mais pas
-          certaine (slide 15).
+          certaine (slide 15).
         </>
       }
     >
@@ -686,7 +686,7 @@ export function ThresholdDuel() {
         <Readout
           label={
             <>
-              Écart coopérer − trahir <M tex="= \tfrac{4\delta - 2}{1-\delta}" /> =
+              Écart coopérer − trahir <M tex="= \tfrac{4\delta - 2}{1-\delta}" /> =
             </>
           }
           value={frSigned(gap)}
@@ -775,27 +775,27 @@ export function ThresholdDuel() {
           trahir 6+δ·2/(1−δ)
         </text>
         <text x={X(0.5) - 8} y={Y(8) - 12} textAnchor="end" fontSize={FS} fontWeight={600} fill={COL.purple} {...halo}>
-          croisement : δ = 0,5 ; Π₂ = 8
+          croisement : δ = 0,5 ; Π₂ = 8
         </text>
       </svg>
 
       {atThreshold ? (
         <Verdict tone="mid">
-          <M tex="\delta = 0{,}50" /> : indifférence parfaite (8 = 8). C'est le seuil exact : la
-          condition <M tex="\delta \ge \tfrac12" /> du slide 14 est tout juste remplie,{" "}
+          <M tex="\delta = 0{,}50" /> : indifférence parfaite (8 = 8). C'est le seuil exact : la
+          condition <M tex="\delta \ge \tfrac12" /> du slide 14 est tout juste remplie,{" "}
           <M tex="s^G_2" /> reste (à égalité) une meilleure réponse à <M tex="s^G_1" />.
         </Verdict>
       ) : c >= v ? (
         <Verdict tone="good">
-          <M tex="\delta \ge \tfrac12" /> : coopérer ({fr(c)}) bat trahir ({fr(v)}).{" "}
-          <M tex="(s^G_1, s^G_2)" /> est un ENPS : la coopération est possible (le cartel peut
+          <M tex="\delta \ge \tfrac12" /> : coopérer ({fr(c)}) bat trahir ({fr(v)}).{" "}
+          <M tex="(s^G_1, s^G_2)" /> est un ENPS : la coopération est possible (le cartel peut
           tenir), mais <M tex="(s^{TT}_1, s^{TT}_2)" /> (toujours trahir) reste aussi un ENPS
-          (slide 12).
+          (slide 12).
         </Verdict>
       ) : (
         <Verdict tone="bad">
-          <M tex="\delta < \tfrac12" /> : trahir ({fr(v)}) bat coopérer ({fr(c)}). Joueurs trop
-          impatients : la menace ne suffit pas, <M tex="s^G_2" /> n'est pas une meilleure réponse
+          <M tex="\delta < \tfrac12" /> : trahir ({fr(v)}) bat coopérer ({fr(c)}). Joueurs trop
+          impatients : la menace ne suffit pas, <M tex="s^G_2" /> n'est pas une meilleure réponse
           à <M tex="s^G_1" />.
         </Verdict>
       )}
@@ -847,19 +847,21 @@ export function GeneralThreshold() {
     <InteractiveCard
       title={
         <>
-          Hors slides : fabrique ton propre dilemme et observe le seuil <M tex="\delta^*" />
+          Hors slides : fabrique ton propre dilemme et observe le seuil <M tex="\delta^*" />
         </>
       }
       subtitle={
         <>
-          Prolongement du slide 14, <strong>hors slides</strong>. Payoffs par période :
+          Prolongement du slide 14, <strong>hors slides</strong>. Payoffs par période :
           coopération mutuelle <M tex="\pi_{\text{coop}}" />, tentation{" "}
           <M tex="\pi_{\text{tent}}" /> (tu trahis un joueur qui coopère), punition{" "}
           <M tex="\pi_{\text{pun}}" /> (trahison mutuelle), avec{" "}
           <M tex="\pi_{\text{tent}} > \pi_{\text{coop}} > \pi_{\text{pun}}" />. Même calcul qu'au
-          slide 14, avec des lettres :{" "}
-          <M tex="\tfrac{\pi_{\text{coop}}}{1-\delta} \ge \pi_{\text{tent}} + \delta\tfrac{\pi_{\text{pun}}}{1-\delta} \iff \delta \ge \delta^*" />
-          . À l'examen, refais le calcul du slide 14 avec les payoffs de l'énoncé.
+          slide 14, avec des lettres :{" "}
+          <span className="whitespace-nowrap">
+            <M tex="\tfrac{\pi_{\text{coop}}}{1-\delta} \ge \pi_{\text{tent}} + \delta\tfrac{\pi_{\text{pun}}}{1-\delta} \iff \delta \ge \delta^*" />.
+          </span>{" "}
+          À l'examen, refais le calcul du slide 14 avec les payoffs de l'énoncé.
         </>
       }
       controls={
@@ -904,11 +906,11 @@ export function GeneralThreshold() {
       }
       footer={
         <>
-          Augmente <M tex="\pi_{\text{tent}}" /> : le seuil monte (il faut des joueurs plus
-          patients). Durcis la punition (baisse <M tex="\pi_{\text{pun}}" />) : le seuil descend
+          Augmente <M tex="\pi_{\text{tent}}" /> : le seuil monte (il faut des joueurs plus
+          patients). Durcis la punition (baisse <M tex="\pi_{\text{pun}}" />) : le seuil descend
           (la coopération devient possible pour des joueurs plus impatients). Le payoff de celui
-          qui coopère face à un traître (0 dans le fritkot) n'intervient pas : le joueur qui dévie
-          ne le subit jamais. On retrouve la conclusion du slide 15 : le coût de la punition
+          qui coopère face à un traître (0 dans le fritkot) n'intervient pas : le joueur qui dévie
+          ne le subit jamais. On retrouve la conclusion du slide 15 : le coût de la punition
           dépend <strong>des payoffs du jeu simultané</strong> et{" "}
           <strong>du facteur d'escompte du joueur puni</strong>.
         </>
@@ -964,29 +966,29 @@ export function GeneralThreshold() {
       <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[13px] text-muted-foreground">
         <span className="inline-flex items-center gap-1.5">
           <span className="inline-block h-3 w-5 rounded-sm" style={{ background: "#ffe4e6" }} />
-          <M tex="\delta < \delta^*" /> : la menace ne suffit pas
+          <M tex="\delta < \delta^*" /> : la menace ne suffit pas
         </span>
         <span className="inline-flex items-center gap-1.5">
           <span className="inline-block h-3 w-5 rounded-sm" style={{ background: COL.greenSoft }} />
-          <M tex="\delta \ge \delta^*" /> : coopération possible
+          <M tex="\delta \ge \delta^*" /> : coopération possible
         </span>
       </div>
 
       {tone === "good" ? (
         <Verdict tone="good">
-          Seuil bas : la coopération est possible même entre des joueurs assez impatients.
+          Seuil bas : la coopération est possible même entre des joueurs assez impatients.
         </Verdict>
       ) : tone === "mid" ? (
         <Verdict tone="mid">
-          Seuil intermédiaire : pour que la coopération soit possible, il faut des joueurs
-          raisonnablement patients (comme le 1/2 du slide 14, obtenu avec{" "}
+          Seuil intermédiaire : pour que la coopération soit possible, il faut des joueurs
+          raisonnablement patients (comme le 1/2 du slide 14, obtenu avec{" "}
           <M tex="\pi_{\text{tent}} = 6" />, <M tex="\pi_{\text{coop}} = 4" />,{" "}
           <M tex="\pi_{\text{pun}} = 2" />
           ).
         </Verdict>
       ) : (
         <Verdict tone="bad">
-          Seuil élevé : la tentation est énorme et/ou la punition trop douce. Seuls des joueurs
+          Seuil élevé : la tentation est énorme et/ou la punition trop douce. Seuls des joueurs
           très patients pourraient coopérer.
         </Verdict>
       )}
@@ -1083,7 +1085,7 @@ export function FestivalSimulator() {
 
   return (
     <InteractiveCard
-      title="Joue toi-même 10 jours de festival !"
+      title="Joue toi-même 10 jours de festival !"
       subtitle="Tu es le Fritkot 1. Chaque jour, choisis ton prix contre un adversaire à la stratégie cachée."
       controls={
         <>
@@ -1114,14 +1116,14 @@ export function FestivalSimulator() {
       }
       footer={
         <>
-          Défi : identifie la stratégie de chaque adversaire mystère (parmi : Tit-for-Tat, grim,
-          toujours trahir, toujours coopérer). Astuce de détective : trahis une fois, recoopère,
+          Défi : identifie la stratégie de chaque adversaire mystère (parmi : Tit-for-Tat, grim,
+          toujours trahir, toujours coopérer). Astuce de détective : trahis une fois, recoopère,
           et observe s'il pardonne… La réponse s'affiche au jour 10.
         </>
       }
     >
       <p className="text-sm font-semibold">
-        Jour {Math.min(hist.length + 1, ROUNDS)}/{ROUNDS} — choisis ton prix :
+        Jour {Math.min(hist.length + 1, ROUNDS)}/{ROUNDS} — choisis ton prix :
       </p>
       <div className="mt-2 flex flex-wrap gap-2.5">
         <button
@@ -1184,12 +1186,12 @@ export function FestivalSimulator() {
       ) : null}
 
       <div className="mt-3 flex flex-wrap gap-2.5">
-        <Readout label="Ton total (simple) :" value={me} />
-        <Readout label="Son total :" value={him} />
+        <Readout label="Ton total (simple) :" value={me} />
+        <Readout label="Son total :" value={him} />
         <Readout
           label={
             <>
-              Ton total escompté (<M tex="\delta = 0{,}9" />) :
+              Ton total escompté <M tex="(\delta = 0{,}9)" /> :
             </>
           }
           value={fr(med)}
@@ -1199,20 +1201,20 @@ export function FestivalSimulator() {
 
       {over ? (
         <Verdict tone={me >= 0.9 * BEST[op] ? "good" : me >= 0.6 * BEST[op] ? "mid" : "bad"}>
-          Fin du festival ! Ton adversaire jouait : <strong>{OPP_NAMES[op]}</strong>. Ton score :{" "}
+          Fin du festival ! Ton adversaire jouait : <strong>{OPP_NAMES[op]}</strong>. Ton score :{" "}
           <strong>{me}</strong>
-          {me === BEST[op] ? ", c'est le maximum, bravo !" : "."} Meilleur score possible contre
-          cet adversaire : <strong>{BEST[op]}</strong> ({BEST_HOW[op]}).
+          {me === BEST[op] ? ", c'est le maximum, bravo !" : "."} Meilleur score possible contre
+          cet adversaire : <strong>{BEST[op]}</strong> ({BEST_HOW[op]}).
           {op === "tft" || op === "grim" ? (
             <>
               {" "}
-              C'est la trahison au dernier round souvent observée au labo (slide 17). Entre deux
-              joueurs rationnels qui connaissent la fin, la théorie va plus loin : l'unique ENPS
-              est de trahir chaque jour (slides 8 et 9).
+              C'est la trahison au dernier round souvent observée au labo (slide 17). Entre deux
+              joueurs rationnels qui connaissent la fin, la théorie va plus loin : l'unique ENPS
+              est de trahir chaque jour (slides 8 et 9).
             </>
           ) : null}{" "}
-          Repères : coopération mutuelle parfaite = 40 points (4 × 10) ; trahison mutuelle
-          chaque jour = 20 (2 × 10).
+          Repères : coopération mutuelle parfaite = 40 points (4 × 10) ; trahison mutuelle
+          chaque jour = 20 (2 × 10).
         </Verdict>
       ) : null}
     </InteractiveCard>
@@ -1239,7 +1241,7 @@ export function MasteryChecklist({ items }: { items: ReactNode[] }) {
     <div className="my-6">
       <div className="mb-3 flex items-center gap-2 text-sm font-bold text-emerald-700">
         <CheckCircle2 className="h-4 w-4" aria-hidden />
-        Progression : {done.size} / {items.length}
+        Progression : {done.size} / {items.length}
         {done.size === items.length ? " 🎉" : ""}
       </div>
       <div className="grid gap-2">

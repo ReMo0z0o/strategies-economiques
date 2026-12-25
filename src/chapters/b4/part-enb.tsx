@@ -315,6 +315,7 @@ export function PartEnb() {
         <p>Découpons-la en quatre morceaux, avec l'Homme dans le rôle du joueur 1 :</p>
         <Tbl
           left
+          phone="cards"
           minW="min-w-[36rem]"
           head={["Le morceau", "En clair", "Pour l'Homme (§ 5)"]}
           rows={[
@@ -342,7 +343,7 @@ export function PartEnb() {
         />
         <FormulaBox
           label="Le payoff attendu du joueur non informé"
-          tex="E[u_1(a)] = P(T_1) \times u_1\big(a,\, s_2(T_1)\big) + P(T_2) \times u_1\big(a,\, s_2(T_2)\big)"
+          tex="\begin{aligned} E[u_1(a)] ={}& P(T_1) \times u_1\big(a,\, s_2(T_1)\big) \\ &+ P(T_2) \times u_1\big(a,\, s_2(T_2)\big) \end{aligned}"
           caption={
             <>
               <M tex="a" /> = l'action de l'Homme qu'on teste. <M tex="P(T_1)" /> = la probabilité que la Femme soit T1.{" "}

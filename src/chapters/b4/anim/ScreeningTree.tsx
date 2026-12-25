@@ -141,7 +141,7 @@ export function ScreeningTree() {
       footer={
         <>
           c'est la backward induction de B2.1, avec une seule nouveauté : la compagnie ne sait pas dans quel monde elle est,
-          donc elle compare des <strong>moyennes</strong>. On retrouve 100 + 250 λ et 550 λ.
+          donc elle compare des <strong>moyennes</strong>. On retrouve 100 + 250 λ et 550 λ.
         </>
       }
     >

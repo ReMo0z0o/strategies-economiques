@@ -47,7 +47,7 @@ const DICO: Array<[string, string]> = [
   ["screening, self-selection", "screening (« filtrage »), auto-sélection"],
   ["incentive compatibility (IC)", "compatibilité aux incitants"],
   ["individual rationality (IR), participation (PC)", "rationalité individuelle, participation"],
-  ["binding / not binding", "saturée / non saturée"],
+  ["binding / not binding", "saturée / non saturée (« liante » au TP4)"],
   ["pooling", "regroupement : la même offre pour tous"],
 ];
 
@@ -250,7 +250,7 @@ export function PartBases() {
             ],
             [
               <span key="c">
-                <strong>Les jeux bayésiens simultanés</strong> (§ 3 à 7)
+                <strong>Les jeux bayésiens simultanés</strong> (§ 3 à 7)
               </span>,
               <span key="d" className="font-bold text-rose-700">
                 ✗ non
@@ -391,6 +391,7 @@ export function PartBases() {
 
         <H4>Les trois jeux du chapitre, dans ce vocabulaire</H4>
         <Tbl
+          phone="cards"
           minW="min-w-[34rem]"
           head={["Le jeu", "Joueur non informé", "Joueur informé", "Ses types possibles", "Croyance"]}
           rows={[
@@ -765,6 +766,7 @@ export function PartBases() {
         </Lead>
         <Tbl
           left
+          phone="cards"
           minW="min-w-[32rem]"
           head={["Chapitre", "Une stratégie, c'est…", "Exemple"]}
           rows={[
@@ -906,7 +908,7 @@ export function PartBases() {
             <li>
               « Rouge » n'est pas une stratégie de la Femme. « Rouge si T1, Blanc si T2 » en est une.
             </li>
-            <li>L'Homme a 2 stratégies, la Femme en a 4.</li>
+            <li>L'Homme a 2 stratégies, la Femme en a 4.</li>
           </Ul>
         </Must>
       </Section>

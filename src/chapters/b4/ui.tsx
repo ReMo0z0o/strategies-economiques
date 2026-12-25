@@ -6,7 +6,9 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { Callout } from "@/components/course/Callout";
-import { M as InlineMath, MB } from "@/components/course/Math";
+import { MB } from "@/components/course/Math";
+
+export { M } from "../shared/inline-math";
 
 /* ------------------------------------------------------------------ */
 /* Texte                                                               */
@@ -30,27 +32,6 @@ export function Ul({ children }: { children: ReactNode }) {
 /** Surlignage des phrases-clés. */
 export function Hl({ children }: { children: ReactNode }) {
   return <mark className="rounded bg-amber-100 px-1 py-0.5 text-inherit">{children}</mark>;
-}
-
-/** Longueur visible d'une formule : une commande TeX compte pour un signe. */
-function visibleLength(tex: string): number {
-  return tex
-    .replace(/\\[,;:! ]/g, "")
-    .replace(/\\[a-zA-Z]+/g, "x")
-    .replace(/[{}\s]/g, "").length;
-}
-
-/**
- * Formule dans le texte. Une formule courte ne se coupe jamais en fin de
- * ligne ; une longue garde le droit de passer à la ligne (téléphone).
- */
-export function M({ tex }: { tex: string }) {
-  if (visibleLength(tex) > 23) return <InlineMath tex={tex} />;
-  return (
-    <span className="whitespace-nowrap">
-      <InlineMath tex={tex} />
-    </span>
-  );
 }
 
 /** Pastille de renvoi au slide (repère pour réviser avec le deck). */
@@ -154,7 +135,78 @@ export function MatrixPair({ children }: { children: ReactNode }) {
   return <div className="flex flex-wrap items-start justify-center gap-x-6">{children}</div>;
 }
 
-/** Tableau simple, avec défilement horizontal sur petit écran. */
+interface TblData {
+  head: ReactNode[];
+  rows: ReactNode[][];
+}
+
+function TblGrid({
+  head,
+  rows,
+  firstLeft = true,
+  left = false,
+  minW,
+}: TblData & { firstLeft?: boolean; left?: boolean; minW?: string }) {
+  return (
+    <div className="overflow-x-auto rounded-xl border">
+      <table className={cn("w-full border-collapse text-[13.5px] sm:text-[14.5px]", minW)}>
+        <thead>
+          <tr className="bg-muted/60">
+            {head.map((h, i) => (
+              <th
+                key={i}
+                className={cn(
+                  "px-2 py-2.5 text-[13px] font-bold leading-snug text-muted-foreground sm:px-3",
+                  left || (firstLeft && i === 0) ? "text-left" : "text-center",
+                )}
+              >
+                {h}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r, i) => (
+            <tr key={i} className="border-t">
+              {r.map((c, j) => (
+                <td
+                  key={j}
+                  className={cn(
+                    "px-2 py-2.5 align-middle leading-snug sm:px-3",
+                    left || (firstLeft && j === 0) ? "text-left" : "text-center",
+                  )}
+                >
+                  {c}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+/** Le même tableau en fiches : une fiche par ligne, une ligne « en-tête : contenu » par colonne. */
+function TblCards({ head, rows }: TblData) {
+  return (
+    <div className="divide-y rounded-xl border">
+      {rows.map((r, i) => (
+        <div key={i} className="px-3 py-3 text-[14.5px] leading-snug">
+          <div className="font-bold">{r[0]}</div>
+          {r.slice(1).map((c, j) => (
+            <div key={j} className="mt-1.5 grid grid-cols-[6.5rem_minmax(0,1fr)] items-baseline gap-2">
+              <span className="text-[13px] text-muted-foreground">{head[j + 1]}</span>
+              <span>{c}</span>
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** Tableau simple. Avec `phone`, les tableaux trop larges ont une version téléphone sans colonne cachée. */
 export function Tbl({
   head,
   rows,
@@ -162,57 +214,36 @@ export function Tbl({
   firstLeft = true,
   left = false,
   minW,
-}: {
-  head: ReactNode[];
-  rows: ReactNode[][];
+  phone,
+}: TblData & {
   caption?: ReactNode;
   firstLeft?: boolean;
   /** aligner toutes les colonnes à gauche (tableaux de texte) */
   left?: boolean;
   /** largeur minimale (sinon le tableau s'adapte au contenu) */
   minW?: string;
+  /** sur téléphone : une fiche par ligne, ou les mêmes données dans moins de colonnes */
+  phone?: "cards" | ((rows: ReactNode[][]) => TblData);
 }) {
   return (
     <figure className="my-5">
-      <div className="overflow-x-auto rounded-xl border">
-        <table className={cn("w-full border-collapse text-[14.5px]", minW)}>
-          <thead>
-            <tr className="bg-muted/60">
-              {head.map((h, i) => (
-                <th
-                  key={i}
-                  className={cn(
-                    "px-3 py-2.5 text-[13px] font-bold leading-snug text-muted-foreground",
-                    left || (firstLeft && i === 0) ? "text-left" : "text-center",
-                  )}
-                >
-                  {h}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((r, i) => (
-              <tr key={i} className="border-t">
-                {r.map((c, j) => (
-                  <td
-                    key={j}
-                    className={cn(
-                      "px-3 py-2.5 align-middle leading-snug",
-                      left || (firstLeft && j === 0) ? "text-left" : "text-center",
-                    )}
-                  >
-                    {c}
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
+      {phone ? (
+        // data-no-speech : la lecture à voix haute lit déjà le grand tableau
+        <div className="sm:hidden" data-no-speech="true">
+          {phone === "cards" ? <TblCards head={head} rows={rows} /> : <TblGrid {...phone(rows)} left={left} />}
+        </div>
+      ) : null}
+      <div className={phone ? "hidden sm:block" : undefined}>
+        <TblGrid head={head} rows={rows} firstLeft={firstLeft} left={left} minW={minW} />
       </div>
       {caption ? <figcaption className="mt-2 text-sm text-muted-foreground">{caption}</figcaption> : null}
     </figure>
   );
+}
+
+/** Deuxième ligne, plus petite, dans une case de tableau. */
+export function Sub({ children }: { children: ReactNode }) {
+  return <span className="mt-0.5 block text-[13px] font-normal text-muted-foreground">{children}</span>;
 }
 
 /** Grille de petites cartes (vocabulaire, comparaisons…). */

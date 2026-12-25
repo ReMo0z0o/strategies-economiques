@@ -13,7 +13,7 @@ import { PayoffMatrix } from "@/components/course/PayoffMatrix";
 import { ExerciseBlock } from "@/components/course/StepSolution";
 import { TpRef } from "@/components/course/TpRef";
 import { useCourse } from "@/components/course/CourseContext";
-import { H4, HorsSlides, J1, J2, Lead, M, MatrixPair, Tbl, Ul } from "./ui";
+import { H4, HorsSlides, J1, J2, Lead, M, MatrixPair, Sub, Tbl, Ul } from "./ui";
 import { MasteryChecklist } from "./anim/MasteryChecklist";
 
 export function PartPratique() {
@@ -29,6 +29,16 @@ export function PartPratique() {
         <H4>Les mots à savoir définir</H4>
         <Tbl
           left
+          phone={(rows) => ({
+            head: ["Notion", "En une phrase"],
+            rows: rows.map((r) => [
+              <>
+                {r[0]}
+                <Sub>{r[2]}</Sub>
+              </>,
+              r[1],
+            ]),
+          })}
           minW="min-w-[34rem]"
           head={["Notion", "En une phrase", "Où ?"]}
           rows={[
@@ -71,6 +81,7 @@ export function PartPratique() {
         <H4>Les résultats à retrouver sans tes notes</H4>
         <Tbl
           left
+          phone="cards"
           minW="min-w-[34rem]"
           head={["Jeu", "Résultat", "L'argument clé"]}
           rows={[
@@ -244,7 +255,7 @@ export function PartPratique() {
             <>
               <p>
                 Reprends la bataille des sexes du § 5, avec les mêmes matrices. Seule la croyance de l'Homme change :{" "}
-                <strong>P(T1) = 1/4 et P(T2) = 3/4</strong>.
+                <strong>P(T1) = 1/4 et P(T2) = 3/4</strong>.
               </p>
               <Ul>
                 <li>
@@ -302,7 +313,7 @@ export function PartPratique() {
           ]}
           result={
             <p>
-              Aucun des deux profils n'est un ENB quand P(T1) = 1/4. <strong>Les croyances font partie du jeu</strong> : changer
+              Aucun des deux profils n'est un ENB quand P(T1) = 1/4. <strong>Les croyances font partie du jeu</strong> : changer
               les probabilités peut faire disparaître un équilibre, même si aucun payoff ne change.
             </p>
           }
@@ -419,9 +430,8 @@ export function PartPratique() {
               content: (
                 <>
                   <p>
-                    <strong>Oui.</strong> L'entreprise 1 n'a pas d'action dominante : face à A elle préfère A (
-                    <M tex="3 > 0" />
-                    ), face à D elle préfère D <M tex="(2 > 1)" />. Elle a besoin des probabilités pour trancher.
+                    <strong>Oui.</strong> L'entreprise 1 n'a pas d'action dominante : face à A elle préfère A{" "}
+                    <M tex="(3 > 0)" />, face à D elle préfère D <M tex="(2 > 1)" />. Elle a besoin des probabilités pour trancher.
                   </p>
                   <p className="mt-2">
                     Pour aller plus loin : si p est la probabilité que 2 soit combative, <M tex="E[A] = 3p + (1-p) = 1 + 2p" /> et{" "}
@@ -524,7 +534,7 @@ export function PartPratique() {
                     d'<em>IC Affaires</em> : <M tex="y = 150 + 250 = 400" />. On vérifie les deux autres :{" "}
                     <M tex="400 < 500" /> ✓ et <M tex="250 > 10" /> ✓.
                   </p>
-                  <MB tex="\Pi_{\text{scr}} = (150 - 50) + \lambda\,(400 - 150 - 50) = 100 + 200\,\lambda" />
+                  <MB tex="\begin{aligned} \Pi_{\text{scr}} &= (150 - 50) + \lambda\,(400 - 150 - 50) \\ &= 100 + 200\,\lambda \end{aligned}" />
                 </>
               ),
             },
@@ -551,7 +561,7 @@ export function PartPratique() {
                     En 1re classe seule à 500 €, seuls les voyageurs Affaires achètent, avec une marge de 400. Le profit moyen est
                     de <M tex="400\,\lambda" />. Il dépasse le screening quand :
                   </p>
-                  <MB tex="400\,\lambda > 100 + 200\,\lambda \iff 200\,\lambda > 100 \iff \lambda > \tfrac{1}{2}" />
+                  <MB tex="\begin{aligned} & 400\,\lambda > 100 + 200\,\lambda \\ \iff\; & 200\,\lambda > 100 \\ \iff\; & \lambda > \tfrac{1}{2} \end{aligned}" />
                   <p>
                     Si plus d'un voyageur sur deux est un voyageur Affaires, la compagnie abandonne les voyageurs Loisir. Sinon, elle
                     propose le menu (400, 150).
@@ -653,7 +663,7 @@ export function PartPratique() {
           scope="b4"
           id="fin4"
           kicker="QCM final · 4/6"
-          question={<p>Dans l'arbre du dîner (slide 14), combien d'ensembles d'information la Femme a-t-elle ?</p>}
+          question={<p>Dans l'arbre du dîner (slide 14), quel est le nombre d'ensembles d'information de la Femme ?</p>}
           options={[
             {
               text: <>1, parce que le jeu est simultané.</>,

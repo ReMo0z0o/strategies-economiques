@@ -11,7 +11,24 @@ import { Callout } from "@/components/course/Callout";
 import { MB, FormulaBox } from "@/components/course/Math";
 import { Quiz } from "@/components/course/Quiz";
 import { TheoryRef } from "@/components/course/TheoryRef";
-import { CardGrid, Derivation, H4, Hl, HorsSlides, J1, J2, JN, Lead, M, Must, Slide, Steps, Tbl, Ul } from "./ui";
+import {
+  CardGrid,
+  Derivation,
+  H4,
+  Hl,
+  HorsSlides,
+  J1,
+  J2,
+  JN,
+  Lead,
+  M,
+  Must,
+  Slide,
+  Steps,
+  Sub,
+  Tbl,
+  Ul,
+} from "./ui";
 import { MenuBuilder } from "./anim/MenuBuilder";
 import { MenuBattle } from "./anim/MenuBattle";
 import { ScreeningTree } from "./anim/ScreeningTree";
@@ -133,7 +150,7 @@ export function PartScreening() {
               700 − 150 = <span className="font-bold text-emerald-700">550</span>
             </span>,
             "400 − 100 = 300",
-            "le Premium, à 700 €",
+            "Premium, 700 €",
           ],
           [
             <strong key="1">Touriste (T)</strong>,
@@ -141,7 +158,7 @@ export function PartScreening() {
             <span key="3">
               200 − 100 = <span className="font-bold text-emerald-700">100</span>
             </span>,
-            "l'Économie, à 200 €",
+            "Économie, 200 €",
           ],
         ]}
         caption="Attention : le Touriste rapporte plus avec l'Économie (100) qu'avec le Premium (70), même s'il paierait 20 € de plus pour le Premium. Le siège Premium coûte 50 € de plus à produire."
@@ -176,7 +193,18 @@ export function PartScreening() {
         Économie à 200 €. Que fait chaque voyageur ?
       </p>
       <Tbl
-        head={["Surplus", "Premium à 700 €", "Économie à 200 €", "Il choisit"]}
+        phone={(rows) => ({
+          head: ["Surplus", "Premium (700 €)", "Économie (200 €)"],
+          rows: rows.map((r) => [
+            <>
+              {r[0]}
+              <Sub>choisit : {r[3]}</Sub>
+            </>,
+            r[1],
+            r[2],
+          ]),
+        })}
+        head={["Surplus", "Premium (700 €)", "Économie (200 €)", "Il choisit"]}
         rows={[
           [
             <strong key="1">Affaires (B)</strong>,
@@ -198,7 +226,7 @@ export function PartScreening() {
       />
       <p>
         Le voyageur Affaires <strong>se fait passer pour un touriste</strong>, parce qu'il y gagne 200 €. Tout le monde achète
-        l'Économie, et la compagnie ne gagne que 200 − 100 = 100 € par client. Le rêve s'écroule.
+        l'Économie, et la compagnie ne gagne que 200 − 100 = 100 € par client. Le rêve s'écroule.
       </p>
 
       {/* ------------------------------ 5 ------------------------------ */}
@@ -235,10 +263,17 @@ export function PartScreening() {
       />
       <p>
         Ce sont les deux familles de contraintes de B2.2 : participation et compatibilité aux incitants.{" "}
-        <TheoryRef chapter="b2" section="sec-cas3" /> Deux types et deux familles, cela fait <strong>quatre contraintes</strong>{"\u00a0"}
-        :
+        <TheoryRef chapter="b2" section="sec-cas3" />
+      </p>
+      <p className="text-sm text-muted-foreground">
+        Les abréviations changent d'un document à l'autre, pas les idées : <strong>IC et IR</strong> ici (slides en anglais),{" "}
+        <strong>CI et CP</strong> en B2.2, <strong>CI et RI</strong> dans le TP4.
+      </p>
+      <p>
+        Deux types et deux familles, cela fait <strong>quatre contraintes</strong> :
       </p>
       <Tbl
+        phone="cards"
         minW="min-w-[40rem]"
         head={["Contrainte", "Ce qu'elle dit", "En surplus", "Ce qui revient à"]}
         rows={[
@@ -267,11 +302,11 @@ export function PartScreening() {
             <M key="4" tex="y \le 700" />,
           ],
         ]}
-        caption="Les slides donnent la troisième colonne ; la quatrième est la même chose, réarrangée."
+        caption="Les slides donnent l'inégalité « en surplus ». La dernière dit la même chose, réarrangée."
       />
-      <Callout variant="methode" title="Passer de la troisième à la quatrième colonne">
+      <Callout variant="methode" title="D'où vient la dernière inégalité ?">
         <p>Exemple avec IC Affaires. On ajoute y des deux côtés, puis on retire 400 des deux côtés :</p>
-        <MB tex="700 - y \ge 400 - x \iff 700 \ge 400 + y - x \iff 300 \ge y - x" />
+        <MB tex="\begin{aligned} & 700 - y \ge 400 - x \\ \iff\; & 700 \ge 400 + y - x \\ \iff\; & 300 \ge y - x \end{aligned}" />
         <p>
           En mots : l'<strong>écart de prix</strong> <M tex="y - x" /> est le supplément à payer pour passer en Premium. Le
           voyageur Affaires accepte jusqu'à 300 €. Le Touriste n'accepterait que 20 €.{" "}
@@ -375,7 +410,7 @@ export function PartScreening() {
       />
       <FormulaBox
         label="Le menu de screening optimal"
-        tex="y = 500, \quad x = 200 \qquad \Pi_{\text{scr}} = (200 - 100) + \lambda\,(500 - 200 - 50) = 100 + 250\,\lambda"
+        tex="\begin{gathered} y = 500, \qquad x = 200 \\ \begin{aligned} \Pi_{\text{scr}} &= (200 - 100) + \lambda\,(500 - 200 - 50) \\ &= 100 + 250\,\lambda \end{aligned} \end{gathered}"
         caption="Premium à 500 €, Économie à 200 €. En pratique « juste en dessous » : 499 € et 199 €."
       />
       <Tbl
@@ -386,7 +421,7 @@ export function PartScreening() {
           [<strong key="1">IR Affaires</strong>, <M key="2" tex="500 < 700" />, "non"],
           [<strong key="1">IC Touriste</strong>, <M key="2" tex="300 > 20" />, "non"],
         ]}
-        caption="Une contrainte est saturée (« binding ») quand elle est vérifiée avec un signe = : c'est elle qui empêche d'aller plus loin."
+        caption="Une contrainte est saturée (« binding » dans les slides, « liante » dans le TP4) quand elle est vérifiée avec un signe = : c'est elle qui empêche d'aller plus loin."
       />
 
       <Callout variant="intuition" title="Pourquoi laisser 200 € au voyageur Affaires ?">
@@ -413,8 +448,9 @@ export function PartScreening() {
         7 · Ce que coûte le manque d'information <Slide n="30 et 34" />
       </H4>
       <p>On compare avec le rêve du point 3 :</p>
-      <MB tex="\Pi_{\text{perf}} - \Pi_{\text{scr}} = (100 + 450\,\lambda) - (100 + 250\,\lambda) = 200\,\lambda" />
+      <MB tex="\begin{aligned} \Pi_{\text{perf}} - \Pi_{\text{scr}} &= (100 + 450\,\lambda) - (100 + 250\,\lambda) \\ &= 200\,\lambda \end{aligned}" />
       <Tbl
+        phone="cards"
         head={["", "Discrimination parfaite", "Screening", "Qui y gagne ?"]}
         rows={[
           [
@@ -484,7 +520,7 @@ export function PartScreening() {
       </H4>
       <p>
         La compagnie peut aussi renoncer à séparer. Elle vend <strong>un seul type de billet</strong>, à un seul prix. Les slides
-        parlent de <em>pooling of types</em> (regroupement des types). Il reste deux décisions : quel billet vendre, et à qui ?
+        parlent de <em>pooling of types</em> (regroupement des types). Il reste deux décisions : quel billet vendre, et à qui ?
       </p>
       <Ul>
         <li>
@@ -497,6 +533,18 @@ export function PartScreening() {
         </li>
       </Ul>
       <Tbl
+        phone={(rows) => ({
+          head: ["Menu", "Prix", "Marge par client", "Profit moyen"],
+          rows: rows.map((r) => [
+            <>
+              {r[0]}
+              <Sub>
+                {r[1]}, {r[2]}
+              </Sub>
+            </>,
+            ...r.slice(3),
+          ]),
+        })}
         minW="min-w-[36rem]"
         head={["Menu", "Billet vendu", "Clients servis", "Prix", "Marge par client", "Profit moyen"]}
         rows={[
@@ -545,7 +593,7 @@ export function PartScreening() {
             <p>
               <strong>Il reste le screening et P_B.</strong> P_B est meilleur quand :
             </p>
-            <MB tex="550\,\lambda > 100 + 250\,\lambda \iff 300\,\lambda > 100 \iff \lambda > \tfrac{1}{3}" />
+            <MB tex="\begin{aligned} & 550\,\lambda > 100 + 250\,\lambda \\ \iff\; & 300\,\lambda > 100 \\ \iff\; & \lambda > \tfrac{1}{3} \end{aligned}" />
           </div>,
         ]}
       />

@@ -211,7 +211,7 @@ export function MenuBuilder() {
       footer={
         <>
           la zone verte contient tous les menus qui séparent les deux types. Dans cette zone, monter x ou y augmente
-          toujours le profit : le meilleur menu est donc le coin en haut à droite, (y, x) = (500, 200), quel que soit λ.
+          toujours le profit : le meilleur menu est donc le coin en haut à droite, (y, x) = (500, 200), quel que soit λ.
         </>
       }
     >

@@ -96,10 +96,10 @@ export function MenuBattle() {
         <table className="w-full border-collapse text-[13.5px]">
           <thead>
             <tr className="bg-muted/60 text-muted-foreground">
-              <th className="px-3 py-2 text-left font-bold">Menu</th>
-              <th className="hidden px-3 py-2 text-left font-bold sm:table-cell">En vente</th>
-              <th className="px-3 py-2 text-right font-bold">Formule</th>
-              <th className="px-3 py-2 text-right font-bold">
+              <th className="px-2 py-2 sm:px-3 text-left font-bold">Menu</th>
+              <th className="hidden px-2 py-2 sm:px-3 text-left font-bold sm:table-cell">En vente</th>
+              <th className="px-2 py-2 sm:px-3 text-right font-bold">Formule</th>
+              <th className="px-2 py-2 sm:px-3 text-right font-bold">
                 Profit<span className="hidden sm:inline"> pour ce λ</span>
               </th>
             </tr>
@@ -107,22 +107,22 @@ export function MenuBattle() {
           <tbody>
             {ROWS.map((r, i) => (
               <tr key={r.id} className={cn("border-t", i === best && "bg-emerald-50 font-bold")}>
-                <td className="whitespace-nowrap px-3 py-1.5">
+                <td className="whitespace-nowrap px-2 py-1.5 sm:px-3">
                   <span className="mr-2 inline-block h-2.5 w-2.5 rounded-full align-middle" style={{ background: r.color }} />
                   {r.name}
                   {i === best ? " ✓" : ""}
                   <span className="block pl-[18px] text-[12px] font-normal text-muted-foreground sm:hidden">{r.price}</span>
                 </td>
-                <td className="hidden whitespace-nowrap px-3 py-1.5 sm:table-cell">{r.price}</td>
-                <td className="whitespace-nowrap px-3 py-1.5 text-right tabular-nums">{r.formula}</td>
-                <td className="whitespace-nowrap px-3 py-1.5 text-right tabular-nums">{fmt(values[i], 1)} €</td>
+                <td className="hidden whitespace-nowrap px-2 py-1.5 sm:px-3 sm:table-cell">{r.price}</td>
+                <td className="whitespace-nowrap px-2 py-1.5 sm:px-3 text-right tabular-nums">{r.formula}</td>
+                <td className="whitespace-nowrap px-2 py-1.5 sm:px-3 text-right tabular-nums">{fmt(values[i], 1)} €</td>
               </tr>
             ))}
             <tr className="border-t text-muted-foreground">
-              <td className="px-3 py-1.5">Repère : discrimination parfaite</td>
-              <td className="hidden whitespace-nowrap px-3 py-1.5 sm:table-cell">P à 700, E à 200</td>
-              <td className="whitespace-nowrap px-3 py-1.5 text-right tabular-nums">100 + 450 λ</td>
-              <td className="whitespace-nowrap px-3 py-1.5 text-right tabular-nums">{fmt(perf, 1)} €</td>
+              <td className="px-2 py-1.5 sm:px-3">Repère : discrimination parfaite</td>
+              <td className="hidden whitespace-nowrap px-2 py-1.5 sm:px-3 sm:table-cell">P à 700, E à 200</td>
+              <td className="whitespace-nowrap px-2 py-1.5 sm:px-3 text-right tabular-nums">100 + 450 λ</td>
+              <td className="whitespace-nowrap px-2 py-1.5 sm:px-3 text-right tabular-nums">{fmt(perf, 1)} €</td>
             </tr>
           </tbody>
         </table>
