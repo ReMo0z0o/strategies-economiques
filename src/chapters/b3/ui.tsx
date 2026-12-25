@@ -95,7 +95,7 @@ export function TwoPeriodTimeline() {
     >
       <div className="flex-1 rounded-xl border bg-card p-3.5 text-sm leading-relaxed shadow-sm">
         <div className="mb-1 text-xs font-bold uppercase tracking-wider text-sky-700">
-          Période 0
+          Période 0
         </div>
         Chaque fritkot choisit son prix (simultanément). Puis chacun <strong>observe</strong> le
         choix de l'autre, et les payoffs du jour tombent.
@@ -105,9 +105,9 @@ export function TwoPeriodTimeline() {
       </div>
       <div className="flex-1 rounded-xl border bg-card p-3.5 text-sm leading-relaxed shadow-sm">
         <div className="mb-1 text-xs font-bold uppercase tracking-wider text-sky-700">
-          Période 1
+          Période 1
         </div>
-        Rebelote : chacun choisit son prix — en connaissant ce qui s'est passé en période 0.
+        Rebelote : chacun choisit son prix — en connaissant ce qui s'est passé en période 0.
         Observation, payoffs, <strong>fin du jeu</strong>.
       </div>
     </div>
@@ -162,8 +162,8 @@ export function ThreeOptionsTable() {
             <th className="px-3 py-2.5 text-left">
               Stratégie du <span className="text-sky-700">joueur 2</span>
             </th>
-            <th className="px-3 py-2.5">période 0</th>
-            <th className="px-3 py-2.5">période 1</th>
+            <th className="px-3 py-2.5">période 0</th>
+            <th className="px-3 py-2.5">période 1</th>
             <th className="px-3 py-2.5">
               Payoff <M tex="\Pi_2" />
             </th>

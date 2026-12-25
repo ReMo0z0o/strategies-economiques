@@ -236,7 +236,7 @@ function BackwardTwoPeriods() {
                   />
                   {step === 2 ? (
                     <div className="mt-1 text-center text-[12.5px] font-semibold text-emerald-700">
-                      EN (T, T) → (2 ; 2)
+                      EN (T, T) → (2 ; 2)
                     </div>
                   ) : null}
                 </div>
@@ -245,16 +245,16 @@ function BackwardTwoPeriods() {
             <p className="mt-3 text-[14.5px] leading-relaxed">
               {step === 1 ? (
                 <>
-                  Après la période 0, quatre histoires sont possibles (action de <P1 />, action de{" "}
-                  <P2 />). Chacune ouvre un sous-jeu : le même dilemme, rejoué en période 1. Les
-                  payoffs de la période 0 sont déjà encaissés : ils ne changent plus, quoi qu'on joue
-                  en période 1.
+                  Après la période 0, quatre histoires sont possibles (action de <P1 />, action de{" "}
+                  <P2 />). Chacune ouvre un sous-jeu : le même dilemme, rejoué en période 1. Les
+                  payoffs de la période 0 sont déjà encaissés : ils ne changent plus, quoi qu'on joue
+                  en période 1.
                 </>
               ) : (
                 <>
-                  Pour <P1 /> : 6 &gt; 4 si <P2 /> coopère, 2 &gt; 0 si <P2 /> trahit. T est
+                  Pour <P1 /> : 6 &gt; 4 si <P2 /> coopère, 2 &gt; 0 si <P2 /> trahit. T est
                   dominante, et pour <P2 /> aussi (le jeu est symétrique). Dans les quatre
-                  sous-jeux, l'EN est (T, T) et rapporte (2 ; 2) : l'histoire n'y change rien.
+                  sous-jeux, l'EN est (T, T) et rapporte (2 ; 2) : l'histoire n'y change rien.
                 </>
               )}
             </p>
@@ -272,7 +272,7 @@ function BackwardTwoPeriods() {
               ))}
             </div>
             <div className="my-2 text-center text-[13px] text-muted-foreground">
-              ↓ chaque case de la période 0 reçoit <i>δ</i> × 2 = 2<i>δ</i> en plus
+              ↓ chaque case de la période 0 reçoit <i>δ</i> × 2 = 2<i>δ</i> en plus
             </div>
             <div className="mx-auto max-w-xs">
               <MiniMatrix
@@ -289,9 +289,9 @@ function BackwardTwoPeriods() {
               />
             </div>
             <p className="mt-3 text-[14.5px] leading-relaxed">
-              Pour <P1 /> : si <P2 /> coopère, 6 + 2<i>δ</i> &gt; 4 + 2<i>δ</i> ; si <P2 /> trahit,
-              2 + 2<i>δ</i> &gt; 0 + 2<i>δ</i>. Le même 2<i>δ</i> des deux côtés ne change aucune
-              comparaison : T reste dominante, pour <P2 /> aussi. EN du jeu réduit : (T, T).
+              Pour <P1 /> : si <P2 /> coopère, 6 + 2<i>δ</i> &gt; 4 + 2<i>δ</i> ; si <P2 /> trahit,
+              2 + 2<i>δ</i> &gt; 0 + 2<i>δ</i>. Le même 2<i>δ</i> des deux côtés ne change aucune
+              comparaison : T reste dominante, pour <P2 /> aussi. EN du jeu réduit : (T, T).
             </p>
           </>
         )}
@@ -345,7 +345,7 @@ const OPTIONS: Array<{ key: string; name: ReactNode; p0: Move; p1: Move; tex: st
     key: "s2p",
     name: (
       <>
-        <M tex="s_2'" /> : coopère en période 0 et trahit en période 1
+        <M tex="s_2'" /> : coopère en période 0 et trahit en période 1
       </>
     ),
     p0: { a1: "C", a2: "C", pay: 4 },
@@ -400,22 +400,22 @@ const DOMINO_N = 5; // un festival de 5 jours : périodes 0 à 4
 const DOMINO_MSG: ReactNode[] = [
   <>On part de la fin. Clique sur « Étape suivante ».</>,
   <>
-    <strong>Période 4, la dernière :</strong> plus de lendemain, donc plus de punition possible.
-    Quel que soit le passé, c'est le dilemme joué une seule fois : (T, T).
+    <strong>Période 4, la dernière :</strong> plus de lendemain, donc plus de punition possible.
+    Quel que soit le passé, c'est le dilemme joué une seule fois : (T, T).
   </>,
   <>
-    <strong>Période 3 :</strong> quoi qu'on fasse aujourd'hui, la période 4 sera (T, T). Elle
-    ajoute la même valeur à chaque case : T reste dominante, donc (T, T).
+    <strong>Période 3 :</strong> quoi qu'on fasse aujourd'hui, la période 4 sera (T, T). Elle
+    ajoute la même valeur à chaque case : T reste dominante, donc (T, T).
   </>,
   <>
-    <strong>Période 2 :</strong> la suite (périodes 3 et 4) sera (T, T) quoi qu'il arrive. Même
-    raisonnement : (T, T).
+    <strong>Période 2 :</strong> la suite (périodes 3 et 4) sera (T, T) quoi qu'il arrive. Même
+    raisonnement : (T, T).
   </>,
   <>
-    <strong>Période 1 :</strong> idem, (T, T).
+    <strong>Période 1 :</strong> idem, (T, T).
   </>,
   <>
-    <strong>Période 0 :</strong> idem, (T, T). Tous les dominos sont tombés : trahir à chaque
+    <strong>Période 0 :</strong> idem, (T, T). Tous les dominos sont tombés : trahir à chaque
     période est le seul ENPS.
   </>,
 ];
@@ -501,7 +501,7 @@ export function PartFini() {
           {[
             {
               tag: "Un seul jour (B1)",
-              body: <>Chacun a intérêt à trahir : (T, T).</>,
+              body: <>Chacun a intérêt à trahir : (T, T).</>,
             },
             {
               tag: (
@@ -511,7 +511,7 @@ export function PartFini() {
               ),
               body: (
                 <>
-                  Toujours (T, T), à chaque période : la menace de punition ne tient pas. C'est le
+                  Toujours (T, T), à chaque période : la menace de punition ne tient pas. C'est le
                   théorème du slide 8.
                 </>
               ),
@@ -554,8 +554,7 @@ export function PartFini() {
               body: (
                 <>
                   Un jeu où chaque joueur a une <em>stratégie dominante</em> (trahir), mais où le
-                  résultat (Trahir, Trahir) est <em>pire pour tout le monde</em> que (Coopérer,
-                  Coopérer). (T, T) est un <em>équilibre en stratégies dominantes (ESD)</em> et
+                  résultat (Trahir, Trahir) est <em>pire pour tout le monde</em> que (Coopérer, Coopérer). (T, T) est un <em>équilibre en stratégies dominantes (ESD)</em> et
                   l'unique <em>équilibre de Nash (EN)</em>. B3 fait rejouer exactement ce jeu,
                   plusieurs fois.
                 </>
@@ -566,8 +565,8 @@ export function PartFini() {
               body: (
                 <>
                   Un résultat est <em>efficace au sens de Pareto</em> si on ne peut pas améliorer
-                  le sort d'un joueur sans détériorer celui d'un autre. (T, T) donne (2 ; 2)
-                  alors que (C, C) donnerait (4 ; 4) à chacun : (T, T) n'est{" "}
+                  le sort d'un joueur sans détériorer celui d'un autre. (T, T) donne (2 ; 2)
+                  alors que (C, C) donnerait (4 ; 4) à chacun : (T, T) n'est{" "}
                   <strong>pas</strong> efficace.
                 </>
               ),
@@ -623,11 +622,11 @@ export function PartFini() {
           }
           options={[
             {
-              text: <>10 € demain, car 0,9 × 10 = 9 &gt; 8.</>,
+              text: <>10 € demain, car 0,9 × 10 = 9 &gt; 8.</>,
               correct: true,
               explain: (
                 <>
-                  Exact ! 10 € demain valent 0,9 × 10 = 9 € d'aujourd'hui, ce qui bat 8 €. Un
+                  Exact ! 10 € demain valent 0,9 × 10 = 9 € d'aujourd'hui, ce qui bat 8 €. Un
                   joueur patient valorise fortement le futur. Retiens ce réflexe de calcul : on va
                   le refaire tout le chapitre.
                 </>
@@ -640,7 +639,7 @@ export function PartFini() {
               explain: (
                 <>
                   Presque : il faut convertir le futur en « valeur d'aujourd'hui » en multipliant
-                  par <M tex="\delta" />. Ici, 10 € demain valent 0,9 × 10 = 9 € aujourd'hui… ce
+                  par <M tex="\delta" />. Ici, 10 € demain valent 0,9 × 10 = 9 € aujourd'hui… ce
                   qui est plus que 8 €.
                 </>
               ),
@@ -663,7 +662,7 @@ export function PartFini() {
             Le réflexe A2 :{" "}
             <strong>
               une somme reçue en période <M tex="t" /> vaut <M tex="\delta^t" /> fois cette somme
-              en période 0
+              en période 0
             </strong>
             . Demain : <M tex="\times\,\delta" /> ; après-demain : <M tex="\times\,\delta^2" /> ;
             etc. Tout le chapitre applique ce réflexe aux profits des fritkots.
@@ -747,7 +746,7 @@ export function PartFini() {
               Quoi que fasse 2, trahir est le meilleur choix : T est une{" "}
               <strong>stratégie dominante</strong> pour 1. Le jeu est symétrique, donc T est aussi
               dominante pour 2 <M tex="(u_2(C, T) = 6 > 4" /> et <M tex="u_2(T, T) = 2 > 0)" />.{" "}
-              <strong>(T, T) est un ESD</strong> (slide 3), avec les payoffs (2 ; 2).
+              <strong>(T, T) est un ESD</strong> (slide 3), avec les payoffs (2 ; 2).
             </>,
           ]}
         />
@@ -755,7 +754,7 @@ export function PartFini() {
         <Callout variant="attention" title="⚠️ La tragédie">
           <p>
             S'ils se comportent de manière rationnelle, les fritkots obtiennent le profil de
-            payoffs (2 ; 2), qui n'est <strong>pas efficace au sens de Pareto</strong> : en (C, C),
+            payoffs (2 ; 2), qui n'est <strong>pas efficace au sens de Pareto</strong> : en (C, C),
             chacun aurait 4 au lieu de 2. Chacun, individuellement, a pourtant intérêt à trahir. La
             rationalité individuelle détruit le gain collectif : c'est <em>exactement</em> la
             conclusion de B1. D'où la question du slide 3 : ce résultat tragique peut-il être
@@ -818,7 +817,7 @@ export function PartFini() {
           <UL>
             <li>
               Reconnaître un dilemme du prisonnier et montrer que{" "}
-              <strong>(T, T) est un ESD</strong> en écrivant les inégalités (6 &gt; 4 et 2 &gt; 0).
+              <strong>(T, T) est un ESD</strong> en écrivant les inégalités (6 &gt; 4 et 2 &gt; 0).
             </li>
             <li>
               Expliquer pourquoi le résultat (2 ; 2) n'est <strong>pas efficace au sens de
@@ -855,7 +854,7 @@ export function PartFini() {
           </p>
           <p className="mt-2 text-[14.5px] text-muted-foreground">
             Comme dans les slides, on numérote les périodes à partir de 0 : la première période
-            est la période 0, la suivante la période 1, et ainsi de suite ; une période quelconque
+            est la période 0, la suivante la période 1, et ainsi de suite ; une période quelconque
             se note <M tex="t" />.
           </p>
         </Callout>
@@ -881,7 +880,7 @@ export function PartFini() {
               title: "Séquentiels",
               body: (
                 <>
-                  Le temps s'écoule : période 0, puis 1, puis 2… Au moment de choisir, chacun
+                  Le temps s'écoule : période 0, puis 1, puis 2… Au moment de choisir, chacun
                   connaît ce qui s'est passé avant. Comme pour les jeux séquentiels (B2.1), on
                   raisonnera par backward induction et on cherchera un ENPS.
                 </>
@@ -930,15 +929,15 @@ export function PartFini() {
             festival de deux jours (périodes 0 et 1) :
           </p>
           <UL>
-            <li>une action en période 0 : 2 choix (C ou T) ;</li>
+            <li>une action en période 0 : 2 choix (C ou T) ;</li>
             <li>
-              une action en période 1 pour <em>chacune</em> des 4 histoires possibles de la
-              période 0, (C, C), (C, T), (T, C) et (T, T) : 2 choix à chaque fois.
+              une action en période 1 pour <em>chacune</em> des 4 histoires possibles de la
+              période 0, (C, C), (C, T), (T, C) et (T, T) : 2 choix à chaque fois.
             </li>
           </UL>
           <p>
             Total : <M tex="2 \times 2 \times 2 \times 2 \times 2 = 2^5 = 32" /> stratégies !
-            Exemple : « C en période 0 ; puis, en période 1, C si 2 a coopéré en période 0, T
+            Exemple : « C en période 0 ; puis, en période 1, C si 2 a coopéré en période 0, T
             sinon ». C'est la stratégie grim du § 3. Lister toutes les stratégies dans une matrice
             serait pénible : on raisonnera plutôt par backward induction.
           </p>
@@ -950,10 +949,10 @@ export function PartFini() {
         <Quiz
           scope="b3"
           id="q2"
-          question={<>Pendant la période 3, le Fritkot 1 peut baser sa décision sur…</>}
+          question={<>Pendant la période 3, le Fritkot 1 peut baser sa décision sur…</>}
           options={[
             {
-              text: <>…le choix que fait le Fritkot 2 en période 3.</>,
+              text: <>…le choix que fait le Fritkot 2 en période 3.</>,
               explain: (
                 <>
                   Non : au sein d'une période, le jeu est simultané. Le choix courant de
@@ -1053,20 +1052,20 @@ export function PartFini() {
         <Steps
           items={[
             <>
-              <strong>Les derniers sous-jeux.</strong> Après la période 0, quatre histoires sont
-              possibles, (C, C), (C, T), (T, C) et (T, T) : chacune ouvre un sous-jeu, la période 1.
+              <strong>Les derniers sous-jeux.</strong> Après la période 0, quatre histoires sont
+              possibles, (C, C), (C, T), (T, C) et (T, T) : chacune ouvre un sous-jeu, la période 1.
             </>,
             <>
-              <strong>On résout la période 1.</strong> C'est la dernière : plus de « demain », donc
-              plus aucune punition possible, et les payoffs de la période 0 sont déjà encaissés. Il
+              <strong>On résout la période 1.</strong> C'est la dernière : plus de « demain », donc
+              plus aucune punition possible, et les payoffs de la période 0 sont déjà encaissés. Il
               reste un dilemme du prisonnier joué une fois : dans chacun des quatre sous-jeux, l'EN
-              est (T, T), et chacun touche <M tex="\pi_1 = 2" />.
+              est (T, T), et chacun touche <M tex="\pi_1 = 2" />.
             </>,
             <>
-              <strong>On remonte en période 0 : le jeu réduit.</strong> On remplace chaque
-              sous-jeu par les payoffs de son EN : chaque case de la période 0 reçoit{" "}
+              <strong>On remonte en période 0 : le jeu réduit.</strong> On remplace chaque
+              sous-jeu par les payoffs de son EN : chaque case de la période 0 reçoit{" "}
               <M tex="\delta \times 2 = 2\delta" /> en plus. T reste dominante, donc chacun trahit
-              aussi en période 0. Coopérer aujourd'hui n'achète aucune récompense demain, et trahir
+              aussi en période 0. Coopérer aujourd'hui n'achète aucune récompense demain, et trahir
               ne coûte aucune punition. La figure ci-dessous déroule ces trois étapes.
             </>,
           ]}
@@ -1084,12 +1083,10 @@ export function PartFini() {
           </p>
           <UL>
             <li>
-              <M tex="s_1^*" /> est tel que <P1 /> joue T en période 0 ; et puis joue T en période
-              1 pour toute action de <P2 /> en période 0 ;
+              <M tex="s_1^*" /> est tel que <P1 /> joue T en période 0 ; et puis joue T en période 1 pour toute action de <P2 /> en période 0 ;
             </li>
             <li>
-              <M tex="s_2^*" /> est tel que <P2 /> joue T en période 0 ; et puis joue T en période
-              1 pour toute action de <P1 /> en période 0.
+              <M tex="s_2^*" /> est tel que <P2 /> joue T en période 0 ; et puis joue T en période 1 pour toute action de <P1 /> en période 0.
             </li>
           </UL>
           <p>
@@ -1099,9 +1096,9 @@ export function PartFini() {
         </Callout>
         <p className="text-[14px] leading-relaxed text-muted-foreground">
           <strong>Cas limite <M tex="\delta = 0" /> (remarque hors slides).</strong> Le joueur
-          ignore alors la période 1 : toutes ses actions de période 1 lui rapportent le même{" "}
+          ignore alors la période 1 : toutes ses actions de période 1 lui rapportent le même{" "}
           <M tex="\Pi" />. <span className="whitespace-nowrap">(<M tex="s_1^*" />, <M tex="s_2^*" />)</span>{" "}
-          reste un ENPS, mais ce n'est plus le seul : jouer autre chose en période 1 ne coûte
+          reste un ENPS, mais ce n'est plus le seul : jouer autre chose en période 1 ne coûte
           rien.
         </p>
 
@@ -1134,7 +1131,7 @@ export function PartFini() {
           }
         >
           <UL>
-            <li>le joueur coopère en période 0 ;</li>
+            <li>le joueur coopère en période 0 ;</li>
             <li>
               en période <M tex="t" />, le joueur <strong>coopère</strong> si son adversaire a
               toujours coopéré dans le passé, <strong>sinon il trahit</strong>.
@@ -1162,14 +1159,14 @@ export function PartFini() {
 
         <p>
           Chaque total suit la formule <M tex="\Pi_2 = \pi_0 + \delta\,\pi_1" /> du slide 5 : le
-          payoff de la période 0, plus <M tex="\delta" /> fois celui de la période 1.
+          payoff de la période 0, plus <M tex="\delta" /> fois celui de la période 1.
         </p>
 
         <H4>
           Pourquoi <M tex="s_2^{G}" /> n'est jamais une meilleure réponse (slide 8)
         </H4>
         <p>
-          Regarde <M tex="s_2'" /> : <P2 /> encaisse la coopération de <P1 /> en période 0 (la
+          Regarde <M tex="s_2'" /> : <P2 /> encaisse la coopération de <P1 /> en période 0 (la
           grim de <P1 /> n'a encore rien à punir), puis le poignarde au dernier jour, quand{" "}
           <strong>la punition ne peut plus exister</strong>. Comparons <M tex="s_2^{G}" /> aux deux
           déviations en calculant les écarts :
@@ -1189,8 +1186,7 @@ export function PartFini() {
         <p>
           Pour tout <M tex="\delta \in [0,1]" />, au moins une des deux déviations rapporte donc{" "}
           <strong>strictement plus</strong> que <M tex="s_2^{G}" /> : à <M tex="\delta = 0" />,
-          c'est <M tex="s_2" /> (6 &gt; 4) ; à <M tex="\delta = 1" />, c'est <M tex="s_2'" /> (10
-          &gt; 8) ; entre les deux, ce sont les deux (slide 8 : « <M tex="s_2" /> et{" "}
+          c'est <M tex="s_2" /> (6 &gt; 4) ; à <M tex="\delta = 1" />, c'est <M tex="s_2'" /> (10 &gt; 8) ; entre les deux, ce sont les deux (slide 8 : <span className="whitespace-nowrap">« <M tex="s_2" /></span> et{" "}
           <M tex="s_2'" /> apportent un plus grand payoff <M tex="\Pi_2" /> que{" "}
           <M tex="s_2^{G}" /> »).
         </p>
@@ -1246,8 +1242,8 @@ export function PartFini() {
           <M tex="s_2^{G}" /> n'est donc <strong>jamais</strong> une meilleure réponse à{" "}
           <M tex="s_1^{G}" /> : <span className="whitespace-nowrap"><M tex="(s_1^{G},\, s_2^{G})" /></span> n'est pas un EN, et donc{" "}
           <strong>pas un ENPS</strong>, quel que soit <M tex="\delta" />. La menace grim est{" "}
-          <em>vide</em> en période 1 : il n'y aura plus d'autres périodes, donc le mieux qu'un
-          joueur puisse faire en période 1 est de trahir (slide 8).
+          <em>vide</em> en période 1 : il n'y aura plus d'autres périodes, donc le mieux qu'un
+          joueur puisse faire en période 1 est de trahir (slide 8).
         </p>
 
         <Callout variant="examen" title="🎯 Pourquoi grim échoue : elle est dominée (slides 6 et 8)">
@@ -1258,20 +1254,19 @@ export function PartFini() {
             <span className="whitespace-nowrap"><P1 /> :</span>
           </p>
           <UL>
-            <li>en période 0, les deux jouent C : même payoff ;</li>
+            <li>en période 0, les deux jouent C : même payoff ;</li>
             <li>
-              si <P1 /> a coopéré en période 0 : en période 1, <M tex="s_2^{G}" /> joue C alors
-              que <M tex="s_2'" /> joue T. Or, en période 1, T rapporte toujours plus que C : 6
-              &gt; 4 si <P1 /> joue C, 2 &gt; 0 si <P1 /> joue T (tableau ci-dessous) ;
+              si <P1 /> a coopéré en période 0 : en période 1, <M tex="s_2^{G}" /> joue C alors
+              que <M tex="s_2'" /> joue T. Or, en période 1, T rapporte toujours plus que C : 6 &gt; 4 si <P1 /> joue C, 2 &gt; 0 si <P1 /> joue T (tableau ci-dessous) ;
             </li>
-            <li>si <P1 /> a trahi en période 0 : les deux stratégies jouent T en période 1.</li>
+            <li>si <P1 /> a trahi en période 0 : les deux stratégies jouent T en période 1.</li>
           </UL>
           <div className="my-3 overflow-x-auto">
             <table className="mx-auto border-collapse text-center text-[14px] tabular-nums">
               <thead>
                 <tr className="text-[12.5px] text-muted-foreground">
                   <th className="px-3 py-1.5 text-left font-semibold">
-                    Période 1, après C de <P1 /> en période 0
+                    Période 1, après C de <P1 /> en période 0
                   </th>
                   <th className="px-3 py-1.5 font-semibold">
                     <M tex="s_2^{G}" /> (C)
@@ -1302,10 +1297,10 @@ export function PartFini() {
           <p>
             Pour <M tex="\delta > 0" />, <M tex="s_2'" /> rapporte donc au moins autant que{" "}
             <M tex="s_2^{G}" /> contre toute stratégie de <P1 />, et strictement plus quand{" "}
-            <P1 /> coopère en période 0 : <M tex="s_2^{G}" /> est (faiblement) dominée par{" "}
+            <P1 /> coopère en période 0 : <M tex="s_2^{G}" /> est (faiblement) dominée par{" "}
             <M tex="s_2'" /> (définition de B1, avec le signe <M tex="\ge" />). Pour{" "}
             <M tex="\delta = 0" />, c'est <M tex="s_2" /> qui la domine strictement : dès la
-            période 0, trahir rapporte 6 &gt; 4 ou 2 &gt; 0, et la période 1 ne compte pas.
+            période 0, trahir rapporte 6 &gt; 4 ou 2 &gt; 0, et la période 1 ne compte pas.
           </p>
           <p>
             Grim ne remplit donc pas la deuxième exigence du slide 6. C'est le sens de la phrase du slide 8 : « il n'existe pas dans ce jeu de stratégie non-dominée qui puisse susciter la
@@ -1325,9 +1320,9 @@ export function PartFini() {
               , et expliquer chaque symbole.
             </li>
             <li>
-              Dérouler la backward induction : <strong>période 1 ⇒ (T, T)</strong> dans les quatre
+              Dérouler la backward induction : <strong>période 1 ⇒ (T, T)</strong> dans les quatre
               sous-jeux ; puis jeu réduit (+ <M tex="2\delta" /> dans chaque case){" "}
-              <strong>⇒ (T, T) en période 0</strong>. Énoncer <M tex="s_1^*" /> et{" "}
+              <strong>⇒ (T, T) en période 0</strong>. Énoncer <M tex="s_1^*" /> et{" "}
               <M tex="s_2^*" /> avec les mots du slide 6.
             </li>
             <li>
@@ -1402,7 +1397,7 @@ export function PartFini() {
           </div>
         </div>
         <p>
-          Appliqué au fritkot : le dilemme du prisonnier a un unique EN, (T, T). L'hypothèse 2 est
+          Appliqué au fritkot : le dilemme du prisonnier a un unique EN, (T, T). L'hypothèse 2 est
           remplie. Donc, si le festival dure un nombre fini de jours, l'unique ENPS est : trahir
           tous les jours.
         </p>
@@ -1421,17 +1416,16 @@ export function PartFini() {
             <>
               <strong>Dernière période :</strong> plus de lendemain, donc plus de peur de la
               punition. Quoi qu'il se soit passé avant, c'est le jeu simultané joué une seule fois :
-              on y joue son unique EN, (T, T).
+              on y joue son unique EN, (T, T).
             </>,
             <>
-              <strong>Avant-dernière période :</strong> tout le monde sait que la dernière sera (T,
-              T) quoi qu'il arrive. La suite ajoute donc la même valeur à chaque case, comme le{" "}
+              <strong>Avant-dernière période :</strong> tout le monde sait que la dernière sera (T, T) quoi qu'il arrive. La suite ajoute donc la même valeur à chaque case, comme le{" "}
               <M tex="+\,2\delta" /> du § 3. Ajouter la même valeur partout ne change aucune
-              meilleure réponse : le jeu réduit a le même EN, (T, T).
+              meilleure réponse : le jeu réduit a le même EN, (T, T).
             </>,
             <>
               <strong>Et ainsi de suite :</strong> la backward induction fait tomber les dominos un
-              à un, de la fin vers le début, jusqu'à la période 0.{" "}
+              à un, de la fin vers le début, jusqu'à la période 0.{" "}
               <strong>Tout le monde trahit à toutes les périodes.</strong>
             </>,
           ]}
@@ -1500,7 +1494,7 @@ export function PartFini() {
               ),
             },
             {
-              text: <>…la coopération devient possible dès la période 2.</>,
+              text: <>…la coopération devient possible dès la période 2.</>,
               explain: (
                 <>
                   Non : le théorème ne parle pas de coopération en général, et de toute façon son

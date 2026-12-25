@@ -22,6 +22,7 @@ import { CheckCircle2, RotateCcw, Vote } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ChoiceChips, InteractiveCard, SliderControl } from "@/components/course/Interactive";
 import { M } from "../shared/inline-math";
+import { TwoSizes } from "../shared/two-sizes";
 
 /* ------------------------------------------------------------------ */
 /* Helpers partagés                                                    */
@@ -196,16 +197,6 @@ export function PollTwoDays() {
 export function TwoPeriodExplorer() {
   const [d, setD] = useState(0.6);
 
-  // repère : δ ∈ [0, 1] en abscisse, Π₂ ∈ [0 ; 10,5] en ordonnée
-  const W = 520;
-  const H = 300;
-  const pL = 40;
-  const pR = 16;
-  const pT = 16;
-  const pB = 40;
-  const yMax = 10.5;
-  const X = (dd: number) => pL + dd * (W - pL - pR);
-  const Y = (v: number) => H - pB - (v / yMax) * (H - pB - pT);
   // les trois paiements du slide 7 (joueur 1 joue grim s^G_1)
   const fG = (dd: number) => 4 + 4 * dd; // s^G_2 : C puis C
   const fS = (dd: number) => 6 + 2 * dd; // s_2 : T puis T
@@ -226,11 +217,91 @@ export function TwoPeriodExplorer() {
       </>
     ) : (
       <>
-        <M tex="s'_2" /> (coopérer en période 0, puis trahir en période 1)
+        <M tex="s'_2" /> (coopérer en période 0, puis trahir en période 1)
       </>
     );
-  const FS = 14.5; // taille des étiquettes dans le viewBox (lisible à 390 px)
   const halo = { stroke: "#fff", strokeWidth: 3.5, paintOrder: "stroke" as const };
+
+  /** le graphique, large (ordinateur) ou compact (téléphone) */
+  const draw = (compact: boolean) => {
+    // repère : δ ∈ [0, 1] en abscisse, Π₂ ∈ [0 ; 10,5] en ordonnée
+    const W = compact ? 340 : 520;
+    const H = compact ? 280 : 300;
+    const pL = compact ? 30 : 40;
+    const pR = 16;
+    const pT = 16;
+    const pB = 40;
+    const yMax = 10.5;
+    const X = (dd: number) => pL + dd * (W - pL - pR);
+    const Y = (v: number) => H - pB - (v / yMax) * (H - pB - pT);
+    const FS = 14.5; // taille des étiquettes dans le viewBox
+    return (
+      <svg
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label="Payoffs des stratégies s^G_2, s_2 et s'_2 du joueur 2 en fonction de delta"
+        className="mt-3 w-full rounded-xl border bg-card"
+      >
+        {/* grille horizontale */}
+        {[2, 4, 6, 8, 10].map((v) => (
+          <g key={v}>
+            <line x1={pL} y1={Y(v)} x2={W - pR} y2={Y(v)} stroke={COL.grid} strokeWidth={1} />
+            <text x={pL - 7} y={Y(v) + 4} textAnchor="end" fontSize={13.5} fill={COL.label}>
+              {v}
+            </text>
+          </g>
+        ))}
+        {/* axes */}
+        <line x1={pL} y1={H - pB} x2={W - pR} y2={H - pB} stroke={COL.axis} strokeWidth={1.4} />
+        <line x1={pL} y1={H - pB} x2={pL} y2={pT - 4} stroke={COL.axis} strokeWidth={1.4} />
+        {[0, 0.25, 0.5, 0.75, 1].map((dd) => (
+          <text key={dd} x={X(dd)} y={H - pB + 18} textAnchor="middle" fontSize={13.5} fill={COL.label}>
+            {fr(dd, dd === 0 || dd === 1 ? 0 : dd === 0.5 ? 1 : 2)}
+          </text>
+        ))}
+        <text x={W - pR} y={H - 4} textAnchor="end" fontSize={16} fontWeight={600} fill={COL.purple}>
+          δ
+        </text>
+        <text x={pL + 6} y={pT + 4} fontSize={16} fontWeight={600} fill={COL.ink}>
+          Π₂
+        </text>
+
+        {/* curseur δ (sous les droites) : de l'axe jusqu'à la plus haute des trois */}
+        <line
+          x1={X(d)}
+          y1={H - pB}
+          x2={X(d)}
+          y2={Y(Math.max(gg, tt, ct))}
+          stroke={COL.purple}
+          strokeWidth={1.6}
+          strokeDasharray="5 4"
+        />
+
+        {/* les trois droites (affines : deux points suffisent) */}
+        <line x1={X(0)} y1={Y(fG(0))} x2={X(1)} y2={Y(fG(1))} stroke={COL.green} strokeWidth={2.8} />
+        <line x1={X(0)} y1={Y(fS(0))} x2={X(1)} y2={Y(fS(1))} stroke={COL.red} strokeWidth={2.8} />
+        <line x1={X(0)} y1={Y(fP(0))} x2={X(1)} y2={Y(fP(1))} stroke={COL.amber} strokeWidth={2.8} />
+        {/* s_2 et s'_2 se croisent en δ = 0,5 (Π₂ = 7) */}
+        <circle cx={X(0.5)} cy={Y(7)} r={3.5} fill="#fff" stroke={COL.label} strokeWidth={1.4} />
+
+        {/* points courants */}
+        <circle cx={X(d)} cy={Y(gg)} r={5} fill={COL.green} stroke="#fff" strokeWidth={1.5} />
+        <circle cx={X(d)} cy={Y(tt)} r={5} fill={COL.red} stroke="#fff" strokeWidth={1.5} />
+        <circle cx={X(d)} cy={Y(ct)} r={5} fill={COL.amber} stroke="#fff" strokeWidth={1.5} />
+
+        {/* étiquettes des droites (noms du slide 7) */}
+        <text x={X(compact ? 0.8 : 0.7)} y={Y(fG(compact ? 0.8 : 0.7)) + 26} textAnchor="middle" fontSize={FS} fontWeight={600} fill={COL.green} {...halo}>
+          <SvgStrat kind="G" rest=" (4+4δ)" size={FS} />
+        </text>
+        <text x={X(0.22)} y={Y(fS(0.22)) - 10} textAnchor="middle" fontSize={FS} fontWeight={600} fill={COL.red} {...halo}>
+          <SvgStrat kind="plain" rest=" (6+2δ)" size={FS} />
+        </text>
+        <text x={X(0.83)} y={Y(fP(0.83)) - 11} textAnchor="end" fontSize={FS} fontWeight={600} fill={COL.amber} {...halo}>
+          <SvgStrat kind="prime" rest=" (4+6δ)" size={FS} />
+        </text>
+      </svg>
+    );
+  };
 
   return (
     <InteractiveCard
@@ -262,8 +333,8 @@ export function TwoPeriodExplorer() {
           Bouge <M tex="\delta" /> de 0 à 1 : la droite verte <M tex="(s^G_2)" /> reste toujours
           sous la plus haute des deux autres. Il existe donc toujours une déviation strictement
           plus rentable. Pour <M tex="\delta < 0{,}5" />, c'est <M tex="s_2" /> (trahir dès la
-          période 0) ; pour <M tex="\delta > 0{,}5" />, c'est <M tex="s'_2" /> (coopérer, puis
-          trahir en période 1). La raison (slide 8) : en période 1, il n'y a plus de période
+          période 0) ; pour <M tex="\delta > 0{,}5" />, c'est <M tex="s'_2" /> (coopérer, puis
+          trahir en période 1). La raison (slide 8) : en période 1, il n'y a plus de période
           suivante, donc plus de punition possible, et trahir y rapporte toujours plus que
           coopérer.
         </>
@@ -299,70 +370,7 @@ export function TwoPeriodExplorer() {
         />
       </div>
 
-      <svg
-        viewBox={`0 0 ${W} ${H}`}
-        role="img"
-        aria-label="Payoffs des stratégies s^G_2, s_2 et s'_2 du joueur 2 en fonction de delta"
-        className="mt-3 w-full rounded-xl border bg-card"
-      >
-        {/* grille horizontale */}
-        {[2, 4, 6, 8, 10].map((v) => (
-          <g key={v}>
-            <line x1={pL} y1={Y(v)} x2={W - pR} y2={Y(v)} stroke={COL.grid} strokeWidth={1} />
-            <text x={pL - 7} y={Y(v) + 4} textAnchor="end" fontSize={13.5} fill={COL.label}>
-              {v}
-            </text>
-          </g>
-        ))}
-        {/* axes */}
-        <line x1={pL} y1={H - pB} x2={W - pR} y2={H - pB} stroke={COL.axis} strokeWidth={1.4} />
-        <line x1={pL} y1={H - pB} x2={pL} y2={pT - 4} stroke={COL.axis} strokeWidth={1.4} />
-        {[0, 0.25, 0.5, 0.75, 1].map((dd) => (
-          <text key={dd} x={X(dd)} y={H - pB + 18} textAnchor="middle" fontSize={13.5} fill={COL.label}>
-            {fr(dd, dd === 0 || dd === 1 ? 0 : dd === 0.5 ? 1 : 2)}
-          </text>
-        ))}
-        <text x={W - pR} y={H - 4} textAnchor="end" fontSize={16} fontWeight={600} fill={COL.purple}>
-          δ
-        </text>
-        <text x={pL + 6} y={pT + 4} fontSize={16} fontWeight={600} fill={COL.ink}>
-          Π₂
-        </text>
-
-        {/* curseur δ (sous les droites) */}
-        <line
-          x1={X(d)}
-          y1={H - pB}
-          x2={X(d)}
-          y2={pT - 4}
-          stroke={COL.purple}
-          strokeWidth={1.6}
-          strokeDasharray="5 4"
-        />
-
-        {/* les trois droites (affines : deux points suffisent) */}
-        <line x1={X(0)} y1={Y(fG(0))} x2={X(1)} y2={Y(fG(1))} stroke={COL.green} strokeWidth={2.8} />
-        <line x1={X(0)} y1={Y(fS(0))} x2={X(1)} y2={Y(fS(1))} stroke={COL.red} strokeWidth={2.8} />
-        <line x1={X(0)} y1={Y(fP(0))} x2={X(1)} y2={Y(fP(1))} stroke={COL.amber} strokeWidth={2.8} />
-        {/* s_2 et s'_2 se croisent en δ = 0,5 (Π₂ = 7) */}
-        <circle cx={X(0.5)} cy={Y(7)} r={3.5} fill="#fff" stroke={COL.label} strokeWidth={1.4} />
-
-        {/* points courants */}
-        <circle cx={X(d)} cy={Y(gg)} r={5} fill={COL.green} stroke="#fff" strokeWidth={1.5} />
-        <circle cx={X(d)} cy={Y(tt)} r={5} fill={COL.red} stroke="#fff" strokeWidth={1.5} />
-        <circle cx={X(d)} cy={Y(ct)} r={5} fill={COL.amber} stroke="#fff" strokeWidth={1.5} />
-
-        {/* étiquettes des droites (noms du slide 7) */}
-        <text x={X(0.7)} y={Y(fG(0.7)) + 26} textAnchor="middle" fontSize={FS} fontWeight={600} fill={COL.green} {...halo}>
-          <SvgStrat kind="G" rest=" (4+4δ)" size={FS} />
-        </text>
-        <text x={X(0.22)} y={Y(fS(0.22)) - 10} textAnchor="middle" fontSize={FS} fontWeight={600} fill={COL.red} {...halo}>
-          <SvgStrat kind="plain" rest=" (6+2δ)" size={FS} />
-        </text>
-        <text x={X(0.83)} y={Y(fP(0.83)) - 11} textAnchor="end" fontSize={FS} fontWeight={600} fill={COL.amber} {...halo}>
-          <SvgStrat kind="prime" rest=" (4+6δ)" size={FS} />
-        </text>
-      </svg>
+      <TwoSizes wide={draw(false)} compact={draw(true)} />
 
       <Verdict tone="bad">
         Dévier rapporte <strong>{fr(best)}</strong> contre <strong>{fr(gg)}</strong> pour{" "}
@@ -383,19 +391,10 @@ export function GeometricSeriesExplorer() {
   const [d, setD] = useState(0.5);
 
   const a = Number(aChoice);
-  const W = 520;
-  const H = 300;
-  const pL = 44;
-  const pR = 14;
-  const pT = 18;
-  const pB = 40;
   const N = 15;
 
   const full = a / (1 - d);
   const yMax = Math.max(full * 1.12, a * 1.4);
-  const Y = (v: number) => H - pB - (v / yMax) * (H - pB - pT);
-  const slot = (W - pL - pR - 8) / N;
-  const bw = slot - 6;
   // graduations « rondes » de l'axe vertical (pas de 1, 2 ou 5 × 10^k)
   const raw = yMax / 5;
   const mag = 10 ** Math.floor(Math.log10(raw));
@@ -403,20 +402,123 @@ export function GeometricSeriesExplorer() {
   const ticks: number[] = [];
   for (let i = 1; i * stepY <= yMax; i++) ticks.push(i * stepY);
 
-  const bars: Array<{ x: number; v: number; cum: number }> = [];
+  const terms: Array<{ v: number; cum: number }> = [];
   let cum = 0;
   for (let t = 0; t < N; t++) {
     const v = a * Math.pow(d, t);
     cum += v;
-    bars.push({ x: pL + 8 + t * slot, v, cum });
+    terms.push({ v, cum });
   }
   const partial = cum;
   // part du total a/(1−δ) déjà atteinte par les 15 premières périodes = 1 − δ^15
   const share = 1 - Math.pow(d, N);
   const shareTxt = share >= 0.9995 ? "> 99,9 %" : `${fr(100 * share, 1)} %`;
-  const FS = 14;
   const halo = { stroke: "#fff", strokeWidth: 3.5, paintOrder: "stroke" as const };
-  const last = bars[N - 1];
+
+  /** le graphique, large (ordinateur) ou compact (téléphone) */
+  const draw = (compact: boolean) => {
+    const W = compact ? 340 : 520;
+    const H = compact ? 280 : 300;
+    const pL = compact ? 32 : 44;
+    const pR = compact ? 10 : 14;
+    const pT = 18;
+    const pB = 40;
+    const FS = 14;
+    const Y = (v: number) => H - pB - (v / yMax) * (H - pB - pT);
+    const slot = (W - pL - pR - 8) / N;
+    const bw = slot - (compact ? 4 : 6);
+    const bars = terms.map((term, t) => ({ ...term, x: pL + 8 + t * slot }));
+    const last = bars[N - 1];
+    // l'étiquette « somme cumulée » se cale sous le point le plus bas de la courbe au-dessus d'elle
+    const under = bars[Math.max(0, N - 1 - Math.ceil(104 / slot))];
+    return (
+      <svg
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label="Barres des payoffs escomptés et somme cumulée convergeant vers a/(1−δ)"
+        className="w-full rounded-xl border bg-card"
+      >
+        {/* graduations verticales */}
+        {ticks.map((v) => (
+          <g key={v}>
+            <line x1={pL} y1={Y(v)} x2={W - pR} y2={Y(v)} stroke={COL.grid} strokeWidth={1} />
+            <text x={pL - 7} y={Y(v) + 4} textAnchor="end" fontSize={13} fill={COL.label}>
+              {fr(v, Number.isInteger(v) ? 0 : 1)}
+            </text>
+          </g>
+        ))}
+        {/* axes */}
+        <line x1={pL} y1={H - pB} x2={W - pR} y2={H - pB} stroke={COL.axis} strokeWidth={1.4} />
+        <line x1={pL} y1={H - pB} x2={pL} y2={pT - 6} stroke={COL.axis} strokeWidth={1.4} />
+        {bars.map((b, t) =>
+          compact && t % 2 ? null : (
+            <text
+              key={t}
+              x={b.x + bw / 2}
+              y={H - pB + 16}
+              textAnchor="middle"
+              fontSize={13}
+              fill={COL.label}
+            >
+              {t}
+            </text>
+          ),
+        )}
+        <text x={W - pR} y={H - 4} textAnchor="end" fontSize={13} fill={COL.label}>
+          période t
+        </text>
+
+        {/* barres δ^t·a */}
+        {bars.map((b, t) => (
+          <rect
+            key={t}
+            x={b.x}
+            y={Y(b.v)}
+            width={bw}
+            height={H - pB - Y(b.v)}
+            fill={COL.barFill}
+            stroke={COL.barStroke}
+            strokeWidth={1}
+          />
+        ))}
+
+        {/* asymptote a/(1−δ) */}
+        <line
+          x1={pL}
+          y1={Y(full)}
+          x2={W - pR}
+          y2={Y(full)}
+          stroke={COL.purple}
+          strokeWidth={1.6}
+          strokeDasharray="6 4"
+        />
+
+        {/* somme cumulée */}
+        <polyline
+          points={bars.map((b) => `${b.x + bw / 2},${Y(b.cum)}`).join(" ")}
+          fill="none"
+          stroke={COL.amber}
+          strokeWidth={2.6}
+        />
+
+        {/* étiquettes : asymptote à gauche (au-dessus), somme cumulée à droite (en dessous) */}
+        <text x={pL + 6} y={Y(full) - 7} fontSize={FS} fontWeight={600} fill={COL.purple} {...halo}>
+          a/(1−δ) = {fr(full)}
+        </text>
+        <text
+          x={last.x + bw / 2}
+          y={Y(under.cum) + 20}
+          textAnchor="end"
+          fontSize={FS}
+          fontWeight={600}
+          fill={COL.amber}
+          {...halo}
+        >
+          somme cumulée
+        </text>
+      </svg>
+    );
+  };
 
   return (
     <InteractiveCard
@@ -428,7 +530,7 @@ export function GeometricSeriesExplorer() {
       subtitle={
         <>
           Chaque barre vaut <M tex="\delta^t \cdot a" /> : le payoff <M tex="a" /> de la période{" "}
-          <M tex="t" />, escompté (vu depuis la période 0). La ligne dorée cumule les barres : elle
+          <M tex="t" />, escompté (vu depuis la période 0). La ligne dorée cumule les barres : elle
           s'approche de la somme <M tex="\sum_{t=0}^{\infty} \delta^t a = \tfrac{a}{1-\delta}" /> du
           slide 10.
         </>
@@ -475,89 +577,7 @@ export function GeometricSeriesExplorer() {
         </>
       }
     >
-      <svg
-        viewBox={`0 0 ${W} ${H}`}
-        role="img"
-        aria-label="Barres des payoffs escomptés et somme cumulée convergeant vers a/(1−δ)"
-        className="w-full rounded-xl border bg-card"
-      >
-        {/* graduations verticales */}
-        {ticks.map((v) => (
-          <g key={v}>
-            <line x1={pL} y1={Y(v)} x2={W - pR} y2={Y(v)} stroke={COL.grid} strokeWidth={1} />
-            <text x={pL - 7} y={Y(v) + 4} textAnchor="end" fontSize={13} fill={COL.label}>
-              {fr(v, Number.isInteger(v) ? 0 : 1)}
-            </text>
-          </g>
-        ))}
-        {/* axes */}
-        <line x1={pL} y1={H - pB} x2={W - pR} y2={H - pB} stroke={COL.axis} strokeWidth={1.4} />
-        <line x1={pL} y1={H - pB} x2={pL} y2={pT - 6} stroke={COL.axis} strokeWidth={1.4} />
-        {bars.map((b, t) => (
-          <text
-            key={t}
-            x={b.x + bw / 2}
-            y={H - pB + 16}
-            textAnchor="middle"
-            fontSize={12}
-            fill={COL.label}
-          >
-            {t}
-          </text>
-        ))}
-        <text x={W - pR} y={H - 4} textAnchor="end" fontSize={13} fill={COL.label}>
-          période t
-        </text>
-
-        {/* barres δ^t·a */}
-        {bars.map((b, t) => (
-          <rect
-            key={t}
-            x={b.x}
-            y={Y(b.v)}
-            width={bw}
-            height={H - pB - Y(b.v)}
-            fill={COL.barFill}
-            stroke={COL.barStroke}
-            strokeWidth={1}
-          />
-        ))}
-
-        {/* asymptote a/(1−δ) */}
-        <line
-          x1={pL}
-          y1={Y(full)}
-          x2={W - pR}
-          y2={Y(full)}
-          stroke={COL.purple}
-          strokeWidth={1.6}
-          strokeDasharray="6 4"
-        />
-
-        {/* somme cumulée */}
-        <polyline
-          points={bars.map((b) => `${b.x + bw / 2},${Y(b.cum)}`).join(" ")}
-          fill="none"
-          stroke={COL.amber}
-          strokeWidth={2.6}
-        />
-
-        {/* étiquettes : asymptote à gauche (au-dessus), somme cumulée à droite (en dessous) */}
-        <text x={pL + 6} y={Y(full) - 7} fontSize={FS} fontWeight={600} fill={COL.purple} {...halo}>
-          a/(1−δ) = {fr(full)}
-        </text>
-        <text
-          x={last.x + bw / 2}
-          y={Y(last.cum) + 21}
-          textAnchor="end"
-          fontSize={FS}
-          fontWeight={600}
-          fill={COL.amber}
-          {...halo}
-        >
-          somme cumulée
-        </text>
-      </svg>
+      <TwoSizes wide={draw(false)} compact={draw(true)} />
 
       <div className="mt-3 flex flex-wrap gap-2.5">
         <Readout label="Somme des 15 premières périodes :" value={fr(partial)} accent={COL.amber} />
@@ -591,42 +611,127 @@ export function GeometricSeriesExplorer() {
 export function ThresholdDuel() {
   const [d, setD] = useState(0.35);
 
-  const W = 520;
-  const H = 320;
-  const pL = 46;
-  const pR = 14;
-  const pT = 14;
-  const pB = 42;
   const dMax = 0.95;
   const yMax = 46;
-  const X = (dd: number) => pL + (dd / dMax) * (W - pL - pR);
-  const Y = (v: number) => H - pB - (v / yMax) * (H - pB - pT);
   // slide 14 : Π₂(s^G_1, s^G_2) = 4/(1−δ) et Π₂(s^G_1, s_2) = 6 + δ·2/(1−δ)
   const fC = (dd: number) => 4 / (1 - dd);
   const fD = (dd: number) => 6 + (2 * dd) / (1 - dd);
-
-  // échantillonnage (sortie par le haut si v > yMax)
-  function sample(f: (dd: number) => number): string {
-    const pts: string[] = [];
-    for (let i = 0; i <= 190; i++) {
-      const dd = i / 200;
-      if (dd > dMax) break;
-      const v = f(dd);
-      if (v > yMax) {
-        pts.push(`${X(dd)},${Y(yMax)}`);
-        break;
-      }
-      pts.push(`${X(dd)},${Y(v)}`);
-    }
-    return pts.join(" ");
-  }
 
   const c = fC(d);
   const v = fD(d);
   const gap = (4 * d - 2) / (1 - d); // = c − v
   const atThreshold = Math.abs(d - 0.5) < 0.005;
-  const FS = 13;
   const halo = { stroke: "#fff", strokeWidth: 3.5, paintOrder: "stroke" as const };
+
+  /** le graphique, large (ordinateur) ou compact (téléphone) */
+  const draw = (compact: boolean) => {
+    const W = compact ? 340 : 520;
+    const H = compact ? 310 : 320;
+    const pL = compact ? 32 : 46;
+    const pR = compact ? 10 : 14;
+    const pT = 14;
+    const pB = 42;
+    const FS = 13.5;
+    const X = (dd: number) => pL + (dd / dMax) * (W - pL - pR);
+    const Y = (value: number) => H - pB - (value / yMax) * (H - pB - pT);
+    // échantillonnage (sortie par le haut si la valeur dépasse yMax)
+    const sample = (f: (dd: number) => number): string => {
+      const pts: string[] = [];
+      for (let i = 0; i <= 190; i++) {
+        const dd = i / 200;
+        if (dd > dMax) break;
+        const value = f(dd);
+        if (value > yMax) {
+          pts.push(`${X(dd)},${Y(yMax)}`);
+          break;
+        }
+        pts.push(`${X(dd)},${Y(value)}`);
+      }
+      return pts.join(" ");
+    };
+    /** étiquette sur une ou plusieurs lignes, avec halo blanc */
+    const label = (x: number, y: number, anchor: "start" | "middle" | "end", fill: string, lines: string[]) =>
+      lines.map((line, i) => (
+        <text key={line} x={x} y={y + 16 * i} textAnchor={anchor} fontSize={FS} fontWeight={600} fill={fill} {...halo}>
+          {line}
+        </text>
+      ));
+    return (
+      <svg
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label="Payoff de coopération et de déviation en fonction de delta, croisement à 0,5"
+        className="mt-3 w-full rounded-xl border bg-card"
+      >
+        {/* zone δ ≥ 1/2 : la coopération y est possible (pas certaine) */}
+        <rect
+          x={X(0.5)}
+          y={pT}
+          width={X(dMax) - X(0.5)}
+          height={H - pB - pT}
+          fill={COL.greenSoft}
+          opacity={0.55}
+        />
+
+        {/* grille + axes */}
+        {[10, 20, 30, 40].map((g) => (
+          <g key={g}>
+            <line x1={pL} y1={Y(g)} x2={W - pR} y2={Y(g)} stroke={COL.grid} strokeWidth={1} />
+            <text x={pL - 7} y={Y(g) + 4} textAnchor="end" fontSize={13} fill={COL.label}>
+              {g}
+            </text>
+          </g>
+        ))}
+        <line x1={pL} y1={H - pB} x2={W - pR} y2={H - pB} stroke={COL.axis} strokeWidth={1.4} />
+        <line x1={pL} y1={H - pB} x2={pL} y2={pT} stroke={COL.axis} strokeWidth={1.4} />
+        {[0, 0.25, 0.5, 0.75].map((dd) => (
+          <text key={dd} x={X(dd)} y={H - pB + 18} textAnchor="middle" fontSize={13} fill={COL.label}>
+            {fr(dd, dd === 0 ? 0 : dd === 0.5 ? 1 : 2)}
+          </text>
+        ))}
+        <text x={W - pR} y={H - 4} textAnchor="end" fontSize={15} fontWeight={600} fill={COL.purple}>
+          δ
+        </text>
+        <text x={pL + 6} y={pT + 14} fontSize={15} fontWeight={600} fill={COL.ink}>
+          Π₂
+        </text>
+
+        {/* seuil δ = 1/2 */}
+        <line
+          x1={X(0.5)}
+          y1={H - pB}
+          x2={X(0.5)}
+          y2={pT}
+          stroke={COL.purple}
+          strokeWidth={1.6}
+          strokeDasharray="6 4"
+        />
+        {/* curseur : de l'axe jusqu'à la plus haute des deux courbes */}
+        <line x1={X(d)} y1={H - pB} x2={X(d)} y2={Y(Math.min(yMax, Math.max(c, v)))} stroke={COL.ink} strokeWidth={1.2} />
+
+        {/* courbes */}
+        <polyline points={sample(fC)} fill="none" stroke={COL.green} strokeWidth={2.8} />
+        <polyline points={sample(fD)} fill="none" stroke={COL.red} strokeWidth={2.8} />
+        <circle cx={X(0.5)} cy={Y(8)} r={5} fill={COL.purple} stroke="#fff" strokeWidth={1.5} />
+        {c <= yMax ? <circle cx={X(d)} cy={Y(c)} r={5} fill={COL.green} stroke="#fff" strokeWidth={1.5} /> : null}
+        {v <= yMax ? <circle cx={X(d)} cy={Y(v)} r={5} fill={COL.red} stroke="#fff" strokeWidth={1.5} /> : null}
+
+        {/* étiquettes (posées hors des courbes, avec halo) */}
+        {compact
+          ? label(X(0.5) + 7, pT + 16, "start", COL.green, ["coopération", "possible", "(δ ≥ 1/2)"])
+          : label(X(0.725), pT + 18, "middle", COL.green, ["coopération possible", "(δ ≥ 1/2)"])}
+        {compact
+          ? label(X(0.78) - 8, Y(fC(0.78)) - 16, "end", COL.green, ["coopérer", "4/(1−δ)"])
+          : label(X(0.78) - 8, Y(fC(0.78)), "end", COL.green, ["coopérer 4/(1−δ)"])}
+        {compact
+          ? label(W - pR - 2, Y(fD(0.62)) + 26, "end", COL.red, ["trahir 6+δ·2/(1−δ)"])
+          : label(X(0.62), Y(fD(0.62)) + 24, "start", COL.red, ["trahir 6+δ·2/(1−δ)"])}
+        {compact
+          ? label(X(0.5) - 8, Y(8) - 30, "end", COL.purple, ["croisement", "δ = 0,5 ; Π₂ = 8"])
+          : label(X(0.5) - 8, Y(8) - 14, "end", COL.purple, ["croisement : δ = 0,5 ; Π₂ = 8"])}
+      </svg>
+    );
+  };
 
   return (
     <InteractiveCard
@@ -702,86 +807,11 @@ export function ThresholdDuel() {
         />
       </div>
 
-      <svg
-        viewBox={`0 0 ${W} ${H}`}
-        role="img"
-        aria-label="Payoff de coopération et de déviation en fonction de delta, croisement à 0,5"
-        className="mt-3 w-full rounded-xl border bg-card"
-      >
-        {/* zone δ ≥ 1/2 : la coopération y est possible (pas certaine) */}
-        <rect
-          x={X(0.5)}
-          y={pT}
-          width={X(dMax) - X(0.5)}
-          height={H - pB - pT}
-          fill={COL.greenSoft}
-          opacity={0.55}
-        />
-
-        {/* grille + axes */}
-        {[10, 20, 30, 40].map((g) => (
-          <g key={g}>
-            <line x1={pL} y1={Y(g)} x2={W - pR} y2={Y(g)} stroke={COL.grid} strokeWidth={1} />
-            <text x={pL - 7} y={Y(g) + 4} textAnchor="end" fontSize={12.5} fill={COL.label}>
-              {g}
-            </text>
-          </g>
-        ))}
-        <line x1={pL} y1={H - pB} x2={W - pR} y2={H - pB} stroke={COL.axis} strokeWidth={1.4} />
-        <line x1={pL} y1={H - pB} x2={pL} y2={pT} stroke={COL.axis} strokeWidth={1.4} />
-        {[0, 0.25, 0.5, 0.75].map((dd) => (
-          <text key={dd} x={X(dd)} y={H - pB + 18} textAnchor="middle" fontSize={12.5} fill={COL.label}>
-            {fr(dd, dd === 0 ? 0 : dd === 0.5 ? 1 : 2)}
-          </text>
-        ))}
-        <text x={W - pR} y={H - 4} textAnchor="end" fontSize={15} fontWeight={600} fill={COL.purple}>
-          δ
-        </text>
-        <text x={pL + 6} y={pT + 14} fontSize={15} fontWeight={600} fill={COL.ink}>
-          Π₂
-        </text>
-
-        {/* seuil δ = 1/2 */}
-        <line
-          x1={X(0.5)}
-          y1={H - pB}
-          x2={X(0.5)}
-          y2={pT}
-          stroke={COL.purple}
-          strokeWidth={1.6}
-          strokeDasharray="6 4"
-        />
-        {/* curseur */}
-        <line x1={X(d)} y1={H - pB} x2={X(d)} y2={pT} stroke={COL.ink} strokeWidth={1.2} />
-
-        {/* courbes */}
-        <polyline points={sample(fC)} fill="none" stroke={COL.green} strokeWidth={2.8} />
-        <polyline points={sample(fD)} fill="none" stroke={COL.red} strokeWidth={2.8} />
-        <circle cx={X(0.5)} cy={Y(8)} r={5} fill={COL.purple} stroke="#fff" strokeWidth={1.5} />
-        {c <= yMax ? <circle cx={X(d)} cy={Y(c)} r={5} fill={COL.green} stroke="#fff" strokeWidth={1.5} /> : null}
-        {v <= yMax ? <circle cx={X(d)} cy={Y(v)} r={5} fill={COL.red} stroke="#fff" strokeWidth={1.5} /> : null}
-
-        {/* étiquettes (posées hors des courbes, avec halo) */}
-        <text x={X(0.725)} y={pT + 18} textAnchor="middle" fontSize={FS} fontWeight={600} fill={COL.green} {...halo}>
-          coopération possible
-        </text>
-        <text x={X(0.725)} y={pT + 34} textAnchor="middle" fontSize={FS} fontWeight={600} fill={COL.green} {...halo}>
-          (δ ≥ 1/2)
-        </text>
-        <text x={X(0.78) - 8} y={Y(fC(0.78))} textAnchor="end" fontSize={FS} fontWeight={600} fill={COL.green} {...halo}>
-          coopérer 4/(1−δ)
-        </text>
-        <text x={X(0.62)} y={Y(fD(0.62)) + 24} textAnchor="start" fontSize={FS} fontWeight={600} fill={COL.red} {...halo}>
-          trahir 6+δ·2/(1−δ)
-        </text>
-        <text x={X(0.5) - 8} y={Y(8) - 12} textAnchor="end" fontSize={FS} fontWeight={600} fill={COL.purple} {...halo}>
-          croisement : δ = 0,5 ; Π₂ = 8
-        </text>
-      </svg>
+      <TwoSizes wide={draw(false)} compact={draw(true)} />
 
       {atThreshold ? (
         <Verdict tone="mid">
-          <M tex="\delta = 0{,}50" /> : indifférence parfaite (8 = 8). C'est le seuil exact : la
+          <M tex="\delta = 0{,}50" /> : indifférence parfaite (8 = 8). C'est le seuil exact : la
           condition <M tex="\delta \ge \tfrac12" /> du slide 14 est tout juste remplie,{" "}
           <M tex="s^G_2" /> reste (à égalité) une meilleure réponse à <M tex="s^G_1" />.
         </Verdict>
@@ -835,12 +865,45 @@ export function GeneralThreshold() {
   const ds = (t - c) / (t - p);
   const tone = ds <= 0.34 ? "good" : ds <= 0.67 ? "mid" : "bad";
 
-  // jauge : où se trouve δ* entre 0 et 1 ?
-  const W = 520;
-  const H = 86;
-  const x0 = 24;
-  const x1 = 496;
-  const GX = (vv: number) => x0 + vv * (x1 - x0);
+  /** la jauge « où se trouve δ* entre 0 et 1 ? », large ou compacte (téléphone) */
+  const draw = (compact: boolean) => {
+    const W = compact ? 340 : 520;
+    const H = 86;
+    const x0 = compact ? 18 : 24;
+    const x1 = W - x0;
+    const GX = (vv: number) => x0 + vv * (x1 - x0);
+    return (
+      <svg
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label="Position du seuil delta étoile entre 0 et 1"
+        className="mt-3 w-full rounded-xl border bg-card"
+      >
+        <rect x={x0} y={38} width={GX(ds) - x0} height={14} rx={3} fill="#ffe4e6" />
+        <rect x={GX(ds)} y={38} width={x1 - GX(ds)} height={14} rx={3} fill={COL.greenSoft} />
+        <line x1={x0} y1={52} x2={x1} y2={52} stroke={COL.axis} strokeWidth={1.4} />
+        {[0, 0.25, 0.5, 0.75, 1].map((vv) => (
+          <g key={vv}>
+            <line x1={GX(vv)} y1={52} x2={GX(vv)} y2={58} stroke={COL.axis} strokeWidth={1.2} />
+            <text x={GX(vv)} y={77} textAnchor="middle" fontSize={14} fill={COL.label}>
+              {fr(vv, vv === 0 || vv === 1 ? 0 : vv === 0.5 ? 1 : 2)}
+            </text>
+          </g>
+        ))}
+        <line x1={GX(ds)} y1={29} x2={GX(ds)} y2={56} stroke={COL.purple} strokeWidth={2.4} />
+        <text
+          x={GX(ds)}
+          y={22}
+          textAnchor="middle"
+          fontSize={16}
+          fontWeight={700}
+          fill={COL.purple}
+        >
+          δ* = {fr(ds, 3)}
+        </text>
+      </svg>
+    );
+  };
   const DSTAR = "\\delta^* = \\tfrac{\\pi_{\\text{tent}} - \\pi_{\\text{coop}}}{\\pi_{\\text{tent}} - \\pi_{\\text{pun}}}";
 
   return (
@@ -934,35 +997,7 @@ export function GeneralThreshold() {
         />
       </div>
 
-      <svg
-        viewBox={`0 0 ${W} ${H}`}
-        role="img"
-        aria-label="Position du seuil delta étoile entre 0 et 1"
-        className="mt-3 w-full rounded-xl border bg-card"
-      >
-        <rect x={x0} y={38} width={GX(ds) - x0} height={14} rx={3} fill="#ffe4e6" />
-        <rect x={GX(ds)} y={38} width={x1 - GX(ds)} height={14} rx={3} fill={COL.greenSoft} />
-        <line x1={x0} y1={52} x2={x1} y2={52} stroke={COL.axis} strokeWidth={1.4} />
-        {[0, 0.25, 0.5, 0.75, 1].map((vv) => (
-          <g key={vv}>
-            <line x1={GX(vv)} y1={52} x2={GX(vv)} y2={58} stroke={COL.axis} strokeWidth={1.2} />
-            <text x={GX(vv)} y={77} textAnchor="middle" fontSize={14} fill={COL.label}>
-              {fr(vv, vv === 0 || vv === 1 ? 0 : vv === 0.5 ? 1 : 2)}
-            </text>
-          </g>
-        ))}
-        <line x1={GX(ds)} y1={29} x2={GX(ds)} y2={56} stroke={COL.purple} strokeWidth={2.4} />
-        <text
-          x={GX(ds)}
-          y={22}
-          textAnchor="middle"
-          fontSize={16}
-          fontWeight={700}
-          fill={COL.purple}
-        >
-          δ* = {fr(ds, 3)}
-        </text>
-      </svg>
+      <TwoSizes wide={draw(false)} compact={draw(true)} />
       <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[13px] text-muted-foreground">
         <span className="inline-flex items-center gap-1.5">
           <span className="inline-block h-3 w-5 rounded-sm" style={{ background: "#ffe4e6" }} />
@@ -1118,7 +1153,7 @@ export function FestivalSimulator() {
         <>
           Défi : identifie la stratégie de chaque adversaire mystère (parmi : Tit-for-Tat, grim,
           toujours trahir, toujours coopérer). Astuce de détective : trahis une fois, recoopère,
-          et observe s'il pardonne… La réponse s'affiche au jour 10.
+          et observe s'il pardonne… La réponse s'affiche au jour 10.
         </>
       }
     >

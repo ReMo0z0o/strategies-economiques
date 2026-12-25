@@ -325,7 +325,7 @@ export function PartPratique() {
         <p>
           Retiens bien la règle de victoire : on additionne les points gagnés{" "}
           <strong>dans tous les matchs</strong> et on compare des moyennes. On ne compte{" "}
-          <strong>pas</strong> les matchs gagnés. Ce détail sera crucial au point 4.
+          <strong>pas</strong> les matchs gagnés. Ce détail sera crucial au point 4.
         </p>
 
         {/* ---------------------------------------------------------- */}
@@ -340,7 +340,7 @@ export function PartPratique() {
         <Callout variant="definition" title="📖 Définition — Tit-for-Tat (slide 16, mot pour mot)">
           <UL>
             <li>
-              le joueur <strong>coopère en période 0</strong> ;
+              le joueur <strong>coopère en période 0</strong> ;
             </li>
             <li>
               en période <M tex="t" />, le joueur <strong>coopère si son adversaire a coopéré en{" "}
@@ -355,7 +355,7 @@ export function PartPratique() {
 
         <Callout variant="attention" title="⚠️ Ne confonds pas grim et Tit-for-Tat">
           <p>
-            Les deux coopèrent en période 0, et les deux répondent à une trahison en trahissant.
+            Les deux coopèrent en période 0, et les deux répondent à une trahison en trahissant.
             Toute la différence est dans la <strong>mémoire</strong> :
           </p>
           <UL>
@@ -395,7 +395,7 @@ export function PartPratique() {
           </li>
           <li>
             <strong>toujours trahir</strong> (slide 11) : pas gentille. Elle trahit dès la
-            période 0, alors que l'adversaire n'a encore rien fait.
+            période 0, alors que l'adversaire n'a encore rien fait.
           </li>
         </UL>
         <Callout variant="examen" title="🎯 Piège d'examen : « gentille » ≠ « ne trahit jamais »">
@@ -424,7 +424,7 @@ export function PartPratique() {
         </p>
         <p>
           Comment gagner le tournoi, alors ? En accumulant plus de points{" "}
-          <em>au total</em> : c'est le payoff moyen qui compte (point 1). Le mini-tournoi
+          <em>au total</em> : c'est le payoff moyen qui compte (point 1). Le mini-tournoi
           suivant montre le mécanisme avec trois stratégies du cours.
         </p>
 
@@ -432,7 +432,7 @@ export function PartPratique() {
 
         <p>
           Lis le tableau de près. <strong>Toujours trahir gagne ses deux matchs</strong> (404
-          contre 398 : elle empoche 6 en période 0, puis les deux joueurs sont à 2 pendant 199
+          contre 398 : elle empoche 6 en période 0, puis les deux joueurs sont à 2 pendant 199
           périodes)… et finit <strong>dernière</strong>. <strong>Tit-for-Tat ne gagne aucun
           match</strong>… et finit <strong>première</strong>, ex æquo avec grim : face à ces deux
           adversaires-là, Tit-for-Tat et grim jouent exactement les mêmes coups. Ce qui fait la
@@ -456,7 +456,7 @@ export function PartPratique() {
         <p>
           Dans le simulateur ci-dessous, tu affrontes quatre adversaires mystères pendant 10
           jours de festival. Petit indice de détective : quand ton adversaire est Tit-for-Tat,
-          son total ne dépasse jamais le tien (point 4).
+          son total ne dépasse jamais le tien (point 4).
         </p>
 
         <FestivalSimulator />
@@ -515,7 +515,7 @@ export function PartPratique() {
         <H4>2. Ce que prédit la théorie</H4>
         <p>
           10 rounds, c'est un nombre <strong>fini</strong> de répétitions, connu de tous. Et le
-          dilemme du prisonnier a un <strong>unique EN</strong> : (T, T). Le théorème du slide 8
+          dilemme du prisonnier a un <strong>unique EN</strong> : (T, T). Le théorème du slide 8
           s'applique donc : l'unique ENPS est de <strong>trahir à chaque round</strong> (slide 9).
           Prédiction : aucune coopération, dans aucune paire, à aucun round.
         </p>
@@ -622,7 +622,7 @@ export function PartPratique() {
         <p>
           Tu peux ressentir cette tentation du dernier round dans le simulateur du § 9{" "}
           <TheoryRef chapter="b3" section="sec-axelrod" /> : contre Tit-for-Tat ou contre grim, quel
-          est le meilleur score possible en 10 jours ? Réponse : <strong>42</strong> (9 × 4 + 6),
+          est le meilleur score possible en 10 jours ? Réponse : <strong>42</strong> (9 × 4 + 6),
           en coopérant 9 jours puis en trahissant le 10ᵉ, quand plus aucune punition n'est
           possible. C'est exactement la trahison au dernier round de l'observation 3.
         </p>
@@ -637,7 +637,7 @@ export function PartPratique() {
             <li>
               La trahison fréquente au <strong>dernier round</strong> correspond au 1er maillon du
               raisonnement du slide 9 : la peur de la punition n'opère plus dans la dernière
-              période. La remontée jusqu'au round 1 prédite par la backward induction n'est pas
+              période. La remontée jusqu'au round 1 prédite par la backward induction n'est pas
               observée.
             </li>
           </UL>
@@ -681,7 +681,7 @@ export function PartPratique() {
                   On applique <M tex="\Pi = \sum_t \delta^t \pi_t" /> (slide 10), ici sur trois
                   périodes : <M tex="\Pi = \pi_0 + \delta\,\pi_1 + \delta^2\,\pi_2" />. Le payoff
                   de la période <M tex="t" /> est multiplié par <M tex="\delta^t" />, c'est-à-dire
-                  une fois par <M tex="\delta" /> pour chaque période d'attente. Le jour 2 est donc
+                  une fois par <M tex="\delta" /> pour chaque période d'attente. Le jour 2 est donc
                   escompté par <M tex="\delta^2" /> (deux périodes d'attente), pas par{" "}
                   <M tex="\delta" />.
                 </p>
@@ -742,7 +742,7 @@ export function PartPratique() {
                   de trouver une autre stratégie du joueur 2 qui rapporte{" "}
                   <strong>strictement plus</strong> face à <M tex="s_1^{G}" />. Le slide 7 propose
                   deux candidates : <M tex="s_2" /> (trahir les deux périodes) et{" "}
-                  <M tex="s_2'" /> (coopérer en période 0 et trahir en période 1). On calcule les
+                  <M tex="s_2'" /> (coopérer en période 0 et trahir en période 1). On calcule les
                   trois payoffs <M tex="\Pi_2" /> en déroulant le jeu période par période.
                 </p>
               ),
@@ -751,8 +751,8 @@ export function PartPratique() {
               title: "Payoff de s₂ᴳ face à s₁ᴳ : 4 + 4δ",
               content: (
                 <p>
-                  Période 0 : les deux coopèrent (grim commence toujours par C) ⇒{" "}
-                  <M tex="\pi_0 = 4" />. Période 1 : personne n'a trahi, donc les deux coopèrent
+                  Période 0 : les deux coopèrent (grim commence toujours par C) ⇒{" "}
+                  <M tex="\pi_0 = 4" />. Période 1 : personne n'a trahi, donc les deux coopèrent
                   encore ⇒ <M tex="\pi_1 = 4" />. Total : <M tex="\Pi_2 = 4 + 4\delta" />.
                 </p>
               ),
@@ -761,7 +761,7 @@ export function PartPratique() {
               title: "Payoff de s₂ (trahir les deux périodes) : 6 + 2δ",
               content: (
                 <p>
-                  Période 0 : 2 trahit pendant que 1 coopère ⇒ <M tex="\pi_0 = 6" />. Période 1 :
+                  Période 0 : 2 trahit pendant que 1 coopère ⇒ <M tex="\pi_0 = 6" />. Période 1 :
                   1 a vu la trahison, donc son grim punit (T) ; 2 trahit aussi ⇒{" "}
                   <M tex="\pi_1 = 2" />. Total : <M tex="\Pi_2 = 6 + 2\delta" />.
                 </p>
@@ -771,7 +771,7 @@ export function PartPratique() {
               title: "Payoff de s₂′ (coopérer, puis trahir) : 4 + 6δ",
               content: (
                 <p>
-                  Période 0 : les deux coopèrent ⇒ <M tex="\pi_0 = 4" />. Période 1 : 1 n'a rien à
+                  Période 0 : les deux coopèrent ⇒ <M tex="\pi_0 = 4" />. Période 1 : 1 n'a rien à
                   punir, il coopère ; 2 trahit ⇒ <M tex="\pi_1 = 6" />. Total :{" "}
                   <M tex="\Pi_2 = 4 + 6\delta" />.
                 </p>
@@ -786,9 +786,8 @@ export function PartPratique() {
                     Le premier écart est strictement positif dès que <M tex="\delta < 1" />, le
                     second dès que <M tex="\delta > 0" />. Pour tout <M tex="\delta \in [0,1]" />,
                     au moins un des deux est donc strictement positif : à <M tex="\delta = 0" />,
-                    c'est <M tex="s_2" /> (6 &gt; 4) ; à <M tex="\delta = 1" />, c'est{" "}
-                    <M tex="s_2'" /> (10 &gt; 8) ; entre les deux, ce sont les deux (slide 8 : «{"\u00a0"}
-                    <M tex="s_2" /> et <M tex="s_2'" /> apportent un plus grand payoff{" "}
+                    c'est <M tex="s_2" /> (6 &gt; 4) ; à <M tex="\delta = 1" />, c'est{" "}
+                    <M tex="s_2'" /> (10 &gt; 8) ; entre les deux, ce sont les deux (slide 8 : <span className="whitespace-nowrap">« <M tex="s_2" /></span> et <M tex="s_2'" /> apportent un plus grand payoff{" "}
                     <M tex="\Pi_2" /> que <M tex="s_2^{G}" /> »).
                   </p>
                   <div className="my-3 overflow-x-auto">
@@ -835,7 +834,7 @@ export function PartPratique() {
                   Le profil <M tex="(s_1^{G},\, s_2^{G})" /> n'est donc pas un équilibre
                   de Nash, et donc pas un ENPS non plus (un ENPS est d'abord un profil de
                   meilleures réponses mutuelles), quel que soit <M tex="\delta" />. La raison
-                  (slide 8) : en période 1, la menace de grim ne fonctionne plus, car il n'y aura
+                  (slide 8) : en période 1, la menace de grim ne fonctionne plus, car il n'y aura
                   plus d'autres périodes pour punir.
                 </p>
               ),
@@ -899,10 +898,10 @@ export function PartPratique() {
               title: "a) C'est bien un dilemme du prisonnier",
               content: (
                 <p>
-                  Mets-toi à la place de la compagnie 1. Si l'autre joue C, T rapporte 8 &gt; 5.
-                  Si l'autre joue T, T rapporte 1 &gt; 0. T est donc strictement dominante, et de
-                  même pour la compagnie 2 (le jeu est symétrique). (T, T) est l'ESD, avec (1 ; 1),
-                  alors que (C, C) donnerait (5 ; 5) aux deux : (T, T) n'est pas efficace au sens
+                  Mets-toi à la place de la compagnie 1. Si l'autre joue C, T rapporte 8 &gt; 5.
+                  Si l'autre joue T, T rapporte 1 &gt; 0. T est donc strictement dominante, et de
+                  même pour la compagnie 2 (le jeu est symétrique). (T, T) est l'ESD, avec (1 ; 1),
+                  alors que (C, C) donnerait (5 ; 5) aux deux : (T, T) n'est pas efficace au sens
                   de Pareto. C'est bien un dilemme du prisonnier ✓.
                 </p>
               ),
@@ -927,7 +926,7 @@ export function PartPratique() {
                     Comme au slide 14, supposons que la compagnie 2 trahisse pour la première fois
                     en <M tex="t = 0" />. Elle encaisse 8 une seule fois. Dès la saison 1, la
                     compagnie 1 (grim) trahit pour toujours, et le mieux que 2 puisse faire est de
-                    trahir aussi (1 &gt; 0) : 1 par saison.
+                    trahir aussi (1 &gt; 0) : 1 par saison.
                   </p>
                   <MB tex="\begin{aligned} \Pi_2(s_1^{G}, s_2) &= 8 + \delta \cdot 1 + \delta^2 \cdot 1 + \dots \\ &= 8 + \delta\,(1 + \delta + \delta^2 + \dots) \\ &= 8 + \dfrac{\delta}{1-\delta} \end{aligned}" />
                   <p>
@@ -1197,7 +1196,7 @@ export function PartPratique() {
               explain: (
                 <>
                   <M tex="\delta^2" /> correspond à un payoff reçu dans DEUX périodes ; la
-                  période 1 n'est escomptée que par <M tex="\delta" />.
+                  période 1 n'est escomptée que par <M tex="\delta" />.
                 </>
               ),
             },
@@ -1273,7 +1272,7 @@ export function PartPratique() {
               correct: true,
               explain: (
                 <>
-                  Oui : en période 0, le traître vend à prix bas pendant que l'autre coopère
+                  Oui : en période 0, le traître vend à prix bas pendant que l'autre coopère
                   encore. Il touche 6 une seule fois ; ensuite, c'est 2 pour toujours.
                 </>
               ),
@@ -1306,8 +1305,7 @@ export function PartPratique() {
               correct: true,
               explain: (
                 <>
-                  Oui : coopérer donne 4/(1 − 0,6) = 4/0,4 = 10 ; trahir donne 6 + 2 × 0,6/0,4 =
-                  6 + 3 = 9. Et de toute façon 0,6 ≥ 1/2 : on est dans la zone où la coopération
+                  Oui : coopérer donne 4/(1 − 0,6) = 4/0,4 = 10 ; trahir donne 6 + 2 × 0,6/0,4 = 6 + 3 = 9. Et de toute façon 0,6 ≥ 1/2 : on est dans la zone où la coopération
                   est possible.
                 </>
               ),
@@ -1316,8 +1314,7 @@ export function PartPratique() {
               text: <>Trahir : 9 contre 8 pour la coopération.</>,
               explain: (
                 <>
-                  Refais le calcul : coopérer = 4/(1 − 0,6) = 10 ; trahir = 6 + 0,6 × 2/(1 − 0,6)
-                  = 9. La coopération gagne.
+                  Refais le calcul : coopérer = 4/(1 − 0,6) = 10 ; trahir = 6 + 0,6 × 2/(1 − 0,6) = 9. La coopération gagne.
                 </>
               ),
             },
@@ -1389,8 +1386,7 @@ export function PartPratique() {
           kicker="QCM final · 6/6"
           question={
             <>
-              Ton adversaire a joué C, C, C, C, T, C aux périodes 0 à 5. Que joues-tu en période
-              6 si tu suis Tit-for-Tat ? Et si tu suis grim ?
+              Ton adversaire a joué C, C, C, C, T, C aux périodes 0 à 5. Que joues-tu en période 6 si tu suis Tit-for-Tat ? Et si tu suis grim ?
             </>
           }
           options={[
@@ -1408,8 +1404,8 @@ export function PartPratique() {
               correct: true,
               explain: (
                 <>
-                  Oui : Tit-for-Tat copie la période 5 (C) ; grim trahit pour toujours depuis la
-                  trahison de la période 4 (slides 16 et 7).
+                  Oui : Tit-for-Tat copie la période 5 (C) ; grim trahit pour toujours depuis la
+                  trahison de la période 4 (slides 16 et 7).
                 </>
               ),
             },
@@ -1418,7 +1414,7 @@ export function PartPratique() {
               explain: (
                 <>
                   Pas pour grim : elle coopère seulement si l'adversaire a <em>toujours</em>{" "}
-                  coopéré dans le passé. Depuis la trahison de la période 4, elle trahit pour
+                  coopéré dans le passé. Depuis la trahison de la période 4, elle trahit pour
                   toujours : elle ne pardonne jamais.
                 </>
               ),
@@ -1430,7 +1426,7 @@ export function PartPratique() {
         <MasteryChecklist
           items={[
             <>
-              Je sais raconter le dilemme du fritkot et montrer que (T, T) est un ESD non
+              Je sais raconter le dilemme du fritkot et montrer que (T, T) est un ESD non
               Pareto-efficace (slides 2-3).
             </>,
             <>

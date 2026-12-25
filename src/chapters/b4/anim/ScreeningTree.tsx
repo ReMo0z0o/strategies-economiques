@@ -91,7 +91,7 @@ export function ScreeningTree() {
       </p>
       <p className="mt-1.5">
         Les payoffs : pour la compagnie, <strong>prix − coût</strong> ; pour le voyageur, <strong>son surplus</strong>.
-        Exemple tout à gauche : 500 − 150 = 350 et 700 − 500 = 200.
+        Exemple tout à gauche : 500 − 150 = 350 et 700 − 500 = 200.
       </p>
     </div>,
     <div key={1}>

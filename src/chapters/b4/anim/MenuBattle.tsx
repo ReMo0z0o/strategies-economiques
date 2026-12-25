@@ -121,7 +121,7 @@ export function MenuBattle() {
             <tr className="border-t text-muted-foreground">
               <td className="px-2 py-1.5 sm:px-3">Repère : discrimination parfaite</td>
               <td className="hidden whitespace-nowrap px-2 py-1.5 sm:px-3 sm:table-cell">P à 700, E à 200</td>
-              <td className="whitespace-nowrap px-2 py-1.5 sm:px-3 text-right tabular-nums">100 + 450 λ</td>
+              <td className="whitespace-nowrap px-2 py-1.5 sm:px-3 text-right tabular-nums">100 + 450 λ</td>
               <td className="whitespace-nowrap px-2 py-1.5 sm:px-3 text-right tabular-nums">{fmt(perf, 1)} €</td>
             </tr>
           </tbody>

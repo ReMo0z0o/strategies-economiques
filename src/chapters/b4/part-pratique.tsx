@@ -543,11 +543,11 @@ export function PartPratique() {
               content: (
                 <>
                   <p>
-                    Profits par passager. Affaires : 500 − 100 = <strong>400</strong> en 1re, 250 − 50 = 200 en 2e. Loisir : 160 − 100 = 60 en 1re, 150 − 50 = <strong>100</strong> en 2e. Donc :
+                    Profits par passager. Affaires : 500 − 100 = <strong>400</strong> en 1re, 250 − 50 = 200 en 2e. Loisir : 160 − 100 = 60 en 1re, 150 − 50 = <strong>100</strong> en 2e. Donc :
                   </p>
                   <MB tex="\Pi_{\text{perf}} = 400\,\lambda + 100\,(1-\lambda) = 100 + 300\,\lambda" />
                   <p>
-                    La perte est de <M tex="100\,\lambda" /> : c'est le surplus de 500 − 400 = 100 € laissé à chaque voyageur
+                    La perte est de <M tex="100\,\lambda" /> : c'est le surplus de 500 − 400 = 100 € laissé à chaque voyageur
                     Affaires.
                   </p>
                 </>
@@ -639,7 +639,7 @@ export function PartPratique() {
           question={<p>Comment écrit-on correctement l'ENB du dîner ?</p>}
           options={[
             {
-              text: <>(Viande, Rouge)</>,
+              text: <>(Viande, Rouge)</>,
               explain: <>Il manque ce que ferait T2 : « Rouge » n'est pas une stratégie de la Femme.</>,
             },
             {
@@ -672,7 +672,7 @@ export function PartPratique() {
             {
               text: <>2, un par type.</>,
               correct: true,
-              explain: <>Oui : elle distingue T1 de T2, mais pas Viande de Poisson. D'où 2 × 2 = 4 stratégies.</>,
+              explain: <>Oui : elle distingue T1 de T2, mais pas Viande de Poisson. D'où 2 × 2 = 4 stratégies.</>,
             },
             {
               text: <>4, un par nœud.</>,

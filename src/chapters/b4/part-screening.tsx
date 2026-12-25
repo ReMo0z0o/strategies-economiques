@@ -210,7 +210,7 @@ export function PartScreening() {
             <strong key="1">Affaires (B)</strong>,
             "700 − 700 = 0",
             <span key="3" className="font-bold text-emerald-700">
-              400 − 200 = 200
+              400 − 200 = 200
             </span>,
             "Économie !",
           ],
@@ -218,7 +218,7 @@ export function PartScreening() {
             <strong key="1">Touriste (T)</strong>,
             "220 − 700 = −480",
             <span key="3" className="font-bold text-emerald-700">
-              200 − 200 = 0
+              200 − 200 = 0
             </span>,
             "Économie",
           ],
@@ -342,7 +342,7 @@ export function PartScreening() {
             correct: true,
             explain: (
               <>
-                Oui. L'écart est de 260 : entre 20 et 300. Et 190 ≤ 200, 450 ≤ 700. Les quatre contraintes sont respectées.
+                Oui. L'écart est de 260 : entre 20 et 300. Et 190 ≤ 200, 450 ≤ 700. Les quatre contraintes sont respectées.
               </>
             ),
           },
@@ -350,7 +350,7 @@ export function PartScreening() {
             text: <>(210, 200)</>,
             explain: (
               <>
-                L'écart n'est que de 10 : même le Touriste passe en Premium (surplus de 220 − 210 = 10, contre 0).{" "}
+                L'écart n'est que de 10 : même le Touriste passe en Premium (surplus de 220 − 210 = 10, contre 0).{" "}
                 <em>IC Touriste</em> n'est pas respectée.
               </>
             ),
@@ -427,7 +427,7 @@ export function PartScreening() {
       <Callout variant="intuition" title="Pourquoi laisser 200 € au voyageur Affaires ?">
         <p>
           Parce qu'il peut toujours <strong>menacer de se déguiser</strong>. S'il achète l'Économie à 200 €, il garde un surplus
-          de 400 − 200 = 200. Pour qu'il prenne le Premium, il faut lui laisser <strong>au moins autant</strong> :
+          de 400 − 200 = 200. Pour qu'il prenne le Premium, il faut lui laisser <strong>au moins autant</strong> :
         </p>
         <MB tex="700 - y \ge 200 \iff y \le 500" />
         <p>
@@ -447,7 +447,7 @@ export function PartScreening() {
       <H4>
         7 · Ce que coûte le manque d'information <Slide n="30 et 34" />
       </H4>
-      <p>On compare avec le rêve du point 3 :</p>
+      <p>On compare avec le rêve du point 3 :</p>
       <MB tex="\begin{aligned} \Pi_{\text{perf}} - \Pi_{\text{scr}} &= (100 + 450\,\lambda) - (100 + 250\,\lambda) \\ &= 200\,\lambda \end{aligned}" />
       <Tbl
         phone="cards"
@@ -489,7 +489,7 @@ export function PartScreening() {
         }
         options={[
           {
-            text: <>Les voyageurs Affaires : ils gardent un surplus de 700 − 500 = 200.</>,
+            text: <>Les voyageurs Affaires : ils gardent un surplus de 700 − 500 = 200.</>,
             correct: true,
             explain: <>Oui : si la compagnie voyait leur type, ils paieraient 700 € et n'auraient aucun surplus.</>,
           },
@@ -665,7 +665,7 @@ export function PartScreening() {
         10 · L'arbre du jeu <Slide n="33" />
       </H4>
       <p>
-        On retrouve les trois étapes du point 1 : la <JN>Nature</JN>, puis la <J1>compagnie</J1>, puis le <J2>voyageur</J2>. Le
+        On retrouve les trois étapes du point 1 : la <JN>Nature</JN>, puis la <J1>compagnie</J1>, puis le <J2>voyageur</J2>. Le
         slide parle d'un arbre <strong>partiel</strong> : il ne dessine que les deux menus finalistes, alors que la compagnie
         pourrait proposer beaucoup d'autres prix.
       </p>

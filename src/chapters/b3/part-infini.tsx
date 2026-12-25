@@ -149,7 +149,7 @@ function HalvingBar() {
       </div>
       <div className="mt-1 flex justify-between text-xs text-muted-foreground">
         <span>0</span>
-        <span>4 = 2/(1 − 0,5)</span>
+        <span>4 = 2/(1 − 0,5)</span>
       </div>
       <div className="mt-3 flex flex-wrap gap-2.5">
         <Readout label="Termes additionnés :" value={n} />
@@ -267,7 +267,7 @@ function DeviationTiming() {
         <Readout label={`Trahir d'abord en t = ${t} :`} value={fr(dev, 3)} />
         <Readout
           label="Écart coopérer − trahir :"
-          value={`${fr(Math.pow(d, t), 3)} × ${fr(z(gap0), 3)} = ${fr(z(gap), 3)}`}
+          value={`${fr(Math.pow(d, t), 3)} × ${fr(z(gap0), 3)} = ${fr(z(gap), 3)}`}
           tone={same ? undefined : gap > 0 ? "good" : "bad"}
         />
       </div>
@@ -277,7 +277,9 @@ function DeviationTiming() {
           : gap > 0
             ? "Écart positif : coopérer rapporte plus, quel que soit t."
             : "Écart négatif : trahir rapporte plus, quel que soit t."}{" "}
-        (Écart = <M tex="\delta^t \times \frac{4\delta - 2}{1-\delta}" />.)
+        <span className="whitespace-nowrap">
+          (Écart = <M tex="\delta^t \times \frac{4\delta - 2}{1-\delta}" />.)
+        </span>
       </p>
     </InteractiveCard>
   );
@@ -355,7 +357,7 @@ export function PartInfini() {
 
         <H4>Outil n°1 — le payoff escompté d'une infinité de périodes</H4>
         <p>
-          En période 0, un joueur évalue le jeu entier comme au § 3 (où{" "}
+          En période 0, un joueur évalue le jeu entier comme au § 3 (où{" "}
           <M tex="\Pi = \pi_0 + \delta\,\pi_1" />, slide 5), mais la somme ne s'arrête plus :
         </p>
         <FormulaBox
@@ -367,7 +369,7 @@ export function PartInfini() {
               <M tex="\delta" /> (entre 0 et 1) marque la préférence pour un payoff aujourd'hui
               plutôt que demain (slide 5) : le payoff de la période <M tex="t" /> est multiplié par{" "}
               <M tex="\delta^t" />. Avec <M tex="\delta = 0{,}5" />, les périodes 0, 1, 2, 3 pèsent
-              1 ; 0,5 ; 0,25 ; 0,125, et la période 10 ne pèse plus qu'environ 0,001.
+              1 ; 0,5 ; 0,25 ; 0,125, et la période 10 ne pèse plus qu'environ 0,001.
             </>
           }
         />
@@ -382,7 +384,7 @@ export function PartInfini() {
           <strong>
             valeur présente d'une séquence infinie de payoffs de période <M tex="a, a, a, \dots" />
           </strong>{"\u00a0"}
-          : ce que vaut, vu de la période 0, toute cette suite de payoffs.
+          : ce que vaut, vu de la période 0, toute cette suite de payoffs.
         </p>
         <p>
           Additionner une infinité de nombres semble impossible. Commence par un exemple : avec{" "}
@@ -458,7 +460,7 @@ export function PartInfini() {
           question={
             <>
               Un fritkot <M tex="(\delta = 0{,}8)" /> reçoit 2 à chaque période pour toujours, à
-              partir de la période 0 (guerre des prix). Valeur totale ?
+              partir de la période 0 (guerre des prix). Valeur totale ?
             </>
           }
           options={[
@@ -470,10 +472,10 @@ export function PartInfini() {
               ),
               explain: (
                 <>
-                  Tu as oublié la période 0, qui n'est pas escomptée (son poids vaut{" "}
+                  Tu as oublié la période 0, qui n'est pas escomptée (son poids vaut{" "}
                   <M tex="\delta^0 = 1" />
                   ). <M tex="\delta \cdot 2/(1-\delta)" /> est la valeur d'une suite de 2 qui
-                  commence en période 1 : c'est le terme <M tex="\delta\,\frac{2}{1-\delta}" /> du
+                  commence en période 1 : c'est le terme <M tex="\delta\,\frac{2}{1-\delta}" /> du
                   § 7.
                 </>
               ),
@@ -487,7 +489,7 @@ export function PartInfini() {
               correct: true,
               explain: (
                 <>
-                  Oui : la formule <M tex="a/(1-\delta)" /> avec <M tex="a = 2" /> donne 2/0,2 = 10.
+                  Oui : la formule <M tex="a/(1-\delta)" /> avec <M tex="a = 2" /> donne 2/0,2 = 10.
                 </>
               ),
             },
@@ -495,8 +497,7 @@ export function PartInfini() {
               text: <>2,5, car 2/0,8.</>,
               explain: (
                 <>
-                  Le dénominateur est <M tex="1-\delta" />, pas <M tex="\delta" /> : 2/(1 − 0,8) =
-                  2/0,2 = 10.
+                  Le dénominateur est <M tex="1-\delta" />, pas <M tex="\delta" /> : 2/(1 − 0,8) = 2/0,2 = 10.
                 </>
               ),
             },
@@ -533,7 +534,7 @@ export function PartInfini() {
               sert à comprendre.
             </li>
             <li>
-              Une suite qui commence en période 1 au lieu de 0 est multipliée par{" "}
+              Une suite qui commence en période 1 au lieu de 0 est multipliée par{" "}
               <M tex="\delta" /> : <M tex="2\delta + 2\delta^2 + \dots = \delta\,\frac{2}{1-\delta}" />{" "}
               (on s'en sert au § 7).
             </li>
@@ -565,7 +566,7 @@ export function PartInfini() {
           </p>
         </Callout>
         <p>
-          La seconde est le grim <M tex="s^{G}" /> du § 3 : coopérer en période 0 ; en période{" "}
+          La seconde est le grim <M tex="s^{G}" /> du § 3 : coopérer en période 0 ; en période{" "}
           <M tex="t" />, coopérer si l'adversaire a toujours coopéré dans le passé, sinon trahir. Le
           slide 11 annonce alors <strong>deux choses à montrer</strong> :
         </p>
@@ -639,7 +640,7 @@ export function PartInfini() {
           ]}
         />
         <p>
-          Exemple : coopérer en période 0 puis trahir toujours rapporte{" "}
+          Exemple : coopérer en période 0 puis trahir toujours rapporte{" "}
           <M tex="0 + 2\delta + 2\delta^2 + \dots = \delta\,\frac{2}{1-\delta}" />, moins que{" "}
           <M tex="\frac{2}{1-\delta}" />. Chaque période où 2 coopère lui coûte 2 (escompté), sans
           rien lui rapporter ensuite : <M tex="s_1^{TT}" /> ne récompense jamais la coopération.
@@ -678,8 +679,7 @@ export function PartInfini() {
               toutes les déviations d'un joueur, l'autre étant fixé).
             </li>
             <li>
-              Le calcul <M tex="\Pi_2 = 2/(1-\delta)" /> et l'argument de majoration «{"\u00a0"}
-              <M tex="\pi_t \le 2" /> pour tout <M tex="t" /> » (slide 12).
+              Le calcul <M tex="\Pi_2 = 2/(1-\delta)" /> et l'argument de majoration <span className="whitespace-nowrap">« <M tex="\pi_t \le 2" /></span> pour tout <M tex="t" /> » (slide 12).
             </li>
             <li>
               La nuance <strong>possible ≠ garanti</strong>.
@@ -748,7 +748,7 @@ export function PartInfini() {
           rows={[
             {
               tex: "\\Pi_2(s_1^{G}, s_2) = 6 + 2\\delta + 2\\delta^2 + \\dots",
-              why: <>6 en période 0, puis 2 à chaque période (le film ci-dessus)</>,
+              why: <>6 en période 0, puis 2 à chaque période (le film ci-dessus)</>,
             },
             {
               tex: "= 6 + \\delta\\,(2 + 2\\delta + 2\\delta^2 + \\dots)",
@@ -929,8 +929,7 @@ export function PartInfini() {
       {/* ============================================================ */}
       <Section id="sec-interp" kicker="§ 8" title="Interpréter & généraliser">
         <p className="text-[1.1rem] italic text-muted-foreground">
-          Le calcul est fait. Prenons trois pas de recul : que signifie vraiment «{"\u00a0"}
-          <M tex="\delta \ge 1/2" /> » ? Personne ne vit éternellement, alors à quoi sert un
+          Le calcul est fait. Prenons trois pas de recul : que signifie vraiment <span className="whitespace-nowrap">« <M tex="\delta \ge 1/2" /> »</span> ? Personne ne vit éternellement, alors à quoi sert un
           horizon infini ? Et le seuil 1/2, d'où vient-il ?
         </p>
 
@@ -1030,12 +1029,12 @@ export function PartInfini() {
           caption={
             <>
               En mots : <strong>gain immédiat de la trahison</strong> / (<strong>gain immédiat</strong>{" "}
-              + <strong>coût par période de la punition</strong>). Avec les nombres du cours : (6 − 4)/(6 − 2) = 1/2 ✓. Le dénominateur se décompose ainsi :
+              + <strong>coût par période de la punition</strong>). Avec les nombres du cours : (6 − 4)/(6 − 2) = 1/2 ✓. Le dénominateur se décompose ainsi :
               <MB
                 tex="\begin{aligned} \pi_{\text{tent}} - \pi_{\text{pun}} ={}& (\pi_{\text{tent}} - \pi_{\text{coop}}) \\ &+ (\pi_{\text{coop}} - \pi_{\text{pun}}) \end{aligned}"
                 className="my-1"
               />
-              C'est le gain immédiat (6 − 4 = 2) plus le coût par période de la punition (4 − 2 = 2).
+              C'est le gain immédiat (6 − 4 = 2) plus le coût par période de la punition (4 − 2 = 2).
             </>
           }
         />
@@ -1060,9 +1059,9 @@ export function PartInfini() {
             <strong>facteur d'escompte du joueur puni</strong>. »
           </p>
           <p className="mt-2">
-            Dans le fritkot : les payoffs fixent la perte par période de punition (4 − 2 = 2) ; le
+            Dans le fritkot : les payoffs fixent la perte par période de punition (4 − 2 = 2) ; le
             facteur d'escompte du puni fixe le poids de ces pertes, soit{" "}
-            <M tex="\delta\,\frac{2}{1-\delta}" /> vu d'aujourd'hui (point 1).
+            <M tex="\delta\,\frac{2}{1-\delta}" /> vu d'aujourd'hui (point 1).
           </p>
         </Callout>
 
@@ -1082,7 +1081,7 @@ export function PartInfini() {
                 <>
                   C'est l'inverse : une entreprise au bord de la faillite est très impatiente, et
                   demain elle n'existera peut-être plus (son <M tex="\delta \cdot p" /> est faible,
-                  voir l'encadré hors slides du point 2). Elle a intérêt à casser les prix
+                  voir l'encadré hors slides du point 2). Elle a intérêt à casser les prix
                   aujourd'hui.
                 </>
               ),

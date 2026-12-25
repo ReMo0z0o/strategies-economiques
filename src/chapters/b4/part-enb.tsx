@@ -60,7 +60,7 @@ export function PartEnb() {
         </Ul>
         <p>
           C'est le jeu de B1, avec des payoffs <strong>divisés par deux</strong> (B1 écrivait 4 et 2). Aucune comparaison ne
-          change : il y a deux équilibres de Nash en stratégies pures, (Viande, Rouge) et (Poisson, Blanc).{" "}
+          change : il y a deux équilibres de Nash en stratégies pures, (Viande, Rouge) et (Poisson, Blanc).{" "}
           <TheoryRef chapter="b1" section="s5" />
         </p>
 
@@ -106,8 +106,8 @@ export function PartEnb() {
           />
         </MatrixPair>
         <p>
-          Seuls les payoffs <J2>bleus</J2> changent. Pour l'Homme, rien ne bouge : il obtient toujours 2 avec (Viande, Rouge), 1
-          avec (Poisson, Blanc) et 0 sinon. Ce qu'il ignore, c'est <strong>le vin qu'elle va apporter</strong>.
+          Seuls les payoffs <J2>bleus</J2> changent. Pour l'Homme, rien ne bouge : il obtient toujours 2 avec (Viande, Rouge), 1
+          avec (Poisson, Blanc) et 0 sinon. Ce qu'il ignore, c'est <strong>le vin qu'elle va apporter</strong>.
         </p>
 
         <H4>
@@ -238,7 +238,7 @@ export function PartEnb() {
           }
           options={[
             {
-              text: <>Oui : E[Viande] = 0,9 × 2 = 1,8 et E[Poisson] = 0,1 × 1 = 0,1.</>,
+              text: <>Oui : E[Viande] = 0,9 × 2 = 1,8 et E[Poisson] = 0,1 × 1 = 0,1.</>,
               correct: true,
               explain: <>Oui : plus T1 est probable, plus l'Homme a de chances d'avoir du Rouge avec sa Viande.</>,
             },
@@ -547,7 +547,7 @@ export function PartEnb() {
                 <strong>2</strong> (un par type)
               </span>,
               "2",
-              <strong key="4">2 × 2 = 4</strong>,
+              <strong key="4">2 × 2 = 4</strong>,
             ],
           ]}
         />

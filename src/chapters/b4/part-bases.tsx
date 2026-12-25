@@ -104,7 +104,7 @@ export function PartBases() {
               body: (
                 <>
                   Quand le résultat dépend du hasard, on multiplie chaque payoff par sa probabilité, puis on additionne.
-                  Exemple : 2 avec une probabilité de 0,5 et 0 avec une probabilité de 0,5 donnent 2 × 0,5 + 0 × 0,5 ={" "}
+                  Exemple : 2 avec une probabilité de 0,5 et 0 avec une probabilité de 0,5 donnent 2 × 0,5 + 0 × 0,5 ={" "}
                   <strong>1</strong>.
                 </>
               ),
@@ -531,8 +531,7 @@ export function PartBases() {
         />
         <p>
           C'est l'histoire de B1, avec d'autres chiffres (B1 comptait en années et écrivait « Nier » au lieu de « Se taire »). Le
-          résultat est le même : <strong>Confesser est dominante</strong> pour chacun, donc l'équilibre est (Confesser,
-          Confesser), alors que (Se taire, Se taire) serait meilleur pour les deux.{" "}
+          résultat est le même : <strong>Confesser est dominante</strong> pour chacun, donc l'équilibre est (Confesser, Confesser), alors que (Se taire, Se taire) serait meilleur pour les deux.{" "}
           <TheoryRef chapter="b1" section="s3" />
         </p>
 
