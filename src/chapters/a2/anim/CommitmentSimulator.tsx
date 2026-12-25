@@ -145,11 +145,11 @@ const BANNER: Record<PresetKey, { title: string; text: ReactNode }> = {
 };
 
 const SLIDE_CHECK: Record<PresetKey, string> = {
-  plan: "Slide 33 : c₁* = c₂* = 4,5 et U₀ = 3,008β.",
-  naif: "Slide 34 : c₁ = 6, c₂ = 3 et U₀ = 2,89β.",
-  cas1: "Slide 36 : a* = 4,5, c₁ = c₂ = 4,5 et U₀ = 3,008β.",
-  cas2: "Slide 37 : c₁ = 4,5, c₂ = 4,275 et U₀ = 2,96β (2,957 arrondi).",
-  cas3: "Slide 39 : c₁ = 5, c₂ = 3,75, e = 0,5 et U₀ = 2,93β (2,931 arrondi).",
+  plan: "Slide 33 : c₁* = c₂* = 4,5 et U₀ = 3,008β.",
+  naif: "Slide 34 : c₁ = 6, c₂ = 3 et U₀ = 2,89β.",
+  cas1: "Slide 36 : a* = 4,5, c₁ = c₂ = 4,5 et U₀ = 3,008β.",
+  cas2: "Slide 37 : c₁ = 4,5, c₂ = 4,275 et U₀ = 2,96β (2,957 arrondi).",
+  cas3: "Slide 39 : c₁ = 5, c₂ = 3,75, e = 0,5 et U₀ = 2,93β (2,931 arrondi).",
 };
 
 const HALO = "var(--color-card)";
@@ -979,7 +979,7 @@ export function CommitmentSimulator() {
             Effet du taux <M tex="r" /> (avec <M tex={`a = ${tx(a, 2)}`} /> et <M tex={`p = ${tx(p, 2)}`} />)
           </div>
           <p className="text-[13px] text-muted-foreground">
-            Slide 39 : plus le taux d'intérêt est élevé, moins il emprunte, et plus le coffre est un
+            Slide 39 : plus le taux d'intérêt est élevé, moins il emprunte, et plus le coffre est un
             commitment device efficace.
           </p>
           <div className="mt-1.5 overflow-x-auto">

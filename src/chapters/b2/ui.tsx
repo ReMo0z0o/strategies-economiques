@@ -98,7 +98,7 @@ export function SymbolLegend() {
       glyph: "x",
       color: "text-violet-700",
       name: "Le bruit (la chance)",
-      desc: "variable aléatoire non contrôlée, de moyenne nulle : E(x) = 0. Invisible aussi.",
+      desc: "variable aléatoire non contrôlée, de moyenne nulle : E(x) = 0. Invisible aussi.",
     },
     {
       glyph: "z",
@@ -152,7 +152,7 @@ export function PrincipalAgentDiagram() {
           contrat <M tex="w(z)" /> →
         </span>
         <span className="rounded-full border border-dashed bg-muted/50 px-4 py-1">
-          ← effort <M tex="e" /> (invisible !)
+          ← effort <M tex="e" /> (invisible !)
         </span>
       </div>
       <div className="flex min-w-[8.5rem] flex-col items-center gap-1 text-center">

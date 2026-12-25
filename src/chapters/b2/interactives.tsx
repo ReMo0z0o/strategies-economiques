@@ -34,6 +34,7 @@ import {
   makePlot,
   polyPath,
 } from "@/chapters/shared/plot";
+import { useCompact } from "@/chapters/shared/use-compact";
 
 /* ------------------------------------------------------------------ */
 /* Helpers communs                                                     */
@@ -158,6 +159,8 @@ function Axes({
   /** graduations de l'axe horizontal en bas du cadre (et non le long de y = 0) */
   xAtBottom?: boolean;
 }) {
+  const compact = useCompact();
+  const tick = compact ? 12.5 : 12;
   const yAxisX = fr.X(Math.max(0, 0));
   const xLabY = xAtBottom ? H - m.b : fr.Y(0);
   return (
@@ -174,18 +177,18 @@ function Axes({
             x={fr.X(t)}
             y={xLabY + 20}
             textAnchor="middle"
-            fontSize={12}
+            fontSize={tick}
             fill={AXIS}
           >
-            {String(t).replace(".", ",")}
+            {String(t).replace(".", ",").replace("-", "−")}
           </text>
         </g>
       ))}
       {yticks.map((t) => (
         <g key={`y${t}`}>
           <line x1={yAxisX - 4} y1={fr.Y(t)} x2={yAxisX + 4} y2={fr.Y(t)} stroke={AXIS} />
-          <text x={yAxisX - 9} y={fr.Y(t) + 4} textAnchor="end" fontSize={12} fill={AXIS}>
-            {String(t).replace(".", ",")}
+          <text x={yAxisX - 9} y={fr.Y(t) + 4} textAnchor="end" fontSize={tick} fill={AXIS}>
+            {String(t).replace(".", ",").replace("-", "−")}
           </text>
         </g>
       ))}
@@ -226,7 +229,7 @@ export function PollIntuition() {
     <div className="my-6 rounded-2xl border-2 border-dashed border-violet-300 bg-violet-50/50 p-4 sm:p-5">
       <div className="text-[15px] font-bold text-violet-900">
         🗳️ Avant de continuer — teste ton intuition. Imagine que TU es ce commercial, payé
-        2 500 €/mois quoi qu'il arrive (montant illustratif), sans aucun contrôle de tes visites.
+        2 500 €/mois quoi qu'il arrive (montant illustratif), sans aucun contrôle de tes visites.
         Combien de clients visites-tu ?
       </div>
       {voted === null ? (
@@ -249,11 +252,11 @@ export function PollIntuition() {
           </p>
           <p className="mt-2.5 text-[12.5px] leading-relaxed text-muted-foreground">
             La théorie prédit « zéro » pour un agent purement intéressé — on le démontrera au
-            Cas 1 : payé pareil quoi qu'il fasse, il n'a aucune raison de subir le coût d'un
+            Cas 1 : payé pareil quoi qu'il fasse, il n'a aucune raison de subir le coût d'un
             effort. La vraie vie est plus nuancée (souviens-toi de l'économie comportementale
             d'A1 : les décisions sont aussi guidées par des considérations non matérielles, et
             instaurer un incitant matériel peut même évincer les incitants intrinsèques — les
-            crèches de Haïfa, S2 slide 21), mais le modèle capte une force bien réelle.
+            crèches de Haïfa, S2 slide 21), mais le modèle capte une force bien réelle.
           </p>
           <p className="mt-2">
             <TheoryRef chapter="a1" section="nudge" />
@@ -292,9 +295,9 @@ const TREE_CASES: Record<
     b: 0,
     k: 0,
     kTxt: "0",
-    optTxt: "(0 ; 0)",
-    set: "l'axe vertical β = 0",
-    pills: ["effort : e*(α) = 0", "signe si α ≥ 0", "contrat : α* = 0"],
+    optTxt: "(0 ; 0)",
+    set: "l'axe vertical β = 0",
+    pills: ["effort : e*(α) = 0", "signe si α ≥ 0", "contrat : α* = 0"],
   },
   "2": {
     w: "w = βz",
@@ -302,9 +305,9 @@ const TREE_CASES: Record<
     b: 0.5,
     k: 0.25,
     kTxt: "0,25",
-    optTxt: "(0,5 ; 0)",
-    set: "la droite α = 0",
-    pills: ["effort : e*(β) = β", "signe toujours", "contrat : β* = 1/2"],
+    optTxt: "(0,5 ; 0)",
+    set: "la droite α = 0",
+    pills: ["effort : e*(β) = β", "signe toujours", "contrat : β* = 1/2"],
   },
   "3": {
     w: "w = α + βz",
@@ -312,9 +315,9 @@ const TREE_CASES: Record<
     b: 1,
     k: 0.5,
     kTxt: "0,5",
-    optTxt: "(1 ; −0,5)",
+    optTxt: "(1 ; −0,5)",
     set: "tout le plan",
-    pills: ["effort : e*(α, β) = β (CI)", "signe si α + β²/2 ≥ 0 (CP)", "contrat : α* = −0,5 ; β* = 1"],
+    pills: ["effort : e*(α, β) = β (CI)", "signe si α + β²/2 ≥ 0 (CP)", "contrat : α* = −0,5 ; β* = 1"],
   },
 };
 
@@ -322,13 +325,13 @@ function treeMessage(step: TreeStep, cas: TreeCase): ReactNode {
   if (step === "0") {
     return (
       <>
-        <strong>Le déroulement du jeu (slide 8).</strong> ① Le principal propose un contrat{" "}
+        <strong>Le déroulement du jeu (slide 8).</strong> ① Le principal propose un contrat{" "}
         <M tex="w(z)" />. ② L'agent accepte ou refuse ; s'il refuse, il obtient son utilité par
-        défaut <M tex="\tilde{u} = 0" /> (slide 9). ③ S'il accepte, il choisit son effort{" "}
+        défaut <M tex="\tilde{u} = 0" /> (slide 9). ③ S'il accepte, il choisit son effort{" "}
         <M tex="e" /> (que le principal ne voit pas), puis le bruit <M tex="x" /> est tiré au sort
-        et <M tex="z = e + x" /> est réalisé. Le dessin du slide 8 ne montre que deux coups,{" "}
+        et <M tex="z = e + x" /> est réalisé. Le dessin du slide 8 ne montre que deux coups,{" "}
         <M tex="w(z)" /> puis <M tex="e(w)" /> : le nœud ② (accepter ou refuser) et le tirage
-        au sort de <M tex="x" /> sont ajoutés ici pour suivre tout le timing. Pour trouver l'ENPS (slide 9), on résout en partant de la fin : clique ③, puis ②,
+        au sort de <M tex="x" /> sont ajoutés ici pour suivre tout le timing. Pour trouver l'ENPS (slide 9), on résout en partant de la fin : clique ③, puis ②,
         puis ①.
       </>
     );
@@ -341,19 +344,19 @@ function treeMessage(step: TreeStep, cas: TreeCase): ReactNode {
         {cas === "1" ? (
           <>
             Ici <M tex="E(w - c) = \alpha - e^2/2" /> ; CPO : <M tex="-e = 0" />, donc{" "}
-            <M tex="e^*(\alpha) = 0" /> (slide 10). Payé pareil quoi qu'il fasse, il ne fait aucun
+            <M tex="e^*(\alpha) = 0" /> (slide 10). Payé pareil quoi qu'il fasse, il ne fait aucun
             effort.
           </>
         ) : cas === "2" ? (
           <>
             Ici <M tex="E(w - c) = \beta e - e^2/2" /> (car <M tex="E(x) = 0" />) ; CPO :{" "}
-            <M tex="\beta - e = 0" />, donc <M tex="e^*(\beta) = \beta" /> (slide 12).
+            <M tex="\beta - e = 0" />, donc <M tex="e^*(\beta) = \beta" /> (slide 12).
           </>
         ) : (
           <>
             Ici <M tex="E(w - c) = \alpha + \beta e - e^2/2" /> ; CPO : <M tex="\beta - e = 0" />,
-            donc <M tex="e^*(\alpha, \beta) = \beta" /> (slide 15) : c'est la contrainte de
-            compatibilité aux incitants (CI) du slide 16.
+            donc <M tex="e^*(\alpha, \beta) = \beta" /> (slide 15) : c'est la contrainte de
+            compatibilité aux incitants (CI) du slide 16.
           </>
         )}{" "}
         Un effort pour <strong>chaque</strong> contrat : c'est sa stratégie (une règle), pas un
@@ -381,11 +384,11 @@ function treeMessage(step: TreeStep, cas: TreeCase): ReactNode {
           <>
             Avec <M tex="e^* = \beta" /> : <M tex="E(w - c) = \alpha + \beta^2/2" />, donc il signe
             si <M tex="\alpha + \beta^2/2 \ge 0" /> : c'est la contrainte de participation (CP) du
-            slide 16. Sous la parabole <M tex="\alpha = -\beta^2/2" />, il refuse (zone grise).
+            slide 16. Sous la parabole <M tex="\alpha = -\beta^2/2" />, il refuse (zone grise).
           </>
         )}{" "}
         Dans les slides, cette décision n'est pas une étape de calcul à part : elle apparaît
-        comme la CP du problème du principal (slides 11 et 16).
+        comme la CP du problème du principal (slides 11 et 16).
       </>
     );
   }
@@ -398,15 +401,15 @@ function treeMessage(step: TreeStep, cas: TreeCase): ReactNode {
         <>
           <M tex="E(z - w) = e^*(\alpha) + E(x) - \alpha = -\alpha" /> : il voudrait α le plus bas
           possible, mais un salaire négatif ferait refuser l'agent, donc <M tex="\alpha^* = 0" />{" "}
-          (slide 11). ENPS : <M tex="(s_p^*, s_a^*)" /> = (<M tex="\alpha^* = 0" />,{" "}
+          (slide 11). ENPS : <M tex="(s_p^*, s_a^*)" /> = (<M tex="\alpha^* = 0" />,{" "}
           <M tex="e^*(\alpha) = 0" />) ; payoffs <M tex="(U_p\,;\,U_a) = (0\,;\,0)" />.
         </>
       ) : cas === "2" ? (
         <>
           <M tex="E(z - w) = e^*(\beta) - \beta e^*(\beta) = \beta - \beta^2" /> ; CPO :{" "}
-          <M tex="1 - 2\beta = 0" />, donc <M tex="\beta^* = 1/2" /> (slide 13). ENPS :{" "}
+          <M tex="1 - 2\beta = 0" />, donc <M tex="\beta^* = 1/2" /> (slide 13). ENPS :{" "}
           <M tex="(s_p^*, s_a^*)" /> = (<M tex="\beta^* = 1/2" />, <M tex="e^*(\beta) = \beta" />) ;
-          payoffs <M tex="(U_p\,;\,U_a) = (0{,}25\,;\,0{,}125)" /> (slide 14). La CP n'est pas
+          payoffs <M tex="(U_p\,;\,U_a) = (0{,}25\,;\,0{,}125)" /> (slide 14). La CP n'est pas
           saturée : l'agent garde 0,125.
         </>
       ) : (
@@ -414,9 +417,8 @@ function treeMessage(step: TreeStep, cas: TreeCase): ReactNode {
           CP saturée : <M tex="\alpha = e^2/2 - \beta e" /> ; avec la CI <M tex="e = \beta" /> :{" "}
           <M tex="E(z - w) = e - e^2/2 = \beta - \beta^2/2" /> ; CPO : <M tex="1 - \beta = 0" />,
           donc <M tex="\beta^* = 1" /> et <M tex="\alpha^* = \beta^2/2 - \beta^2 = -0{,}5" />{" "}
-          (slides 17-18). ENPS : <M tex="(s_p^*, s_a^*)" /> = (<M tex="w^*(z) = -0{,}5 + z" />,{" "}
-          <M tex="e^*(w) = \beta" />) ; payoffs <M tex="(U_p\,;\,U_a) = (0{,}5\,;\,0)" /> (slide
-          19).
+          (slides 17‑18). ENPS : <M tex="(s_p^*, s_a^*)" /> = (<M tex="w^*(z) = -0{,}5 + z" />,{" "}
+          <M tex="e^*(w) = \beta" />) ; payoffs <M tex="(U_p\,;\,U_a) = (0{,}5\,;\,0)" /> (slide 19).
         </>
       )}
     </>
@@ -430,8 +432,12 @@ export function GameTreeTimeline() {
   const [step, setStep] = useState<TreeStep>("0");
   const uid = useId();
   const arrow = `arr-${uid.replace(/[^a-zA-Z0-9]/g, "")}`;
+  const compact = useCompact();
   const K = TREE_CASES[cas];
 
+  /* positions des nœuds : ① principal, ② agent, ③ effort puis hasard */
+  const x1 = compact ? 160 : 190;
+  const x3 = compact ? 226 : 340;
   /* état de chaque groupe de l'arbre : ③ est résolu en premier, ① en dernier */
   const state = (g: 1 | 2 | 3): "plain" | "active" | "solved" | "pending" => {
     if (step === "0") return "plain";
@@ -442,14 +448,27 @@ export function GameTreeTimeline() {
   const ring = (g: 1 | 2 | 3, x: number, y: number, r: number) =>
     state(g) === "active" ? (
       <circle cx={x} cy={y} r={r + 7} fill="none" stroke="#f59e0b" strokeWidth={3.5} />
-    ) : state(g) === "solved" ? (
+    ) : state(g) === "solved" && !compact ? (
       <text x={x + r + 6} y={y - r + 2} fontSize={16} fontWeight={700} fill="#047857">
+        ✓
+      </text>
+    ) : null;
+  /* sur téléphone, la coche va dans le nœud : à côté, elle toucherait le texte */
+  const check = (g: 1 | 2 | 3, x: number, y: number) =>
+    compact && state(g) === "solved" ? (
+      <text x={x} y={y + 5.5} textAnchor="middle" fontSize={15} fontWeight={800} fill="#fff">
         ✓
       </text>
     ) : null;
 
   /* plan (β, α) des contrats */
-  const p = makePlot({ w: 520, h: 300, pL: 56, pR: 18, pT: 28, pB: 44, x: [0, 1.3], y: [-1, 0.5] });
+  const p = makePlot({
+    ...(compact
+      ? { w: 320, h: 270, pL: 40, pR: 12, pT: 26, pB: 42 }
+      : { w: 520, h: 300, pL: 56, pR: 18, pT: 28, pB: 44 }),
+    x: [0, 1.3],
+    y: [-1, 0.5],
+  });
   const showCP = step === "2" || step === "1";
   const showOpt = step === "1";
   const frontier = (b: number) => -(b * b) / 2; // CP saturée avec e = β
@@ -462,16 +481,16 @@ export function GameTreeTimeline() {
   return (
     <InteractiveCard
       title="L'arbre du jeu et sa résolution par backward induction"
-      subtitle="Le principal joue en premier : en concevant le contrat, il peut influencer le comportement de l'agent (slide 8). Choisis un cas, puis résous le jeu en partant de la fin : ③, puis ②, puis ①."
+      subtitle="Le principal joue en premier : en concevant le contrat, il peut influencer le comportement de l'agent (slide 8). Choisis un cas, puis résous le jeu en partant de la fin : ③, puis ②, puis ①."
       controls={
         <>
           <ChoiceChips<TreeCase>
             className="col-span-full"
-            label="Ensemble de contrats (slide 9)"
+            label="Ensemble de contrats (slide 9)"
             options={[
-              { value: "1", label: "Cas 1 · w = α" },
-              { value: "2", label: "Cas 2 · w = βz" },
-              { value: "3", label: "Cas 3 · w = α + βz" },
+              { value: "1", label: "Cas 1 · w = α" },
+              { value: "2", label: "Cas 2 · w = βz" },
+              { value: "3", label: "Cas 3 · w = α + βz" },
             ]}
             value={cas}
             onChange={setCas}
@@ -500,7 +519,7 @@ export function GameTreeTimeline() {
       }
     >
       <svg
-        viewBox="0 0 520 284"
+        viewBox={compact ? "0 0 320 292" : "0 0 520 284"}
         role="img"
         aria-label="Arbre du jeu séquentiel principal-agent, résolu par backward induction"
         className="mx-auto block h-auto w-full"
@@ -522,63 +541,104 @@ export function GameTreeTimeline() {
 
         {/* ① le principal propose */}
         <g style={{ opacity: op(1), transition: "opacity .3s" }}>
-          {ring(1, 190, 40, 13)}
-          <circle cx={190} cy={40} r={13} fill="#be123c" />
-          <text x={168} y={45} textAnchor="end" fontSize={14} fontWeight={700} fill="#9f1239">
+          {ring(1, x1, 40, 13)}
+          <circle cx={x1} cy={40} r={13} fill="#be123c" />
+          {check(1, x1, 40)}
+          <text x={x1 - 27} y={45} textAnchor="end" fontSize={14} fontWeight={700} fill="#9f1239">
             Principal
           </text>
-          <path d="M182 50 L148 84" stroke="#be123c" strokeWidth={1} opacity={0.45} />
-          <path d="M198 50 L232 84" stroke="#be123c" strokeWidth={1} opacity={0.45} />
-          <path d="M190 53 L190 101" stroke="#be123c" strokeWidth={2.4} markerEnd={`url(#${arrow})`} />
-          <text x={214} y={74} fontStyle="italic" fontSize={14.5} fill="#9f1239" {...halo}>
+          <path d={`M${x1 - 8} 50 L${x1 - 42} 84`} stroke="#be123c" strokeWidth={1} opacity={0.45} />
+          <path d={`M${x1 + 8} 50 L${x1 + 42} 84`} stroke="#be123c" strokeWidth={1} opacity={0.45} />
+          <path d={`M${x1} 53 L${x1} 101`} stroke="#be123c" strokeWidth={2.4} markerEnd={`url(#${arrow})`} />
+          <text x={x1 + 24} y={74} fontStyle="italic" fontSize={14.5} fill="#9f1239" {...halo}>
             propose {step === "0" ? "w(z)" : K.w}
           </text>
         </g>
 
         {/* ② l'agent accepte ou refuse */}
         <g style={{ opacity: op(2), transition: "opacity .3s" }}>
-          {ring(2, 190, 118, 13)}
-          <circle cx={190} cy={118} r={13} fill="#0369a1" />
-          <text x={170} y={112} textAnchor="end" fontSize={14} fontWeight={700} fill="#075985">
+          {ring(2, x1, 118, 13)}
+          <circle cx={x1} cy={118} r={13} fill="#0369a1" />
+          {check(2, x1, 118)}
+          <text x={x1 - 26} y={112} textAnchor="end" fontSize={14} fontWeight={700} fill="#075985">
             Agent
           </text>
-          <path d="M180 127 L102 174" stroke="#0369a1" strokeWidth={2.2} markerEnd={`url(#${arrow})`} />
-          <path d="M202 124 L326 165" stroke="#0369a1" strokeWidth={2.2} markerEnd={`url(#${arrow})`} />
-          <text x={130} y={146} textAnchor="end" fontSize={13} fill="#075985">
+          <path
+            d={compact ? "M150 127 L84 174" : "M180 127 L102 174"}
+            stroke="#0369a1"
+            strokeWidth={2.2}
+            markerEnd={`url(#${arrow})`}
+          />
+          <path
+            d={compact ? "M170 127 L215 163" : "M202 124 L326 165"}
+            stroke="#0369a1"
+            strokeWidth={2.2}
+            markerEnd={`url(#${arrow})`}
+          />
+          <text x={compact ? 106 : 130} y={146} textAnchor="end" fontSize={13} fill="#075985">
             refuse
           </text>
-          <text x={268} y={134} fontSize={13} fill="#075985">
+          <text x={compact ? 200 : 268} y={compact ? 142 : 134} fontSize={13} fill="#075985">
             accepte
           </text>
-          <rect x={14} y={180} width={176} height={48} rx={10} fill="#e0f2fe" stroke="#bae6fd" />
-          <text x={102} y={199} textAnchor="middle" fontSize={12.5} fill="#075985">
-            fin du jeu : l'agent obtient
-          </text>
-          <text x={102} y={218} textAnchor="middle" fontStyle="italic" fontSize={13} fill="#075985">
-            son utilité par défaut ũ = 0
-          </text>
+          {compact ? (
+            <>
+              <rect x={2} y={180} width={154} height={66} rx={10} fill="#e0f2fe" stroke="#bae6fd" />
+              <g textAnchor="middle" fontSize={13} fill="#075985">
+                <text x={79} y={199}>fin du jeu : l'agent</text>
+                <text x={79} y={217}>
+                  obtient son <tspan fontStyle="italic">utilité</tspan>
+                </text>
+                <text x={79} y={235} fontStyle="italic">
+                  par défaut ũ = 0
+                </text>
+              </g>
+            </>
+          ) : (
+            <>
+              <rect x={14} y={180} width={176} height={48} rx={10} fill="#e0f2fe" stroke="#bae6fd" />
+              <text x={102} y={199} textAnchor="middle" fontSize={12.5} fill="#075985">
+                fin du jeu : l'agent obtient
+              </text>
+              <text x={102} y={218} textAnchor="middle" fontStyle="italic" fontSize={13} fill="#075985">
+                son utilité par défaut ũ = 0
+              </text>
+            </>
+          )}
         </g>
 
         {/* ③ effort, puis le hasard tire x */}
         <g style={{ opacity: op(3), transition: "opacity .3s" }}>
-          {ring(3, 340, 172, 12)}
-          <circle cx={340} cy={172} r={12} fill="#0369a1" />
-          <path d="M332 182 L302 212" stroke="#0369a1" strokeWidth={1} opacity={0.45} />
-          <path d="M348 182 L378 212" stroke="#0369a1" strokeWidth={1} opacity={0.45} />
-          <path d="M340 184 L340 216" stroke="#0369a1" strokeWidth={2.2} markerEnd={`url(#${arrow})`} />
-          <text x={362} y={177} fontStyle="italic" fontSize={14} fill="#075985">
-            choisit son effort e
-          </text>
-          <circle cx={340} cy={230} r={10} fill="#7c3aed" />
-          <text x={322} y={235} textAnchor="end" fontSize={13} fontWeight={700} fill="#7c3aed">
+          {ring(3, x3, 172, 12)}
+          <circle cx={x3} cy={172} r={12} fill="#0369a1" />
+          {check(3, x3, 172)}
+          <path d={`M${x3 - 8} 182 L${x3 - 38} 212`} stroke="#0369a1" strokeWidth={1} opacity={0.45} />
+          <path d={`M${x3 + 8} 182 L${x3 + 38} 212`} stroke="#0369a1" strokeWidth={1} opacity={0.45} />
+          <path d={`M${x3} 184 L${x3} 216`} stroke="#0369a1" strokeWidth={2.2} markerEnd={`url(#${arrow})`} />
+          {compact ? (
+            <text fontStyle="italic" fontSize={13.5} fill="#075985">
+              <tspan x={x3 + 24} y={171}>
+                choisit son
+              </tspan>
+              <tspan x={x3 + 24} y={188}>
+                effort e
+              </tspan>
+            </text>
+          ) : (
+            <text x={x3 + 22} y={177} fontStyle="italic" fontSize={14} fill="#075985">
+              choisit son effort e
+            </text>
+          )}
+          <circle cx={x3} cy={230} r={10} fill="#7c3aed" />
+          <text x={x3 - (compact ? 15 : 18)} y={235} textAnchor="end" fontSize={13} fontWeight={700} fill="#7c3aed">
             Hasard
           </text>
-          <text x={358} y={235} fontStyle="italic" fontSize={13.5} fill="#7c3aed">
+          <text x={x3 + (compact ? 15 : 18)} y={235} fontStyle="italic" fontSize={compact ? 13 : 13.5} fill="#7c3aed">
             tire x au sort
           </text>
-          <path d="M340 241 L340 256" stroke="#7c3aed" strokeWidth={2} markerEnd={`url(#${arrow})`} />
-          <text x={340} y={276} textAnchor="middle" fontStyle="italic" fontSize={14} fill="#1c1917">
-            ⇒ z = e + x, puis paiements
+          <path d={`M${x3} 241 L${x3} ${compact ? 262 : 256}`} stroke="#7c3aed" strokeWidth={2} markerEnd={`url(#${arrow})`} />
+          <text x={x3} y={compact ? 282 : 276} textAnchor="middle" fontStyle="italic" fontSize={14} fill="#1c1917">
+            ⇒ z = e + x, puis paiements
           </text>
         </g>
       </svg>
@@ -611,7 +671,7 @@ export function GameTreeTimeline() {
         <div className="mb-1 text-[13px] font-semibold">
           Les contrats du Cas {cas} dans le plan (β, α)
         </div>
-        <PlotSvg p={p} label={`Plan des contrats : bonus β en abscisse, partie fixe α en ordonnée, Cas ${cas}`}>
+        <PlotSvg p={p} label={`Plan des contrats : bonus β en abscisse, partie fixe α en ordonnée, Cas ${cas}`}>
           {cas === "3" ? (
             <rect
               x={p.pL}
@@ -634,11 +694,11 @@ export function GameTreeTimeline() {
             <>
               <path d={polyPath(p, refused)} fill="#78716c" opacity={0.22} />
               <path d={plotCurve(p, frontier, 0, 1.3)} fill="none" stroke="#0369a1" strokeWidth={2.2} />
-              <text x={p.X(0.04)} y={p.Y(-0.9)} fontSize={12.5} fontWeight={700} fill="#57534e" {...halo}>
+              <text x={p.X(0.04)} y={p.Y(compact ? -0.94 : -0.9)} fontSize={12.5} fontWeight={700} fill="#57534e" {...halo}>
                 zone refusée
               </text>
               <text
-                x={p.X(1.28)}
+                x={p.X(cas === "3" ? 1.12 : 1.28)}
                 y={p.Y(-0.94)}
                 textAnchor="end"
                 fontSize={12.5}
@@ -646,7 +706,7 @@ export function GameTreeTimeline() {
                 fill="#075985"
                 {...halo}
               >
-                CP saturée : α = −β²/2
+                CP saturée : α = −β²/2
               </text>
             </>
           ) : null}
@@ -675,21 +735,21 @@ export function GameTreeTimeline() {
             contrats possibles du Cas {cas} : {K.set}
           </span>
           {step === "3" ? (
-            <span>③ En chaque contrat (β, α), l'agent choisit {cas === "1" ? "e* = 0" : "e* = β"}.</span>
+            <span>③ En chaque contrat (β, α), l'agent choisit {cas === "1" ? "e* = 0" : "e* = β"}.</span>
           ) : null}
           {showCP ? (
             <span className="inline-flex items-center gap-2">
               <span className="inline-block h-3 w-5 rounded-sm bg-stone-500/30" />
-              ② zone grise : l'agent refuse (α + β²/2 {"<"} 0) ; trait bleu : CP saturée α = −β²/2
+              ② zone grise : l'agent refuse (α + β²/2 {"<"} 0) ; trait bleu : CP saturée α = −β²/2
             </span>
           ) : null}
           {showOpt ? (
             <span className="inline-flex items-center gap-2">
               <span className="inline-block w-5 border-t-2 border-dashed border-rose-700" />
-              ① parabole rouge : iso-profit (tous les contrats qui donnent au principal le même profit k), α = β − β² − k, ici k = Uₚ* = {K.kTxt} (plus bas =
+              ① parabole rouge : iso-profit (tous les contrats qui donnent au principal le même profit k), α = β − β² − k, ici k = Uₚ* = {K.kTxt} (plus bas =
               plus de profit) ; point noir : optimum (β*, α*) = {K.optTxt}
               {cas === "2" ? ", au-dessus de la parabole bleue : CP non saturée" : ""}
-              {cas === "3" ? ", sur la parabole bleue : CP saturée (tangence en β = 1)" : ""}
+              {cas === "3" ? ", sur la parabole bleue : CP saturée (tangence en β = 1)" : ""}
             </span>
           ) : null}
         </div>
@@ -708,9 +768,10 @@ export function EffortExplorer() {
   const uid = useId();
   const clip = `clip-${uid.replace(/[^a-zA-Z0-9]/g, "")}`;
 
-  const W = 520;
-  const H = 320;
-  const m = { l: 56, r: 18, t: 26, b: 50 };
+  const compact = useCompact();
+  const W = compact ? 320 : 520;
+  const H = compact ? 300 : 320;
+  const m = compact ? { l: 42, r: 12, t: 26, b: 48 } : { l: 56, r: 18, t: 26, b: 50 };
   const fr = makeFrame(W, H, m, [0, 1.6], [-0.9, 1.45]);
   const f = (e: number) => a + b * e - (e * e) / 2;
   const es = b;
@@ -718,11 +779,21 @@ export function EffortExplorer() {
   /* CP : l'agent signe si son utilité espérée (avec e* = β) vaut au moins ũ = 0 */
   const signs = ys >= -1e-9;
   const dot = signs ? "#047857" : "#be123c";
-  /* étiquettes au-dessus du sommet, ou dessous s'il est tout en haut du cadre */
-  const below = fr.Y(ys) - 34 < 16;
+  /* Étiquettes du sommet : au-dessus (et plus haut que « ũ = 0 ») quand l'agent signe, sauf tout
+     en haut du cadre ; en dessous quand il refuse ; à droite s'il n'y a plus de place dessous. */
+  const y0 = fr.Y(0);
+  const yTop = fr.Y(ys);
   const lx = fr.X(es);
-  const anchor = es < 0.2 ? "start" : "middle";
-  const dx = es < 0.2 ? 10 : 0;
+  const mid = Math.max(lx, m.l + 72); // centrées sur le sommet, sans mordre sur l'axe
+  const tag =
+    signs && yTop - 34 >= 16
+      ? { x: mid, anchor: "middle" as const, y1: Math.min(yTop, y0 - 12) - 14, step: -18 }
+      : signs || yTop + 46 < H - m.b
+        ? { x: mid, anchor: "middle" as const, y1: yTop + 26, step: 17 }
+        : { x: lx + 10, anchor: "start" as const, y1: yTop - 12, step: -16 };
+  /* « ũ = 0 » sur ordinateur : au-dessus de la ligne si la courbe est repassée dessous, sinon en
+     dessous. Sur téléphone, l'étiquette remplace le 0 de l'axe vertical. */
+  const uy = f(1.3) > 0 ? y0 + 17 : y0 - 7;
   const halo = { stroke: "#fff", strokeWidth: 3.5, paintOrder: "stroke" as const };
 
   return (
@@ -747,7 +818,7 @@ export function EffortExplorer() {
             format={fmt}
           />
           <SliderControl
-            label={<>Partie fixe α (aperçu du Cas 3 ; dans le Cas 2, α = 0)</>}
+            label={<>Partie fixe α (aperçu du Cas 3 ; dans le Cas 2, α = 0)</>}
             value={a}
             onChange={setA}
             min={-0.6}
@@ -764,13 +835,13 @@ export function EffortExplorer() {
           <M tex="e^* = \beta" />. C'est <strong>β qui pilote l'effort</strong>. Ensuite, bouger
           α fait monter ou descendre toute la courbe, sans changer la position horizontale du
           sommet : <strong>α ne change pas l'effort</strong>, il ne fait que transférer de
-          l'argent. Garde ça en tête : c'est la clé du Cas 3. Et si le
+          l'argent. Garde ça en tête : c'est la clé du Cas 3. Et si le
           sommet passe sous la ligne <M tex="\tilde{u} = 0" />, l'agent refuse le contrat : c'est
           la contrainte de participation (CP).
         </>
       }
     >
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Utilité espérée de l'agent selon l'effort, et son utilité par défaut ũ = 0" className="w-full">
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Utilité espérée de l'agent selon l'effort, et son utilité par défaut ũ = 0" className="w-full">
         <defs>
           <clipPath id={clip}>
             <rect x={m.l} y={m.t} width={W - m.l - m.r} height={H - m.t - m.b} />
@@ -782,9 +853,9 @@ export function EffortExplorer() {
           H={H}
           m={m}
           xticks={[0, 0.5, 1, 1.5]}
-          yticks={[-0.5, 0, 0.5, 1]}
+          yticks={compact ? [-0.5, 0.5, 1] : [-0.5, 0, 0.5, 1]}
           xlab="effort e"
-          ylab="E(w − c)"
+          ylab="E(w − c)"
           xAtBottom
         />
         {/* ũ = 0 : l'axe horizontal est justement à E(w − c) = 0 */}
@@ -797,17 +868,6 @@ export function EffortExplorer() {
           strokeWidth={1.8}
           strokeDasharray="6 5"
         />
-        <text
-          x={W - m.r}
-          y={fr.Y(0) - 7}
-          textAnchor="end"
-          fontSize={13}
-          fontWeight={700}
-          fill="#b45309"
-          {...halo}
-        >
-          ũ = 0 (utilité par défaut)
-        </text>
         <path
           d={curvePath(fr, f, 0, 1.6)}
           fill="none"
@@ -815,6 +875,15 @@ export function EffortExplorer() {
           strokeWidth={2.6}
           clipPath={`url(#${clip})`}
         />
+        {compact ? (
+          <text x={m.l - 4} y={y0 + 4.5} textAnchor="end" fontSize={12.5} fontWeight={700} fill="#b45309">
+            ũ = 0
+          </text>
+        ) : (
+          <text x={W - m.r} y={uy} textAnchor="end" fontSize={13} fontWeight={700} fill="#b45309" {...halo}>
+            ũ = 0 (utilité par défaut)
+          </text>
+        )}
         <line
           x1={lx}
           y1={fr.Y(0)}
@@ -826,9 +895,9 @@ export function EffortExplorer() {
         />
         <circle cx={lx} cy={fr.Y(ys)} r={6.5} fill={dot} stroke="#fff" strokeWidth={1.5} />
         <text
-          x={lx + dx}
-          y={below ? fr.Y(ys) + 24 : fr.Y(ys) - 14}
-          textAnchor={anchor}
+          x={tag.x}
+          y={tag.y1}
+          textAnchor={tag.anchor}
           fontStyle="italic"
           fontSize={15}
           fontWeight={600}
@@ -838,9 +907,9 @@ export function EffortExplorer() {
           e* = β = {fmt(es)}
         </text>
         <text
-          x={lx + dx}
-          y={below ? fr.Y(ys) + 42 : fr.Y(ys) - 32}
-          textAnchor={anchor}
+          x={tag.x}
+          y={tag.y1 + tag.step}
+          textAnchor={tag.anchor}
           fontSize={13}
           fontWeight={700}
           fill={dot}
@@ -849,6 +918,10 @@ export function EffortExplorer() {
           {signs ? "✓ l'agent signe" : "✗ il refuse : CP violée"}
         </text>
       </svg>
+      <p className="mt-1 text-[13px] text-muted-foreground sm:hidden" data-no-speech="true">
+        <span className="font-semibold text-amber-700">Trait orange</span> : ũ = 0, l'utilité par défaut de
+        l'agent.
+      </p>
       <Readouts
         items={[
           { value: fmt(es), label: <>effort optimal e* = β</> },
@@ -865,20 +938,21 @@ export function EffortExplorer() {
 
 export function SurplusExplorer() {
   const [e, setE] = useState(1);
-  const W = 520;
-  const H = 300;
-  const m = { l: 56, r: 18, t: 26, b: 50 };
+  const compact = useCompact();
+  const W = compact ? 320 : 520;
+  const H = compact ? 290 : 300;
+  const m = compact ? { l: 42, r: 12, t: 26, b: 48 } : { l: 56, r: 18, t: 26, b: 50 };
   const fr = makeFrame(W, H, m, [0, 2], [0, 0.62]);
   const S = (v: number) => v - (v * v) / 2;
   const pts = [
-    { e: 0, l: "Cas 1", dy: -12, dx: 8, anchor: "start" as const },
-    { e: 0.5, l: "Cas 2", dy: -12, dx: -6, anchor: "end" as const },
-    { e: 1, l: "Cas 3 = maximum", dy: -14, dx: 0, anchor: "middle" as const },
+    { e: 0, l: "Cas 1", dy: compact ? -9 : -12, dx: compact ? 20 : 8, anchor: "start" as const },
+    { e: 0.5, l: "Cas 2", dy: -12, dx: -6, anchor: "end" as const },
+    { e: 1, l: "Cas 3 = maximum", dy: -14, dx: 0, anchor: "middle" as const },
   ];
 
   return (
     <InteractiveCard
-      title="Le gâteau total S(e) = e − e²/2"
+      title="Le gâteau total S(e) = e − e²/2"
       subtitle="Déplace le curseur pour balader l'effort le long de la courbe du surplus."
       controls={
         <SliderControl
@@ -893,13 +967,13 @@ export function SurplusExplorer() {
       }
       footer={
         <>
-          Cas 1 : e = 0 → gâteau nul. Cas 2 : e = ½ → gâteau de 0,375, partagé (0,25 / 0,125).
-          Cas 3 : e = 1 → gâteau maximal de 0,5, entièrement pour le principal.{" "}
+          Cas 1 : e = 0 → gâteau nul. Cas 2 : e = ½ → gâteau de 0,375, partagé (0,25 / 0,125).
+          Cas 3 : e = 1 → gâteau maximal de 0,5, entièrement pour le principal.{" "}
           <strong>
             L'effort efficace, c'est celui qui maximise le gâteau — pas celui qui plaît à l'un ou
             à l'autre.
           </strong>{" "}
-          Et au-delà de e = 1, le gâteau retombe : les dernières visites coûtent plus qu'elles ne
+          Et au-delà de e = 1, le gâteau retombe : les dernières visites coûtent plus qu'elles ne
           rapportent.
         </>
       }
@@ -918,7 +992,7 @@ export function SurplusExplorer() {
           xticks={[0, 0.5, 1, 1.5, 2]}
           yticks={[0.25, 0.5]}
           xlab="effort e"
-          ylab="surplus total S(e) = e − e²/2"
+          ylab="surplus total S(e) = e − e²/2"
         />
         <line
           x1={fr.X(0)}
@@ -953,7 +1027,20 @@ export function SurplusExplorer() {
               fontWeight={600}
               fill={p.e === 1 ? "#9f1239" : "#047857"}
             >
-              {p.l} · S = {fmt(S(p.e))}
+              {compact && p.e < 1 ? (
+                <>
+                  <tspan x={fr.X(p.e) + p.dx} dy={-15}>
+                    {p.l}
+                  </tspan>
+                  <tspan x={fr.X(p.e) + p.dx} dy={15}>
+                    S = {p.e ? fmt(S(p.e)) : 0}
+                  </tspan>
+                </>
+              ) : (
+                <>
+                  {p.l} · S = {p.e ? fmt(S(p.e)) : 0}
+                </>
+              )}
             </text>
           </g>
         ))}
@@ -970,7 +1057,7 @@ export function SurplusExplorer() {
       <Readouts
         items={[
           { value: fmt(e), label: <>effort choisi e</> },
-          { value: fmt(S(e)), label: <>gâteau S(e) = e − e²/2</> },
+          { value: fmt(S(e)), label: <>gâteau S(e) = e − e²/2</> },
           { value: fmt(0.5 - S(e)), label: <>valeur laissée sur la table (vs 0,50)</> },
         ]}
       />
@@ -983,10 +1070,10 @@ export function SurplusExplorer() {
 /* ------------------------------------------------------------------ */
 
 const PRESETS: Array<{ label: string; a: number; b: number }> = [
-  { label: "Cas 1 (α=0, β=0)", a: 0, b: 0 },
-  { label: "Cas 2 (α=0, β=½)", a: 0, b: 0.5 },
-  { label: "Cas 3 optimal (α=−0,5, β=1)", a: -0.5, b: 1 },
-  { label: "Alternative du slide 14 (α=0,7, β=0)", a: 0.7, b: 0 },
+  { label: "Cas 1 (α=0, β=0)", a: 0, b: 0 },
+  { label: "Cas 2 (α=0, β=½)", a: 0, b: 0.5 },
+  { label: "Cas 3 optimal (α=−0,5, β=1)", a: -0.5, b: 1 },
+  { label: "Alternative du slide 14 (α=0,7, β=0)", a: 0.7, b: 0 },
 ];
 
 export function ContractLab() {
@@ -1009,7 +1096,7 @@ export function ContractLab() {
     msg = (
       <>
         🚫 <strong>L'agent refuse le contrat !</strong> Avec ce couple (α, β), son utilité
-        espérée serait {fmt(uaRaw)} {"<"} ũ = 0. La contrainte de participation est violée :
+        espérée serait {fmt(uaRaw)} {"<"} ũ = 0. La contrainte de participation est violée :
         personne ne gagne rien. Remonte α ou β.
       </>
     );
@@ -1017,8 +1104,8 @@ export function ContractLab() {
     tone = "good";
     msg = (
       <>
-        🎉 <strong>Contrat optimal trouvé !</strong> β = 1 rend l'agent residual claimant
-        (effort efficace e = 1), et la franchise α = −0,5 extrait tout le surplus :{" "}
+        🎉 <strong>Contrat optimal trouvé !</strong> β = 1 rend l'agent residual claimant
+        (effort efficace e = 1), et la franchise α = −0,5 extrait tout le surplus :{" "}
         <M tex="U_p = 0{,}5" />, <M tex="U_a = 0" />. Impossible de faire mieux.
       </>
     );
@@ -1026,8 +1113,8 @@ export function ContractLab() {
     tone = "warn";
     msg = (
       <>
-        👻 <strong>L'alternative du slide 14 s'effondre !</strong> Tu espérais (0,3 ; 0,2) avec e = 1 ?
-        Hélas : face à β = 0, la meilleure réponse de l'agent est e = 0. Il empoche le fixe 0,7
+        👻 <strong>L'alternative du slide 14 s'effondre !</strong> Tu espérais (0,3 ; 0,2) avec e = 1 ?
+        Hélas : face à β = 0, la meilleure réponse de l'agent est e = 0. Il empoche le fixe 0,7
         sans travailler : <M tex="U_p = -0{,}7" />. Voilà ce que signifie « pas compatible aux
         incitants ».
       </>
@@ -1055,7 +1142,7 @@ export function ContractLab() {
       <>
         🔥 β = {fmt(b)} {">"} 1 : tu <strong>sur-incites</strong> ! L'agent travaille énormément
         (e = {fmt(e)}), mais les dernières visites coûtent plus cher qu'elles ne rapportent : le
-        gâteau total retombe ({fmt(b - (b * b) / 2)} {"<"} 0,5). Redescends vers β = 1.
+        gâteau total retombe ({fmt(b - (b * b) / 2)} {"<"} 0,5). Redescends vers β = 1.
       </>
     );
   } else {
@@ -1120,9 +1207,9 @@ export function ContractLab() {
       }
       footer={
         <>
-          essaie les préréglages dans l'ordre : les deux premiers rejouent les Cas 1 et 2, le
-          troisième est l'optimum, le quatrième rejoue l'alternative du slide 14 et montre
-          pourquoi elle n'est pas compatible aux incitants. Puis cherche à la main le couple (α, β) qui amène la barre du principal sur
+          essaie les préréglages dans l'ordre : les deux premiers rejouent les Cas 1 et 2, le
+          troisième est l'optimum, le quatrième rejoue l'alternative du slide 14 et montre
+          pourquoi elle n'est pas compatible aux incitants. Puis cherche à la main le couple (α, β) qui amène la barre du principal sur
           le trait doré.
         </>
       }
@@ -1161,7 +1248,7 @@ export function ContractLab() {
           { value: fmt(e), label: <>effort induit e* = β</> },
           { value: fmt(Up), label: <>profit du principal Uₚ</>, tone: "principal" },
           { value: fmt(Ua), label: <>utilité de l'agent Uₐ</>, tone: "agent" },
-          { value: fmt(total), label: <>gâteau total S = Uₚ + Uₐ</> },
+          { value: fmt(total), label: <>gâteau total S = Uₚ + Uₐ</> },
         ]}
       />
       {accept ? (
@@ -1180,7 +1267,14 @@ export function ContractLab() {
 
 export function PayoffComparison() {
   /* plan des payoffs : Uₐ en abscisse, Uₚ en ordonnée (coordonnées des slides 11, 14, 19, 20) */
-  const p = makePlot({ w: 520, h: 360, pL: 56, pR: 18, pT: 30, pB: 46, x: [0, 0.56], y: [0, 0.56] });
+  const compact = useCompact();
+  const p = makePlot({
+    ...(compact
+      ? { w: 320, h: 330, pL: 38, pR: 12, pT: 30, pB: 44 }
+      : { w: 520, h: 360, pL: 56, pR: 18, pT: 30, pB: 46 }),
+    x: [0, 0.56],
+    y: [0, 0.56],
+  });
   const halo = { stroke: "#fff", strokeWidth: 3.5, paintOrder: "stroke" as const };
   const pts = [
     { id: "c1", ua: 0, up: 0, color: "#57534e" },
@@ -1192,11 +1286,11 @@ export function PayoffComparison() {
   return (
     <figure className="my-6 overflow-hidden rounded-2xl border bg-card p-4 shadow-sm">
       <figcaption className="mb-2 text-[15px] font-bold">
-        📊 Les payoffs des trois cas dans le plan (Uₐ ; Uₚ)
+        📊 Les payoffs des trois cas dans le plan (Uₐ ; Uₚ)
       </figcaption>
       <PlotSvg
         p={p}
-        label="Plan des payoffs : utilité de l'agent en abscisse, profit du principal en ordonnée, avec les trois cas, l'alternative du slide 14 et la frontière Uₚ + Uₐ = 0,5"
+        label="Plan des payoffs : utilité de l'agent en abscisse, profit du principal en ordonnée, avec les trois cas, l'alternative du slide 14 et la frontière Uₚ + Uₐ = 0,5"
       >
         <PlotFrame
           p={p}
@@ -1235,10 +1329,10 @@ export function PayoffComparison() {
         <line x1={p.X(0)} y1={p.Y(0.5)} x2={p.X(0.5)} y2={p.Y(0)} stroke="#d97706" strokeWidth={2.4} />
         <g fontSize={12.5} fontWeight={600} fill="#b45309" textAnchor="end">
           <text x={p.X(0.56)} y={p.Y(0.45)} {...halo}>
-            droite Uₚ + Uₐ = 0,5 : résultats techniquement
+            {compact ? "droite Uₚ + Uₐ = 0,5" : "droite Uₚ + Uₐ = 0,5 : résultats techniquement"}
           </text>
           <text x={p.X(0.56)} y={p.Y(0.45) + 16} {...halo}>
-            faisables les plus efficaces (gâteau maximal 0,5)
+            {compact ? "(gâteau maximal)" : "faisables les plus efficaces (gâteau maximal 0,5)"}
           </text>
         </g>
         {pts.map((q) => (
@@ -1246,37 +1340,44 @@ export function PayoffComparison() {
         ))}
         <g fontSize={12.5} fontWeight={700} {...halo}>
           <text x={p.X(0) + 10} y={p.Y(0) - 10} fill="#57534e">
-            Cas 1 : Uₚ = 0 ; Uₐ = 0
+            Cas 1 : Uₚ = 0 ; Uₐ = 0
           </text>
           <text x={p.X(0) + 10} y={p.Y(0.5) - 7} fill="#047857">
-            Cas 3 : Uₚ = 0,5 ; Uₐ = 0
+            Cas 3 : Uₚ = 0,5 ; Uₐ = 0
           </text>
-          <text x={p.X(0.125) - 9} y={p.Y(0.25) + 20} textAnchor="end" fill="#0369a1">
-            Cas 2
-          </text>
-          <text x={p.X(0.125) - 9} y={p.Y(0.25) + 36} textAnchor="end" fill="#0369a1">
-            Uₚ = 0,25
-          </text>
-          <text x={p.X(0.125) - 9} y={p.Y(0.25) + 52} textAnchor="end" fill="#0369a1">
-            Uₐ = 0,125
-          </text>
+          {/* à gauche du point ; à droite sur téléphone, où la place manque avant l'axe */}
+          {["Cas 2", "Uₚ = 0,25", "Uₐ = 0,125"].map((t, i) => (
+            <text
+              key={t}
+              x={p.X(0.125) + (compact ? 6 : -9)}
+              y={p.Y(0.25) + 20 + 16 * i}
+              textAnchor={compact ? "start" : "end"}
+              fill="#0369a1"
+            >
+              {t}
+            </text>
+          ))}
           <text x={p.X(0.2) + 11} y={p.Y(0.3) - 28} fill="#7c3aed">
-            alternative du slide 14
+            alternative du slide 14
           </text>
           <text x={p.X(0.2) + 11} y={p.Y(0.3) - 12} fill="#7c3aed">
-            Uₚ = 0,3 ; Uₐ = 0,2
+            Uₚ = 0,3 ; Uₐ = 0,2
           </text>
         </g>
       </PlotSvg>
-      <div className="mt-1 flex items-center justify-center gap-2 text-[13px] text-muted-foreground">
-        <span className="inline-block h-3 w-5 rounded-sm bg-emerald-500/30" aria-hidden />
-        zone verte : les résultats faisables que les deux joueurs préfèrent au Cas 2
+      <div className="mt-1 flex items-center justify-center gap-2 text-[13px] text-muted-foreground max-sm:justify-start max-sm:leading-snug">
+        <span className="inline-block h-3 w-5 shrink-0 rounded-sm bg-emerald-500/30" aria-hidden />
+        zone verte : les résultats faisables que les deux joueurs préfèrent au Cas 2
+      </div>
+      <div className="mt-1.5 flex items-center gap-2 text-[13px] leading-snug text-muted-foreground sm:hidden" data-no-speech="true">
+        <span className="inline-block h-0.5 w-5 shrink-0 bg-amber-600" aria-hidden />
+        droite orange : les résultats techniquement faisables les plus efficaces (gâteau maximal 0,5)
       </div>
       <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">
-        Le <strong>Cas 2</strong> est sous la frontière : <strong>inefficace</strong> (slide 14).
-        Mais l'alternative n'est pas compatible aux incitants : face à α = 0,7 et β = 0, l'agent
-        choisit e = 0. Le <strong>Cas 3</strong> est sur la frontière : <strong>efficace</strong>{" "}
-        (slide 19), même s'il donne 0 à l'agent. Pareto ne dit rien de l'égalité (S1 slide 42).
+        Le <strong>Cas 2</strong> est sous la frontière : <strong>inefficace</strong> (slide 14).
+        Mais l'alternative n'est pas compatible aux incitants : face à α = 0,7 et β = 0, l'agent
+        choisit e = 0. Le <strong>Cas 3</strong> est sur la frontière : <strong>efficace</strong>{" "}
+        (slide 19), même s'il donne 0 à l'agent. Pareto ne dit rien de l'égalité (S1 slide 42).
       </p>
     </figure>
   );
@@ -1298,7 +1399,14 @@ export function RiskAversionFigure() {
   const U = (u(lo) + u(hi)) / 2; // ≈ 0,632 : milieu de la corde = utilité espérée
   const C = U * U; // = 0,4 : équivalent certain, u(C) = U
   const chord = (x: number) => u(lo) + ((u(hi) - u(lo)) / (hi - lo)) * (x - lo);
-  const p = makePlot({ w: 520, h: 360, pL: 70, pR: 18, pT: 28, pB: 64, x: [0, 1.05], y: [0, 1.05] });
+  const compact = useCompact();
+  const p = makePlot({
+    ...(compact
+      ? { w: 320, h: 350, pL: 62, pR: 12, pT: 28, pB: 78 }
+      : { w: 520, h: 360, pL: 70, pR: 18, pT: 28, pB: 64 }),
+    x: [0, 1.05],
+    y: [0, 1.05],
+  });
   const axisY = p.h - p.pB;
   const halo = { stroke: "#fff", strokeWidth: 3.5, paintOrder: "stroke" as const };
   const G = "#a1a1aa";
@@ -1322,14 +1430,14 @@ export function RiskAversionFigure() {
             viewBox="0 0 10 10"
             refX="9"
             refY="5"
-            markerWidth="6"
-            markerHeight="6"
+            markerWidth={compact ? 3.6 : 6}
+            markerHeight={compact ? 3.6 : 6}
             orient="auto-start-reverse"
           >
             <path d="M0 0 L10 5 L0 10 z" fill="#be123c" />
           </marker>
         </defs>
-        <PlotFrame p={p} grid={false} xlabel="revenu net w − c" ylabel="u(w − c)" />
+        <PlotFrame p={p} grid={false} xlabel="revenu net w − c" ylabel="u(w − c)" />
         {/* repères pointillés, comme sur le slide 23 de S4 */}
         {hGuide(hi, u(hi))}
         {hGuide(vma, u(vma))}
@@ -1342,7 +1450,7 @@ export function RiskAversionFigure() {
         {/* la fonction d'utilité concave */}
         <path d={plotCurve(p, u, 0, 1.05)} fill="none" stroke="#0369a1" strokeWidth={2.6} />
         <text x={p.w - p.pR} y={p.pT - 4} textAnchor="end" fontSize={13} fontWeight={600} fill="#075985" {...halo}>
-          u = √(w − c), concave
+          u = √(w − c), concave
         </text>
         {/* corde entre les deux revenus possibles */}
         <line
@@ -1354,7 +1462,16 @@ export function RiskAversionFigure() {
           strokeWidth={1.8}
         />
         <text x={p.X(0.66)} y={p.Y(chord(0.66)) + 24} fontSize={12.5} fontWeight={600} fill={V} {...halo}>
-          corde : utilité espérée
+          {compact ? (
+            <>
+              corde :
+              <tspan x={p.X(0.66)} dy={16}>
+                utilité espérée
+              </tspan>
+            </>
+          ) : (
+            "corde : utilité espérée"
+          )}
         </text>
         <Dot p={p} x={lo} y={u(lo)} fill={V} r={5} />
         <Dot p={p} x={hi} y={u(hi)} fill={V} r={5} />
@@ -1371,13 +1488,26 @@ export function RiskAversionFigure() {
         {/* étiquettes de l'axe horizontal */}
         <g fontSize={12.5} textAnchor="middle">
           <text x={p.X(lo)} y={axisY + 17} fill={V}>0,1</text>
-          <text x={p.X(lo)} y={axisY + 33} fill={V}>mauvaise année</text>
           <text x={p.X(C)} y={axisY + 17} fill="#0369a1" fontWeight={700}>C</text>
-          <text x={p.X(C)} y={axisY + 33} fill="#0369a1">= 0,4</text>
           <text x={p.X(vma)} y={axisY + 17} fill="#047857" fontWeight={700}>VMA</text>
-          <text x={p.X(vma)} y={axisY + 33} fill="#047857">= 0,5</text>
           <text x={p.X(hi)} y={axisY + 17} fill={V}>0,9</text>
-          <text x={p.X(hi)} y={axisY + 33} fill={V}>bonne année</text>
+          {compact ? (
+            <>
+              <text x={p.X(lo)} y={axisY + 33} fill={V}>mauvaise</text>
+              <text x={p.X(lo)} y={axisY + 48} fill={V}>année</text>
+              <text x={p.X(C) + 5} y={axisY + 33} textAnchor="end" fill="#0369a1">= 0,4</text>
+              <text x={p.X(vma) - 5} y={axisY + 33} textAnchor="start" fill="#047857">= 0,5</text>
+              <text x={p.X(hi)} y={axisY + 33} fill={V}>bonne</text>
+              <text x={p.X(hi)} y={axisY + 48} fill={V}>année</text>
+            </>
+          ) : (
+            <>
+              <text x={p.X(lo)} y={axisY + 33} fill={V}>mauvaise année</text>
+              <text x={p.X(C)} y={axisY + 33} fill="#0369a1">= 0,4</text>
+              <text x={p.X(vma)} y={axisY + 33} fill="#047857">= 0,5</text>
+              <text x={p.X(hi)} y={axisY + 33} fill={V}>bonne année</text>
+            </>
+          )}
         </g>
         {/* PRM : un montant d'argent, donc un écart HORIZONTAL sur l'axe des revenus */}
         <line
@@ -1399,7 +1529,7 @@ export function RiskAversionFigure() {
           fill="#be123c"
           {...halo}
         >
-          PRM = VMA − C = 0,1
+          PRM = VMA − C = 0,1
         </text>
       </PlotSvg>
       <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">
@@ -1412,7 +1542,7 @@ export function RiskAversionFigure() {
         L'équivalent certain C est le revenu certain qui donne la même utilité U :{" "}
         <M tex="C = U^2 = 0{,}4" />. La compensation que l'agent exige pour porter ce risque est un
         montant d'argent : la prime de risque minimale{" "}
-        <M tex="\text{PRM} = \text{VMA} - C = 0{,}5 - 0{,}4 = 0{,}1" /> (A3, S4 slides 22-23), la
+        <M tex="\text{PRM} = \text{VMA} - C = 0{,}5 - 0{,}4 = 0{,}1" /> (A3, S4 slides 22‑23), la
         flèche rouge horizontale.
       </p>
     </figure>
@@ -1495,25 +1625,25 @@ const DIAG_GROUPS: DiagGroup[] = [
       "Réécris les 4 ingrédients du modèle sur papier, de mémoire (§2), en disant d'où vient chaque hypothèse, puis récite l'ordre de résolution : ③ l'effort, ② la décision de signer, ① le contrat.",
   },
   {
-    label: "§3 — Cas 1 (salaire fixe)",
+    label: "§3 — Cas 1 (salaire fixe)",
     target: "sec-cas1",
     quizIds: ["q5"],
     advice:
-      "Refais la résolution du Cas 1 (§3) : le point clé est que la dérivée de α par rapport à e est nulle.",
+      "Refais la résolution du Cas 1 (§3) : le point clé est que la dérivée de α par rapport à e est nulle.",
   },
   {
-    label: "§4 — Cas 2 (salaire proportionnel)",
+    label: "§4 — Cas 2 (salaire proportionnel)",
     target: "sec-cas2",
     quizIds: ["q6", "q7"],
     advice:
-      "Retravaille le §4 : la CPO de l'agent (e* = β), celle du principal (β* = ½), et surtout la notion de compatibilité aux incitants. Rejoue le préréglage « Alternative du slide 14 » dans le laboratoire du §5.",
+      "Retravaille le §4 : la CPO de l'agent (e* = β), celle du principal (β* = ½), et surtout la notion de compatibilité aux incitants. Rejoue le préréglage « Alternative du slide 14 » dans le laboratoire du §5.",
   },
   {
-    label: "§5 — Cas 3 (salaire linéaire)",
+    label: "§5 — Cas 3 (salaire linéaire)",
     target: "sec-cas3",
     quizIds: ["q8", "q9"],
     advice:
-      "Le cœur du chapitre : reprends la recette du §5 (CI → CP saturée → substitution de α → on injecte la CI → CPO sur β → α* par la CP), puis refais l'exercice 2 sans regarder la solution.",
+      "Le cœur du chapitre : reprends la recette du §5 (CI → CP saturée → substitution de α → on injecte la CI → CPO sur β → α* par la CP), puis refais l'exercice 2 sans regarder la solution.",
   },
   {
     label: "§6 — Vue d'ensemble",

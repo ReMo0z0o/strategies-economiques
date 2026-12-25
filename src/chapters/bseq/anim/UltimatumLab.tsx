@@ -85,17 +85,17 @@ export function UltimatumLab() {
 
   return (
     <InteractiveCard
-      title="L'ultimatum en classe : la théorie face aux vrais véto-eurs"
+      title="L'ultimatum en classe : la théorie face aux vrais véto-eurs"
       subtitle={
         <>
-          Slides 28-30. Il faut partager {TOTAL}. Le proposeur choisit une répartition (garde ; donne) ; le véto-eur
+          Slides 28‑30. Il faut partager {TOTAL}. Le proposeur choisit une répartition (garde ; donne) ; le véto-eur
           l'accepte (elle est appliquée) ou la refuse (les deux reçoivent 0). Clique sur une répartition.
         </>
       }
       footer={
         <>
-          la barre pâle est ce que le proposeur garderait si sa proposition était toujours acceptée ; la barre pleine est
-          ce qu'elle lui a vraiment rapporté en moyenne. Plus il donne, plus la barre pleine « remplit » la pâle : le
+          la barre pâle est ce que le proposeur garderait si sa proposition était toujours acceptée ; la barre pleine est
+          ce qu'elle lui a vraiment rapporté en moyenne. Plus il donne, plus la barre pleine « remplit » la pâle : le
           proposeur arbitre entre garder beaucoup et proposer un montant acceptable.
         </>
       }
@@ -109,9 +109,9 @@ export function UltimatumLab() {
           </span>
         </div>
         <p className="mt-1">
-          H1 prédit le contraire : mieux vaut quelque chose que rien. Les véto-eurs ne regardent donc pas que leur
-          montant. Explication de G. Kirchsteiger (1994) : ils <strong>envient</strong> le plus grand montant du
-          proposeur. Autre explication (plus en phase avec d'autres versions du jeu) : ils trouvent une répartition trop
+          H1 prédit le contraire : mieux vaut quelque chose que rien. Les véto-eurs ne regardent donc pas que leur
+          montant. Explication de G. Kirchsteiger (1994) : ils <strong>envient</strong> le plus grand montant du
+          proposeur. Autre explication (plus en phase avec d'autres versions du jeu) : ils trouvent une répartition trop
           inégale <strong>injuste</strong> et sont prêts à <strong>punir</strong> le proposeur, même si punir leur coûte.
         </p>
       </div>
@@ -120,7 +120,7 @@ export function UltimatumLab() {
         {/* répartitions */}
         <div>
           <div className="mb-1 text-[13px] font-semibold">
-            Rôle de proposeur, sous-groupe de 29 étudiants (slide 30)
+            Rôle de proposeur, sous-groupe de 29 étudiants (slide 30)
           </div>
           <div className="space-y-1.5">
             {rows.map((d) => {
@@ -173,7 +173,7 @@ export function UltimatumLab() {
             })}
           </div>
           <p className="mt-1.5 text-[11.5px] text-muted-foreground">
-            * Calculé à partir du slide : taux d'acceptation implicite = payoff moyen ÷ montant gardé (si la proposition
+            * Calculé à partir du slide : taux d'acceptation implicite = payoff moyen ÷ montant gardé (si la proposition
             est refusée, le proposeur reçoit 0). Ce n'est pas un chiffre du slide.
           </p>
         </div>
@@ -184,27 +184,27 @@ export function UltimatumLab() {
             game={mini}
             chosen={indiff ? {} : { v: accepts ? 0 : 1 }}
             dimOthers
-            ariaLabel={`Le proposeur propose ${split(sel)} ; le véto-eur accepte (${sel} ; ${give}) ou refuse (0 ; 0).`}
+            ariaLabel={`Le proposeur propose ${split(sel)} ; le véto-eur accepte (${sel} ; ${give}) ou refuse (0 ; 0).`}
             maxW={260}
           />
           <p className="mt-2">
-            <strong>Proposition {split(sel)}</strong> : le proposeur garde {sel} et donne {give}.
+            <strong>Proposition {split(sel)}</strong> : le proposeur garde {sel} et donne {give}.
           </p>
           <p className="mt-1">
             {indiff ? (
               <>
-                Le véto-eur reçoit 0 dans les deux cas : il n'a rien à perdre en refusant (indifférent). C'est pourquoi
+                Le véto-eur reçoit 0 dans les deux cas : il n'a rien à perdre en refusant (indifférent). C'est pourquoi
                 le slide retient le plus petit montant <em>positif</em>.
               </>
             ) : (
               <>
-                H1 : le véto-eur accepte, car {give} &gt; 0. Le proposeur devrait donc recevoir {sel}.
+                H1 : le véto-eur accepte, car {give} &gt; 0. Le proposeur devrait donc recevoir {sel}.
               </>
             )}
           </p>
           <p className="mt-1">
             En classe, elle lui a rapporté en moyenne <strong>{fmt(r.avg)}</strong>, soit {fmt(r.avg)} ÷ {sel} ≈{" "}
-            <strong>{pctRate(r.rate)}</strong> du montant gardé : comme si ≈ {pctRate(r.rate)} des véto-eurs l'acceptaient
+            <strong>{pctRate(r.rate)}</strong> du montant gardé : comme si ≈ {pctRate(r.rate)} des véto-eurs l'acceptaient
             (calcul dérivé).
           </p>
         </div>
@@ -214,20 +214,20 @@ export function UltimatumLab() {
       <div className="mt-4 grid gap-2 sm:grid-cols-2">
         <div className="rounded-xl border border-amber-300 bg-amber-50/70 p-3 text-[13.5px] leading-relaxed">
           <div className="font-bold text-amber-900">
-            ENPS : {split(enpsKeep)} <span className="font-normal">(H1 + H2.1)</span>
+            ENPS : {split(enpsKeep)} <span className="font-normal">(H1 + H2.1)</span>
           </div>
           <p className="mt-1">
             Anticipant que le véto-eur accepte n'importe quel montant positif, le proposeur lui donne le plus petit
-            montant positif ({minGive}) et garde {enpsKeep}. En classe : payoff moyen{" "}
+            montant positif ({minGive}) et garde {enpsKeep}. En classe : payoff moyen{" "}
             {fmt(rows.find((x) => x.keep === enpsKeep)!.avg)} seulement.
           </p>
         </div>
         <div className="rounded-xl border border-emerald-300 bg-emerald-50/70 p-3 text-[13.5px] leading-relaxed">
           <div className="font-bold text-emerald-900">
-            Meilleure en classe : {split(best.keep)} <span className="font-normal">(payoff moyen {fmt(best.avg)})</span>
+            Meilleure en classe : {split(best.keep)} <span className="font-normal">(payoff moyen {fmt(best.avg)})</span>
           </div>
           <p className="mt-1">
-            Les véto-eurs n'étant souvent pas rationnels, les proposeurs avaient peu de raisons de satisfaire H2.1 :
+            Les véto-eurs n'étant souvent pas rationnels, les proposeurs avaient peu de raisons de satisfaire H2.1 :
             donner {TOTAL - best.keep} au lieu de {minGive} rapportait {fmt(best.avg)} au lieu de{" "}
             {fmt(rows.find((x) => x.keep === enpsKeep)!.avg)}.
           </p>

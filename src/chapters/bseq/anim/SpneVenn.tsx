@@ -57,7 +57,7 @@ const initials = (s: GTStrategy) => s.actions.map((a) => a[0]).join("");
 const GAMES: Record<"entree" | "s4", Game> = {
   entree: {
     chip: "Jeu de l'entrée",
-    title: "Jeu de l'entrée (slides 3-11)",
+    title: "Jeu de l'entrée (slides 3-11)",
     who: ["la firme 1", "la firme 2"],
     short: initials,
     game: {
@@ -78,8 +78,8 @@ const GAMES: Record<"entree" | "s4", Game> = {
     },
   },
   s4: {
-    chip: "Jeu du § 4",
-    title: "Jeu du § 4 (slides 14-18)",
+    chip: "Jeu du § 4",
+    title: "Jeu du § 4 (slides 14-18)",
     who: ["J1", "J2"],
     short: (s) => s.label,
     game: {
@@ -207,7 +207,7 @@ function analyse(G: Game): Analysis {
       const isSPNE = isEN && Object.entries(choice).every(([id, k]) => bi[id] === k);
       const checks = decisions.map((n) => checkSubgame(g, n, choice));
       if (isSPNE !== checks.every((x) => x.ok))
-        console.warn("SpneVenn : backward induction et définition divergent", r.label, c.label);
+        console.warn("SpneVenn : backward induction et définition divergent", r.label, c.label);
       profiles.push({
         key: `${i},${j}`,
         i,
@@ -399,7 +399,7 @@ function ENLine({ G, a, p }: { G: Game; a: Analysis; p: Profile }) {
   if (p.isEN) {
     return (
       <span>
-        <span className="font-bold text-emerald-700">✓ {p.name}</span> : aucun joueur ne gagne à
+        <span className="font-bold text-emerald-700">✓ {p.name}</span> : aucun joueur ne gagne à
         changer seul de stratégie → EN.
       </span>
     );
@@ -408,7 +408,7 @@ function ENLine({ G, a, p }: { G: Game; a: Analysis; p: Profile }) {
   const opp = d.player === 0 ? a.nf.cols[p.j] : a.nf.rows[p.i];
   return (
     <span>
-      <span className="font-bold text-muted-foreground">✗ {p.name}</span> : face à{" "}
+      <span className="font-bold text-muted-foreground">✗ {p.name}</span> : face à{" "}
       <Strat p={1 - d.player}>{opp.label}</Strat>, {G.who[d.player]} obtiendrait {fmt(d.alt)} au
       lieu de {fmt(d.cur)} avec <Strat p={d.player}>{d.to.label}</Strat> → pas un EN.
     </span>
@@ -421,7 +421,7 @@ function SPNELine({ G, p, nSub }: { G: Game; p: Profile; nSub: number }) {
       <span>
         <span className="font-bold" style={{ color: Z_COLOR.S }}>
           ★ {p.name}
-        </span>{" "}
+        </span>{"\u00a0"}
         : EN dans chacun des {nSub} sous-jeux → ENPS. C'est le profil que trouve la backward
         induction.
       </span>
@@ -435,13 +435,13 @@ function SPNELine({ G, p, nSub }: { G: Game; p: Profile; nSub: number }) {
   const reached = playPath(G.game, p.choice).ids.includes(bad.node.id);
   return (
     <span>
-      <span className="font-bold text-emerald-700">✗ {p.name}</span> : un EN, mais pas un ENPS. Dans
+      <span className="font-bold text-emerald-700">✗ {p.name}</span> : un EN, mais pas un ENPS. Dans
       le sous-jeu qui commence {where}
       {reached ? "" : " (jamais atteint avec ce profil)"}, {G.who[d.player]} prévoit{" "}
       <Strat p={d.player}>{d.from.label}</Strat>, qui lui rapporte {fmt(d.cur)}, alors{" "}
       {que(d.to.label)}
       <Strat p={d.player}>{d.to.label}</Strat> lui rapporterait {fmt(d.alt)}. Ce n'est pas un EN de
-      ce sous-jeu : arrivé là, {G.who[d.player]} ne suivrait pas ce plan, qui n'est donc{" "}
+      ce sous-jeu : arrivé là, {G.who[d.player]} ne suivrait pas ce plan, qui n'est donc{" "}
       <strong>pas crédible</strong>.
     </span>
   );
@@ -511,7 +511,7 @@ function ZoneMatrix({ G, a, step }: { G: Game; a: Analysis; step: Step }) {
                       <span className="font-semibold" style={{ color: COL[0] }}>
                         {fmt(p.outcome[0])}
                       </span>
-                      <span className="text-muted-foreground"> ; </span>
+                      <span className="text-muted-foreground"> ; </span>
                       <span className="font-semibold" style={{ color: COL[1] }}>
                         {fmt(p.outcome[1])}
                       </span>
@@ -592,14 +592,14 @@ export function SpneVenn() {
 
   const aria =
     a && G
-      ? `Diagramme de Venn, ${G.title} : ${counts.all} profils ; EN : ${a.profiles
+      ? `Diagramme de Venn, ${G.title} : ${counts.all} profils ; EN : ${a.profiles
           .filter((p) => p.isEN)
           .map((p) => p.name)
-          .join(", ")} ; ENPS : ${a.profiles
+          .join(", ")} ; ENPS : ${a.profiles
           .filter((p) => p.isSPNE)
           .map((p) => p.name)
           .join(", ")}.`
-      : `Diagramme de Venn du slide 12 : ${counts.all} profils de stratégies, dont ${counts.en} EN, dont ${counts.spne} ENPS. L'ensemble des ENPS est contenu dans celui des EN.`;
+      : `Diagramme de Venn du slide 12 : ${counts.all} profils de stratégies, dont ${counts.en} EN, dont ${counts.spne} ENPS. L'ensemble des ENPS est contenu dans celui des EN.`;
 
   const ell = (z: Zone, base: number) => {
     const e = geo.ell[z];
@@ -623,10 +623,10 @@ export function SpneVenn() {
 
   return (
     <InteractiveCard
-      title="Un ENPS est un EN (diagramme de Venn du slide 12)"
+      title="Un ENPS est un EN (diagramme de Venn du slide 12)"
       subtitle={
         <>
-          Chaque point est un profil de stratégies. Choisis un jeu : ses profils sont triés, d'abord
+          Chaque point est un profil de stratégies. Choisis un jeu : ses profils sont triés, d'abord
           les EN (forme normale), puis les ENPS (EN dans chaque sous-jeu), calculés à partir des
           paiements.
         </>
@@ -675,11 +675,11 @@ export function SpneVenn() {
       }
       footer={
         <>
-          l'ellipse ENPS est entièrement dans l'ellipse EN : pour être parfait en sous-jeux, un
+          l'ellipse ENPS est entièrement dans l'ellipse EN : pour être parfait en sous-jeux, un
           profil doit d'abord être un EN du jeu complet (le jeu complet est lui-même un sous-jeu).
-          La réciproque est fausse : un EN peut reposer sur une menace non crédible. Et la zone ENPS
-          n'est jamais vide : tout jeu séquentiel fini à information complète a au moins un ENPS,
-          que la backward induction trouve (théorème du slide 13).
+          La réciproque est fausse : un EN peut reposer sur une menace non crédible. Et la zone ENPS
+          n'est jamais vide : tout jeu séquentiel fini à information complète a au moins un ENPS,
+          que la backward induction trouve (théorème du slide 13).
         </>
       }
     >
@@ -687,7 +687,7 @@ export function SpneVenn() {
         <div className="mb-1 text-center text-[14px] font-bold">{G.title}</div>
       ) : (
         <div className="mb-1 text-center text-[14px] font-bold">
-          Le schéma du slide 12{" "}
+          Le schéma du slide 12{" "}
           <span className="font-normal text-muted-foreground">(profils non nommés)</span>
         </div>
       )}
@@ -787,7 +787,7 @@ export function SpneVenn() {
           <div className="min-w-0">
             <ZoneMatrix G={G} a={a} step={step} />
             <p className="mx-auto mt-1 max-w-[16rem] text-center text-[12.5px] leading-snug text-muted-foreground">
-              Forme normale : une case = un profil, colorée selon sa zone.
+              Forme normale : une case = un profil, colorée selon sa zone.
             </p>
           </div>
           <div
@@ -798,14 +798,14 @@ export function SpneVenn() {
               <p>
                 <strong>① Tous les profils.</strong> {G.who[0] === "J1" ? "J1" : "La firme 1"} a{" "}
                 {a.nf.rows.length} stratégies et {G.who[1] === "J2" ? "J2" : "la firme 2"} en a{" "}
-                {a.nf.cols.length} : {a.nf.rows.length} × {a.nf.cols.length} = {a.profiles.length}{" "}
+                {a.nf.cols.length} : {a.nf.rows.length} × {a.nf.cols.length} = {a.profiles.length}{" "}
                 profils, une case de la forme normale chacun. Reste à les trier.
               </p>
             ) : step === 1 ? (
               <>
                 <p>
                   <strong>② EN.</strong> On garde les profils faits de meilleures réponses mutuelles
-                  dans la forme normale (théorème du slide 5) :
+                  dans la forme normale (théorème du slide 5) :
                 </p>
                 <ul className="mt-1 space-y-1">
                   {a.profiles.map((p) => (
@@ -819,7 +819,7 @@ export function SpneVenn() {
               <>
                 <p>
                   <strong>③ ENPS.</strong> Parmi les EN, on garde ceux qui forment un EN dans{" "}
-                  <em>chacun</em> des {a.nSub} sous-jeux (slide 11) :
+                  <em>chacun</em> des {a.nSub} sous-jeux (slide 11) :
                 </p>
                 <ul className="mt-1 space-y-1">
                   {a.profiles
@@ -837,10 +837,10 @@ export function SpneVenn() {
       ) : (
         <div className="mt-3 rounded-xl border border-dashed bg-muted/50 px-3 py-2.5 text-[14px] leading-relaxed sm:px-4">
           <p>
-            Comme au slide 12 : {counts.all} profils (points), dont {counts.en} EN, dont{" "}
-            {counts.spne} ENPS. Un ENPS est un EN : aucun point violet hors de l'ellipse EN. Mais{" "}
-            {counts.en - counts.spne} EN ne sont pas parfaits en sous-jeux. Choisis « Jeu de
-            l'entrée » ou « Jeu du § 4 » pour voir de vrais profils triés.
+            Comme au slide 12 : {counts.all} profils (points), dont {counts.en} EN, dont{" "}
+            {counts.spne} ENPS. Un ENPS est un EN : aucun point violet hors de l'ellipse EN. Mais{" "}
+            {counts.en - counts.spne} EN ne sont pas parfaits en sous-jeux. Choisis « Jeu de
+            l'entrée » ou « Jeu du § 4 » pour voir de vrais profils triés.
           </p>
         </div>
       )}

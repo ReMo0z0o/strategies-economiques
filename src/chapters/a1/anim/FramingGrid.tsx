@@ -320,7 +320,7 @@ export function FramingGrid() {
   return (
     <InteractiveCard
       title="600 malades, deux formulations&nbsp;: même mesure, autre phrase mise en avant"
-      subtitle="Slides 14‑15 · chaque point = une personne (30 colonnes de 20). Vert = sauvée, rouge = morte."
+      subtitle="Slides 14‑15 · chaque point = une personne (30 colonnes de 20). Vert = sauvée, rouge = morte."
       controls={
         <>
           <ChoiceChips<Wording>
@@ -467,7 +467,7 @@ export function FramingGrid() {
         <p className="mt-1.5">
           La théorie rationnelle n'impose ni A1 ni A2 (les deux sauvent 200 personnes en
           moyenne)&nbsp;; elle impose <strong>le même choix quelle que soit la formulation</strong>.
-          Slide 15&nbsp;: un preneur de décision rationnel ne peut pas préférer A1 à A2 et, en même
+          Slide 15&nbsp;: un preneur de décision rationnel ne peut pas préférer A1 à A2 et, en même
           temps, B2 à B1.
         </p>
       </div>

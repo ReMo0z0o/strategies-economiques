@@ -252,7 +252,7 @@ function MiniTournament() {
               <th className="px-1.5 py-1.5 sm:px-2 text-left">Classement</th>
               <th className="px-1.5 py-1.5 sm:px-2 text-center">Matchs gagnés</th>
               <th className="px-1.5 py-1.5 sm:px-2 text-center">Total</th>
-              <th className="px-1.5 py-1.5 sm:px-2 text-center">Payoff moyen / période</th>
+              <th className="px-1.5 py-1.5 sm:px-2 text-center">Payoff moyen / période</th>
             </tr>
           </thead>
           <tbody>
@@ -292,7 +292,7 @@ export function PartPratique() {
       {/* ============================================================ */}
       <Section id="sec-axelrod" kicker="§ 9" title="Le tournoi d'Axelrod">
         <Lead>
-          Quittons le tableau noir : que se passe-t-il quand on fait <em>vraiment</em>{" "}
+          Quittons le tableau noir : que se passe‑t‑il quand on fait <em>vraiment</em>{" "}
           s'affronter des stratégies de jeu répété ? Robert Axelrod a organisé dans les années
           1980 un tournoi de dilemme du prisonnier répété. Ce § suit le slide 16 : le protocole, le
           vainqueur, et un résultat sur les stratégies « gentilles ». Les compléments hors slides
@@ -301,7 +301,7 @@ export function PartPratique() {
 
         {/* ---------------------------------------------------------- */}
         <H4>
-          1. Le protocole du tournoi <Slide n="16" />
+          1. Le protocole du tournoi <Slide n="16" />
         </H4>
         <UL>
           <li>
@@ -330,7 +330,7 @@ export function PartPratique() {
 
         {/* ---------------------------------------------------------- */}
         <H4>
-          2. Le vainqueur : Tit-for-Tat <Slide n="16" />
+          2. Le vainqueur : Tit-for-Tat <Slide n="16" />
         </H4>
         <p>
           <strong>Anatol Rapoport</strong> a remporté le tournoi avec la stratégie{" "}
@@ -376,7 +376,7 @@ export function PartPratique() {
 
         {/* ---------------------------------------------------------- */}
         <H4>
-          3. Le second résultat : les stratégies « gentilles » <Slide n="16" />
+          3. Le second résultat : les stratégies « gentilles » <Slide n="16" />
         </H4>
         <p>
           Le slide 16 donne un second résultat : les stratégies{" "}
@@ -408,7 +408,7 @@ export function PartPratique() {
         </Callout>
 
         {/* ---------------------------------------------------------- */}
-        <H4>4. Gagner un tournoi sans gagner un seul match (complément hors slides)</H4>
+        <H4>4. Gagner un tournoi sans gagner un seul match (complément hors slides)</H4>
         <p>
           Un contresens fréquent : croire que Tit-for-Tat a gagné parce qu'elle a « battu » ses
           adversaires un par un. C'est impossible : <strong>dans un match, Tit-for-Tat ne marque
@@ -452,7 +452,7 @@ export function PartPratique() {
         </Callout>
 
         {/* ---------------------------------------------------------- */}
-        <H4>5. À toi de jouer</H4>
+        <H4>5. À toi de jouer</H4>
         <p>
           Dans le simulateur ci-dessous, tu affrontes quatre adversaires mystères pendant 10
           jours de festival. Petit indice de détective : quand ton adversaire est Tit-for-Tat,
@@ -497,7 +497,7 @@ export function PartPratique() {
 
         {/* ---------------------------------------------------------- */}
         <H4>
-          1. Le protocole <Slide n="17" />
+          1. Le protocole <Slide n="17" />
         </H4>
         <UL>
           <li>
@@ -512,7 +512,7 @@ export function PartPratique() {
         </UL>
 
         {/* ---------------------------------------------------------- */}
-        <H4>2. Ce que prédit la théorie</H4>
+        <H4>2. Ce que prédit la théorie</H4>
         <p>
           10 rounds, c'est un nombre <strong>fini</strong> de répétitions, connu de tous. Et le
           dilemme du prisonnier a un <strong>unique EN</strong> : (T, T). Le théorème du slide 8
@@ -527,7 +527,7 @@ export function PartPratique() {
 
         {/* ---------------------------------------------------------- */}
         <H4>
-          3. Les 4 observations <Slide n="17" />
+          3. Les 4 observations <Slide n="17" />
         </H4>
         <div className="my-5 grid gap-3 sm:grid-cols-2">
           {[
@@ -688,13 +688,13 @@ export function PartPratique() {
               ),
             },
             {
-              title: "Calculer avec δ = 0,8",
+              title: "Calculer avec δ = 0,8",
               content: (
                 <MB tex="\begin{aligned} \delta^2 &= 0{,}8 \times 0{,}8 = 0{,}64 \\ \Pi &= 4 + 0{,}8 \times 0 + 0{,}64 \times 2 \\ &= 4 + 0 + 1{,}28 = \mathbf{5{,}28} \end{aligned}" />
               ),
             },
             {
-              title: "Calculer avec δ = 0,5 et comparer",
+              title: "Calculer avec δ = 0,5 et comparer",
               content: (
                 <>
                   <MB tex="\begin{aligned} \delta^2 &= 0{,}5 \times 0{,}5 = 0{,}25 \\ \Pi &= 4 + 0{,}5 \times 0 + 0{,}25 \times 2 \\ &= 4 + 0 + 0{,}5 = \mathbf{4{,}5} \end{aligned}" />
@@ -858,7 +858,7 @@ export function PartPratique() {
           difficulty={2}
           refs={[
             { chapter: "b1", section: "s3", label: "Stratégies dominantes (ESD)" },
-            { chapter: "b3", section: "sec-grim", label: "La condition δ ≥ 1/2" },
+            { chapter: "b3", section: "sec-grim", label: "La condition δ ≥ 1/2" },
             { chapter: "b3", section: "sec-interp", label: "Le seuil général (hors slides)" },
           ]}
           statement={
@@ -900,9 +900,9 @@ export function PartPratique() {
                 <p>
                   Mets-toi à la place de la compagnie 1. Si l'autre joue C, T rapporte 8 &gt; 5.
                   Si l'autre joue T, T rapporte 1 &gt; 0. T est donc strictement dominante, et de
-                  même pour la compagnie 2 (le jeu est symétrique). (T, T) est l'ESD, avec (1 ; 1),
-                  alors que (C, C) donnerait (5 ; 5) aux deux : (T, T) n'est pas efficace au sens
-                  de Pareto. C'est bien un dilemme du prisonnier ✓.
+                  même pour la compagnie 2 (le jeu est symétrique). (T, T) est l'ESD, avec (1 ; 1),
+                  alors que (C, C) donnerait (5 ; 5) aux deux : (T, T) n'est pas efficace au sens
+                  de Pareto. C'est bien un dilemme du prisonnier ✓.
                 </p>
               ),
             },
@@ -956,7 +956,7 @@ export function PartPratique() {
                     Contrôle numérique : à <M tex="\delta = 3/7" />, les deux payoffs valent 8,75
                     <M tex="(5 \div \tfrac47 = \tfrac{35}{4}" /> et{" "}
                     <M tex="8 + \tfrac37 \div \tfrac47 = 8 + \tfrac34)" />. À <M tex="\delta = 0{,}4" />, juste sous le seuil, coopérer donne environ
-                    8,33 et dévier environ 8,67 : la trahison l'emporte ✓.
+                    8,33 et dévier environ 8,67 : la trahison l'emporte ✓.
                   </p>
                   <p>
                     Vérification facultative par la formule hors slides du § 8 :{" "}
@@ -971,7 +971,7 @@ export function PartPratique() {
           result={
             <p>
               (grim, grim) est un ENPS dès que <M tex="\delta \ge 3/7 \approx 0{,}43" />. La
-              démarche est toujours celle des slides 13-14 : (1) le payoff de la coopération
+              démarche est toujours celle des slides 13‑14 : (1) le payoff de la coopération
               éternelle ; (2) celui de la tentation unique suivie de la punition éternelle,
               escomptée ; (3) on résout l'inégalité en multipliant par <M tex="(1-\delta) > 0" />.
             </p>
@@ -993,7 +993,7 @@ export function PartPratique() {
               Deux supermarchés maintiennent tacitement des prix élevés depuis des années ; ils
               fixent leurs prix chaque mois. Un matin, la presse annonce que l'un des deux sera{" "}
               <strong>racheté et fermé dans exactement 6 mois</strong>. D'après la théorie de ce
-              chapitre, que va-t-il se passer sur les prix ? Explique avec les concepts du cours
+              chapitre, que va‑t‑il se passer sur les prix ? Explique avec les concepts du cours
               (2–3 phrases).
             </p>
           }
@@ -1091,7 +1091,7 @@ export function PartPratique() {
               ),
             },
             {
-              title: "Affirmation 2 — δ = 0,8 garantit-il la coopération ?",
+              title: "Affirmation 2 — δ = 0,8 garantit-il la coopération ?",
               content: (
                 <p>
                   <strong>FAUX.</strong> <M tex="0{,}8 \ge 1/2" /> rend la coopération{" "}
@@ -1314,7 +1314,7 @@ export function PartPratique() {
               text: <>Trahir : 9 contre 8 pour la coopération.</>,
               explain: (
                 <>
-                  Refais le calcul : coopérer = 4/(1 − 0,6) = 10 ; trahir = 6 + 0,6 × 2/(1 − 0,6) = 9. La coopération gagne.
+                  Refais le calcul : coopérer = 4/(1 − 0,6) = 10 ; trahir = 6 + 0,6 × 2/(1 − 0,6) = 9. La coopération gagne.
                 </>
               ),
             },
@@ -1386,7 +1386,7 @@ export function PartPratique() {
           kicker="QCM final · 6/6"
           question={
             <>
-              Ton adversaire a joué C, C, C, C, T, C aux périodes 0 à 5. Que joues-tu en période 6 si tu suis Tit-for-Tat ? Et si tu suis grim ?
+              Ton adversaire a joué C, C, C, C, T, C aux périodes 0 à 5. Que joues-tu en période 6 si tu suis Tit-for-Tat ? Et si tu suis grim ?
             </>
           }
           options={[
@@ -1427,7 +1427,7 @@ export function PartPratique() {
           items={[
             <>
               Je sais raconter le dilemme du fritkot et montrer que (T, T) est un ESD non
-              Pareto-efficace (slides 2-3).
+              Pareto-efficace (slides 2‑3).
             </>,
             <>
               Je connais les 4 caractéristiques des jeux de B3 : non-coopératifs, séquentiels,
@@ -1466,7 +1466,7 @@ export function PartPratique() {
             </>,
             <>
               Je sais dériver la condition <M tex="\delta \ge 1/2" /> de bout en bout, et
-              interpréter chaque terme (slides 13-14).
+              interpréter chaque terme (slides 13‑14).
             </>,
             <>
               Je peux expliquer pourquoi l'infini n'est pas nécessaire : une probabilité
@@ -1495,7 +1495,7 @@ export function PartPratique() {
               plus les joueurs accordent de poids au futur <M tex="(\delta" /> grand), plus la
               menace d'une punition future peut rendre la coopération possible
             </em>{" "}
-            (slides 14-15). Prochaine étape : les <strong>jeux bayésiens</strong> (B4), où l'on
+            (slides 14‑15). Prochaine étape : les <strong>jeux bayésiens</strong> (B4), où l'on
             ne connaît même plus l'adversaire.
           </p>
         </Callout>

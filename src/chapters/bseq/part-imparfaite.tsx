@@ -173,7 +173,7 @@ function BiMatrix({
                       isHl(i, j) && "border-2 border-primary bg-accent",
                     )}
                   >
-                    <span style={{ color: colors[0] }}>{cells[i][j][0]}</span> ;{" "}
+                    <span style={{ color: colors[0] }}>{cells[i][j][0]}</span> ;{" "}
                     <span style={{ color: colors[1] }}>{cells[i][j][1]}</span>
                     {extra ? (
                       <div className="mt-0.5 text-[11.5px] font-medium text-muted-foreground">{extra[i][j]}</div>
@@ -220,7 +220,7 @@ function MasteryChecklist({ items }: { items: ReactNode[] }) {
     <div className="my-6">
       <div className="mb-3 flex items-center gap-2 text-sm font-bold text-emerald-700">
         <CheckCircle2 className="h-4 w-4" aria-hidden />
-        Progression : {done.size} / {items.length}
+        Progression : {done.size} / {items.length}
       </div>
       <div className="grid gap-2">
         {items.map((it, i) => {
@@ -527,7 +527,7 @@ export function PartImparfaite() {
 
 function SectionMarchePublic() {
   return (
-    <Section id="s7" kicker="§ 7" title="Information imparfaite : le jeu du marché public">
+    <Section id="s7" kicker="§ 7" title="Information imparfaite : le jeu du marché public">
       <Lead>
         Jusqu'ici, chaque joueur voyait tout ce qui s'était passé avant lui : c'est l'
         <strong>information parfaite</strong>. Mais certains jeux séquentiels contiennent un
@@ -540,7 +540,7 @@ function SectionMarchePublic() {
       </p>
 
       {/* -------------------------------------------------------------- */}
-      <H4>1. L'histoire : un fonctionnaire, une ou deux offres <Slide n="34" /></H4>
+      <H4>1. L'histoire : un fonctionnaire, une ou deux offres <Slide n="34" /></H4>
       <p>
         Un <strong>fonctionnaire</strong> doit faire réaliser une infrastructure publique (un pont,
         une école…). Voici les règles du jeu, une par une :
@@ -570,14 +570,14 @@ function SectionMarchePublic() {
       </UL>
 
       {/* -------------------------------------------------------------- */}
-      <H4>2. Des règles aux paiements <Slide n="35" /></H4>
+      <H4>2. Des règles aux paiements <Slide n="35" /></H4>
       <p>Le slide fixe quatre nombres :</p>
       <UL>
         <li>
-          l'<strong>utilité du fonctionnaire</strong> quand l'infrastructure est réalisée : 8 ;
+          l'<strong>utilité du fonctionnaire</strong> quand l'infrastructure est réalisée : 8 ;
         </li>
         <li>
-          le <strong>prix haut</strong> : 8, et le <strong>prix bas</strong> : 6 ;
+          le <strong>prix haut</strong> : 8, et le <strong>prix bas</strong> : 6 ;
         </li>
         <li>
           le <strong>coût de construction</strong> pour la firme sélectionnée : 2.
@@ -595,7 +595,7 @@ function SectionMarchePublic() {
       <p>
         Et le fonctionnaire paie 8 quelle que soit la firme tirée au sort : il obtient{" "}
         <span className="whitespace-nowrap"><M tex="8 - 8 = 0" />.</span> Voici les six fins possibles, recalculées une à une (ordre des
-        paiements : <Who c={0}>Fonctionnaire</Who> ; <Who c={1}>Firme 1</Who> ;{" "}
+        paiements : <Who c={0}>Fonctionnaire</Who> ; <Who c={1}>Firme 1</Who> ;{" "}
         <Who c={2}>Firme 2</Who>) :
       </p>
       <div className="my-4 grid gap-2.5 sm:grid-cols-2">
@@ -604,7 +604,7 @@ function SectionMarchePublic() {
           who="Firme 1 retenue (seule offre), au prix 8."
           calc={
             <>
-              <M tex="8-8=0" /> ; <M tex="8-2=6" /> ; 0 (pas sollicitée)
+              <M tex="8-8=0" /> ; <M tex="8-2=6" /> ; 0 (pas sollicitée)
             </>
           }
           value={[0, 6, 0]}
@@ -614,7 +614,7 @@ function SectionMarchePublic() {
           who="Firme 1 retenue (seule offre), au prix 6."
           calc={
             <>
-              <M tex="8-6=2" /> ; <M tex="6-2=4" /> ; 0
+              <M tex="8-6=2" /> ; <M tex="6-2=4" /> ; 0
             </>
           }
           value={[2, 4, 0]}
@@ -624,7 +624,7 @@ function SectionMarchePublic() {
           who="Égalité à 8 : pile ou face."
           calc={
             <>
-              <M tex="8-8=0" /> ; <M tex="\tfrac12 \times 6=3" /> ; <M tex="\tfrac12 \times 6=3" />
+              <M tex="8-8=0" /> ; <M tex="\tfrac12 \times 6=3" /> ; <M tex="\tfrac12 \times 6=3" />
             </>
           }
           value={[0, 3, 3]}
@@ -634,7 +634,7 @@ function SectionMarchePublic() {
           who="Firme 2 retenue (moins chère), au prix 6."
           calc={
             <>
-              <M tex="8-6=2" /> ; 0 ; <M tex="6-2=4" />
+              <M tex="8-6=2" /> ; 0 ; <M tex="6-2=4" />
             </>
           }
           value={[2, 0, 4]}
@@ -644,7 +644,7 @@ function SectionMarchePublic() {
           who="Firme 1 retenue (moins chère), au prix 6."
           calc={
             <>
-              <M tex="8-6=2" /> ; <M tex="6-2=4" /> ; 0
+              <M tex="8-6=2" /> ; <M tex="6-2=4" /> ; 0
             </>
           }
           value={[2, 4, 0]}
@@ -654,7 +654,7 @@ function SectionMarchePublic() {
           who="Égalité à 6 : pile ou face."
           calc={
             <>
-              <M tex="8-6=2" /> ; <M tex="\tfrac12 \times 4=2" /> ; <M tex="\tfrac12 \times 4=2" />
+              <M tex="8-6=2" /> ; <M tex="\tfrac12 \times 4=2" /> ; <M tex="\tfrac12 \times 4=2" />
             </>
           }
           value={[2, 2, 2]}
@@ -664,11 +664,11 @@ function SectionMarchePublic() {
         Dans les cartes « D », la première lettre est le prix de la firme 1, la seconde celui de la
         firme 2. Chaque calcul suit l'ordre fonctionnaire ; firme 1 ; firme 2.
       </p>
-      <p>On obtient la forme étendue du slide 35 :</p>
+      <p>On obtient la forme étendue du slide 35 :</p>
       <TreeFigure
         caption={
           <>
-            Le jeu du marché public (slide 35). Le <strong>pointillé</strong> relie les deux nœuds de
+            Le jeu du marché public (slide 35). Le <strong>pointillé</strong> relie les deux nœuds de
             la firme 2 : elle ne sait pas si la firme 1 a proposé H ou B. Paiements de haut en bas :
             fonctionnaire, firme 1, firme 2.
           </>
@@ -691,10 +691,10 @@ function SectionMarchePublic() {
       </Callout>
 
       {/* -------------------------------------------------------------- */}
-      <H4>3. Information complète, mais imparfaite <Slide n="36" /></H4>
+      <H4>3. Information complète, mais imparfaite <Slide n="36" /></H4>
       <p>
-        Le slide 36 dit que ce jeu est à information <strong>complète, mais imparfaite</strong>.
-        Compare avec le jeu de l'entrée, qui était à information parfaite (slide 7) :
+        Le slide 36 dit que ce jeu est à information <strong>complète, mais imparfaite</strong>.
+        Compare avec le jeu de l'entrée, qui était à information parfaite (slide 7) :
       </p>
       <div className="my-4 grid gap-3 sm:grid-cols-2">
         <div className="rounded-xl border bg-card p-4 shadow-sm">
@@ -746,7 +746,7 @@ function SectionMarchePublic() {
       </Callout>
 
       {/* -------------------------------------------------------------- */}
-      <H4>4. L'ensemble d'information <Slide n="36" /></H4>
+      <H4>4. L'ensemble d'information <Slide n="36" /></H4>
       <Callout variant="definition" title="Définition — ensemble d'information">
         <p>
           Un <strong>ensemble d'information</strong> contient tous les nœuds de décision entre
@@ -789,7 +789,7 @@ function SectionMarchePublic() {
       </Callout>
 
       {/* -------------------------------------------------------------- */}
-      <H4>5. Où commence un sous-jeu ? <Slide n="37" /></H4>
+      <H4>5. Où commence un sous-jeu ? <Slide n="37" /></H4>
       <p>
         Rappel (§ 3) : un sous-jeu commence à un nœud qui n'est pas final et contient tous les
         nœuds et les arêtes qui suivent ce nœud. En information parfaite, on en déduisait que{" "}
@@ -797,7 +797,7 @@ function SectionMarchePublic() {
         imparfaite, ce n'est plus vrai : il faut préciser la règle.{" "}
         <TheoryRef chapter="bseq" section="s3" />
       </p>
-      <Callout variant="definition" title="Définition précisée — sous-jeu (slide 37)">
+      <Callout variant="definition" title="Définition précisée — sous-jeu (slide 37)">
         <p>
           Un <strong>sous-jeu</strong> commence à un nœud de décision qui appartient à un{" "}
           <strong>ensemble d'information ne contenant qu'un seul nœud</strong>.
@@ -812,14 +812,14 @@ function SectionMarchePublic() {
       <p>Le jeu du marché public a donc trois sous-jeux :</p>
       <UL>
         <li>
-          le <strong>jeu complet</strong> (il commence au nœud du fonctionnaire) ;
+          le <strong>jeu complet</strong> (il commence au nœud du fonctionnaire) ;
         </li>
         <li>
-          le <strong>sous-jeu qui suit U</strong> : la firme 1 seule choisit H ou B ;
+          le <strong>sous-jeu qui suit U</strong> : la firme 1 seule choisit H ou B ;
         </li>
         <li>
           le <strong>sous-jeu qui suit D</strong> : la firme 1 choisit, puis la firme 2 choisit
-          « dans le noir ». C'est le <strong>sous-jeu simultané</strong> du slide 37 : tout se passe
+          « dans le noir ». C'est le <strong>sous-jeu simultané</strong> du slide 37 : tout se passe
           comme si les deux firmes jouaient en même temps.
         </li>
       </UL>
@@ -827,8 +827,8 @@ function SectionMarchePublic() {
       <TreeFigure
         caption={
           <>
-            Les deux derniers sous-jeux (slides 37 et 40). Le sous-jeu qui suit D est le « sous-jeu
-            simultané » du slide 37.
+            Les deux derniers sous-jeux (slides 37 et 40). Le sous-jeu qui suit D est le « sous-jeu
+            simultané » du slide 37.
           </>
         }
       >
@@ -846,13 +846,13 @@ function SectionMarchePublic() {
       </TreeFigure>
 
       {/* -------------------------------------------------------------- */}
-      <H4>6. Une stratégie = une action pour chaque ensemble d'information <Slide n="38" /></H4>
+      <H4>6. Une stratégie = une action pour chaque ensemble d'information <Slide n="38" /></H4>
       <p>
         En information parfaite, une stratégie est un <strong>plan d'action complet</strong> : ce que
         le joueur fait à chacun de ses nœuds, même ceux que ses propres choix empêchent d'atteindre
-        (slide 15). Le slide 38 précise cette définition :
+        (slide 15). Le slide 38 précise cette définition :
       </p>
-      <Callout variant="definition" title="Définition précisée — stratégie (slide 38)">
+      <Callout variant="definition" title="Définition précisée — stratégie (slide 38)">
         <p>
           Une <strong>stratégie</strong> précise l'action que le joueur prend pour{" "}
           <strong>chaque ensemble d'information</strong> auquel il doit faire un choix.
@@ -874,13 +874,13 @@ function SectionMarchePublic() {
         <MB tex="S_1 = \{s_1,\ s_1',\ s_1'',\ s_1'''\}" />
         <UL>
           <li>
-            <M tex="s_1 = (H \text{ si } U,\ H \text{ si } D)" /> ;
+            <M tex="s_1 = (H \text{ si } U,\ H \text{ si } D)" /> ;
           </li>
           <li>
-            <M tex="s_1' = (H \text{ si } U,\ B \text{ si } D)" /> ;
+            <M tex="s_1' = (H \text{ si } U,\ B \text{ si } D)" /> ;
           </li>
           <li>
-            <M tex="s_1'' = (B \text{ si } U,\ H \text{ si } D)" /> ;
+            <M tex="s_1'' = (B \text{ si } U,\ H \text{ si } D)" /> ;
           </li>
           <li>
             <span className="whitespace-nowrap"><M tex="s_1''' = (B \text{ si } U,\ B \text{ si } D)" />.</span>
@@ -897,7 +897,7 @@ function SectionMarchePublic() {
         <p>
           Multiplie entre eux les nombres d'actions disponibles à{" "}
           <strong>chacun de ses ensembles d'information</strong>. Firme 1 : deux ensembles à 2
-          actions → <span className="whitespace-nowrap"><M tex="2 \times 2 = 4" />.</span> Firme 2 : un seul ensemble à 2 actions → 2. Si on
+          actions → <span className="whitespace-nowrap"><M tex="2 \times 2 = 4" />.</span> Firme 2 : un seul ensemble à 2 actions → 2. Si on
           avait compté (à tort) nœud par nœud, on aurait trouvé 4 pour la firme 2.
         </p>
       </Callout>
@@ -906,12 +906,12 @@ function SectionMarchePublic() {
           <li>
             <strong>Nombre de stratégies.</strong> Information parfaite : produit des nombres
             d'actions à chacun des <em>nœuds</em> du joueur. Information imparfaite : produit des
-            nombres d'actions à chacun de ses <strong>ensembles d'information</strong> (slide 38).
+            nombres d'actions à chacun de ses <strong>ensembles d'information</strong> (slide 38).
           </li>
           <li>
-            <strong>Où commence un sous-jeu ?</strong> Information parfaite : à chaque nœud non
+            <strong>Où commence un sous-jeu ?</strong> Information parfaite : à chaque nœud non
             final. Information imparfaite : seulement à un nœud dont l'ensemble d'information ne
-            contient <strong>qu'un seul nœud</strong> (slide 37).
+            contient <strong>qu'un seul nœud</strong> (slide 37).
           </li>
         </UL>
         <p>
@@ -922,7 +922,7 @@ function SectionMarchePublic() {
       </Callout>
 
       {/* -------------------------------------------------------------- */}
-      <H4>7. La backward induction, version information imparfaite <Slide n="39" /></H4>
+      <H4>7. La backward induction, version information imparfaite <Slide n="39" /></H4>
       <p>
         Une fois les sous-jeux et les stratégies précisés, la méthode reste celle du § 4 : partir
         des derniers sous-jeux et remonter. Une seule différence : un dernier sous-jeu peut être{" "}
@@ -934,7 +934,7 @@ function SectionMarchePublic() {
         <TheoryRef chapter="bseq" section="s4" />
         <TheoryRef chapter="b1" section="s5" />
       </p>
-      <Callout variant="methode" title="Backward induction en information imparfaite (slide 39)">
+      <Callout variant="methode" title="Backward induction en information imparfaite (slide 39)">
         <ol className="my-1 list-decimal space-y-1.5 pl-5">
           <li>
             <strong>Identifier les derniers sous-jeux.</strong>
@@ -953,8 +953,8 @@ function SectionMarchePublic() {
         </ol>
       </Callout>
       <p>
-        Le point 3 compte à l'examen : un sous-jeu qui a deux EN ouvre deux pistes de raisonnement,
-        et donc parfois deux ENPS. Tu le pratiqueras à l'exercice 5 du § 9.
+        Le point 3 compte à l'examen : un sous-jeu qui a deux EN ouvre deux pistes de raisonnement,
+        et donc parfois deux ENPS. Tu le pratiqueras à l'exercice 5 du § 9.
       </p>
 
       <p>
@@ -964,7 +964,7 @@ function SectionMarchePublic() {
       <ProcurementGame />
 
       {/* -------------------------------------------------------------- */}
-      <H4>8. Résolution du marché public <Slide n="40" /> <Slide n="41" /></H4>
+      <H4>8. Résolution du marché public <Slide n="40" /> <Slide n="41" /></H4>
       <p>On applique la méthode. Les deux derniers sous-jeux sont ceux qui suivent U et D.</p>
 
       <Step n={1} title="Le sous-jeu qui suit U : la firme 1 est seule.">
@@ -1005,12 +1005,12 @@ function SectionMarchePublic() {
             ["fonct. : 2", "fonct. : 2"],
           ]}
           highlight={[[1, 1]]}
-          caption="Sous-jeu simultané qui suit D (slide 40) : (firme 1 ; firme 2), et en petit le payoff du fonctionnaire."
+          caption="Sous-jeu simultané qui suit D (slide 40) : (firme 1 ; firme 2), et en petit le payoff du fonctionnaire."
         />
         <p>Cherchons une stratégie dominante pour la firme 1 :</p>
         <UL>
           <li>
-            si la firme 2 joue H : B rapporte 4, H rapporte 3, et <M tex="4 > 3" /> ;
+            si la firme 2 joue H : B rapporte 4, H rapporte 3, et <M tex="4 > 3" /> ;
           </li>
           <li>
             si la firme 2 joue B : B rapporte 2, H rapporte 0, et <span className="whitespace-nowrap"><M tex="2 > 0" />.</span>
@@ -1018,8 +1018,8 @@ function SectionMarchePublic() {
         </UL>
         <p>
           B est donc <strong>strictement dominante</strong> pour la firme 1. Les payoffs sont
-          symétriques : même raisonnement pour la firme 2 (4 &gt; 3 et 2 &gt; 0). Le profil{" "}
-          <strong>(B, B) est un ESD</strong> (équilibre en stratégies dominantes), donc aussi
+          symétriques : même raisonnement pour la firme 2 (4 &gt; 3 et 2 &gt; 0). Le profil{" "}
+          <strong>(B, B) est un ESD</strong> (équilibre en stratégies dominantes), donc aussi
           l'unique EN de ce sous-jeu. Il génère <PayoffChip game={PROC} value={[2, 2, 2]} />.
         </p>
         <p>
@@ -1027,7 +1027,7 @@ function SectionMarchePublic() {
         </p>
         <Callout variant="intuition" title="Lien avec B1 : un dilemme du prisonnier">
           <p>
-            Les deux firmes préféreraient (H, H), qui leur donne 3 chacune, à (B, B), qui leur donne
+            Les deux firmes préféreraient (H, H), qui leur donne 3 chacune, à (B, B), qui leur donne
             2 chacune. Mais chacune est tentée de « casser les prix » pour emporter le marché, et
             elles finissent toutes les deux au prix bas. C'est la structure du dilemme du prisonnier
             de B1 (rapprochement fait ici, le slide ne le dit pas).
@@ -1040,7 +1040,7 @@ function SectionMarchePublic() {
           On remplace chaque sous-jeu par le profil de payoffs qu'il génère. Il ne reste que le
           choix du fonctionnaire :
         </p>
-        <TreeFigure caption="Le jeu réduit (slide 41) : chaque sous-jeu est remplacé par les payoffs de son EN.">
+        <TreeFigure caption="Le jeu réduit (slide 41) : chaque sous-jeu est remplacé par les payoffs de son EN.">
           <GameTreeSvg
             game={PROC}
             collapsed={{ u: [0, 6, 0], d: [2, 2, 2] }}
@@ -1056,7 +1056,7 @@ function SectionMarchePublic() {
         </p>
       </Step>
 
-      <Step n={4} title="L'ENPS, écrit comme au slide 41.">
+      <Step n={4} title="L'ENPS, écrit comme au slide 41.">
         <p>
           Le seul ENPS de ce jeu est <M tex="(s_F^*, s_1^*, s_2^*)" /> où
         </p>
@@ -1097,7 +1097,7 @@ function SectionMarchePublic() {
       <Quiz
         scope="bseq"
         id="b2c-q1"
-        question="Dans le jeu du marché public, combien de stratégies la firme 2 possède-t-elle ?"
+        question="Dans le jeu du marché public, combien de stratégies la firme 2 possède‑t‑elle ?"
         options={[
           {
             text: "2 : H et B",
@@ -1120,13 +1120,13 @@ function SectionMarchePublic() {
       <Quiz
         scope="bseq"
         id="b2c-q2"
-        question="Pourquoi aucun sous-jeu ne commence-t-il à un nœud de la firme 2 ?"
+        question="Pourquoi aucun sous-jeu ne commence‑t‑il à un nœud de la firme 2 ?"
         options={[
           {
             text: "Parce que ses nœuds appartiennent à un ensemble d'information qui contient deux nœuds.",
             correct: true,
             explain:
-              "C'est la règle du slide 37 : un sous-jeu commence à un nœud dont l'ensemble d'information ne contient qu'un seul nœud. Sinon, on couperait le pointillé et la firme 2 « saurait » où elle est.",
+              "C'est la règle du slide 37 : un sous-jeu commence à un nœud dont l'ensemble d'information ne contient qu'un seul nœud. Sinon, on couperait le pointillé et la firme 2 « saurait » où elle est.",
           },
           {
             text: "Parce que la firme 2 joue en dernier.",
@@ -1150,7 +1150,7 @@ function SectionMarchePublic() {
 
 function SectionExerciceGuide() {
   return (
-    <Section id="s8" kicker="§ 8" title="Exercice guidé : information imparfaite et stratégies mixtes">
+    <Section id="s8" kicker="§ 8" title="Exercice guidé : information imparfaite et stratégies mixtes">
       <Lead>
         Le deck se termine par un exercice qui réunit deux idées : un{" "}
         <strong>sous-jeu simultané</strong> (comme au § 7) et des{" "}
@@ -1166,7 +1166,7 @@ function SectionExerciceGuide() {
         scope="bseq"
         id="b2ex1"
         number={1}
-        title="Trouver l'ENPS du jeu du slide 42"
+        title="Trouver l'ENPS du jeu du slide 42"
         difficulty={2}
         refs={[
           { chapter: "bseq", section: "s7", label: "Information imparfaite" },
@@ -1175,17 +1175,17 @@ function SectionExerciceGuide() {
         statement={
           <>
             <p>
-              <strong>Exercice (slide 42) : trouver l'ENPS du jeu suivant.</strong> J1 choisit Out
+              <strong>Exercice (slide 42) : trouver l'ENPS du jeu suivant.</strong> J1 choisit Out
               (le jeu s'arrête, chacun reçoit 8) ou In. Après In, J2 choisit H ou B ; puis J3 choisit
               G ou D <strong>sans savoir</strong> ce qu'a choisi J2 (pointillé). Paiements de haut en
               bas : J1, J2, J3.
             </p>
-            <TreeFigure caption="Le jeu du slide 42. Les deux nœuds de J3 forment un seul ensemble d'information.">
+            <TreeFigure caption="Le jeu du slide 42. Les deux nœuds de J3 forment un seul ensemble d'information.">
               <GameTreeSvg
                 game={EXO42}
                 layout={{ leafGap: 58, levelGap: 72 }}
                 infoLabels={{ j3: "J3" }}
-                ariaLabel="Arbre du slide 42 : J1 choisit Out (8 ; 8 ; 8) ou In ; J2 choisit H ou B ; J3 choisit G ou D sans voir le choix de J2. Paiements : HG (16 ; 1 ; 0), HD (0 ; 0 ; 1), BG (0 ; 0 ; 3), BD (0 ; 3 ; 0)."
+                ariaLabel="Arbre du slide 42 : J1 choisit Out (8 ; 8 ; 8) ou In ; J2 choisit H ou B ; J3 choisit G ou D sans voir le choix de J2. Paiements : HG (16 ; 1 ; 0), HD (0 ; 0 ; 1), BG (0 ; 0 ; 3), BD (0 ; 3 ; 0)."
               />
             </TreeFigure>
           </>
@@ -1197,13 +1197,13 @@ function SectionExerciceGuide() {
               <>
                 <p>
                   Les deux nœuds de J3 sont dans le <strong>même ensemble d'information</strong> :
-                  aucun sous-jeu ne commence chez J3 (slide 37). Il y a donc deux sous-jeux : le jeu
+                  aucun sous-jeu ne commence chez J3 (slide 37). Il y a donc deux sous-jeux : le jeu
                   complet, et le sous-jeu qui commence au nœud de J2 (après In).
                 </p>
                 <p>
                   Ce dernier sous-jeu est <strong>simultané</strong> : J3 choisit sans voir J2, tout
                   se passe comme si J2 et J3 jouaient en même temps. Chaque joueur n'a qu'un ensemble
-                  d'information, donc deux stratégies pures :{" "}
+                  d'information, donc deux stratégies pures :{" "}
                   <span className="whitespace-nowrap"><M tex="S_1 = \{In, Out\}" />,</span> <span className="whitespace-nowrap"><M tex="S_2 = \{H, B\}" />,</span>{" "}
                   <span className="whitespace-nowrap"><M tex="S_3 = \{G, D\}" />.</span>
                 </p>
@@ -1215,7 +1215,7 @@ function SectionExerciceGuide() {
             content: (
               <>
                 <p>
-                  J2 en lignes, J3 en colonnes ; chaque case donne (J2 ; J3). J1 ne joue pas dans ce
+                  J2 en lignes, J3 en colonnes ; chaque case donne (J2 ; J3). J1 ne joue pas dans ce
                   sous-jeu : son payoff est noté en petit, on en aura besoin à la fin.
                 </p>
                 <BiMatrix
@@ -1238,7 +1238,7 @@ function SectionExerciceGuide() {
                     ["J1 : 16", "J1 : 0"],
                     ["J1 : 0", "J1 : 0"],
                   ]}
-                  caption="Le sous-jeu qui suit In : (J2 ; J3), et en petit le payoff de J1."
+                  caption="Le sous-jeu qui suit In : (J2 ; J3), et en petit le payoff de J1."
                 />
               </>
             ),
@@ -1248,21 +1248,21 @@ function SectionExerciceGuide() {
             content: (
               <>
                 <p>
-                  Teste chaque case : y a-t-il un joueur qui gagnerait à changer seul d'action ?
-                  Partons de (H, G) et suivons les déviations :
+                  Teste chaque case : y a‑t‑il un joueur qui gagnerait à changer seul d'action ?
+                  Partons de (H, G) et suivons les déviations :
                 </p>
                 <ol className="my-2 list-decimal space-y-1 pl-5">
                   <li>
-                    En (H, G), J3 reçoit 0 ; avec D il recevrait 1. <strong>J3 dévie</strong> → (H, D).
+                    En (H, G), J3 reçoit 0 ; avec D il recevrait 1. <strong>J3 dévie</strong> → (H, D).
                   </li>
                   <li>
-                    En (H, D), J2 reçoit 0 ; avec B il recevrait 3. <strong>J2 dévie</strong> → (B, D).
+                    En (H, D), J2 reçoit 0 ; avec B il recevrait 3. <strong>J2 dévie</strong> → (B, D).
                   </li>
                   <li>
-                    En (B, D), J3 reçoit 0 ; avec G il recevrait 3. <strong>J3 dévie</strong> → (B, G).
+                    En (B, D), J3 reçoit 0 ; avec G il recevrait 3. <strong>J3 dévie</strong> → (B, G).
                   </li>
                   <li>
-                    En (B, G), J2 reçoit 0 ; avec H il recevrait 1. <strong>J2 dévie</strong> → (H, G),
+                    En (B, G), J2 reçoit 0 ; avec H il recevrait 1. <strong>J2 dévie</strong> → (H, G),
                     et on est revenu au départ.
                   </li>
                 </ol>
@@ -1281,8 +1281,8 @@ function SectionExerciceGuide() {
               <>
                 <p>
                   Notations : <M tex="p" /> = probabilité que J2 joue H (donc B avec{" "}
-                  <span className="whitespace-nowrap"><M tex="1-p" />)</span> ; <M tex="q" /> = probabilité que J3 joue G (donc D avec{" "}
-                  <span className="whitespace-nowrap"><M tex="1-q" />).</span> Rappel de B1 : dans un EN mixte, chaque joueur qui mélange est{" "}
+                  <span className="whitespace-nowrap"><M tex="1-p" />)</span> ; <M tex="q" /> = probabilité que J3 joue G (donc D avec{" "}
+                  <span className="whitespace-nowrap"><M tex="1-q" />).</span> Rappel de B1 : dans un EN mixte, chaque joueur qui mélange est{" "}
                   <strong>indifférent</strong> entre ses actions. L'indifférence de J2 fixe donc la
                   probabilité de <em>J3</em>, et inversement.
                 </p>
@@ -1298,9 +1298,9 @@ function SectionExerciceGuide() {
                 <MB tex="3 - 3p = p \;\Longrightarrow\; 4p = 3 \;\Longrightarrow\; p^* = \tfrac{3}{4}" />
                 <p>
                   <strong>Vérification.</strong> Avec <M tex="q = \tfrac34" /> : J2 obtient{" "}
-                  <M tex="\tfrac34" /> avec H et <M tex="3 \times \tfrac14 = \tfrac34" /> avec B ✓.
+                  <M tex="\tfrac34" /> avec H et <M tex="3 \times \tfrac14 = \tfrac34" /> avec B ✓.
                   Avec <M tex="p = \tfrac34" /> : J3 obtient <M tex="3 \times \tfrac14 = \tfrac34" />{" "}
-                  avec G et <M tex="\tfrac34" /> avec D ✓. Aucun des deux ne gagne à changer : c'est
+                  avec G et <M tex="\tfrac34" /> avec D ✓. Aucun des deux ne gagne à changer : c'est
                   bien un EN (mixte) du sous-jeu.
                 </p>
               </>
@@ -1319,16 +1319,16 @@ function SectionExerciceGuide() {
                 <MB tex="u_1(In) = 16 \times \tfrac{9}{16} + 0 \times \tfrac{7}{16} = 9" />
                 <p>
                   J2 et J3 obtiennent chacun leur valeur d'indifférence, <span className="whitespace-nowrap"><M tex="\tfrac34" />.</span> Le
-                  sous-jeu est remplacé par le profil <M tex="(9\ ;\ \tfrac34\ ;\ \tfrac34)" /> :
+                  sous-jeu est remplacé par le profil <M tex="(9\ ;\ \tfrac34\ ;\ \tfrac34)" /> :
                 </p>
-                <TreeFigure caption="Jeu réduit : le sous-jeu qui suit In est remplacé par les payoffs espérés de son EN mixte (0,75 = 3/4).">
+                <TreeFigure caption="Jeu réduit : le sous-jeu qui suit In est remplacé par les payoffs espérés de son EN mixte (0,75 = 3/4).">
                   <GameTreeSvg
                     game={EXO42}
                     collapsed={{ j2: [9, 0.75, 0.75] }}
                     chosen={{ j1: 1 }}
                     dimOthers
                     maxW={300}
-                    ariaLabel="Jeu réduit du slide 42 : Out mène à (8 ; 8 ; 8), In mène à (9 ; 0,75 ; 0,75)."
+                    ariaLabel="Jeu réduit du slide 42 : Out mène à (8 ; 8 ; 8), In mène à (9 ; 0,75 ; 0,75)."
                   />
                 </TreeFigure>
               </>
@@ -1343,7 +1343,7 @@ function SectionExerciceGuide() {
                   <span className="whitespace-nowrap"><M tex="9 > 8" />,</span> il joue <strong>In</strong>.
                 </p>
                 <p>
-                  L'ENPS, écrit comme au slide 42 : <M tex="(s_1^*, s_2^*, s_3^*)" /> où
+                  L'ENPS, écrit comme au slide 42 : <M tex="(s_1^*, s_2^*, s_3^*)" /> où
                 </p>
                 <MB tex="\begin{aligned} s_1^* &= In, \\ s_2^* &= H \text{ avec proba } 3/4, \\ s_3^* &= G \text{ avec proba } 3/4. \end{aligned}" />
               </>
@@ -1366,8 +1366,8 @@ function SectionExerciceGuide() {
       />
 
       <p>
-        Manipule maintenant les probabilités toi-même : l'animation montre pourquoi seul le couple
-        (3/4 ; 3/4) est un équilibre, et comment le payoff espéré de J1 se compare à 8.
+        Manipule maintenant les probabilités toi-même : l'animation montre pourquoi seul le couple
+        (3/4 ; 3/4) est un équilibre, et comment le payoff espéré de J1 se compare à 8.
       </p>
       <MixedSubgameExercise />
 
@@ -1379,8 +1379,8 @@ function SectionExerciceGuide() {
             <em>J2</em>. Chacun mélange de façon à rendre l'autre indifférent.
           </li>
           <li>
-            <strong>Oublier une probabilité.</strong> Pour avoir 16, il faut H <em>et</em> G :{" "}
-            <M tex="16 \times \tfrac34 = 12" /> est faux ; le bon calcul est{" "}
+            <strong>Oublier une probabilité.</strong> Pour avoir 16, il faut H <em>et</em> G :{" "}
+            <M tex="16 \times \tfrac34 = 12" /> est faux ; le bon calcul est{" "}
             <span className="whitespace-nowrap"><M tex="16 \times \tfrac34 \times \tfrac34 = 9" />.</span>
           </li>
           <li>
@@ -1415,16 +1415,16 @@ function SectionExerciceGuide() {
             text: "Il joue B : il en attend 3/2, contre 1/2 avec H.",
             correct: true,
             explain:
-              "u₂(H) = 1 × 1/2 = 1/2 et u₂(B) = 3 × 1/2 = 3/2. J2 n'est plus indifférent : il joue B à coup sûr. C'est pour cela que q = 1/2 ne peut pas faire partie d'un équilibre ; seul q = 3/4 rend J2 indifférent.",
+              "u₂(H) = 1 × 1/2 = 1/2 et u₂(B) = 3 × 1/2 = 3/2. J2 n'est plus indifférent : il joue B à coup sûr. C'est pour cela que q = 1/2 ne peut pas faire partie d'un équilibre ; seul q = 3/4 rend J2 indifférent.",
           },
           {
             text: "Il reste indifférent entre H et B.",
-            explain: "Non : l'indifférence de J2 n'a lieu que pour q = 3/4. Calcule u₂(H) = q et u₂(B) = 3(1 − q) avec q = 1/2.",
+            explain: "Non : l'indifférence de J2 n'a lieu que pour q = 3/4. Calcule u₂(H) = q et u₂(B) = 3(1 − q) avec q = 1/2.",
           },
           {
             text: "Il joue H : 1 est plus grand que 0.",
             explain:
-              "Il faut comparer des payoffs espérés, pas des cases isolées : u₂(H) = 1/2 et u₂(B) = 3/2.",
+              "Il faut comparer des payoffs espérés, pas des cases isolées : u₂(H) = 1/2 et u₂(B) = 3/2.",
           },
         ]}
       />
@@ -1438,7 +1438,7 @@ function SectionExerciceGuide() {
 
 function SectionExercices() {
   return (
-    <Section id="s9" kicker="§ 9" title="Exercices récapitulatifs">
+    <Section id="s9" kicker="§ 9" title="Exercices récapitulatifs">
       <Lead>
         Six exercices « format examen », dans l'ordre du chapitre. Fais-les{" "}
         <strong>sur papier d'abord</strong>, puis révèle les étapes une à une pour comparer.
@@ -1463,7 +1463,7 @@ function SectionExercices() {
         </li>
         <li>
           <strong>Exercice 5</strong> : information imparfaite, sous-jeu simultané avec deux EN
-          (règle « plusieurs EN » du slide 39).
+          (règle « plusieurs EN » du slide 39).
         </li>
         <li>
           <strong>Exercice 6</strong> : sous-jeu simultané sans EN pur, stratégies mixtes.
@@ -1498,7 +1498,7 @@ function SectionExercices() {
               />
             </TreeFigure>
             <p>
-              <strong>a)</strong> Écris toutes les stratégies de J1 et de J2. Combien y a-t-il de
+              <strong>a)</strong> Écris toutes les stratégies de J1 et de J2. Combien y a‑t‑il de
               profils de stratégies ? <strong>b)</strong> Trouve l'ENPS par backward induction, en
               citant l'hypothèse utilisée à chaque étape. <strong>c)</strong> Quels profils de
               stratégies mènent au même résultat que l'ENPS ? Lesquels sont des EN ?
@@ -1514,14 +1514,14 @@ function SectionExercices() {
                   J1 décide en <M tex="x_0" /> et en <span className="whitespace-nowrap"><M tex="x_3" />.</span> Une stratégie de J1 dit quoi
                   faire aux <strong>deux</strong> nœuds, même si B empêche d'atteindre{" "}
                   <span className="whitespace-nowrap"><M tex="x_3" />.</span> Avec 2 actions à chaque nœud : <M tex="2 \times 2 = 4" />{" "}
-                  stratégies, notées comme au slide 15 (action en <span className="whitespace-nowrap"><M tex="x_0" />,</span> puis en{" "}
-                  <span className="whitespace-nowrap"><M tex="x_3" />)</span> :
+                  stratégies, notées comme au slide 15 (action en <span className="whitespace-nowrap"><M tex="x_0" />,</span> puis en{" "}
+                  <span className="whitespace-nowrap"><M tex="x_3" />)</span> :
                 </p>
                 <MB tex="S_1 = \{Ae,\ Af,\ Be,\ Bf\}" />
                 <p>
                   J2 décide en <M tex="x_1" /> et en <M tex="x_2" /> : encore{" "}
                   <M tex="2 \times 2 = 4" /> stratégies (action en <span className="whitespace-nowrap"><M tex="x_1" />,</span> puis en{" "}
-                  <span className="whitespace-nowrap"><M tex="x_2" />)</span> :
+                  <span className="whitespace-nowrap"><M tex="x_2" />)</span> :
                 </p>
                 <MB tex="S_2 = \{cg,\ ch,\ dg,\ dh\}" />
                 <p>
@@ -1559,7 +1559,7 @@ function SectionExercices() {
                     En <M tex="x_0" /> (H2.2).
                   </strong>{" "}
                   J1 pense que J2 pense que J1 est rationnel : A mène à c, donc à (1 ; 3), soit 1
-                  pour lui ; B mène à g, donc à (2 ; 1), soit 2. Comme <span className="whitespace-nowrap"><M tex="2 > 1" />,</span> il joue{" "}
+                  pour lui ; B mène à g, donc à (2 ; 1), soit 2. Comme <span className="whitespace-nowrap"><M tex="2 > 1" />,</span> il joue{" "}
                   <strong>B</strong>.
                 </p>
                 <TreeFigure caption="Les choix de la backward induction ; le chemin surligné mène au résultat (2 ; 1).">
@@ -1596,7 +1596,7 @@ function SectionExercices() {
                   <li>
                     <strong>(Bf, cg)</strong> : EN (aucun joueur ne gagne à dévier seul : avec cg, A
                     ne rapporte que 1 à J1), mais <strong>pas ENPS</strong>. Dans le sous-jeu qui
-                    commence en <span className="whitespace-nowrap"><M tex="x_3" />,</span> f rapporte 0 à J1 au lieu de 4 : ce n'est pas un EN
+                    commence en <span className="whitespace-nowrap"><M tex="x_3" />,</span> f rapporte 0 à J1 au lieu de 4 : ce n'est pas un EN
                     de ce sous-jeu. Comme <M tex="x_3" /> n'est jamais atteint, ce mauvais plan ne
                     coûte rien dans le jeu complet.
                   </li>
@@ -1613,7 +1613,7 @@ function SectionExercices() {
         result={
           <p>
             4 stratégies pour chacun, 16 profils. ENPS : (Be, cg), résultat (2 ; 1). Quatre profils
-            mènent à ce résultat, deux sont des EN, un seul est l'ENPS (même idée qu'au slide 18).
+            mènent à ce résultat, deux sont des EN, un seul est l'ENPS (même idée qu'au slide 18).
           </p>
         }
       />
@@ -1693,17 +1693,17 @@ function SectionExercices() {
               <>
                 <p>
                   <strong>Meilleures réponses de J1</strong> (colonne par colonne) : contre ac → G
-                  (3 &gt; 2) ; contre ad → G (3 &gt; 1) ; contre bc → D (2 &gt; 0) ; contre bd → D
-                  (1 &gt; 0).
+                  (3 &gt; 2) ; contre ad → G (3 &gt; 1) ; contre bc → D (2 &gt; 0) ; contre bd → D
+                  (1 &gt; 0).
                 </p>
                 <p>
                   <strong>Meilleures réponses de J2</strong> (ligne par ligne) : contre G → ac et ad
                   (1, contre 0 pour bc et bd) ; contre D → ac et bc (2, contre 1).
                 </p>
                 <p>
-                  Les cases où les deux se croisent sont les EN :{" "}
+                  Les cases où les deux se croisent sont les EN :{" "}
                   <strong>(G, ac)</strong>, <strong>(G, ad)</strong> et <strong>(D, bc)</strong>.
-                  D'après le théorème du slide 5, ce sont aussi les EN du jeu séquentiel. Vérifie
+                  D'après le théorème du slide 5, ce sont aussi les EN du jeu séquentiel. Vérifie
                   avec les boutons :
                 </p>
                 <PayoffMatrix
@@ -1747,10 +1747,10 @@ function SectionExercices() {
                 <p>
                   <strong>(D, bc) : la menace non crédible.</strong> J2 « menace » de jouer b si J1
                   joue G, ce qui leur donnerait 0 à tous les deux. Face à cette menace, J1 préfère D
-                  (2 &gt; 0), et J2 obtient 2 au lieu de 1. Mais la menace n'est pas crédible : si J1
-                  jouait vraiment G, J2 rationnel jouerait a (1 &gt; 0). Dans le sous-jeu qui suit
+                  (2 &gt; 0), et J2 obtient 2 au lieu de 1. Mais la menace n'est pas crédible : si J1
+                  jouait vraiment G, J2 rationnel jouerait a (1 &gt; 0). Dans le sous-jeu qui suit
                   G, b n'est pas un EN : (D, bc) n'est donc pas parfait en sous-jeux. C'est
-                  exactement le (P, G) du jeu de l'entrée.
+                  exactement le (P, G) du jeu de l'entrée.
                 </p>
                 <p>
                   <strong>(G, ad) : même résultat que l'ENPS, mais pas ENPS.</strong> Il mène à
@@ -1803,8 +1803,8 @@ function SectionExercices() {
             content: (
               <p>
                 J1 décide en <M tex="x_0" /> et en <M tex="x_3" /> : <M tex="2 \times 2 = 4" />{" "}
-                stratégies (Ae, Af, Be, Bf). J2 n'a qu'un nœud (<span className="whitespace-nowrap"><M tex="x_1" />)</span> : 2 stratégies (a,
-                b). J3 aussi (<span className="whitespace-nowrap"><M tex="x_2" />)</span> : 2 stratégies (g, d).
+                stratégies (Ae, Af, Be, Bf). J2 n'a qu'un nœud (<span className="whitespace-nowrap"><M tex="x_1" />)</span> : 2 stratégies (a,
+                b). J3 aussi (<span className="whitespace-nowrap"><M tex="x_2" />)</span> : 2 stratégies (g, d).
               </p>
             ),
           },
@@ -1865,7 +1865,7 @@ function SectionExercices() {
                     layout={{ leafGap: 62 }}
                     title="Backward induction à trois joueurs"
                     subtitle="Exemple d'entraînement : x₂ et x₃ (H1), puis x₁ (H2.1), puis x₀ (H2.2)."
-                    ariaLabel="Animation de la backward induction de l'exercice 4."
+                    ariaLabel="Animation de la backward induction de l'exercice 4."
                   />
                 </div>
               </>
@@ -1913,7 +1913,7 @@ function SectionExercices() {
               <strong>a)</strong> Pourquoi ce jeu est-il à information imparfaite ? Quels sont ses
               sous-jeux ? <strong>b)</strong> Écris les ensembles de stratégies.{" "}
               <strong>c)</strong> Trouve tous les ENPS en stratégies pures. <strong>d)</strong>{" "}
-              (Pour aller plus loin) Le sous-jeu a aussi un EN mixte. Quel ENPS donne-t-il ?
+              (Pour aller plus loin) Le sous-jeu a aussi un EN mixte. Quel ENPS donne‑t‑il ?
             </p>
           </>
         }
@@ -1936,7 +1936,7 @@ function SectionExercices() {
             content: (
               <>
                 <p>
-                  La firme 1 a deux ensembles d'information (le départ, et après Entrer) :{" "}
+                  La firme 1 a deux ensembles d'information (le départ, et après Entrer) :{" "}
                   <M tex="2 \times 2 = 4" /> stratégies.
                 </p>
                 <MB tex="S_1 = \{(\text{Passer}, X),\ (\text{Passer}, Y),\ (\text{Entrer}, X),\ (\text{Entrer}, Y)\}" />
@@ -1973,13 +1973,11 @@ function SectionExercices() {
                   caption="Le sous-jeu qui suit Entrer (exemple d'entraînement)."
                 />
                 <p>
-                  Meilleures réponses de la firme 1 : contre x → X (4 &gt; 0) ; contre y → Y (1 &gt;
-                  0). Meilleures réponses de la firme 2 : contre X → x (1 &gt; 0) ; contre Y → y (3
-                  &gt; 0). Deux EN purs : <strong>(X, x)</strong> et <strong>(Y, y)</strong>. C'est
+                  Meilleures réponses de la firme 1 : contre x → X (4 &gt; 0) ; contre y → Y (1 &gt; 0). Meilleures réponses de la firme 2 : contre X → x (1 &gt; 0) ; contre Y → y (3 &gt; 0). Deux EN purs : <strong>(X, x)</strong> et <strong>(Y, y)</strong>. C'est
                   une bataille des sexes (B1).
                 </p>
                 <p>
-                  Le slide 39 dit : <em>s'il y a plusieurs EN, en choisir un et continuer, puis
+                  Le slide 39 dit : <em>s'il y a plusieurs EN, en choisir un et continuer, puis
                   recommencer à cet endroit pour chacun des autres EN</em>. Deux pistes, donc.
                 </p>
               </>
@@ -1990,7 +1988,7 @@ function SectionExercices() {
             content: (
               <p>
                 Le sous-jeu est remplacé par (4 ; 1). Au départ, la firme 1 compare Entrer (4) et
-                Passer (2) : elle entre. <strong>ENPS n° 1</strong> :{" "}
+                Passer (2) : elle entre. <strong>ENPS n° 1</strong> :{" "}
                 <span className="whitespace-nowrap"><M tex="s_1 = (\text{Entrer}, X)" />,</span> <span className="whitespace-nowrap"><M tex="s_2 = x" />.</span> Résultat (4 ; 1).
               </p>
             ),
@@ -2001,12 +1999,12 @@ function SectionExercices() {
               <>
                 <p>
                   Le sous-jeu est remplacé par (1 ; 3). La firme 1 compare Entrer (1) et Passer (2) :
-                  elle passe. <strong>ENPS n° 2</strong> : <span className="whitespace-nowrap"><M tex="s_1 = (\text{Passer}, Y)" />,</span>{" "}
+                  elle passe. <strong>ENPS n° 2</strong> : <span className="whitespace-nowrap"><M tex="s_1 = (\text{Passer}, Y)" />,</span>{" "}
                   <span className="whitespace-nowrap"><M tex="s_2 = y" />.</span> Résultat (2 ; 4).
                 </p>
                 <p>
                   Ici, « y » n'est <em>pas</em> une menace non crédible : si la firme 1 entrait,
-                  (Y, y) serait un EN du sous-jeu, donc un comportement rationnel. Et le plan de la
+                  (Y, y) serait un EN du sous-jeu, donc un comportement rationnel. Et le plan de la
                   firme 1 contient Y, même si elle passe : c'est ce qu'elle ferait si elle entrait.
                 </p>
               </>
@@ -2028,8 +2026,8 @@ function SectionExercices() {
                 <MB tex="4q = 1 - q \;\Longrightarrow\; 5q = 1 \;\Longrightarrow\; q^* = \tfrac15" />
                 <p>
                   Payoff espéré de la firme 1 dans le sous-jeu : <M tex="4 \times \tfrac15 = 0{,}8" />{" "}
-                  (même chose avec Y : <span className="whitespace-nowrap"><M tex="1 - \tfrac15 = 0{,}8" />).</span> Au départ :{" "}
-                  <span className="whitespace-nowrap"><M tex="2 > 0{,}8" />,</span> elle passe. <strong>ENPS n° 3</strong> :{" "}
+                  (même chose avec Y : <span className="whitespace-nowrap"><M tex="1 - \tfrac15 = 0{,}8" />).</span> Au départ :{" "}
+                  <span className="whitespace-nowrap"><M tex="2 > 0{,}8" />,</span> elle passe. <strong>ENPS n° 3</strong> :{" "}
                   <span className="whitespace-nowrap"><M tex="s_1 = (\text{Passer} ;\ X \text{ avec proba } 3/4)" />,</span>{" "}
                   <span className="whitespace-nowrap"><M tex="s_2 = x \text{ avec proba } 1/5" />.</span>
                 </p>
@@ -2039,9 +2037,8 @@ function SectionExercices() {
         ]}
         result={
           <p>
-            Deux ENPS en stratégies pures : ((Entrer, X), x) avec le résultat (4 ; 1), et ((Passer,
-            Y), y) avec le résultat (2 ; 4). L'EN mixte du sous-jeu donne un troisième ENPS, où la
-            firme 1 passe. Retiens la règle du slide 39 : un EN du sous-jeu = une piste à suivre
+            Deux ENPS en stratégies pures : ((Entrer, X), x) avec le résultat (4 ; 1), et ((Passer, Y), y) avec le résultat (2 ; 4). L'EN mixte du sous-jeu donne un troisième ENPS, où la
+            firme 1 passe. Retiens la règle du slide 39 : un EN du sous-jeu = une piste à suivre
             jusqu'au bout.
           </p>
         }
@@ -2055,13 +2052,13 @@ function SectionExercices() {
         title="Un sous-jeu sans EN pur : entrer ou pas ?"
         difficulty={2}
         refs={[
-          { chapter: "bseq", section: "s8", label: "Exercice du slide 42" },
+          { chapter: "bseq", section: "s8", label: "Exercice du slide 42" },
           { chapter: "b1", section: "s8", label: "Stratégies mixtes" },
         ]}
         statement={
           <>
             <p>
-              <Training /> Même structure qu'au slide 42, autres paiements. J3 choisit sans voir le
+              <Training /> Même structure qu'au slide 42, autres paiements. J3 choisit sans voir le
               choix de J2 (paiements de haut en bas : J1, J2, J3).
             </p>
             <TreeFigure>
@@ -2100,12 +2097,11 @@ function SectionExercices() {
                     ["J1 : 12", "J1 : 0"],
                     ["J1 : 0", "J1 : 6"],
                   ]}
-                  caption="Le sous-jeu qui suit In : (J2 ; J3), et en petit le payoff de J1."
+                  caption="Le sous-jeu qui suit In : (J2 ; J3), et en petit le payoff de J1."
                 />
                 <p>
-                  Cycle des déviations : en (H, G), J3 passe à D (1 &gt; 0) ; en (H, D), J2 passe à B
-                  (1 &gt; 0) ; en (B, D), J3 passe à G (1 &gt; 0) ; en (B, G), J2 passe à H (2 &gt;
-                  0). Aucune case n'est stable : <strong>pas d'EN pur</strong>.
+                  Cycle des déviations : en (H, G), J3 passe à D (1 &gt; 0) ; en (H, D), J2 passe à B
+                  (1 &gt; 0) ; en (B, D), J3 passe à G (1 &gt; 0) ; en (B, G), J2 passe à H (2 &gt; 0). Aucune case n'est stable : <strong>pas d'EN pur</strong>.
                 </p>
               </>
             ),
@@ -2126,8 +2122,8 @@ function SectionExercices() {
                 <MB tex="1 - p = p \;\Longrightarrow\; 2p = 1 \;\Longrightarrow\; p^* = \tfrac12" />
                 <p>
                   Vérification : avec <span className="whitespace-nowrap"><M tex="q = \tfrac13" />,</span> J2 obtient <M tex="\tfrac23" /> avec
-                  H comme avec B ✓ ; avec <span className="whitespace-nowrap"><M tex="p = \tfrac12" />,</span> J3 obtient{" "}
-                  <M tex="\tfrac12" /> avec G comme avec D ✓.
+                  H comme avec B ✓ ; avec <span className="whitespace-nowrap"><M tex="p = \tfrac12" />,</span> J3 obtient{" "}
+                  <M tex="\tfrac12" /> avec G comme avec D ✓.
                 </p>
               </>
             ),
@@ -2137,8 +2133,8 @@ function SectionExercices() {
             content: (
               <>
                 <p>
-                  Cette fois, J1 gagne quelque chose dans <strong>deux</strong> cases : 12 en (H, G)
-                  et 6 en (B, D). Leurs probabilités :
+                  Cette fois, J1 gagne quelque chose dans <strong>deux</strong> cases : 12 en (H, G)
+                  et 6 en (B, D). Leurs probabilités :
                 </p>
                 <MB tex="\begin{aligned} P(H, G) &= p\,q = \tfrac12 \times \tfrac13 = \tfrac16 \\ P(B, D) &= (1-p)(1-q) = \tfrac12 \times \tfrac23 = \tfrac13 \end{aligned}" />
                 <MB tex="u_1(In) = 12 \times \tfrac16 + 6 \times \tfrac13 = 2 + 2 = 4" />
@@ -2165,7 +2161,7 @@ function SectionExercices() {
         result={
           <p>
             ENPS : (Out ; H avec proba 1/2 ; G avec proba 1/3), résultat (5 ; 1 ; 1). Le 12 attire
-            l'œil, mais (H, G) n'arrive qu'une fois sur 6 : toujours calculer le payoff espéré avant
+            l'œil, mais (H, G) n'arrive qu'une fois sur 6 : toujours calculer le payoff espéré avant
             de conclure.
           </p>
         }
@@ -2199,11 +2195,11 @@ function SectionExercices() {
               <>
                 <p>
                   <strong>a) Vrai.</strong> Un ENPS est, par définition, un EN dont les stratégies
-                  forment un EN dans tous les sous-jeux (slide 11). Dans le diagramme de Venn du
-                  slide 12, l'ensemble des ENPS est à l'intérieur de celui des EN.
+                  forment un EN dans tous les sous-jeux (slide 11). Dans le diagramme de Venn du
+                  slide 12, l'ensemble des ENPS est à l'intérieur de celui des EN.
                 </p>
                 <p>
-                  <strong>b) Faux.</strong> Contre-exemple : dans le jeu de l'entrée, (P, G) est un
+                  <strong>b) Faux.</strong> Contre-exemple : dans le jeu de l'entrée, (P, G) est un
                   EN mais pas un ENPS, car il repose sur la menace non crédible de guerre des prix.
                 </p>
               </>
@@ -2214,12 +2210,12 @@ function SectionExercices() {
             content: (
               <>
                 <p>
-                  <strong>c) Vrai.</strong> Théorème du slide 5 : l'ensemble des EN d'un jeu
+                  <strong>c) Vrai.</strong> Théorème du slide 5 : l'ensemble des EN d'un jeu
                   séquentiel correspond à l'ensemble des EN de sa forme normale.
                 </p>
                 <p>
                   <strong>d) Faux.</strong> La forme normale ne dit pas quel joueur joue à quel
-                  moment, ni ce qu'un joueur sait au moment de jouer (slide 8). C'est pour cela qu'on
+                  moment, ni ce qu'un joueur sait au moment de jouer (slide 8). C'est pour cela qu'on
                   utilise la forme étendue (l'arbre).
                 </p>
               </>
@@ -2235,8 +2231,7 @@ function SectionExercices() {
                   <span className="whitespace-nowrap"><M tex="2 + 2 + 2 = 6" />.</span>
                 </p>
                 <p>
-                  <strong>f) Faux.</strong> Un même résultat peut être atteint par plusieurs profils
-                  : au slide 18, le résultat (2 ; 0) est atteint par (DG, E), (DG, F), (DH, E) et
+                  <strong>f) Faux.</strong> Un même résultat peut être atteint par plusieurs profils : au slide 18, le résultat (2 ; 0) est atteint par (DG, E), (DG, F), (DH, E) et
                   (DH, F).
                 </p>
               </>
@@ -2248,13 +2243,13 @@ function SectionExercices() {
               <>
                 <p>
                   <strong>g) Faux.</strong> Un sous-jeu ne commence qu'à un nœud dont l'ensemble
-                  d'information ne contient qu'un seul nœud (slide 37). Les nœuds de la firme 2 du
+                  d'information ne contient qu'un seul nœud (slide 37). Les nœuds de la firme 2 du
                   marché public ne commencent aucun sous-jeu.
                 </p>
                 <p>
-                  <strong>h) Vrai.</strong> C'est le théorème du slide 13 : un tel jeu admet au moins
+                  <strong>h) Vrai.</strong> C'est le théorème du slide 13 : un tel jeu admet au moins
                   un ENPS, qu'on trouve par backward induction. Avec un sous-jeu simultané sans EN
-                  pur, cet ENPS peut faire appel à des stratégies mixtes (slide 42).
+                  pur, cet ENPS peut faire appel à des stratégies mixtes (slide 42).
                 </p>
               </>
             ),
@@ -2277,7 +2272,7 @@ function SectionExercices() {
 
 function SectionChecklist() {
   return (
-    <Section id="s10" kicker="§ 10" title="Checklist de maîtrise">
+    <Section id="s10" kicker="§ 10" title="Checklist de maîtrise">
       <p>
         Coche honnêtement. Chaque case correspond à ce que le deck te demande de savoir faire ; si
         tu hésites, le § à revoir est indiqué entre parenthèses.
@@ -2286,8 +2281,8 @@ function SectionChecklist() {
       <MasteryChecklist
         items={[
           <>
-            J'explique pourquoi l'EN (P, G) du jeu de l'entrée n'est pas une bonne prédiction : il
-            repose sur une <strong>menace non crédible</strong> (H1 : la firme 2 accommoderait ;
+            J'explique pourquoi l'EN (P, G) du jeu de l'entrée n'est pas une bonne prédiction : il
+            repose sur une <strong>menace non crédible</strong> (H1 : la firme 2 accommoderait ;
             H2 : la firme 1 le sait). <em>(§ 1)</em>
           </>,
           <>
@@ -2305,27 +2300,27 @@ function SectionChecklist() {
           <>
             J'écris une stratégie comme un <strong>plan d'action complet</strong>, y compris aux
             nœuds jamais atteints, et je sais compter les stratégies d'un joueur.{" "}
-            <em>(§ 4, exercice 2)</em>
+            <em>(§ 4, exercice 2)</em>
           </>,
           <>
             Je sais construire la <strong>forme normale</strong> d'un jeu séquentiel et y trouver
             tous les EN (théorème : les EN du jeu sont les EN de sa forme normale).{" "}
-            <em>(§ 1, § 4, exercice 3)</em>
+            <em>(§ 1, § 4, exercice 3)</em>
           </>,
           <>
             Je sais définir un <strong>sous-jeu</strong> et un <strong>ENPS</strong>, dessiner
             ENPS ⊂ EN, et montrer qu'un EN n'est pas un ENPS en désignant le sous-jeu où ses
-            stratégies ne forment pas un EN. <em>(§ 3, exercice 3)</em>
+            stratégies ne forment pas un EN. <em>(§ 3, exercice 3)</em>
           </>,
           <>
             Je déroule la <strong>backward induction</strong> en citant l'hypothèse de chaque étape
             (H1, H2.1, H2.2…), avec ou sans jeu réduit, et je connais le théorème d'existence d'un
-            ENPS. <em>(§ 4, exercice 4)</em>
+            ENPS. <em>(§ 4, exercice 4)</em>
           </>,
           <>
             Je distingue <strong>résultat</strong> et <strong>profil de stratégies</strong> : un même
             résultat peut venir de plusieurs profils, dont un seul est l'ENPS.{" "}
-            <em>(§ 4, exercice 2)</em>
+            <em>(§ 4, exercice 2)</em>
           </>,
           <>
             Je sais résoudre les <strong>primaires</strong> (4 sous-jeux de l'Électeur, puis MG,
@@ -2334,7 +2329,7 @@ function SectionChecklist() {
           </>,
           <>
             Je sais ce que le <strong>labo</strong> dit de H1 et H2.1 : jeu de base (90 % B−C, mais
-            48 % Droite), ultimatum (62 % des véto-eurs refusent un montant positif ; ENPS (7,1) ;
+            48 % Droite), ultimatum (62 % des véto-eurs refusent un montant positif ; ENPS (7,1) ;
             envie ou équité-punition), centipède (85 % A3, mais seulement 15 % A1).{" "}
             <em>(§ 6)</em>
           </>,
@@ -2353,13 +2348,13 @@ function SectionChecklist() {
           <>
             Je sais faire la backward induction <strong>adaptée</strong> : EN des derniers sous-jeux,
             remplacement par leurs payoffs, une piste par EN s'il y en a plusieurs. Je retrouve
-            l'ENPS du marché public : (D ; H si U, B si D ; B). <em>(§ 7, exercice 5)</em>
+            l'ENPS du marché public : (D ; H si U, B si D ; B). <em>(§ 7, exercice 5)</em>
           </>,
           <>
             Face à un sous-jeu simultané <strong>sans EN pur</strong>, je montre le cycle des
             déviations, je calcule l'EN mixte par indifférence, puis le payoff espéré du joueur
-            précédent. Je retrouve l'ENPS du slide 42 (In ; H avec proba 3/4 ; G avec proba 3/4).{" "}
-            <em>(§ 8, exercice 6)</em>
+            précédent. Je retrouve l'ENPS du slide 42 (In ; H avec proba 3/4 ; G avec proba 3/4).{" "}
+            <em>(§ 8, exercice 6)</em>
           </>,
         ]}
       />
@@ -2371,17 +2366,17 @@ function SectionChecklist() {
         scope="bseq"
         id="b2c-f1"
         kicker="Quiz final · 1/6"
-        question="Dans le jeu de l'entrée, pourquoi l'EN (P, G) n'est-il pas un ENPS ?"
+        question="Dans le jeu de l'entrée, pourquoi l'EN (P, G) n'est-il pas un ENPS ?"
         options={[
           {
             text: "Parce que, dans le sous-jeu qui suit Entrer, Guerre n'est pas un EN : la firme 2 préfère Accommoder.",
             correct: true,
             explain:
-              "Oui (slide 11) : Guerre est dominée dans ce sous-jeu (0 < 1). La menace de guerre n'est pas crédible.",
+              "Oui (slide 11) : Guerre est dominée dans ce sous-jeu (0 < 1). La menace de guerre n'est pas crédible.",
           },
           {
             text: "Parce que (P, G) n'est pas un équilibre de Nash.",
-            explain: "Si : c'est un EN de la forme normale (slide 5). Il n'est simplement pas parfait en sous-jeux.",
+            explain: "Si : c'est un EN de la forme normale (slide 5). Il n'est simplement pas parfait en sous-jeux.",
           },
           {
             text: "Parce que la firme 1 y gagne moins qu'en (E, A).",
@@ -2394,19 +2389,19 @@ function SectionChecklist() {
         scope="bseq"
         id="b2c-f2"
         kicker="Quiz final · 2/6"
-        question="Un joueur a trois nœuds de décision : deux dans le même ensemble d'information (2 actions possibles), et un troisième seul dans son ensemble (3 actions possibles). Combien a-t-il de stratégies ?"
+        question="Un joueur a trois nœuds de décision : deux dans le même ensemble d'information (2 actions possibles), et un troisième seul dans son ensemble (3 actions possibles). Combien a‑t‑il de stratégies ?"
         options={[
           {
             text: "6",
             correct: true,
             explain:
-              "Deux ensembles d'information : 2 actions pour le premier, 3 pour le second, donc 2 × 3 = 6. Les deux nœuds reliés par le pointillé ne comptent qu'une fois.",
+              "Deux ensembles d'information : 2 actions pour le premier, 3 pour le second, donc 2 × 3 = 6. Les deux nœuds reliés par le pointillé ne comptent qu'une fois.",
           },
           {
             text: "12",
-            explain: "Ce serait 2 × 2 × 3, en comptant nœud par nœud. Or on compte par ensemble d'information.",
+            explain: "Ce serait 2 × 2 × 3, en comptant nœud par nœud. Or on compte par ensemble d'information.",
           },
-          { text: "7", explain: "On ne fait pas la somme 2 + 2 + 3 : on multiplie, et par ensemble d'information." },
+          { text: "7", explain: "On ne fait pas la somme 2 + 2 + 3 : on multiplie, et par ensemble d'information." },
         ]}
       />
       <Quiz
@@ -2419,7 +2414,7 @@ function SectionChecklist() {
             text: "Pour d, qui n'est pas son favori.",
             correct: true,
             explain:
-              "S'il votait D, le militant de Gauche répondrait G et l'Électeur élirait G, le pire candidat pour lui. Avec d, g est élu, ce qu'il préfère à G (slides 24-25).",
+              "S'il votait D, le militant de Gauche répondrait G et l'Électeur élirait G, le pire candidat pour lui. Avec d, g est élu, ce qu'il préfère à G (slides 24-25).",
           },
           {
             text: "Pour D, son candidat favori.",
@@ -2443,7 +2438,7 @@ function SectionChecklist() {
             text: "H2.1 : les joueurs 1 n'anticipent pas que les joueurs 2 sont rationnels.",
             correct: true,
             explain:
-              "Les joueurs 2 sont en grande majorité rationnels (H1 respectée à 90 %), mais les joueurs 1 semblent choisir au hasard (slide 28).",
+              "Les joueurs 2 sont en grande majorité rationnels (H1 respectée à 90 %), mais les joueurs 1 semblent choisir au hasard (slide 28).",
           },
           {
             text: "H1 : les joueurs 2 ne sont pas rationnels.",
@@ -2465,7 +2460,7 @@ function SectionChecklist() {
             text: "(7,1) : il donne au véto-eur le plus petit montant positif.",
             correct: true,
             explain:
-              "Slide 30 : le proposeur anticipe que le véto-eur rationnel accepte n'importe quel montant positif. En classe, pourtant, 62 % des véto-eurs refusaient un montant positif.",
+              "Slide 30 : le proposeur anticipe que le véto-eur rationnel accepte n'importe quel montant positif. En classe, pourtant, 62 % des véto-eurs refusaient un montant positif.",
           },
           {
             text: "(4,4) : le partage égal.",
@@ -2488,7 +2483,7 @@ function SectionChecklist() {
             text: "Avec les payoffs de J3 : p est la valeur qui rend J3 indifférent entre ses deux actions.",
             correct: true,
             explain:
-              "C'est le théorème d'indifférence : chacun mélange de façon à rendre l'autre indifférent. Au slide 42 : 3(1 − p) = p, donc p = 3/4.",
+              "C'est le théorème d'indifférence : chacun mélange de façon à rendre l'autre indifférent. Au slide 42 : 3(1 − p) = p, donc p = 3/4.",
           },
           {
             text: "Avec les payoffs de J2 : p est la valeur qui rend J2 indifférent.",
@@ -2496,15 +2491,15 @@ function SectionChecklist() {
           },
           {
             text: "p vaut toujours 1/2 quand il n'y a pas d'EN pur.",
-            explain: "Non : dans l'exercice du slide 42, p = 3/4 ; dans l'exercice 6, p = 1/2 mais q = 1/3.",
+            explain: "Non : dans l'exercice du slide 42, p = 3/4 ; dans l'exercice 6, p = 1/2 mais q = 1/3.",
           },
         ]}
       />
 
       <Callout variant="retiens" title="🧭 Pour réviser ce chapitre">
         <p>
-          Refais les exercices 1 à 7 sans regarder les solutions, puis rejoue les animations de
-          backward induction des § 1 à § 5. Le réflexe à garder : <strong>partir de la fin</strong>,
+          Refais les exercices 1 à 7 sans regarder les solutions, puis rejoue les animations de
+          backward induction des § 1 à § 5. Le réflexe à garder : <strong>partir de la fin</strong>,
           résoudre chaque dernier sous-jeu (meilleure réponse, ou EN s'il est simultané), le
           remplacer par ses payoffs, et remonter. Puis écrire l'ENPS comme un profil de plans
           complets.

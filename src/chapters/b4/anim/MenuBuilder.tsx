@@ -174,10 +174,10 @@ export function MenuBuilder() {
         {line(0, GAP_B, 450, 450 + GAP_B, COL_B, true)}
         {line(0, GAP_T, 450, 450 + GAP_T, COL_T, true)}
         <Label p={plot} x={200} y={60} color={COL_T} size={12.5}>
-          {compact ? "x ≤ 200" : "Touriste : x ≤ 200"}
+          {compact ? "x ≤ 200" : "Touriste : x ≤ 200"}
         </Label>
         <Label p={plot} x={6} y={700} color={COL_B} size={12.5}>
-          {compact ? "y ≤ 700" : "Affaires : y ≤ 700"}
+          {compact ? "y ≤ 700" : "Affaires : y ≤ 700"}
         </Label>
         <Label p={plot} x={compact ? 322 : 285} y={compact ? 600 : 585} color={COL_B} dx={8} dy={compact ? 18 : 12} size={12.5}>
           {compact ? "écart ≤ 300" : "Affaires : écart ≤ 300"}
@@ -199,7 +199,7 @@ export function MenuBuilder() {
 
   return (
     <InteractiveCard
-      title="Construis ton menu de billets (slides 26 à 30)"
+      title="Construis ton menu de billets (slides 26 à 30)"
       subtitle="Fais varier les deux prix, ou suis les six scénarios dans l'ordre : ils refont la recherche du slide 29."
       controls={
         <>

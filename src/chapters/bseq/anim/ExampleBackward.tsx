@@ -81,7 +81,7 @@ function A({ p, children }: { p: number; children: ReactNode }) {
 function Pay({ v }: { v: number[] }) {
   return (
     <span className="whitespace-nowrap font-bold tabular-nums">
-      (<span style={{ color: COL[0] }}>{fmt(v[0])}</span> ;{" "}
+      (<span style={{ color: COL[0] }}>{fmt(v[0])}</span> ;{" "}
       <span style={{ color: COL[1] }}>{fmt(v[1])}</span>)
     </span>
   );
@@ -132,8 +132,8 @@ export function ExampleBackward() {
       return (
         <>
           <p>
-            « Dans le sous-jeu débutant au nœud <em>{where}</em>, si {J(me)} est rationnel (H1), il
-            jouera <A p={me}>{chosen.action}</A>. »
+            « Dans le sous-jeu débutant au nœud <em>{where}</em>, si {J(me)} est rationnel (H1), il
+            jouera <A p={me}>{chosen.action}</A>. »
           </p>
           <Compare s={s} />
         </>
@@ -152,7 +152,7 @@ export function ExampleBackward() {
     return (
       <>
         <p>
-          « {initial ? <>Au nœud initial </> : <>Dans le sous-jeu débutant au nœud </>}
+          « {initial ? <>Au nœud initial </> : <>Dans le sous-jeu débutant au nœud </>}
           <em>{where}</em>, si {J(me)} pense que {belief} ({s.hyp}), alors {J(me)} anticipe que
           jouer <A p={me}>{cont.action}</A> lui rapportera un payoff de{" "}
           <strong>{fmt(cont.value[me])}</strong> (vu que{" "}
@@ -193,7 +193,7 @@ export function ExampleBackward() {
               <strong>{fmt(chosen.value[me])}</strong>) plutôt que <A p={me}>{cont.action}</A>
             </>
           )}
-          . »
+          . »
         </p>
         <Compare s={s} />
       </>
@@ -204,11 +204,11 @@ export function ExampleBackward() {
     <div className="[&_svg[role=img]]:overflow-visible">
       <BackwardInductionPlayer
         game={GAME}
-        title="Backward induction pas à pas : le jeu des slides 14 à 18"
+        title="Backward induction pas à pas : le jeu des slides 14 à 18"
         subtitle={
           <>
-            Le raisonnement du slide 17, nœud par nœud, du dernier sous-jeu (x₂) au nœud initial
-            (x₀). Les citations sont celles du slide ; les chiffres sont recalculés à partir des
+            Le raisonnement du slide 17, nœud par nœud, du dernier sous-jeu (x₂) au nœud initial
+            (x₀). Les citations sont celles du slide ; les chiffres sont recalculés à partir des
             paiements.
           </>
         }
@@ -221,15 +221,15 @@ export function ExampleBackward() {
                 Le seul des {eq.length === 3 ? "trois" : eq.length} EN à être parfait en sous-jeux
                 est {spne}.
               </strong>{" "}
-              Les EN de la forme normale étaient {eq.map(([i, j]) => prof(i, j)).join(", ")} ; la
+              Les EN de la forme normale étaient {eq.map(([i, j]) => prof(i, j)).join(", ")} ; la
               backward induction ne garde que {spne}, de résultat <Pay v={spneOut} />.
             </p>
             {better && offStep ? (
               <p className="mt-1">
-                Remarque d'efficacité (slide 16) : le résultat de {spne}, <Pay v={spneOut} />, est
+                Remarque d'efficacité (slide 16) : le résultat de {spne}, <Pay v={spneOut} />, est
                 dominé par celui de {prof(better[0], better[1])},{" "}
-                <Pay v={nf.cells[better[0]][better[1]]} /> : les deux joueurs y gagneraient. Mais{" "}
-                {prof(better[0], better[1])} repose sur un plan non crédible : en{" "}
+                <Pay v={nf.cells[better[0]][better[1]]} /> : les deux joueurs y gagneraient. Mais{" "}
+                {prof(better[0], better[1])} repose sur un plan non crédible : en{" "}
                 {nice((findNode(GAME.root, offStep.nodeId) as GTNode).name ?? "")},{" "}
                 <A p={offStep.player}>{offStep.options[betterChoice![offStep.nodeId]].action}</A>{" "}
                 rapporterait{" "}
@@ -244,14 +244,13 @@ export function ExampleBackward() {
         }
         footer={
           <>
-            l'hypothèse s'allonge d'un niveau à chaque nœud remonté : H1 en x₂, H2.1 en x₁ (« J2
-            pense que J1 est rationnel »), H2.2 en x₀ (« J1 pense que J2 pense que J1 est rationnel
-            »). À l'examen, écris chaque étape ainsi (nœud, hypothèse, comparaison chiffrée, choix),
+            l'hypothèse s'allonge d'un niveau à chaque nœud remonté : H1 en x₂, H2.1 en x₁ (« J2
+            pense que J1 est rationnel »), H2.2 en x₀ (« J1 pense que J2 pense que J1 est rationnel »). À l'examen, écris chaque étape ainsi (nœud, hypothèse, comparaison chiffrée, choix),
             puis donne l'ENPS comme un <em>profil</em> de stratégies, {spne}, et pas seulement son
             résultat.
           </>
         }
-        ariaLabel={`Arbre du jeu des slides 14 à 18 résolu par backward induction : ENPS ${spne}, résultat ${spneOut.join(" ; ")}.`}
+        ariaLabel={`Arbre du jeu des slides 14 à 18 résolu par backward induction : ENPS ${spne}, résultat ${spneOut.join(" ; ")}.`}
         maxW={380}
       />
     </div>

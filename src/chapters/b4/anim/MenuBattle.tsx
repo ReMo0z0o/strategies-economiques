@@ -19,7 +19,7 @@ const WIDE = makePlot({ x: [0, 1], y: [0, 580], w: 520, h: 330, pL: 46, pR: 16, 
 const COMPACT = makePlot({ x: [0, 1], y: [0, 580], w: 320, h: 310, pL: 34, pR: 10, pT: 24, pB: 44 });
 
 const ROWS = [
-  { id: "screen", name: "Screening", price: "P à 500, E à 200", formula: "100 + 250 λ", color: COL_SCREEN, f: (l: number) => averageProfit(SCREEN, l) },
+  { id: "screen", name: "Screening", price: "P à 500, E à 200", formula: "100 + 250 λ", color: COL_SCREEN, f: (l: number) => averageProfit(SCREEN, l) },
   ...["P_B", "E_all", "P_all", "E_B"].map((id) => {
     const m = POOLING.find((k) => k.id === id)!;
     const formula = { P_B: "550 λ", E_all: "100", P_all: "70", E_B: "300 λ" }[id]!;

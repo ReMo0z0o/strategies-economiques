@@ -46,7 +46,7 @@ export function PartEnb() {
           cols={[...WOMAN]}
           payoffs={cells(BOS_T1)}
           interactive
-          caption="Slide 8 : la bataille des sexes à information complète."
+          caption="Slide 8 : la bataille des sexes à information complète."
         />
         <p>Lis la matrice avec des mots :</p>
         <Ul>
@@ -238,7 +238,7 @@ export function PartEnb() {
           }
           options={[
             {
-              text: <>Oui : E[Viande] = 0,9 × 2 = 1,8 et E[Poisson] = 0,1 × 1 = 0,1.</>,
+              text: <>Oui : E[Viande] = 0,9 × 2 = 1,8 et E[Poisson] = 0,1 × 1 = 0,1.</>,
               correct: true,
               explain: <>Oui : plus T1 est probable, plus l'Homme a de chances d'avoir du Rouge avec sa Viande.</>,
             },
@@ -441,7 +441,7 @@ export function PartEnb() {
               "non : personne ne voit l'action de l'autre avant de jouer",
               "oui : une action observée peut trahir le type",
             ],
-            [<strong key="1">Dans ce chapitre</strong>, "§ 3 à 7", "§ 8 : le screening"],
+            [<strong key="1">Dans ce chapitre</strong>, "§ 3 à 7", "§ 8 : le screening"],
           ]}
         />
 
@@ -562,7 +562,7 @@ export function PartEnb() {
           kicker="Teste-toi"
           question={
             <p>
-              Dans l'arbre, pourquoi le pointillé de l'Homme relie-t-il les deux mondes (T1 et T2), alors que ceux de la Femme
+              Dans l'arbre, pourquoi le pointillé de l'Homme relie‑t‑il les deux mondes (T1 et T2), alors que ceux de la Femme
               restent chacun dans un seul monde ?
             </p>
           }

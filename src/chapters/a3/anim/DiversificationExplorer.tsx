@@ -163,7 +163,7 @@ export function DiversificationExplorer() {
   return (
     <InteractiveCard
       title="Diversifier : parapluies, crème solaire et t-shirts"
-      subtitle="Slides 28‑31. Ton portefeuille contient deux actions a1 et a2 ; chacune rapporte y ou x (½ chacun, y > x). Seule change la corrélation entre leurs risques."
+      subtitle="Slides 28‑31. Ton portefeuille contient deux actions a1 et a2 ; chacune rapporte y ou x (½ chacun, y > x). Seule change la corrélation entre leurs risques."
       controls={
         <>
           <ChoiceChips

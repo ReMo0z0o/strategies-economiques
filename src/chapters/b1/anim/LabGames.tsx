@@ -886,7 +886,7 @@ export function LabGames() {
   return (
     <InteractiveCard
       title="Les jeux du labo : la théorie face aux étudiants"
-      subtitle="Slides 38‑46. Choisis un jeu : quelle hypothèse est testée, ce que prédit la théorie, ce qu'ont fait les étudiants."
+      subtitle="Slides 38‑46. Choisis un jeu : quelle hypothèse est testée, ce que prédit la théorie, ce qu'ont fait les étudiants."
       controls={
         <ChoiceChips<Tab>
           className="sm:col-span-2 lg:col-span-3"

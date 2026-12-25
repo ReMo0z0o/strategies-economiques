@@ -268,7 +268,7 @@ export function PartComportemental() {
 
         <Callout variant="intuition" title="Lien avec A1 · l'effet de dotation expliqué">
           <p>
-            Slide 41 : l'aversion à la perte peut expliquer le biais de dotation (l'
+            Slide 41 : l'aversion à la perte peut expliquer le biais de dotation (l'
             <strong>effet de dotation</strong> d'A1). Rappel : on exige plus pour{" "}
             <em>vendre</em> un objet qu'on possède qu'on ne paierait pour l'<em>acheter</em>.
             Explication : une fois l'objet en poche, il fait partie du point de référence. S'en

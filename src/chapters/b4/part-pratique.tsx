@@ -192,7 +192,7 @@ export function PartPratique() {
                   <strong>a)</strong> Qui est le joueur informé ? Que sait exactement le joueur 1 ?
                 </li>
                 <li>
-                  <strong>b)</strong> Combien de stratégies chaque joueur a-t-il ?
+                  <strong>b)</strong> Combien de stratégies chaque joueur a‑t‑il ?
                 </li>
                 <li>
                   <strong>c)</strong> « (Action A, Gauche) » peut-il être un profil de stratégies de ce jeu ?
@@ -389,7 +389,7 @@ export function PartPratique() {
                   <strong>b)</strong> Déduis-en sa règle d'action, puis trouve l'ENB.
                 </li>
                 <li>
-                  <strong>c)</strong> La croyance de l'entreprise 1 a-t-elle servi ?
+                  <strong>c)</strong> La croyance de l'entreprise 1 a‑t‑elle servi ?
                 </li>
               </Ul>
             </>
@@ -498,7 +498,7 @@ export function PartPratique() {
                   <strong>c)</strong> Combien la compagnie perd-elle par rapport à la discrimination parfaite ?
                 </li>
                 <li>
-                  <strong>d)</strong> À partir de quelle part λ préfère-t-elle vendre seulement la 1re classe, à 500 € ?
+                  <strong>d)</strong> À partir de quelle part λ préfère‑t‑elle vendre seulement la 1re classe, à 500 € ?
                 </li>
               </Ul>
             </>
@@ -609,7 +609,7 @@ export function PartPratique() {
           id="fin2"
           kicker="QCM final · 2/6"
           question={
-            <p>Au dîner, l'Homme joue Viande et la Femme est T2. Que compare-t-elle pour choisir son vin ?</p>
+            <p>Au dîner, l'Homme joue Viande et la Femme est T2. Que compare‑t‑elle pour choisir son vin ?</p>
           }
           options={[
             {
@@ -766,7 +766,7 @@ export function PartPratique() {
           <p className="mt-2">Pour t'entraîner, dans l'ordre :</p>
           <Ul>
             <li>
-              un duopole où une firme ne connaît pas le coût de l'autre (§ 1 à 6) :{" "}
+              un duopole où une firme ne connaît pas le coût de l'autre (§ 1 à 6) :{" "}
               <TpRef session={4} exercise="ex1" label="Duopole avec coût privé" />
             </li>
             <li>

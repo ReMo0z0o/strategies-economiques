@@ -143,7 +143,7 @@ const planText = (s: GTStrategy, p: number) =>
 function Pay({ v }: { v: number[] }) {
   return (
     <span className="whitespace-nowrap font-bold tabular-nums">
-      (<span style={{ color: COL[0] }}>{fmt(v[0])}</span> ;{" "}
+      (<span style={{ color: COL[0] }}>{fmt(v[0])}</span> ;{" "}
       <span style={{ color: COL[1] }}>{fmt(v[1])}</span>)
     </span>
   );
@@ -227,10 +227,10 @@ export function StrategyPlanner() {
 
   return (
     <InteractiveCard
-      title="Composer une stratégie : un plan d'action complet"
+      title="Composer une stratégie : un plan d'action complet"
       subtitle={
         <>
-          Slides 14 à 18. Choisis ce que fait chaque joueur à <em>chacun</em> de ses nœuds, même
+          Slides 14 à 18. Choisis ce que fait chaque joueur à <em>chacun</em> de ses nœuds, même
           ceux qui ne seront pas atteints. Tu peux aussi cliquer une case de la forme normale.
         </>
       }
@@ -243,21 +243,21 @@ export function StrategyPlanner() {
       }
       footer={
         <>
-          D n'est pas une stratégie du joueur 1 : DG (« D en x₀, G en x₂ ») en est une (slide 15).
-          J1 a donc 2 × 2 = 4 stratégies et J2 en a 2 : la forme normale a 8 cases. Quand J1 joue D,
+          D n'est pas une stratégie du joueur 1 : DG (« D en x₀, G en x₂ ») en est une (slide 15).
+          J1 a donc 2 × 2 = 4 stratégies et J2 en a 2 : la forme normale a 8 cases. Quand J1 joue D,
           le chemin s'arrête tout de suite, mais changer G ↔ H ou E ↔ F change le <em>profil</em>{" "}
-          sans changer le <em>résultat</em> : c'est la remarque du slide 18, et c'est là que se
+          sans changer le <em>résultat</em> : c'est la remarque du slide 18, et c'est là que se
           cachent les menaces non crédibles.
         </>
       }
     >
       <div className="mb-3 flex flex-wrap justify-center gap-2 text-[14px]">
         <span className="rounded-full border px-3 py-1">
-          Stratégie de J1 : <S p={0}>{row.label}</S>{" "}
+          Stratégie de J1 : <S p={0}>{row.label}</S>{" "}
           <span className="text-muted-foreground">({planText(row, 0)})</span>
         </span>
         <span className="rounded-full border px-3 py-1">
-          Stratégie de J2 : <S p={1}>{col.label}</S>{" "}
+          Stratégie de J2 : <S p={1}>{col.label}</S>{" "}
           <span className="text-muted-foreground">({planText(col, 1)})</span>
         </span>
         <span className="rounded-full border border-primary/50 bg-accent px-3 py-1 font-semibold">
@@ -272,7 +272,7 @@ export function StrategyPlanner() {
             chosen={choice}
             dimOthers
             showPath
-            ariaLabel={`Arbre du jeu des slides 14-18. Profil ${prof(i, j)} : chemin ${path.edges.map(([id, k]) => byId[id].moves[k].action).join(" puis ")}, résultat ${outcome.join(" ; ")}.`}
+            ariaLabel={`Arbre du jeu des slides 14-18. Profil ${prof(i, j)} : chemin ${path.edges.map(([id, k]) => byId[id].moves[k].action).join(" puis ")}, résultat ${outcome.join(" ; ")}.`}
             maxW={360}
             className="overflow-visible"
           />
@@ -283,8 +283,8 @@ export function StrategyPlanner() {
         <div className="min-w-0">
           <NFTable nf={nf} ne={ne} cur={[i, j]} spne={spne} onPick={pickProfile} />
           <p className="mx-auto mt-1 max-w-[17rem] text-center text-[12.5px] leading-snug text-muted-foreground">
-            Souligné : meilleure réponse (slide 16).{" "}
-            <span className="font-semibold text-emerald-700">EN</span> : équilibre de Nash ;{" "}
+            Souligné : meilleure réponse (slide 16).{" "}
+            <span className="font-semibold text-emerald-700">EN</span> : équilibre de Nash ;{" "}
             <span className="font-semibold" style={{ color: C.violet }}>
               ★ ENPS
             </span>
@@ -294,11 +294,11 @@ export function StrategyPlanner() {
       </div>
 
       <div className="mt-4 grid gap-3 md:grid-cols-2" aria-live="polite">
-        <Card ok={en} title="EN ?">
+        <Card ok={en} title="EN ?">
           <ul className="space-y-1">
             {whole.devs.map((d) => (
               <li key={d.player}>
-                <S p={d.player}>{WHO[d.player]}</S> : sa meilleure autre stratégie,{" "}
+                <S p={d.player}>{WHO[d.player]}</S> : sa meilleure autre stratégie,{" "}
                 <S p={d.player}>{d.to.label}</S>, lui donnerait <strong>{fmt(d.alt)}</strong> au
                 lieu de <strong>{fmt(d.cur)}</strong>{" "}
                 {d.alt > d.cur ? (
@@ -315,7 +315,7 @@ export function StrategyPlanner() {
             {en ? `${prof(i, j)} est un EN.` : `${prof(i, j)} n'est pas un EN.`}
           </p>
         </Card>
-        <Card ok={sp} title="ENPS ? (EN dans chaque sous-jeu)">
+        <Card ok={sp} title="ENPS ? (EN dans chaque sous-jeu)">
           <ul className="space-y-1">
             {checks.map((c) => {
               const isRoot = c.node.id === GAME.root.id;
@@ -330,7 +330,7 @@ export function StrategyPlanner() {
                   {isRoot ? "Jeu complet (x₀)" : `Sous-jeu en ${nice(c.node.name ?? "")}`}
                   {!isRoot && !reached(c.node.id) ? (
                     <span className="text-muted-foreground"> (non atteint)</span>
-                  ) : null}{" "}
+                  ) : null}{"\u00a0"}
                   :{" "}
                   {c.ok ? (
                     isRoot ? (
@@ -352,19 +352,19 @@ export function StrategyPlanner() {
           </ul>
           <p className="mt-1 font-semibold">
             {sp
-              ? `${prof(i, j)} est un ENPS : c'est le résultat de la backward induction.`
+              ? `${prof(i, j)} est un ENPS : c'est le résultat de la backward induction.`
               : en
-                ? `${prof(i, j)} est un EN, mais pas un ENPS : il repose sur un plan non crédible.`
+                ? `${prof(i, j)} est un EN, mais pas un ENPS : il repose sur un plan non crédible.`
                 : `${prof(i, j)} n'est pas un ENPS.`}
           </p>
         </Card>
       </div>
 
       <div className="mt-3 rounded-xl border border-dashed bg-muted/40 px-3 py-2.5 text-[14px] leading-relaxed sm:px-4">
-        <p className="font-bold">Même résultat, profils différents (slide 18)</p>
+        <p className="font-bold">Même résultat, profils différents (slide 18)</p>
         <p className="mt-0.5">
           Le résultat <Pay v={dLeaf} /> est atteint par {sameAsD.length} profils de stratégies.
-          Clique-les : le chemin reste le même, seuls les plans aux nœuds non atteints changent.
+          Clique-les : le chemin reste le même, seuls les plans aux nœuds non atteints changent.
         </p>
         <div className="mt-2 flex flex-wrap gap-1.5">
           {sameAsD.map(([a, b]) => {
@@ -402,7 +402,7 @@ export function StrategyPlanner() {
               (Ton profil actuel mène à <Pay v={outcome} />, atteint par{" "}
               {sameAsMine.length === 1
                 ? "ce seul profil"
-                : `${sameAsMine.length} profils : ${sameAsMine.map(([a, b]) => prof(a, b)).join(", ")}`}
+                : `${sameAsMine.length} profils : ${sameAsMine.map(([a, b]) => prof(a, b)).join(", ")}`}
               .)
             </>
           ) : null}
@@ -503,7 +503,7 @@ function NFTable({
                       type="button"
                       onClick={() => onPick(a, b)}
                       aria-pressed={isCur}
-                      aria-label={`Profil (${r.label}, ${c.label}) : ${v.join(" ; ")}${sp ? ", ENPS" : en ? ", EN" : ""}`}
+                      aria-label={`Profil (${r.label}, ${c.label}) : ${v.join(" ; ")}${sp ? ", ENPS" : en ? ", EN" : ""}`}
                       className={cn(
                         "block w-[4.9rem] rounded-lg border-2 px-1 pb-0.5 pt-1 text-center tabular-nums transition-all duration-300",
                         isCur
@@ -520,7 +520,7 @@ function NFTable({
                       >
                         {fmt(v[0])}
                       </span>
-                      <span className="text-muted-foreground"> ; </span>
+                      <span className="text-muted-foreground"> ; </span>
                       <span
                         className={cn(
                           "font-semibold",

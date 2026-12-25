@@ -45,7 +45,7 @@ export function BeliefExplorer() {
   const draw = (plot: Plot) => (
     <PlotSvg
       p={plot}
-      label={`Payoff attendu de l'Homme selon p, face à la règle ${WOMAN[rule[0]]} si T1, ${WOMAN[rule[1]]} si T2. Le candidat est un ENB à partir de p = ${man === 0 ? "1/3" : "2/3"}.`}
+      label={`Payoff attendu de l'Homme selon p, face à la règle ${WOMAN[rule[0]]} si T1, ${WOMAN[rule[1]]} si T2. Le candidat est un ENB à partir de p = ${man === 0 ? "1/3" : "2/3"}.`}
     >
       <rect
         x={plot.X(threshold)}

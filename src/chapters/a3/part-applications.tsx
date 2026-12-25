@@ -107,7 +107,7 @@ export function PartApplications() {
           label="Le programme de l'investisseur"
           caption={
             <>
-              Slide 26 : l'individu investit le montant <M tex="A^*" /> tel que{" "}
+              Slide 26 : l'individu investit le montant <M tex="A^*" /> tel que{" "}
               <M tex="\partial U / \partial A = 0" />. Image : <M tex="U(A)" /> est une colline ;
               au sommet, la pente est nulle. Attention : cette règle ne vaut que si le sommet est{" "}
               <strong>à l'intérieur</strong> de [0, 160]. Si la pente est encore positive en{" "}
@@ -627,7 +627,7 @@ export function PartApplications() {
           label="Le programme de l'assuré"
           caption={
             <>
-              Slide 33 : il couvre le montant <M tex="C^*" /> tel que{" "}
+              Slide 33 : il couvre le montant <M tex="C^*" /> tel que{" "}
               <M tex="\partial U / \partial C = 0" /> (comme au § 7, cette règle vaut pour un
               sommet à l'intérieur de [0, 70]).
             </>
@@ -676,7 +676,7 @@ export function PartApplications() {
           refs={[{ chapter: "a3", section: "s9", label: "Assurance optimale" }]}
           statement={
             <p>
-              Slide 35, exercice 1. Fatou a <M tex="u(w) = \sqrt{w}" /> et fait face au problème
+              Slide 35, exercice 1. Fatou a <M tex="u(w) = \sqrt{w}" /> et fait face au problème
               du vélo : <M tex="U(C) = \tfrac{7}{10}\sqrt{100 - 0{,}4C} + \tfrac{3}{10}\sqrt{30 + 0{,}6C}" />.
               Trouve <M tex="C^*" />, <M tex="y^*" />, <M tex="x^*" /> et la VMA.
             </p>
@@ -744,7 +744,7 @@ export function PartApplications() {
           refs={[{ chapter: "a3", section: "s9", label: "Assurance optimale" }]}
           statement={
             <p>
-              Slide 35, exercice 2. Hicham a <M tex="u(w) = \ln w" /> :{" "}
+              Slide 35, exercice 2. Hicham a <M tex="u(w) = \ln w" /> :{" "}
               <M tex="U(C) = \tfrac{7}{10}\ln(100 - 0{,}4C)" />{" "}
               <M tex="{} + \tfrac{3}{10}\ln(30 + 0{,}6C)" />.
               Trouve <M tex="C^*" />, <M tex="y^*" />, <M tex="x^*" /> et la VMA.

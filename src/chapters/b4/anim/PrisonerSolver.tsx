@@ -138,7 +138,7 @@ export function PrisonerSolver() {
     );
   } else {
     body = (
-      <SayBox kicker="Jeu résolu ✓">
+      <SayBox kicker="Jeu résolu ✓">
         <p>
           On assemble les trois réponses. Le prisonnier 2 a une action <strong>par type</strong>, le prisonnier 1 une seule :
         </p>

@@ -43,7 +43,7 @@ export function PartScreening() {
       <p>
         C'est le paragraphe le plus long du chapitre. Il suit toujours la même histoire, en trois temps :{" "}
         <strong>le rêve</strong> de la compagnie (points 2 et 3), <strong>le problème et le menu</strong> qui le contourne
-        (points 4 à 7), puis <strong>le choix final</strong> entre plusieurs menus (points 8 à 11).
+        (points 4 à 7), puis <strong>le choix final</strong> entre plusieurs menus (points 8 à 11).
       </p>
 
       {/* ------------------------------ 1 ------------------------------ */}
@@ -149,12 +149,12 @@ export function PartScreening() {
             <span key="2">
               700 − 150 = <span className="font-bold text-emerald-700">550</span>
             </span>,
-            "400 − 100 = 300",
+            "400 − 100 = 300",
             "Premium, 700 €",
           ],
           [
             <strong key="1">Touriste (T)</strong>,
-            "220 − 150 = 70",
+            "220 − 150 = 70",
             <span key="3">
               200 − 100 = <span className="font-bold text-emerald-700">100</span>
             </span>,
@@ -208,7 +208,7 @@ export function PartScreening() {
         rows={[
           [
             <strong key="1">Affaires (B)</strong>,
-            "700 − 700 = 0",
+            "700 − 700 = 0",
             <span key="3" className="font-bold text-emerald-700">
               400 − 200 = 200
             </span>,
@@ -216,7 +216,7 @@ export function PartScreening() {
           ],
           [
             <strong key="1">Touriste (T)</strong>,
-            "220 − 700 = −480",
+            "220 − 700 = −480",
             <span key="3" className="font-bold text-emerald-700">
               200 − 200 = 0
             </span>,
@@ -384,7 +384,7 @@ export function PartScreening() {
           },
           {
             tex: "\\Pi_{\\text{scr}} = (x - 100) + \\lambda\\,(y - x - 50)",
-            why: "on regroupe les termes en λ : −150 + 100 = −50",
+            why: "on regroupe les termes en λ : −150 + 100 = −50",
           },
         ]}
       />
@@ -548,22 +548,22 @@ export function PartScreening() {
         minW="min-w-[36rem]"
         head={["Menu", "Billet vendu", "Clients servis", "Prix", "Marge par client", "Profit moyen"]}
         rows={[
-          [<strong key="1">P_all</strong>, "Premium", "tous", "220", "220 − 150 = 70", <strong key="6">70</strong>],
+          [<strong key="1">P_all</strong>, "Premium", "tous", "220", "220 − 150 = 70", <strong key="6">70</strong>],
           [
             <strong key="1">P_B</strong>,
             "Premium",
             "Affaires seulement",
             "700",
-            "700 − 150 = 550",
+            "700 − 150 = 550",
             <strong key="6">550 λ</strong>,
           ],
-          [<strong key="1">E_all</strong>, "Économie", "tous", "200", "200 − 100 = 100", <strong key="6">100</strong>],
+          [<strong key="1">E_all</strong>, "Économie", "tous", "200", "200 − 100 = 100", <strong key="6">100</strong>],
           [
             <strong key="1">E_B</strong>,
             "Économie",
             "Affaires seulement",
             "400",
-            "400 − 100 = 300",
+            "400 − 100 = 300",
             <strong key="6">300 λ</strong>,
           ],
         ]}

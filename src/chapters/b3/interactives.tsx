@@ -145,7 +145,7 @@ export function PollTwoDays() {
       </div>
       <p className="course-prose mt-2 text-[15px] font-medium">
         Le festival dure exactement <strong>2 jours</strong>, et tout le monde le sait. La menace
-        « si tu trahis, je te punirai demain » suffira-t-elle à faire coopérer deux joueurs
+        « si tu trahis, je te punirai demain » suffira‑t‑elle à faire coopérer deux joueurs
         rationnels ?
       </p>
       <div className="mt-3 grid gap-2">
@@ -330,7 +330,7 @@ export function TwoPeriodExplorer() {
       }
       footer={
         <>
-          Bouge <M tex="\delta" /> de 0 à 1 : la droite verte <M tex="(s^G_2)" /> reste toujours
+          Bouge <M tex="\delta" /> de 0 à 1 : la droite verte <M tex="(s^G_2)" /> reste toujours
           sous la plus haute des deux autres. Il existe donc toujours une déviation strictement
           plus rentable. Pour <M tex="\delta < 0{,}5" />, c'est <M tex="s_2" /> (trahir dès la
           période 0) ; pour <M tex="\delta > 0{,}5" />, c'est <M tex="s'_2" /> (coopérer, puis
@@ -544,8 +544,8 @@ export function GeometricSeriesExplorer() {
               </>
             }
             options={[
-              { value: "4", label: "a = 4 (cartel)" },
-              { value: "2", label: "a = 2 (guerre des prix)" },
+              { value: "4", label: "a = 4 (cartel)" },
+              { value: "2", label: "a = 2 (guerre des prix)" },
             ]}
             value={aChoice}
             onChange={setAChoice}
@@ -718,8 +718,8 @@ export function ThresholdDuel() {
 
         {/* étiquettes (posées hors des courbes, avec halo) */}
         {compact
-          ? label(X(0.5) + 7, pT + 16, "start", COL.green, ["coopération", "possible", "(δ ≥ 1/2)"])
-          : label(X(0.725), pT + 18, "middle", COL.green, ["coopération possible", "(δ ≥ 1/2)"])}
+          ? label(X(0.5) + 7, pT + 16, "start", COL.green, ["coopération", "possible", "(δ ≥ 1/2)"])
+          : label(X(0.725), pT + 18, "middle", COL.green, ["coopération possible", "(δ ≥ 1/2)"])}
         {compact
           ? label(X(0.78) - 8, Y(fC(0.78)) - 16, "end", COL.green, ["coopérer", "4/(1−δ)"])
           : label(X(0.78) - 8, Y(fC(0.78)), "end", COL.green, ["coopérer 4/(1−δ)"])}
@@ -727,8 +727,8 @@ export function ThresholdDuel() {
           ? label(W - pR - 2, Y(fD(0.62)) + 26, "end", COL.red, ["trahir 6+δ·2/(1−δ)"])
           : label(X(0.62), Y(fD(0.62)) + 24, "start", COL.red, ["trahir 6+δ·2/(1−δ)"])}
         {compact
-          ? label(X(0.5) - 8, Y(8) - 30, "end", COL.purple, ["croisement", "δ = 0,5 ; Π₂ = 8"])
-          : label(X(0.5) - 8, Y(8) - 14, "end", COL.purple, ["croisement : δ = 0,5 ; Π₂ = 8"])}
+          ? label(X(0.5) - 8, Y(8) - 30, "end", COL.purple, ["croisement", "δ = 0,5 ; Π₂ = 8"])
+          : label(X(0.5) - 8, Y(8) - 14, "end", COL.purple, ["croisement : δ = 0,5 ; Π₂ = 8"])}
       </svg>
     );
   };
@@ -1248,8 +1248,8 @@ export function FestivalSimulator() {
               est de trahir chaque jour (slides 8 et 9).
             </>
           ) : null}{" "}
-          Repères : coopération mutuelle parfaite = 40 points (4 × 10) ; trahison mutuelle
-          chaque jour = 20 (2 × 10).
+          Repères : coopération mutuelle parfaite = 40 points (4 × 10) ; trahison mutuelle
+          chaque jour = 20 (2 × 10).
         </Verdict>
       ) : null}
     </InteractiveCard>

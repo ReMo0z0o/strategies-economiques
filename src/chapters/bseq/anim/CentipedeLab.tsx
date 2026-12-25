@@ -123,19 +123,19 @@ export function CentipedeLab() {
         <p>
           {last ? (
             <>
-              <strong>Dernier sous-jeu</strong> : <Act p={s.player} a={PLAYERS[s.player].name} /> choisit entre arrêter et
+              <strong>Dernier sous-jeu</strong> : <Act p={s.player} a={PLAYERS[s.player].name} /> choisit entre arrêter et
               passer, et le jeu s'arrête.{" "}
             </>
           ) : (
             <>
               <strong>
                 {pos === 1 ? "Nœud initial" : `${pos}e décision`}
-              </strong>{" "}
-              : <Act p={s.player} a={PLAYERS[s.player].name} /> sait (hypothèse {s.hyp}) ce qui se passera s'il passe : son
+              </strong>{"\u00a0"}
+              : <Act p={s.player} a={PLAYERS[s.player].name} /> sait (hypothèse {s.hyp}) ce qui se passera s'il passe : son
               adversaire arrêtera au coup suivant.{" "}
             </>
           )}
-          Il compare :
+          Il compare :
         </p>
         <ul className="my-1 space-y-0.5">
           <li className={s.chosen === 0 ? "font-semibold" : undefined}>
@@ -149,19 +149,19 @@ export function CentipedeLab() {
         </ul>
         {s.nodeId === "n6" ? (
           <p className="mt-1 rounded-lg bg-sky-50 px-2 py-1 text-[13px]">
-            <strong>En classe</strong> (slide 31) : parmi ceux qui ont choisi p3 ou a3, {LAB.p3} ont choisi p3 (donc{" "}
-            {LAB.a3} a3). Un fort pourcentage est rationnel ici ; les autres privilégient peut-être la réciprocité.
+            <strong>En classe</strong> (slide 31) : parmi ceux qui ont choisi p3 ou a3, {LAB.p3} ont choisi p3 (donc{" "}
+            {LAB.a3} a3). Un fort pourcentage est rationnel ici ; les autres privilégient peut-être la réciprocité.
           </p>
         ) : null}
         {s.nodeId === "n5" ? (
           <p className="mt-1 rounded-lg bg-sky-50 px-2 py-1 text-[13px]">
-            <strong>En classe</strong> (slide 32) : parmi ceux qui ont choisi P3 ou A3, {LAB.A3} ont choisi A3. H2.1 semble
+            <strong>En classe</strong> (slide 32) : parmi ceux qui ont choisi P3 ou A3, {LAB.A3} ont choisi A3. H2.1 semble
             proche d'être satisfaite.
           </p>
         ) : null}
         {s.nodeId === "n1" ? (
           <p className="mt-1 rounded-lg bg-sky-50 px-2 py-1 text-[13px]">
-            <strong>En classe</strong> (slide 33) : seulement {LAB.A1} ont choisi A1, c'est-à-dire arrêté dès que
+            <strong>En classe</strong> (slide 33) : seulement {LAB.A1} ont choisi A1, c'est-à-dire arrêté dès que
             possible.
           </p>
         ) : null}
@@ -177,8 +177,8 @@ export function CentipedeLab() {
         title="Le centipède résolu à rebours"
         subtitle={
           <>
-            Slides 31-32. À chaque nœud, le joueur arrête (A, a : on descend) ou passe le jeu à l'autre (P, p : on avance
-            vers la droite). Paiements (J1 ; j2). On part du dernier nœud.
+            Slides 31‑32. À chaque nœud, le joueur arrête (A, a : on descend) ou passe le jeu à l'autre (P, p : on avance
+            vers la droite). Paiements (J1 ; j2). On part du dernier nœud.
           </>
         }
         explain={explain}
@@ -186,29 +186,29 @@ export function CentipedeLab() {
           <>
             <p>
               En itérant la backward induction jusqu'au nœud initial, le seul ENPS est tel que <strong>J1 choisit A1</strong>{" "}
-              dès le nœud initial : issue <PayoffChip game={GAME} value={enps.payoffs} />.
+              dès le nœud initial : issue <PayoffChip game={GAME} value={enps.payoffs} />.
             </p>
             <p className="mt-1">
               C'est rationnel si la connaissance réciproque de la rationalité est complète (jusqu'à {steps[steps.length - 1].hyp}{" "}
-              ici), mais très <strong>inefficace</strong> : si tout le monde passait, l'issue serait{" "}
+              ici), mais très <strong>inefficace</strong> : si tout le monde passait, l'issue serait{" "}
               <PayoffChip game={GAME} value={END} />, mieux pour les deux.
             </p>
           </>
         }
         footer={
           <>
-            l'hypothèse nécessaire grandit d'un niveau à chaque nœud remonté : H1 au dernier nœud, puis H2.1, H2.2… jusqu'à{" "}
+            l'hypothèse nécessaire grandit d'un niveau à chaque nœud remonté : H1 au dernier nœud, puis H2.1, H2.2… jusqu'à{" "}
             {steps[steps.length - 1].hyp} au nœud initial. Si l'on anticipe que l'adversaire arrêtera dès qu'on lui passe le
             jeu, on a intérêt à arrêter tout de suite.
           </>
         }
-        ariaLabel="Centipède : six nœuds alternant J1 et j2 ; arrêter donne successivement (2 ; 0), (1 ; 3), (4 ; 2), (3 ; 5), (6 ; 4), (5 ; 7) ; passer partout donne (8 ; 6)."
+        ariaLabel="Centipède : six nœuds alternant J1 et j2 ; arrêter donne successivement (2 ; 0), (1 ; 3), (4 ; 2), (3 ; 5), (6 ; 4), (5 ; 7) ; passer partout donne (8 ; 6)."
         maxW={520}
       />
 
       <InteractiveCard
-        title="Le centipède en classe : ENPS ou « tout le monde passe » ?"
-        subtitle="Slides 31-33. Les pourcentages du premier round sont écrits sur les branches concernées."
+        title="Le centipède en classe : ENPS ou « tout le monde passe » ?"
+        subtitle="Slides 31‑33. Les pourcentages du premier round sont écrits sur les branches concernées."
         controls={
           <ChoiceChips
             label="Chemin surligné"
@@ -222,12 +222,12 @@ export function CentipedeLab() {
         }
         footer={
           <>
-            les payoffs augmentent à mesure que les joueurs « passent » le jeu à leur adversaire : la somme des deux
+            les payoffs augmentent à mesure que les joueurs « passent » le jeu à leur adversaire : la somme des deux
             payoffs vaut {sums.map((v) => fmt(v)).join(" → ")}.{" "}
             {gain !== null ? (
               <>
                 Mais, à chaque nœud, celui qui joue gagne {fmt(gain)} de plus en arrêtant qu'en passant à un adversaire
-                qui arrêtera : c'est ce qui détruit la coopération.
+                qui arrêtera : c'est ce qui détruit la coopération.
               </>
             ) : null}
           </>
@@ -238,27 +238,27 @@ export function CentipedeLab() {
           layout={narrow ? LAB_LAYOUT_N : LAB_LAYOUT}
           chosen={path === "enps" ? { [GAME.root.id]: all[GAME.root.id] } : passAll}
           showPath
-          ariaLabel="Centipède avec les choix de la classe : A1 15 %, A3 85 % contre P3 15 %, a3 85 % contre p3 15 %."
+          ariaLabel="Centipède avec les choix de la classe : A1 15 %, A3 85 % contre P3 15 %, a3 85 % contre p3 15 %."
           maxW={620}
         />
         <p className="mt-1 text-center text-[12.5px] text-muted-foreground">
-          En violet : part de la classe qui a choisi cette action. A1 : {LAB.A1} ; A3 : {LAB.A3} contre P3 : {LAB.P3} ;
-          a3 : {LAB.a3} contre p3 : {LAB.p3}.
+          En violet : part de la classe qui a choisi cette action. A1 : {LAB.A1} ; A3 : {LAB.A3} contre P3 : {LAB.P3} ;
+          a3 : {LAB.a3} contre p3 : {LAB.p3}.
         </p>
         <div className="mt-3 grid gap-2 text-[13.5px] leading-relaxed sm:grid-cols-2">
           <div className="rounded-xl border border-amber-300 bg-amber-50/70 p-3">
             <div className="font-bold">
-              ENPS : <PayoffChip game={GAME} value={enps.payoffs} />
+              ENPS : <PayoffChip game={GAME} value={enps.payoffs} />
             </div>
             <p className="mt-1">
               Seulement {LAB.A1} de la classe ont arrêté dès A1. Et A1 est la stratégie qui rapportait <strong>le moins</strong>{" "}
-              de points au joueur 1 au premier round (slide 33) : face à des adversaires qui passent, arrêter tôt ne paie
+              de points au joueur 1 au premier round (slide 33) : face à des adversaires qui passent, arrêter tôt ne paie
               pas.
             </p>
           </div>
           <div className="rounded-xl border border-emerald-300 bg-emerald-50/70 p-3">
             <div className="font-bold">
-              Tout le monde passe : <PayoffChip game={GAME} value={END} />
+              Tout le monde passe : <PayoffChip game={GAME} value={END} />
             </div>
             <p className="mt-1">
               J1 gagne {fmt(END[0] - enps.payoffs[0])} de plus et j2 {fmt(END[1] - enps.payoffs[1])} de plus qu'à l'ENPS.
@@ -267,7 +267,7 @@ export function CentipedeLab() {
           </div>
         </div>
         <p className="mt-2 text-[13px] text-muted-foreground">
-          Comme dans « devine 2/3 de la moyenne » (B1) : si tu penses que ton adversaire ne satisfera pas H1 et H2, tu as
+          Comme dans « devine 2/3 de la moyenne » (B1) : si tu penses que ton adversaire ne satisfera pas H1 et H2, tu as
           intérêt à ne pas jouer ta stratégie d'équilibre.
         </p>
       </InteractiveCard>

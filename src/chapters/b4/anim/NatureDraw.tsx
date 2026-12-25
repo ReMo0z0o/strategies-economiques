@@ -40,7 +40,7 @@ export function NatureDraw() {
   return (
     <InteractiveCard
       title="La Nature tire le type du prisonnier 2"
-      subtitle="Un sac de 10 jetons : 8 « égoïste », 2 « altruiste ». C'est la croyance 0,8 / 0,2 du slide 4."
+      subtitle="Un sac de 10 jetons : 8 « égoïste », 2 « altruiste ». C'est la croyance 0,8 / 0,2 du slide 4."
       footer={
         <>
           le jeton change à chaque tirage pour le prisonnier 2, mais la carte du prisonnier 1 ne change{" "}

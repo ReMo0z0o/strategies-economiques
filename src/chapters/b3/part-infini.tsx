@@ -180,7 +180,7 @@ function DeviationTiming() {
     Array.from({ length: N }, (_, k) => (row === "coop" ? 4 : k < t ? 4 : k === t ? 6 : 2));
   return (
     <InteractiveCard
-      title="Trahir plus tard change-t-il quelque chose ?"
+      title="Trahir plus tard change‑t‑il quelque chose ?"
       subtitle={
         <>
           Le film du slide 13 avec des nombres : le joueur 2 trahit pour la première fois en période{" "}
@@ -264,7 +264,7 @@ function DeviationTiming() {
       </div>
       <div className="mt-3 flex flex-wrap gap-2.5">
         <Readout label="Coopérer : 4/(1 − δ) =" value={fr(coop, 3)} />
-        <Readout label={`Trahir d'abord en t = ${t} :`} value={fr(dev, 3)} />
+        <Readout label={`Trahir d'abord en t = ${t} :`} value={fr(dev, 3)} />
         <Readout
           label="Écart coopérer − trahir :"
           value={`${fr(Math.pow(d, t), 3)} × ${fr(z(gap0), 3)} = ${fr(z(gap), 3)}`}
@@ -667,7 +667,7 @@ export function PartInfini() {
             « Horizon infini ⇒ les joueurs coopèrent » est <strong>FAUX</strong>. L'horizon infini
             rend la coopération <em>possible</em> (§ 7), pas <em>certaine</em> : « toujours trahir
             contre toujours trahir » reste un ENPS parfaitement valable. Quand{" "}
-            <M tex="\delta \ge 1/2" />, ce jeu a donc <strong>au moins deux ENPS</strong> : <M tex="(s_1^{TT},\, s_2^{TT})" /> et <M tex="(s_1^{G},\, s_2^{G})" /> (slides 11-14).
+            <M tex="\delta \ge 1/2" />, ce jeu a donc <strong>au moins deux ENPS</strong> : <M tex="(s_1^{TT},\, s_2^{TT})" /> et <M tex="(s_1^{G},\, s_2^{G})" /> (slides 11‑14).
           </p>
         </Callout>
 
@@ -719,7 +719,7 @@ export function PartInfini() {
         </p>
         <MB tex="\Pi_2(s_1^{G}, s_2^{G}) \;=\; 4 + 4\delta + 4\delta^2 + \dots \;=\; \frac{4}{1-\delta}" />
 
-        <H4>Étape 2 — que rapporte la meilleure déviation ? (slides 13-14)</H4>
+        <H4>Étape 2 — que rapporte la meilleure déviation ? (slides 13‑14)</H4>
         <p>
           Le joueur 2 peut-il gagner plus avec une autre stratégie <M tex="s_2" /> ? Pour que{" "}
           <M tex="s_2" /> soit plus profitable que <M tex="s_2^{G}" />, il faut qu'elle induise
@@ -970,13 +970,13 @@ export function PartInfini() {
           </p>
           <p className="mt-2">
             Avec grim dans le fritkot, la condition devient <M tex="\delta \cdot p \ge 1/2" /> :
-            par exemple <M tex="\delta = 0{,}9" /> et <M tex="p = 0{,}6" /> donnent 0,54 ✓, mais{" "}
-            <M tex="p = 0{,}5" /> donne 0,45 ✗. La probabilité de continuer doit donc être assez
+            par exemple <M tex="\delta = 0{,}9" /> et <M tex="p = 0{,}6" /> donnent 0,54 ✓, mais{" "}
+            <M tex="p = 0{,}5" /> donne 0,45 ✗. La probabilité de continuer doit donc être assez
             grande, comme <M tex="\delta" />.
           </p>
         </Callout>
 
-        <H4>3. Pour aller plus loin (hors slides) : d'où vient le 1/2 ?</H4>
+        <H4>3. Pour aller plus loin (hors slides) : d'où vient le 1/2 ?</H4>
         <p>
           <em>
             Ce prolongement n'est pas dans les slides. À l'examen, refais le calcul du slide 14
@@ -1029,7 +1029,7 @@ export function PartInfini() {
           caption={
             <>
               En mots : <strong>gain immédiat de la trahison</strong> / (<strong>gain immédiat</strong>{" "}
-              + <strong>coût par période de la punition</strong>). Avec les nombres du cours : (6 − 4)/(6 − 2) = 1/2 ✓. Le dénominateur se décompose ainsi :
+              + <strong>coût par période de la punition</strong>). Avec les nombres du cours : (6 − 4)/(6 − 2) = 1/2 ✓. Le dénominateur se décompose ainsi :
               <MB
                 tex="\begin{aligned} \pi_{\text{tent}} - \pi_{\text{pun}} ={}& (\pi_{\text{tent}} - \pi_{\text{coop}}) \\ &+ (\pi_{\text{coop}} - \pi_{\text{pun}}) \end{aligned}"
                 className="my-1"

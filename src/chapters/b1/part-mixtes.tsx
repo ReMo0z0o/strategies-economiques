@@ -440,7 +440,7 @@ export function PartMixtes() {
           ]}
           caption={
             <>
-              Slide 59. Lecture : si l'attaquant tire à gauche et que le gardien plonge à droite,
+              Slide 59. Lecture : si l'attaquant tire à gauche et que le gardien plonge à droite,
               l'attaquant marque 90 fois sur 100 (le gardien n'arrête que 10 tirs sur 100). Dans
               chaque case, les deux payoffs totalisent 100.
             </>
@@ -900,7 +900,7 @@ export function PartMixtes() {
           ]}
           caption={
             <>
-              Slide 66. <M tex="p" /> = probabilité que la police aille en Ville, <M tex="q" /> =
+              Slide 66. <M tex="p" /> = probabilité que la police aille en Ville, <M tex="q" /> =
               probabilité que la mafia opère en Ville. Dans chaque case, les payoffs totalisent 100.
             </>
           }
@@ -1881,7 +1881,7 @@ function PenniesCycle() {
 /* ------------------------- 2. Le carré des probabilités (slide 57) */
 
 const SQUARE_PRESETS = [
-  { value: "s57", label: "Slide 57 : s₁ contre s₂", a: 50, b: 75 },
+  { value: "s57", label: "Slide 57 : s₁ contre s₂", a: 50, b: 75 },
   { value: "pur", label: "Pile (pur) contre s₂", a: 100, b: 75 },
   { value: "demi", label: "Les deux à ½", a: 50, b: 50 },
 ] as const;

@@ -14,6 +14,7 @@ import { Quiz } from "@/components/course/Quiz";
 import { TheoryRef } from "@/components/course/TheoryRef";
 import { InteractiveCard, SliderControl } from "@/components/course/Interactive";
 import { C, Dot, Frame, Label, PlotSvg, fmt, makePlot } from "@/chapters/shared/plot";
+import { useCompact } from "@/chapters/shared/use-compact";
 import { GameTreeTimeline, PollIntuition } from "./interactives";
 import { H4, VocabGrid, Steps, SymbolLegend, PrincipalAgentDiagram } from "./ui";
 
@@ -143,8 +144,8 @@ function HiddenEffortDemo() {
             les ventes sont identiques (3 licences), alors que A a
             fait 2,5 fois plus de visites que B. En ne voyant que les ventes, l'entreprise ne peut
             pas savoir qui a travaillé : elle ne peut pas payer l'effort, seulement le résultat
-            (slide 3). Et un commercial qui vend peu « pourrait toujours prétendre qu'il a fait
-            beaucoup de visites mais n'a pas eu de chance » (slide 4).
+            (slide 3). Et un commercial qui vend peu « pourrait toujours prétendre qu'il a fait
+            beaucoup de visites mais n'a pas eu de chance » (slide 4).
           </>
         ) : (
           <>
@@ -194,17 +195,22 @@ function ContractLine() {
   const [a, setA] = useState(0.2);
   const [b, setB] = useState(0.5);
   const round1 = (v: number) => Math.round(v * 10) / 10;
-  const p = makePlot({ x: [0, 2], y: [-0.7, 3], h: 300 });
+  const compact = useCompact();
+  const p = makePlot(
+    compact
+      ? { w: 320, h: 280, pL: 30, pR: 14, pT: 26, pB: 42, x: [0, 2], y: [-1, 3] }
+      : { x: [0, 2], y: [-1, 3], h: 300 },
+  );
   const w = (z: number) => a + b * z;
   const formula =
     b === 0
-      ? `w(z) = ${texNum(a)}`
-      : `w(z) = ${a === 0 ? "" : `${texNum(a)} + `}${b === 1 ? "" : `${texNum(b)}\\,`}z`;
+      ? `w(z) = ${texNum(a)}`
+      : `w(z) = ${a === 0 ? "" : `${texNum(a)} + `}${b === 1 ? "" : `${texNum(b)}\\,`}z`;
   const family =
     b === 0
-      ? "β = 0 : salaire fixe, la forme du Cas 1"
+      ? "β = 0 : salaire fixe, la forme du Cas 1"
       : a === 0
-        ? "α = 0 : salaire proportionnel, la forme du Cas 2"
+        ? "α = 0 : salaire proportionnel, la forme du Cas 2"
         : "α et β libres : salaire linéaire, la forme du Cas 3";
   return (
     <InteractiveCard
@@ -273,7 +279,16 @@ function ContractLine() {
               strokeDasharray="4 4"
             />
             <line x1={p.X(2)} y1={p.Y(w(1))} x2={p.X(2)} y2={p.Y(w(2))} stroke={C.red} strokeWidth={2} />
-            <Label p={p} x={2} y={(w(1) + w(2)) / 2} anchor="end" dx={-6} dy={4} color={C.red}>
+            {/* petite pente : le trait β est trop court, l'étiquette passe au-dessus */}
+            <Label
+              p={p}
+              x={2}
+              y={b < 0.4 ? w(2) : (w(1) + w(2)) / 2}
+              anchor="end"
+              dx={b < 0.4 ? 0 : -6}
+              dy={b < 0.4 ? -8 : 4}
+              color={C.red}
+            >
               +β
             </Label>
             <Label p={p} x={1.5} y={w(1)} anchor="middle" dx={0} dy={17} color={C.soft}>
@@ -291,7 +306,8 @@ function ContractLine() {
           strokeLinecap="round"
         />
         <Dot p={p} x={0} y={a} fill={C.red} />
-        <Label p={p} x={0} y={a} dx={9} dy={a >= 0 ? -9 : 17} color={C.red}>
+        {/* au-dessus de la droite, d'autant plus haut qu'elle monte vite */}
+        <Label p={p} x={0} y={a} dx={9} dy={a >= 0 ? -9 - b * (compact ? 22 : 8) : 17} color={C.red}>
           α = {fmt(a, 1)}
         </Label>
         <Dot p={p} x={1} y={w(1)} fill={C.gold} />
@@ -313,7 +329,7 @@ export function PartModele() {
       {/* ============================================================ */}
       {/* §0 — Repères & boîte à outils                                 */}
       {/* ============================================================ */}
-      <Section id="sec-reperes" kicker="§ 0 · Jeux séquentiels appliqués" title="Repères — où en sommes-nous ?">
+      <Section id="sec-reperes" kicker="§ 0 · Jeux séquentiels appliqués" title="Repères — où en sommes-nous ?">
         <Callout variant="intuition" title="📚 Où se situe ce chapitre ?">
           <p>
             Le chapitre B2 du cours a deux parties : <strong>B2.1 — Jeux séquentiels</strong>{" "}
@@ -340,7 +356,7 @@ export function PartModele() {
         <Callout variant="examen" title="🎯 Ce que tu sauras faire à la fin de ce chapitre">
           <UL>
             <li>
-              Réciter, puis expliquer avec tes mots, les définitions des slides 3-4 :{" "}
+              Réciter, puis expliquer avec tes mots, les définitions des slides 3‑4 :{" "}
               <strong>information asymétrique</strong>, <strong>problème de l'agence</strong>,{" "}
               <strong>aléa moral</strong>, <strong>théorie des contrats</strong>.
             </li>
@@ -373,9 +389,9 @@ export function PartModele() {
           rows={[
             ["§ 1", "L'histoire du commercial : principal, agent, information asymétrique, aléa moral", "2-4"],
             ["§ 2", "Le modèle principal-agent : technologie, contrat, payoffs, timing", "5-8"],
-            ["§ 3", "Cas 1 : le salaire fixe", "9-11"],
-            ["§ 4", "Cas 2 : le salaire proportionnel, et pourquoi il n'est pas efficace", "12-14"],
-            ["§ 5", "Cas 3 : le salaire linéaire, la CP, la CI et la franchise", "15-19"],
+            ["§ 3", "Cas 1 : le salaire fixe", "9-11"],
+            ["§ 4", "Cas 2 : le salaire proportionnel, et pourquoi il n'est pas efficace", "12-14"],
+            ["§ 5", "Cas 3 : le salaire linéaire, la CP, la CI et la franchise", "15-19"],
             ["§ 6", "Les trois contrats côte à côte", "20"],
             ["§ 7", "Et si l'agent est averse au risque ?", "21-22"],
             ["§ 8-9", "Exercices résolus, puis bilan", "—"],
@@ -404,14 +420,14 @@ export function PartModele() {
               pour le principal.
             </li>
             <li>
-              <strong>A3 — Décision sous incertitude :</strong> la VMA (slide 5) et, au § 7,
+              <strong>A3 — Décision sous incertitude :</strong> la VMA (slide 5) et, au § 7,
               l'utilité de Bernoulli concave, l'équivalent certain et la prime de risque minimale
-              (S4 slides 22-23).
+              (S4 slides 22‑23).
             </li>
             <li>
               <strong>B1 — Jeux simultanés :</strong> la <strong>meilleure réponse</strong> (S5
-              slide 26). Les slides de ce chapitre parlent de « la meilleure réponse de l'agent »
-              au contrat (slides 10, 12, 14 et 15).
+              slide 26). Les slides de ce chapitre parlent de « la meilleure réponse de l'agent »
+              au contrat (slides 10, 12, 14 et 15).
             </li>
             <li>
               <strong>B2.1 — Jeux séquentiels :</strong> ce chapitre-là t'a donné la méthode de
@@ -471,9 +487,9 @@ export function PartModele() {
               body: (
                 <>
                   La stratégie qui donne le plus grand payoff face à ce que font les autres (B1,
-                  S5 slide 26). Ici : l'effort qui maximise l'utilité espérée de l'agent{" "}
+                  S5 slide 26). Ici : l'effort qui maximise l'utilité espérée de l'agent{" "}
                   <em>face à un contrat donné</em>. Les slides la notent comme une fonction du
-                  contrat : par exemple <M tex="e^*(\beta) = \beta" /> au Cas 2.
+                  contrat : par exemple <M tex="e^*(\beta) = \beta" /> au Cas 2.
                 </>
               ),
             },
@@ -496,7 +512,7 @@ export function PartModele() {
                 <>
                   L'<strong>ENPS</strong> (équilibre de Nash parfait en sous-jeux) est un équilibre
                   de Nash dont les stratégies constituent des équilibres de Nash dans tous les
-                  sous-jeux (B2.1, S6 slide 11). On le trouve par backward induction : slide 9,
+                  sous-jeux (B2.1, S6 slide 11). On le trouve par backward induction : slide 9,
                   « Pour chaque cas, nous trouvons l'ENPS de ce jeu séquentiel en utilisant la
                   méthode backward induction ».
                   <span className="mt-2 block">
@@ -510,8 +526,8 @@ export function PartModele() {
               body: (
                 <>
                   Un résultat est efficace au sens de Pareto s'il n'existe aucun autre résultat
-                  techniquement faisable qui rend les deux joueurs plus satisfaits (slide 19).
-                  C'est le critère vu en A1 (S1 slide 40) : on ne peut pas améliorer le sort d'un
+                  techniquement faisable qui rend les deux joueurs plus satisfaits (slide 19).
+                  C'est le critère vu en A1 (S1 slide 40) : on ne peut pas améliorer le sort d'un
                   joueur sans détériorer celui de l'autre.
                   <span className="mt-2 block">
                     <TheoryRef chapter="a1" section="pareto" />
@@ -539,9 +555,9 @@ export function PartModele() {
       {/* ============================================================ */}
       {/* §1 — L'histoire du commercial                                 */}
       {/* ============================================================ */}
-      <Section id="sec-histoire" kicker="§ 1" title="L'histoire du commercial">
+      <Section id="sec-histoire" kicker="§ 1" title="L'histoire du commercial">
         <Lead>
-          Tout le chapitre repose sur une seule histoire, celle du slide 2. Prends le temps de bien
+          Tout le chapitre repose sur une seule histoire, celle du slide 2. Prends le temps de bien
           la visualiser : chaque équation qu'on écrira ensuite n'est qu'une traduction
           mathématique de cette situation.
         </Lead>
@@ -568,7 +584,7 @@ export function PartModele() {
           refus…).
         </p>
 
-        <Callout variant="definition" title="❓ La question du chapitre (slide 2)">
+        <Callout variant="definition" title="❓ La question du chapitre (slide 2)">
           <p>
             « Comment l'entreprise peut-elle concevoir un contrat d'embauche qui incite le
             commercial à exercer le niveau d'effort optimal ? »
@@ -582,7 +598,7 @@ export function PartModele() {
 
         <PollIntuition />
 
-        <H4>Les deux joueurs (slide 3)</H4>
+        <H4>Les deux joueurs (slide 3)</H4>
         <p>L'histoire met en scène deux joueurs, avec des noms techniques à connaître par cœur :</p>
         <VocabGrid
           items={[
@@ -593,7 +609,7 @@ export function PartModele() {
               body: (
                 <>
                   Celui qui <strong>embauche</strong> et qui <strong>propose le contrat</strong>.
-                  Slide 3 : « Le principal embauche un agent pour effectuer une tâche que le
+                  Slide 3 : « Le principal embauche un agent pour effectuer une tâche que le
                   principal est incapable de faire ou ne souhaite pas faire lui-même. »
                 </>
               ),
@@ -605,7 +621,7 @@ export function PartModele() {
               body: (
                 <>
                   Celui qui <strong>exécute la tâche</strong> et qui{" "}
-                  <strong>choisit son effort</strong>. Slide 4 : il prend « une action
+                  <strong>choisit son effort</strong>. Slide 4 : il prend « une action
                   non-observable (= son niveau d'effort) ». Le principal ne la voit pas.
                 </>
               ),
@@ -613,11 +629,11 @@ export function PartModele() {
           ]}
         />
 
-        <H4>Les définitions officielles (slides 3 et 4)</H4>
+        <H4>Les définitions officielles (slides 3 et 4)</H4>
         <p>
-          Sur les slides 3 et 4, les termes clés sont écrits en rouge : le principal et l'agent
+          Sur les slides 3 et 4, les termes clés sont écrits en rouge : le principal et l'agent
           (ci-dessus), puis quatre notions. Chacune est citée mot pour mot, puis expliquée
-          simplement. On y ajoute le constat du slide 4 sur les intérêts des deux joueurs : sans
+          simplement. On y ajoute le constat du slide 4 sur les intérêts des deux joueurs : sans
           lui, le problème de l'agence n'existerait pas.
         </p>
         <div className="my-5 grid gap-3">
@@ -653,7 +669,7 @@ export function PartModele() {
             l'effort fait du bien au <strong className="text-rose-700">principal</strong> (plus de
             visites, donc plus de ventes attendues) et coûte à l'
             <strong className="text-sky-700">agent</strong> (du temps, de la fatigue). Le
-            principal souhaiterait un effort aussi grand que possible (slide 2) ; l'agent, lui,
+            principal souhaiterait un effort aussi grand que possible (slide 2) ; l'agent, lui,
             préférerait en faire le moins possible. Le contrat sert à réconcilier les deux.
           </DefCard>
           <DefCard
@@ -703,7 +719,7 @@ export function PartModele() {
           >
             on ne peut pas rendre l'effort visible, mais on peut choisir le contrat qui limite le
             plus les dégâts. C'est le programme de ce chapitre : comparer trois types de contrats
-            (§ 3 à § 5).
+            (§ 3 à § 5).
           </DefCard>
         </div>
 
@@ -711,7 +727,7 @@ export function PartModele() {
 
         <Callout variant="attention" title="⚠️ Piège classique d'examen — « aléa moral » ne parle pas de morale !">
           <p>
-            La terminologie est <strong>trompeuse</strong> (slide 4). Le problème d'aléa moral
+            La terminologie est <strong>trompeuse</strong> (slide 4). Le problème d'aléa moral
             n'est <em>pas</em> que l'agent se comporte de façon moralement répréhensible. Le
             problème, c'est que de <strong>mauvais incitants</strong> peuvent entraîner une{" "}
             <strong>réduction de bien-être</strong>. L'agent qui ne fait aucun effort sous salaire
@@ -724,9 +740,9 @@ export function PartModele() {
           <p>
             En B2.1, « information parfaite » décrit la <strong>structure du jeu</strong> : toutes
             les actions passées sont connues avant que l'action suivante ne soit choisie (S6
-            slide 7). Ici, l'« information asymétrique » parle d'autre chose : de ce que le
+            slide 7). Ici, l'« information asymétrique » parle d'autre chose : de ce que le
             principal <strong>observe</strong> pour fixer le salaire. Il ne voit pas l'effort
-            (slide 3). Quand les slides 20 et 22 parleront du « cas d'information parfaite », il
+            (slide 3). Quand les slides 20 et 22 parleront du « cas d'information parfaite », il
             s'agira du cas de référence où le principal <em>observerait</em> l'effort. Même mot,
             deux sens : ne les mélange pas. Le § 6 y revient en détail.
           </p>
@@ -738,7 +754,7 @@ export function PartModele() {
         <Quiz
           scope="b2"
           id="q1"
-          kicker="Quiz éclair · §1"
+          kicker="Quiz éclair · §1"
           question={
             <p>
               Un propriétaire confie son appartement à une agence immobilière chargée de le louer
@@ -762,7 +778,7 @@ export function PartModele() {
               explain: (
                 <>
                   Exact ! Le propriétaire (principal) délègue une tâche à l'agence (agent) dont il
-                  n'observe pas les efforts réels : combien de visites organise-t-elle vraiment ?
+                  n'observe pas les efforts réels : combien de visites organise‑t‑elle vraiment ?
                   Le nom « agence » immobilière n'est d'ailleurs pas un hasard.
                 </>
               ),
@@ -783,7 +799,7 @@ export function PartModele() {
         <Quiz
           scope="b2"
           id="q2"
-          kicker="Quiz éclair · §1"
+          kicker="Quiz éclair · §1"
           question={
             <p>
               Pourquoi, dans notre histoire, le salaire du commercial ne peut-il dépendre{" "}
@@ -810,7 +826,7 @@ export function PartModele() {
               correct: true,
               explain: (
                 <>
-                  Exactement ! Le principal n'observe ni l'effort ni la chance. Slide 3 : « La
+                  Exactement ! Le principal n'observe ni l'effort ni la chance. Slide 3 : « La
                   seule chose observée est le résultat […]. Étant donné cette contrainte, le
                   salaire payé par le principal à l'agent ne peut dépendre que du résultat. »
                 </>
@@ -831,7 +847,7 @@ export function PartModele() {
         <Callout variant="retiens" title="⭐ À maîtriser absolument (§1)">
           <UL>
             <li>
-              Réciter les définitions des slides 3-4 : <strong>information asymétrique</strong>,{" "}
+              Réciter les définitions des slides 3‑4 : <strong>information asymétrique</strong>,{" "}
               <strong>problème de l'agence</strong>, <strong>aléa moral</strong>,{" "}
               <strong>théorie des contrats</strong>.
             </li>
@@ -860,9 +876,9 @@ export function PartModele() {
       {/* ============================================================ */}
       {/* §2 — Le modèle principal-agent                                */}
       {/* ============================================================ */}
-      <Section id="sec-modele" kicker="§ 2" title="Le modèle principal-agent">
+      <Section id="sec-modele" kicker="§ 2" title="Le modèle principal-agent">
         <Lead>
-          On traduit maintenant l'histoire en mathématiques (slides 5 à 8). Le modèle a{" "}
+          On traduit maintenant l'histoire en mathématiques (slides 5 à 8). Le modèle a{" "}
           <strong>quatre ingrédients</strong> : une technologie de production, un contrat, des
           fonctions de payoff et un timing. Pour chaque hypothèse, on dira d'où elle vient. Avant
           tout, voici les symboles du chapitre.
@@ -873,25 +889,25 @@ export function PartModele() {
         <Callout variant="attention" title="⚠️ « Résultat » a deux sens dans les slides">
           <p>
             Dans les slides, « résultat » désigne deux choses : <M tex="z" />, le résultat de la
-            tâche (les licences vendues, slide 3), et « le résultat » du jeu, c'est-à-dire ce qui
-            se passe à l'équilibre (slides 11, 14, 19). B2.1 distingue de même résultat et profil
-            de stratégies (S6 slide 18).
+            tâche (les licences vendues, slide 3), et « le résultat » du jeu, c'est-à-dire ce qui
+            se passe à l'équilibre (slides 11, 14, 19). B2.1 distingue de même résultat et profil
+            de stratégies (S6 slide 18).
           </p>
         </Callout>
 
-        <H4>Ingrédient 1 — la technologie de production (slide 5)</H4>
+        <H4>Ingrédient 1 — la technologie de production (slide 5)</H4>
         <p>
           La technologie de production relie le résultat <M tex="z" /> à deux choses : une{" "}
           <strong>action</strong> <M tex="e" /> de l'agent (son niveau d'effort) et un{" "}
           <strong>bruit</strong> <M tex="x" /> non contrôlé par l'agent (la chance).
         </p>
         <FormulaBox
-          tex="z = z(e,\,x) \qquad \text{et, par simplicité :} \qquad z = e + x"
+          tex="z = z(e,\,x) \quad \text{et, par simplicité :} \quad z = e + x"
           label="Technologie"
           caption={
             <>
               Lecture : <em>« les ventes = l'effort, plus ou moins un coup de chance »</em>. La
-              forme linéaire est posée « par simplicité » (slide 5) : chaque unité d'effort ajoute
+              forme linéaire est posée « par simplicité » (slide 5) : chaque unité d'effort ajoute
               exactement une unité au résultat.
             </>
           }
@@ -906,7 +922,7 @@ export function PartModele() {
           <M tex="E(\cdot)" />
           .) <TheoryRef chapter="a3" section="s2" label="Valeur monétaire attendue" />
         </p>
-        <Callout variant="intuition" title="💡 Intuition sur E(x) = 0">
+        <Callout variant="intuition" title="💡 Intuition sur E(x) = 0">
           <p>
             La chance est parfois bonne (<M tex="x > 0" /> : les clients visités avaient besoin
             du logiciel), parfois mauvaise (<M tex="x < 0" />), mais <em>en moyenne elle
@@ -931,12 +947,12 @@ export function PartModele() {
           </p>
         </Callout>
 
-        <H4>Ingrédient 2 — le contrat (slide 6)</H4>
+        <H4>Ingrédient 2 — le contrat (slide 6)</H4>
         <p>
           Un contrat est défini par le salaire <M tex="w = w(z)" />, « qui relie le montant{" "}
-          <M tex="w" /> payé par le principal à l'agent au résultat <M tex="z" /> » (slide 6).
+          <M tex="w" /> payé par le principal à l'agent au résultat <M tex="z" /> » (slide 6).
           Pourquoi <M tex="w" /> ne dépend-il que de <M tex="z" /> ? Parce que <M tex="z" /> est
-          la seule chose observée (slide 3, voir le § 1). Par simplicité, on ne considère que des{" "}
+          la seule chose observée (slide 3, voir le § 1). Par simplicité, on ne considère que des{" "}
           <strong>contrats linéaires</strong> :
         </p>
         <FormulaBox tex="w(z) = \alpha + \beta z" label="Contrat linéaire" />
@@ -965,18 +981,18 @@ export function PartModele() {
         <ContractLine />
 
         <p>
-          Les trois cas étudiés ensuite (slide 9) sont trois familles de ce contrat :{" "}
-          <strong>Cas 1</strong>, salaire fixe <M tex="w(z) = \alpha" /> (on impose{" "}
-          <M tex="\beta = 0" />) ; <strong>Cas 2</strong>, salaire proportionnel{" "}
+          Les trois cas étudiés ensuite (slide 9) sont trois familles de ce contrat :{" "}
+          <strong>Cas 1</strong>, salaire fixe <M tex="w(z) = \alpha" /> (on impose{" "}
+          <M tex="\beta = 0" />) ; <strong>Cas 2</strong>, salaire proportionnel{" "}
           <M tex="w(z) = \beta z" /> (on impose <M tex="\alpha = 0" />) ;{" "}
-          <strong>Cas 3</strong>, salaire linéaire <M tex="w(z) = \alpha + \beta z" /> (les deux
+          <strong>Cas 3</strong>, salaire linéaire <M tex="w(z) = \alpha + \beta z" /> (les deux
           leviers sont libres).
         </p>
 
-        <H4>Ingrédient 3 — les fonctions de payoff (slide 7)</H4>
+        <H4>Ingrédient 3 — les fonctions de payoff (slide 7)</H4>
         <p>
           Le principal est <strong>neutre au risque</strong> (dans tout le chapitre). L'agent
-          l'est aussi, pour commencer (slide 7) ; au § 7, il deviendra averse au risque. Être
+          l'est aussi, pour commencer (slide 7) ; au § 7, il deviendra averse au risque. Être
           neutre au risque, c'est ne s'intéresser qu'aux espérances. Exemple illustratif : pour
           un agent neutre au risque, un salaire de 0,4 ou de 0,6 avec une chance sur deux vaut
           exactement autant qu'un salaire certain de 0,5.
@@ -999,13 +1015,13 @@ export function PartModele() {
           sur la moyenne.
         </p>
         <p>
-          Ici, <M tex="c" /> est le coût d'exercer le niveau d'effort <M tex="e" /> (slide 7). Par
+          Ici, <M tex="c" /> est le coût d'exercer le niveau d'effort <M tex="e" /> (slide 7). Par
           simplicité, on considère un coût d'effort quadratique :
         </p>
         <MB tex="c(e) = \frac{e^2}{2}" />
         <Callout variant="intuition" title="💡 Pourquoi un coût quadratique ?">
           <p>
-            Le cours le choisit « par simplicité » (slide 7). Propriété utile : sa dérivée{" "}
+            Le cours le choisit « par simplicité » (slide 7). Propriété utile : sa dérivée{" "}
             <M tex="c'(e) = e" />, le coût marginal de l'effort, augmente avec l'effort
             (illustration : la 1<sup>re</sup> visite de la journée est facile, la 15<sup>e</sup>{" "}
             est épuisante).
@@ -1031,7 +1047,7 @@ export function PartModele() {
         />
         <p>
           Les valeurs <M tex="c(0{,}5) = 0{,}125" /> et <M tex="c(1) = 0{,}5" /> reviendront aux
-          Cas 2 et 3.
+          Cas 2 et 3.
         </p>
 
         <Callout variant="exemple" title="✍️ Exemple chiffré illustratif — calculer les deux payoffs">
@@ -1068,13 +1084,13 @@ export function PartModele() {
           </p>
         </Callout>
 
-        <H4>Ingrédient 4 — le timing du jeu (slide 8)</H4>
+        <H4>Ingrédient 4 — le timing du jeu (slide 8)</H4>
         <p>
           C'est ici que les jeux séquentiels entrent en scène : le jeu se joue en{" "}
           <strong>trois temps</strong>, toujours dans le même ordre.
         </p>
 
-        <Callout variant="definition" title="📖 Le timing, officiellement (slide 8)">
+        <Callout variant="definition" title="📖 Le timing, officiellement (slide 8)">
           <ol className="my-1 list-decimal space-y-1.5 pl-6 marker:font-semibold">
             <li>
               Le principal propose à l'agent un contrat <M tex="w(z)" />.
@@ -1094,7 +1110,7 @@ export function PartModele() {
           </p>
           <p className="mt-2 text-[14.5px] text-muted-foreground">
             L'utilité par défaut <M tex="\tilde{u}" /> (« u tilde ») est ce que l'agent obtient
-            s'il refuse : par exemple, la valeur de sa meilleure alternative. À partir du slide 9,
+            s'il refuse : par exemple, la valeur de sa meilleure alternative. À partir du slide 9,
             on suppose <M tex="\tilde{u} = 0" />.
           </p>
         </Callout>
@@ -1102,7 +1118,7 @@ export function PartModele() {
         <GameTreeTimeline />
 
         <p>
-          Sur le slide 8, chaque coup est dessiné comme un éventail, et non comme deux ou trois
+          Sur le slide 8, chaque coup est dessiné comme un éventail, et non comme deux ou trois
           branches comme en B2.1 : le principal (en rouge) choisit parmi une infinité de contrats{" "}
           <M tex="w(z)" />, puis l'agent (en bleu) parmi une infinité de niveaux d'effort{" "}
           <M tex="e(w)" />.
@@ -1129,19 +1145,19 @@ export function PartModele() {
           </ol>
           <p>
             Dans les slides, la décision d'accepter apparaît comme la contrainte de participation
-            du problème du principal (slides 11 et 16). Au Cas 1, c'est l'argument « un salaire
-            négatif inciterait l'agent à refuser le contrat » (slide 11) ; au Cas 3, c'est la
-            contrainte <M tex="E(w - c) \geq \tilde{u}" /> (slide 16).
+            du problème du principal (slides 11 et 16). Au Cas 1, c'est l'argument « un salaire
+            négatif inciterait l'agent à refuser le contrat » (slide 11) ; au Cas 3, c'est la
+            contrainte <M tex="E(w - c) \geq \tilde{u}" /> (slide 16).
           </p>
         </Callout>
 
-        <Callout variant="definition" title="📖 Notation de l'ENPS (slides 11, 13 et 18)">
+        <Callout variant="definition" title="📖 Notation de l'ENPS (slides 11, 13 et 18)">
           <p>
             Notation : l'ENPS s'écrit <M tex="(s_p^*,\, s_a^*)" />. <M tex="s_p^*" /> est le
             contrat choisi par le principal ; <M tex="s_a^*" /> est la stratégie de l'agent,
             c'est-à-dire la règle <M tex="e^*(\cdot)" /> qui donne son effort pour{" "}
-            <strong>chaque</strong> contrat possible (le <M tex="e(w)" /> de l'arbre du slide 8).
-            Une stratégie est un plan d'action complet (B2.1, S6 slide 15). C'est pourquoi les
+            <strong>chaque</strong> contrat possible (le <M tex="e(w)" /> de l'arbre du slide 8).
+            Une stratégie est un plan d'action complet (B2.1, S6 slide 15). C'est pourquoi les
             slides écrivent <M tex="s_a^* = e^*(\beta) = \beta" />, et pas un nombre comme{" "}
             <M tex="e = 1/2" />.
           </p>
@@ -1153,7 +1169,7 @@ export function PartModele() {
         <Quiz
           scope="b2"
           id="q3"
-          kicker="Quiz éclair · §2"
+          kicker="Quiz éclair · §2"
           question={
             <p>
               Avec la technologie <M tex="z = e + x" /> et <M tex="E(x) = 0" />, que vaut le
@@ -1201,7 +1217,7 @@ export function PartModele() {
         <Quiz
           scope="b2"
           id="q4"
-          kicker="Quiz éclair · §2"
+          kicker="Quiz éclair · §2"
           question={
             <p>
               Dans le contrat <M tex="w(z) = \alpha + \beta z" />, quel paramètre correspond à
@@ -1235,9 +1251,9 @@ export function PartModele() {
         <Quiz
           scope="b2"
           id="q4b"
-          kicker="Quiz éclair · §2"
+          kicker="Quiz éclair · §2"
           question={
-            <p>Pour résoudre ce jeu par backward induction, dans quel ordre raisonne-t-on ?</p>
+            <p>Pour résoudre ce jeu par backward induction, dans quel ordre raisonne‑t‑on ?</p>
           }
           options={[
             {
@@ -1282,9 +1298,9 @@ export function PartModele() {
             </li>
             <li>
               Savoir d'où vient chaque hypothèse : <M tex="w" /> ne dépend que de <M tex="z" />{" "}
-              parce que seul <M tex="z" /> est observé (slide 3) ; <M tex="E(x) = 0" /> est une
-              hypothèse sur le bruit (slide 5) ; la production linéaire, le contrat linéaire et le
-              coût quadratique sont posés « par simplicité » (slides 5 à 7).
+              parce que seul <M tex="z" /> est observé (slide 3) ; <M tex="E(x) = 0" /> est une
+              hypothèse sur le bruit (slide 5) ; la production linéaire, le contrat linéaire et le
+              coût quadratique sont posés « par simplicité » (slides 5 à 7).
             </li>
             <li>
               Résoudre dans l'ordre ③ → ② → ① : l'effort de l'agent, puis sa décision de signer

@@ -66,7 +66,7 @@ function frac(v: number): string {
 function lin(a: number, b: number, x: string): string {
   const t: string[] = [];
   if (a !== 0) t.push(a === 1 ? x : `${fmt(a)}${x}`);
-  if (b !== 0) t.push(b === 1 ? `(1 − ${x})` : `${fmt(b)}(1 − ${x})`);
+  if (b !== 0) t.push(b === 1 ? `(1 − ${x})` : `${fmt(b)}(1 − ${x})`);
   return t.length ? t.join(" + ") : "0";
 }
 
@@ -94,17 +94,17 @@ function CycleMatrix({ p, q }: { p: number; q: number }) {
   // déviations : dans chaque colonne, J2 va vers sa meilleure ligne ; dans chaque ligne, J3 vers sa meilleure colonne
   const vArrows = COLS.map((_, j) => {
     const best = A[0][j] > A[1][j] ? 0 : A[1][j] > A[0][j] ? 1 : -1;
-    return { j, best, gain: `${fmt(A[best === 0 ? 0 : 1][j])} > ${fmt(A[best === 0 ? 1 : 0][j])}` };
+    return { j, best, gain: `${fmt(A[best === 0 ? 0 : 1][j])} > ${fmt(A[best === 0 ? 1 : 0][j])}` };
   });
   const hArrows = ROWS.map((_, i) => {
     const best = B[i][0] > B[i][1] ? 0 : B[i][1] > B[i][0] ? 1 : -1;
-    return { i, best, gain: `${fmt(B[i][best === 0 ? 0 : 1])} > ${fmt(B[i][best === 0 ? 1 : 0])}` };
+    return { i, best, gain: `${fmt(B[i][best === 0 ? 0 : 1])} > ${fmt(B[i][best === 0 ? 1 : 0])}` };
   });
   const w = L + 2 * W + G + 8;
   const h = T + 2 * H + G + 8;
   return (
     <svg viewBox={`0 0 ${w} ${h}`} className="mx-auto block h-auto w-full" style={{ maxWidth: 340 }} role="img"
-      aria-label="Matrice du sous-jeu entre J2 (lignes H, B) et J3 (colonnes G, D) ; les flèches montrent qu'à chaque case un joueur veut dévier : aucun équilibre en stratégies pures.">
+      aria-label="Matrice du sous-jeu entre J2 (lignes H, B) et J3 (colonnes G, D) ; les flèches montrent qu'à chaque case un joueur veut dévier : aucun équilibre en stratégies pures.">
       <defs>
         {[1, 2].map((k) => (
           <marker key={k} id={`mx-arr${k}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -137,12 +137,12 @@ function CycleMatrix({ p, q }: { p: number; q: number }) {
               <text x={cx(j) + W / 2} y={cy(i) + 22} textAnchor="middle" fontSize={14} fontWeight={700}>
                 <tspan fill={C.ink}>(</tspan>
                 <tspan fill={COL[1]}>{fmt(v[1])}</tspan>
-                <tspan fill={C.ink}> ; </tspan>
+                <tspan fill={C.ink}> ; </tspan>
                 <tspan fill={COL[2]}>{fmt(v[2])}</tspan>
                 <tspan fill={C.ink}>)</tspan>
               </text>
               <text x={cx(j) + W / 2} y={cy(i) + 39} textAnchor="middle" fontSize={12} fill={C.soft}>
-                J1 : <tspan fill={COL[0]} fontWeight={700}>{fmt(v[0])}</tspan>
+                J1 : <tspan fill={COL[0]} fontWeight={700}>{fmt(v[0])}</tspan>
               </text>
               <text x={cx(j) + W / 2} y={cy(i) + 56} textAnchor="middle" fontSize={12} fill={C.soft}>
                 proba {fmt(prob[i][j] * 100, 0)} %
@@ -248,7 +248,7 @@ function EUPlot({
       <ul className="mt-1 space-y-0.5 text-center text-[12.5px]">
         {lines.map((l, k) => (
           <li key={l.name} className={cn(best === k && "font-semibold")}>
-            si <P p={who}>{l.name}</P> : {l.formula} = {fmt(vals[k])}
+            si <P p={who}>{l.name}</P> : {l.formula} = {fmt(vals[k])}
             {best === k ? " ✓" : ""}
           </li>
         ))}
@@ -274,7 +274,7 @@ export function MixedSubgameExercise() {
   const expect = [0, 1, 2].map((k) => prob.flat().reduce((s, w, idx) => s + w * FULL[Math.floor(idx / 2)][idx % 2][k], 0));
   const j1Cells = FULL.flatMap((r, i) => r.map((v, j) => ({ i, j, u: v[0] }))).filter((c) => c.u !== 0);
   const j1Formula = j1Cells
-    .map((c) => `${fmt(c.u)} × ${c.i === 0 ? "p" : "(1 − p)"} × ${c.j === 0 ? "q" : "(1 − q)"}`)
+    .map((c) => `${fmt(c.u)} × ${c.i === 0 ? "p" : "(1 − p)"} × ${c.j === 0 ? "q" : "(1 − q)"}`)
     .join(" + ");
   const inBetter = expect[0] > OUT[0] + EPS;
   const atEq = eq !== null && Math.abs(p - eq.p) < EPS && Math.abs(q - eq.q) < EPS;
@@ -291,11 +291,11 @@ export function MixedSubgameExercise() {
 
   return (
     <InteractiveCard
-      title="Exercice du slide 42 : un sous-jeu simultané sans équilibre pur"
+      title="Exercice du slide 42 : un sous-jeu simultané sans équilibre pur"
       subtitle={
         <>
           J1 choisit Out (8 ; 8 ; 8) ou In. Après In, J2 choisit H ou B, et J3 choisit G ou D sans voir le choix de J2
-          (pointillé). Paiements (J1 ; J2 ; J3). Cherche l'ENPS avec les curseurs.
+          (pointillé). Paiements (J1 ; J2 ; J3). Cherche l'ENPS avec les curseurs.
         </>
       }
       controls={
@@ -331,7 +331,7 @@ export function MixedSubgameExercise() {
       footer={
         <>
           chaque joueur ne mélange que s'il est indifférent. C'est la probabilité de l'<em>autre</em> qui le rend
-          indifférent : q = {eq ? frac(eq.q) : "?"} rend J2 indifférent, p = {eq ? frac(eq.p) : "?"} rend J3 indifférent.
+          indifférent : q = {eq ? frac(eq.q) : "?"} rend J2 indifférent, p = {eq ? frac(eq.p) : "?"} rend J3 indifférent.
           Ensuite seulement, J1 compare In et Out.
         </>
       }
@@ -342,22 +342,22 @@ export function MixedSubgameExercise() {
             game={GAME}
             infoLabels={{ j3: "J3" }}
             boxes={[{ root: "j2", label: "Sous-jeu après In" }]}
-            ariaLabel="Arbre du slide 42 : J1 choisit Out (8 ; 8 ; 8) ou In ; J2 choisit H ou B ; J3, sans voir J2, choisit G ou D : HG (16 ; 1 ; 0), HD (0 ; 0 ; 1), BG (0 ; 0 ; 3), BD (0 ; 3 ; 0)."
+            ariaLabel="Arbre du slide 42 : J1 choisit Out (8 ; 8 ; 8) ou In ; J2 choisit H ou B ; J3, sans voir J2, choisit G ou D : HG (16 ; 1 ; 0), HD (0 ; 0 ; 1), BG (0 ; 0 ; 3), BD (0 ; 3 ; 0)."
             maxW={380}
           />
         </div>
         <div>
           <div className="mb-1 text-center text-[13px] font-semibold">
-            Le sous-jeu en forme normale : (<P p={1}>J2</P> ; <P p={2}>J3</P>)
+            Le sous-jeu en forme normale : (<P p={1}>J2</P> ; <P p={2}>J3</P>)
           </div>
           <CycleMatrix p={p} q={q} />
           <p className="mt-1 text-[13px] leading-relaxed">
-            Les flèches tournent en rond : dans chaque case, un joueur gagne à dévier.{" "}
+            Les flèches tournent en rond : dans chaque case, un joueur gagne à dévier.{" "}
             {pure.length === 0 ? (
               <strong>Aucun EN en stratégies pures</strong>
             ) : (
               <strong>{pure.length} EN pur(s)</strong>
-            )}{" "}
+            )}{"\u00a0"}
             : il faut chercher un équilibre en stratégies mixtes (B1).
           </p>
         </div>
@@ -374,11 +374,11 @@ export function MixedSubgameExercise() {
             x={q}
             cross={eq?.q ?? null}
             lines={ROWS.map((r, i) => ({ name: r, f: (t: number) => e2(i, t), formula: lin(A[i][0], A[i][1], "q") }))}
-            aria="Paiements espérés de J2 selon q : avec H, q ; avec B, 3(1 − q). Les deux droites se croisent en q = 3/4."
+            aria="Paiements espérés de J2 selon q : avec H, q ; avec B, 3(1 − q). Les deux droites se croisent en q = 3/4."
           />
           <p className="mt-1 text-[12.5px]">
             {j2Indiff ? (
-              <>J2 est indifférent : il peut mélanger, p quelconque lui convient.</>
+              <>J2 est indifférent : il peut mélanger, p quelconque lui convient.</>
             ) : (
               <>
                 J2 préfère <P p={1}>{ROWS[j2Best!]}</P> à coup sûr (p = {j2Best === 0 ? 1 : 0}).{" "}
@@ -397,11 +397,11 @@ export function MixedSubgameExercise() {
             x={p}
             cross={eq?.p ?? null}
             lines={COLS.map((c, j) => ({ name: c, f: (t: number) => e3(j, t), formula: lin(B[0][j], B[1][j], "p") }))}
-            aria="Paiements espérés de J3 selon p : avec G, 3(1 − p) ; avec D, p. Les deux droites se croisent en p = 3/4."
+            aria="Paiements espérés de J3 selon p : avec G, 3(1 − p) ; avec D, p. Les deux droites se croisent en p = 3/4."
           />
           <p className="mt-1 text-[12.5px]">
             {j3Indiff ? (
-              <>J3 est indifférent : il peut mélanger, q quelconque lui convient.</>
+              <>J3 est indifférent : il peut mélanger, q quelconque lui convient.</>
             ) : (
               <>
                 J3 préfère <P p={2}>{COLS[j3Best!]}</P> à coup sûr (q = {j3Best === 0 ? 1 : 0}).{" "}
@@ -415,11 +415,11 @@ export function MixedSubgameExercise() {
       {/* J1 : In ou Out ? */}
       <div className="mt-4 rounded-xl border bg-muted/30 p-3 text-[14px] leading-relaxed" aria-live="polite">
         <div className="font-semibold">
-          <P p={0}>J1</P> : In ou Out ?
+          <P p={0}>J1</P> : In ou Out ?
         </div>
         <p className="mt-1">
           Avec In, J1 ne gagne quelque chose que dans {j1Cells.length === 1 ? "la case" : "les cases"}{" "}
-          {j1Cells.map((c) => `(${ROWS[c.i]}, ${COLS[c.j]})`).join(", ")} : u<sub>1</sub>(In) = {j1Formula} = {fmt(j1Cells[0]?.u ?? 0)} ×{" "}
+          {j1Cells.map((c) => `(${ROWS[c.i]}, ${COLS[c.j]})`).join(", ")} : u<sub>1</sub>(In) = {j1Formula} = {fmt(j1Cells[0]?.u ?? 0)} ×{" "}
           {fmt(p)} × {fmt(q)} = <strong>{fmt(expect[0])}</strong>, contre <strong>{fmt(OUT[0])}</strong> avec Out.
         </p>
         <div className="mt-2 space-y-1">
@@ -441,11 +441,11 @@ export function MixedSubgameExercise() {
         {atEq && eq ? (
           <div className="mt-3 rounded-lg border border-emerald-300 bg-emerald-50/70 p-2.5">
             <p>
-              <strong>Équilibre du sous-jeu</strong> : p = {frac(eq.p)}, q = {frac(eq.q)}. Jeu réduit : In →{" "}
+              <strong>Équilibre du sous-jeu</strong> : p = {frac(eq.p)}, q = {frac(eq.q)}. Jeu réduit : In →{" "}
               <PayoffChip game={GAME} value={expect} />, Out → <PayoffChip game={GAME} value={OUT} />. Comme{" "}
               {fmt(expect[0])} {inBetter ? ">" : "≤"} {fmt(OUT[0])}, J1 joue {inBetter ? "In" : "Out"}.
             </p>
-            <p className="mt-1 font-semibold">ENPS (slide 42) : (s*<sub>1</sub>, s*<sub>2</sub>, s*<sub>3</sub>) avec</p>
+            <p className="mt-1 font-semibold">ENPS (slide 42) : (s*<sub>1</sub>, s*<sub>2</sub>, s*<sub>3</sub>) avec</p>
             <ul className="font-mono text-[13.5px]">
               <li>s*<sub>1</sub> = {inBetter ? "In" : "Out"}</li>
               <li>s*<sub>2</sub> = H avec proba {frac(eq.p)}</li>
@@ -454,8 +454,8 @@ export function MixedSubgameExercise() {
           </div>
         ) : (
           <p className="mt-2 text-[13px] text-muted-foreground">
-            Attention : ce calcul n'a de sens pour l'ENPS que si (p, q) est un équilibre du sous-jeu ({j2Ok && j3Ok ? "c'est le cas ✓" : "ce n'est pas le cas ici"}).
-            Clique « Placer l'équilibre ».
+            Attention : ce calcul n'a de sens pour l'ENPS que si (p, q) est un équilibre du sous-jeu ({j2Ok && j3Ok ? "c'est le cas ✓" : "ce n'est pas le cas ici"}).
+            Clique « Placer l'équilibre ».
           </p>
         )}
       </div>

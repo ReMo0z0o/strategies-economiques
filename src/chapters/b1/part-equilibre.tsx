@@ -708,7 +708,7 @@ function MarketCompare() {
         </div>
       ))}
       <figcaption className="border-t bg-muted/40 px-3 py-2 text-[12.5px] leading-snug text-muted-foreground">
-        Slide 53 (citations entre guillemets). La même logique « deviner ce que les autres vont
+        Slide 53 (citations entre guillemets). La même logique « deviner ce que les autres vont
         faire » est à l'œuvre dans les deux cas.
       </figcaption>
     </figure>
@@ -884,7 +884,7 @@ export function PartEquilibre() {
           payoffs={BOS}
           caption={
             <>
-              Slide 27. Dans chaque case : payoff de l'homme ; payoff de la femme. Repas bien
+              Slide 27. Dans chaque case : payoff de l'homme ; payoff de la femme. Repas bien
               assorti : 4 pour celui ou celle dont c'est le repas préféré, 2 pour l'autre. Repas
               mal assorti : 0 pour les deux.
             </>
@@ -1053,7 +1053,7 @@ export function PartEquilibre() {
           payoffs={CERF}
           caption={
             <>
-              Slide 31. Le cerf à deux rapporte 2 à chacun ; seul au cerf, on obtient 0 ; le
+              Slide 31. Le cerf à deux rapporte 2 à chacun ; seul au cerf, on obtient 0 ; le
               lièvre rapporte toujours 1.
             </>
           }
@@ -1141,7 +1141,7 @@ export function PartEquilibre() {
           ]}
           caption={
             <>
-              Slide 33. Payoff de l'investisseur 1 (rouge) ; payoff de l'investisseur 2 (bleu).
+              Slide 33. Payoff de l'investisseur 1 (rouge) ; payoff de l'investisseur 2 (bleu).
             </>
           }
         />
@@ -1237,7 +1237,7 @@ export function PartEquilibre() {
           payoffs={POULE}
           caption={
             <>
-              Slide 34. Collision : −2 chacun. Celui qui fonce pendant que l'autre tourne gagne 6,
+              Slide 34. Collision : −2 chacun. Celui qui fonce pendant que l'autre tourne gagne 6,
               l'autre 0. Deux colombes : 2 chacun.
             </>
           }
@@ -1763,7 +1763,7 @@ export function PartEquilibre() {
           rows={["X", "Y"]}
           cols={["X", "Y"]}
           payoffs={XY}
-          caption={<>Slide 38. Payoff de P1 ; payoff de P2.</>}
+          caption={<>Slide 38. Payoff de P1 ; payoff de P2.</>}
         />
 
         <p>Pour le joueur 1, Y est dominante : elle rapporte plus que X, quoi que fasse P2.</p>
@@ -1812,7 +1812,7 @@ export function PartEquilibre() {
           payoffs={HB}
           caption={
             <>
-              Slides 40 et 42. Ce jeu sert deux fois : pour tester H1 (côté P2), puis H2.1 (côté
+              Slides 40 et 42. Ce jeu sert deux fois : pour tester H1 (côté P2), puis H2.1 (côté
               P1).
             </>
           }
@@ -1850,7 +1850,7 @@ export function PartEquilibre() {
           rows={["H", "M", "B"]}
           cols={["H", "M", "B"]}
           payoffs={G33}
-          caption={<>Slide 41. Payoff de P1 ; payoff de P2.</>}
+          caption={<>Slide 41. Payoff de P1 ; payoff de P2.</>}
         />
 
         <p>
@@ -2225,7 +2225,7 @@ export function PartEquilibre() {
           ]}
         />
         <p className="text-[13.5px] text-muted-foreground">
-          Slide 51. Les groupes 1 et 2 n'ont pas de round 4 (case vide sur le slide). Lis chaque
+          Slide 51. Les groupes 1 et 2 n'ont pas de round 4 (case vide sur le slide). Lis chaque
           ligne séparément : chaque groupe a sa propre trajectoire.
         </p>
         <p>

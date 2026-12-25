@@ -127,7 +127,7 @@ export function PartFondements() {
         <CardGrid
           items={[
             {
-              tag: "Slide 2 · Climat",
+              tag: "Slide 2 · Climat",
               title: "Pourquoi cette inertie malgré le consensus ?",
               body: (
                 <>
@@ -141,7 +141,7 @@ export function PartFondements() {
               extra: <>Réponse en § 3 : c'est un « dilemme du prisonnier ».</>,
             },
             {
-              tag: "Slide 3 · Banques",
+              tag: "Slide 3 · Banques",
               title: "Comment résoudre le problème des paniques bancaires ?",
               body: (
                 <>

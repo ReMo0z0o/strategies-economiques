@@ -845,7 +845,7 @@ export function WidgetChordCurve() {
   return (
     <InteractiveCard
       title="Widget 2 · Le graphique clé : corde contre courbe"
-      subtitle="Slides 21 et 23, construits pas à pas. Actif risqué aᵣ : w − z ou w + z à pile ou face, autour de w = 220 €. Clique sur « Étape suivante », puis fais varier z."
+      subtitle="Slides 21 et 23, construits pas à pas. Actif risqué aᵣ : w − z ou w + z à pile ou face, autour de w = 220 €. Clique sur « Étape suivante », puis fais varier z."
       controls={
         <>
           <div className="flex flex-wrap items-center gap-2">
@@ -1098,7 +1098,7 @@ export function WidgetInvest() {
   return (
     <InteractiveCard
       title="Widget 3 · Trouver A* à la main"
-      subtitle="Slide 27. En haut : les deux scénarios du portefeuille (le projet réussit avec 70 % : chaque euro investi devient 4 € ; il échoue avec 30 % : chaque euro devient 0,20 €). Au milieu : la « colline » d'utilité espérée U(A). En bas : sa pente ∂U/∂A, sur le même axe. Déplace Â et cherche le sommet, puis change la fonction u."
+      subtitle="Slide 27. En haut : les deux scénarios du portefeuille (le projet réussit avec 70 % : chaque euro investi devient 4 € ; il échoue avec 30 % : chaque euro devient 0,20 €). Au milieu : la « colline » d'utilité espérée U(A). En bas : sa pente ∂U/∂A, sur le même axe. Déplace Â et cherche le sommet, puis change la fonction u."
       controls={
         <>
           <ChoiceChips

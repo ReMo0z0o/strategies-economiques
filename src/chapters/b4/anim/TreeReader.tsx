@@ -108,7 +108,7 @@ const STEPS: Array<{ title: string; text: ReactNode }> = [
     text: (
       <p>
         L'Homme joue Viande à ses deux nœuds. La Femme joue Rouge partout dans le monde T1, Blanc partout dans le monde T2.
-        Selon le tirage, on arrive sur (2 ; 1) ou sur (0 ; 2). L'Homme obtient donc en moyenne 0,5 × 2 + 0,5 × 0 ={" "}
+        Selon le tirage, on arrive sur (2 ; 1) ou sur (0 ; 2). L'Homme obtient donc en moyenne 0,5 × 2 + 0,5 × 0 ={" "}
         {fmt(manExpected(0, RULE, 0.5))}, comme au § 5. Change le tirage pour voir le chemin.
       </p>
     ),

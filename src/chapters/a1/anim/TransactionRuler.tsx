@@ -150,7 +150,7 @@ export function TransactionRuler() {
   return (
     <InteractiveCard
       title="Même gain de 5&nbsp;€ en poche, «&nbsp;affaire&nbsp;» ressentie très différente"
-      subtitle="Slides 2‑4 · chaque règle va de 0&nbsp;€ au prix de référence (le prix que tu t'attendais à payer)&nbsp;; le segment vert = les 5&nbsp;€ économisés en marchant 20 minutes."
+      subtitle="Slides 2‑4 · chaque règle va de 0&nbsp;€ au prix de référence (le prix que tu t'attendais à payer)&nbsp;; le segment vert = les 5&nbsp;€ économisés en marchant 20 minutes."
       controls={
         <SliderControl
           className="sm:col-span-2 lg:col-span-3"

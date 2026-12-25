@@ -11,15 +11,16 @@
 import { useState } from "react";
 import { ChoiceChips, InteractiveCard, SliderControl } from "@/components/course/Interactive";
 import { M } from "@/chapters/shared/inline-math";
+import { useCompact } from "@/chapters/shared/use-compact";
 import { cn } from "@/lib/utils";
 
 type CaseKey = "1" | "2" | "3";
 
 /* contrats optimaux : Cas 1 α* = 0 ; Cas 2 β* = 1/2 ; Cas 3 α* = −0,5, β* = 1 (slides 11, 13, 18) */
 const CASES: Record<CaseKey, { a: number; b: number; share: string }> = {
-  "1": { a: 0, b: 0, share: "rien (β = 0)" },
-  "2": { a: 0, b: 0.5, share: "la moitié (β = 1/2)" },
-  "3": { a: -0.5, b: 1, share: "tout (β = 1)" },
+  "1": { a: 0, b: 0, share: "rien (β = 0)" },
+  "2": { a: 0, b: 0.5, share: "la moitié (β = 1/2)" },
+  "3": { a: -0.5, b: 1, share: "tout (β = 1)" },
 };
 
 /** nombre à la française, au plus 3 décimales, vrai signe moins */
@@ -44,13 +45,14 @@ export function LuckSplit() {
   const EA = K.a + K.b * e - c; // espérance (x = 0) = Uₐ du slide 20
 
   /* barres horizontales : échelle de −0,6 à 0,6 */
-  const W = 400;
-  const L = 104;
+  const compact = useCompact();
+  const W = compact ? 320 : 400;
+  const L = compact ? 90 : 104;
   const R = 16;
   const X = (v: number) => L + ((Math.max(-0.6, Math.min(0.6, v)) + 0.6) / 1.2) * (W - L - R);
   const rows = [
-    { name: "Principal", sub: "z − w", v: P, ev: EP, color: "#be123c", text: "#9f1239", y: 34 },
-    { name: "Agent", sub: "w − c", v: A, ev: EA, color: "#0369a1", text: "#075985", y: 96 },
+    { name: "Principal", sub: "z − w", v: P, ev: EP, color: "#be123c", text: "#9f1239", y: 34 },
+    { name: "Agent", sub: "w − c", v: A, ev: EA, color: "#0369a1", text: "#075985", y: 96 },
   ];
 
   return (
@@ -66,11 +68,11 @@ export function LuckSplit() {
         <>
           <ChoiceChips<CaseKey>
             className="col-span-full"
-            label="Contrat optimal (slide 20)"
+            label="Contrat optimal (slide 20)"
             options={[
-              { value: "1", label: "Cas 1 · w = 0" },
-              { value: "2", label: "Cas 2 · w = 0,5 z" },
-              { value: "3", label: "Cas 3 · w = −0,5 + z" },
+              { value: "1", label: "Cas 1 · w = 0" },
+              { value: "2", label: "Cas 2 · w = 0,5 z" },
+              { value: "3", label: "Cas 3 · w = −0,5 + z" },
             ]}
             value={cas}
             onChange={setCas}
@@ -93,20 +95,19 @@ export function LuckSplit() {
               }}
               className="rounded-full border bg-card px-3 py-1 text-[12.5px] font-semibold text-muted-foreground transition-colors hover:bg-muted"
             >
-              Cas 3, x = −0,3 (quiz q10)
+              Cas 3, x = −0,3 (quiz q10)
             </button>
           </div>
         </>
       }
       footer={
         <>
-          l'agent encaisse la part β de la chance : rien au Cas 1, la moitié au Cas 2, tout au Cas
-          3, où le principal touche 0,5 quoi qu'il arrive (slide 20). Plus le salaire dépend de{" "}
-          <M tex="z" />, plus l'agent supporte une grande part du risque (slide 21). Avec{" "}
+          l'agent encaisse la part β de la chance : rien au Cas 1, la moitié au Cas 2, tout au Cas 3, où le principal touche 0,5 quoi qu'il arrive (slide 20). Plus le salaire dépend de{" "}
+          <M tex="z" />, plus l'agent supporte une grande part du risque (slide 21). Avec{" "}
           <span className="whitespace-nowrap">
             <M tex="x = 0" />,
           </span>{" "}
-          tu retrouves les payoffs espérés du tableau du slide 20.
+          tu retrouves les payoffs espérés du tableau du slide 20.
         </>
       }
     >
@@ -114,11 +115,12 @@ export function LuckSplit() {
         <div>
           {cas === "1" ? (
             <>
-              Effort de l'agent : <M tex="e^* = 0" /> (salaire fixe), donc coût c = 0
+              Effort de l'agent : <M tex="e^* = 0" /> (salaire fixe), donc coût c = 0
             </>
           ) : (
             <>
-              Effort de l'agent : <M tex="e^* = \beta" /> = {f3(e)} ; coût c = e*²/2 = {f3(c)}
+              Effort de l'agent : <M tex="e^* = \beta" /> = {f3(e)} ;{" "}
+              <span className="whitespace-nowrap">coût c = e*²/2 = {f3(c)}</span>
             </>
           )}
         </div>
@@ -133,7 +135,7 @@ export function LuckSplit() {
       <svg
         viewBox={`0 0 ${W} 150`}
         role="img"
-        aria-label={`Payoffs réalisés pour x = ${f3(x)} : principal ${f3(P)}, agent ${f3(A)}`}
+        aria-label={`Payoffs réalisés pour x = ${f3(x)} : principal ${f3(P)}, agent ${f3(A)}`}
         className="mx-auto mt-3 block h-auto w-full"
         style={{ maxWidth: 560 }}
       >
@@ -148,10 +150,10 @@ export function LuckSplit() {
         ))}
         {rows.map((r) => (
           <g key={r.name}>
-            <text x={4} y={r.y + 19} fontSize={15} fontWeight={700} fill={r.text}>
+            <text x={compact ? 1 : 4} y={r.y + 19} fontSize={compact ? 14 : 15} fontWeight={700} fill={r.text}>
               {r.name}
             </text>
-            <text x={4} y={r.y + 37} fontSize={14} fontStyle="italic" fill={r.text}>
+            <text x={compact ? 1 : 4} y={r.y + 37} fontSize={14} fontStyle="italic" fill={r.text}>
               {r.sub}
             </text>
             <rect
@@ -184,7 +186,7 @@ export function LuckSplit() {
       </svg>
       <p className="mt-1 text-[12.5px] text-muted-foreground">
         <span className="font-semibold text-amber-700">Trait orange pointillé</span> : la valeur
-        espérée (avec x = 0), Uₚ = {f3(EP)} et Uₐ = {f3(EA)}, comme dans le tableau du slide 20.
+        espérée (avec x = 0), Uₚ = {f3(EP)} et Uₐ = {f3(EA)}, comme dans le tableau du slide 20.
       </p>
 
       <div
@@ -193,13 +195,13 @@ export function LuckSplit() {
           cas === "3" ? "border-emerald-300 bg-emerald-50 text-emerald-900" : "border-border bg-muted/50 text-foreground/85",
         )}
       >
-        Par rapport à l'espérance, l'agent reçoit β·x = {f3(K.b * x)} et le principal (1 − β)·x ={" "}
+        Par rapport à l'espérance, l'agent reçoit β·x = {f3(K.b * x)} et le principal (1 − β)·x ={" "}
         {f3((1 - K.b) * x)} : l'agent encaisse <strong>{K.share}</strong> de la chance.
         {cas === "3" ? (
           <>
             {" "}
             Le principal touche <strong>0,5 quoi qu'il arrive</strong> (« pas d'incertitude »,
-            slide 20) ; l'agent a <M tex="U_a = 0" /> en espérance, mais w − c = x = {f3(A)} cette
+            slide 20) ; l'agent a <M tex="U_a = 0" /> en espérance, mais w − c = x = {f3(A)} cette
             année.
           </>
         ) : null}

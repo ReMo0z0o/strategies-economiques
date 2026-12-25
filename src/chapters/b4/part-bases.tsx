@@ -135,12 +135,12 @@ export function PartBases() {
           rows={[
             [<strong key="1">§ 1</strong>, "L'information incomplète, et pourquoi elle complique tout", "16"],
             [<strong key="2">§ 2</strong>, "Trois mots pour décrire le doute : type, croyance, Nature", "16, 18, 19"],
-            [<strong key="3">§ 3</strong>, "Premier jeu : le dilemme du prisonnier bayésien", "3 à 6"],
+            [<strong key="3">§ 3</strong>, "Premier jeu : le dilemme du prisonnier bayésien", "3 à 6"],
             [<strong key="4">§ 4</strong>, "Les stratégies deviennent des règles d'action", "18, 19"],
-            [<strong key="5">§ 5</strong>, "Deuxième jeu : la bataille des sexes bayésienne", "8 à 13"],
+            [<strong key="5">§ 5</strong>, "Deuxième jeu : la bataille des sexes bayésienne", "8 à 13"],
             [<strong key="6">§ 6</strong>, "L'équilibre de Nash bayésien : définition et recette", "13, 17, 19, 20"],
             [<strong key="7">§ 7</strong>, "La forme étendue : dessiner qui sait quoi", "14"],
-            [<strong key="8">§ 8</strong>, "Le screening : la compagnie aérienne", "21 à 35"],
+            [<strong key="8">§ 8</strong>, "Le screening : la compagnie aérienne", "21 à 35"],
             [<strong key="9">§ 9 et 10</strong>, "Bilan, exercices corrigés, QCM final", "—"],
           ]}
         />
@@ -527,7 +527,7 @@ export function PartBases() {
           cols={[...PD_ACTIONS]}
           payoffs={cells(PD_SELFISH)}
           interactive
-          caption="Slide 3 : le jeu à information complète. Les slides écrivent « Mum » pour Se taire et « Confess » pour Confesser."
+          caption="Slide 3 : le jeu à information complète. Les slides écrivent « Mum » pour Se taire et « Confess » pour Confesser."
         />
         <p>
           C'est l'histoire de B1, avec d'autres chiffres (B1 comptait en années et écrivait « Nier » au lieu de « Se taire »). Le
@@ -697,7 +697,7 @@ export function PartBases() {
           id="q3"
           kicker="Teste-toi"
           question={
-            <p>Pourquoi le prisonnier 1 n'a-t-il pas eu besoin de sa croyance (0,8 et 0,2) pour choisir ?</p>
+            <p>Pourquoi le prisonnier 1 n'a‑t‑il pas eu besoin de sa croyance (0,8 et 0,2) pour choisir ?</p>
           }
           options={[
             {
@@ -856,7 +856,7 @@ export function PartBases() {
           kicker="Teste-toi"
           question={
             <p>
-              Un joueur peut être de 3 types (optimiste, neutre, pessimiste) et choisit entre 3 actions (A, B, C). Combien a-t-il
+              Un joueur peut être de 3 types (optimiste, neutre, pessimiste) et choisit entre 3 actions (A, B, C). Combien a‑t‑il
               de stratégies ?
             </p>
           }

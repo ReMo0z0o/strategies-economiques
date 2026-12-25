@@ -113,7 +113,7 @@ export function EnbSolver() {
           <strong>{MAN[man]}</strong>. Personne ne veut changer.
         </p>
         <p className="mt-1.5 text-center font-bold">
-          ( <span className="text-rose-700">{MAN[man]}</span> , {ruleText} ) est un ENB ✓
+          ( <span className="text-rose-700">{MAN[man]}</span> , {ruleText} ) est un ENB ✓
         </p>
       </div>
     ) : (
@@ -123,7 +123,7 @@ export function EnbSolver() {
           <strong>{MAN[other]}</strong>. Il ne veut pas rester sur {MAN[man]} : le candidat est rejeté.
         </p>
         <p className="mt-1.5 text-center font-bold">
-          ( <span className="text-rose-700">{MAN[man]}</span> , {ruleText} ) n'est pas un ENB ✗
+          ( <span className="text-rose-700">{MAN[man]}</span> , {ruleText} ) n'est pas un ENB ✗
         </p>
       </div>
     ),
@@ -132,7 +132,7 @@ export function EnbSolver() {
   const common = { rowPlayer: "Homme", colPlayer: "Femme", rows: MAN, cols: WOMAN } as const;
   return (
     <InteractiveCard
-      title="La méthode pas à pas (slides 11 à 13)"
+      title="La méthode pas à pas (slides 11 à 13)"
       subtitle="Choisis un candidat, puis avance étape par étape. Fais les deux candidats !"
       controls={
         <ChoiceChips

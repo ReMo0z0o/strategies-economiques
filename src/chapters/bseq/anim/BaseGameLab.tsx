@@ -69,7 +69,7 @@ function Bar({ label, value, color, note }: { label: ReactNode; value: number; c
   );
 }
 
-const STEPS = ["Le jeu", "H1 : le joueur 2", "H2.1 : le joueur 1", "En classe"];
+const STEPS = ["Le jeu", "H1 : le joueur 2", "H2.1 : le joueur 1", "En classe"];
 
 export function BaseGameLab() {
   const [step, setStep] = useState(0);
@@ -137,11 +137,11 @@ export function BaseGameLab() {
 
   return (
     <InteractiveCard
-      title="Le jeu de « base » : ce que prédit la théorie, ce que la classe a fait"
+      title="Le jeu de « base » : ce que prédit la théorie, ce que la classe a fait"
       subtitle={
         <>
-          Slides 26-28. J1 choisit Gauche ou Droite ; J2 voit ce choix, puis joue A ou B (après Gauche) ou C ou D (après
-          Droite). Paiements (J1 ; J2). Avance étape par étape.
+          Slides 26‑28. J1 choisit Gauche ou Droite ; J2 voit ce choix, puis joue A ou B (après Gauche) ou C ou D (après
+          Droite). Paiements (J1 ; J2). Avance étape par étape.
         </>
       }
       controls={
@@ -166,7 +166,7 @@ export function BaseGameLab() {
       }
       footer={
         <>
-          prédire J2 ne demande que H1 (il est rationnel) ; prédire J1 demande en plus H2.1 (il sait que J2 est
+          prédire J2 ne demande que H1 (il est rationnel) ; prédire J1 demande en plus H2.1 (il sait que J2 est
           rationnel). En classe, H1 tient ({pctFr(OBS.bc)}), H2.1 non ({pctFr(OBS.droite)}, à peu près un choix à pile ou face).
         </>
       }
@@ -175,7 +175,7 @@ export function BaseGameLab() {
         <GameTreeSvg
           game={GAME}
           {...treeProps}
-          ariaLabel="Jeu de base : J1 choisit Gauche ou Droite ; après Gauche, J2 choisit A (4 ; 1) ou B (1 ; 4) ; après Droite, C (2 ; 2) ou D (0 ; 1)."
+          ariaLabel="Jeu de base : J1 choisit Gauche ou Droite ; après Gauche, J2 choisit A (4 ; 1) ou B (1 ; 4) ; après Droite, C (2 ; 2) ou D (0 ; 1)."
           maxW={330}
         />
 
@@ -183,12 +183,12 @@ export function BaseGameLab() {
           {step === 0 ? (
             <>
               <p>
-                <strong>Un jeu séquentiel à information parfaite.</strong> J1 joue d'abord ; J2 observe son choix avant
-                de jouer. Le jeu a donc <strong>deux sous-jeux finaux</strong> : l'un après Gauche, l'autre après Droite.
+                <strong>Un jeu séquentiel à information parfaite.</strong> J1 joue d'abord ; J2 observe son choix avant
+                de jouer. Le jeu a donc <strong>deux sous-jeux finaux</strong> : l'un après Gauche, l'autre après Droite.
               </p>
               <p className="mt-2">
-                Une stratégie de J2 est un <strong>plan d'action complet</strong> : que faire après Gauche <em>et</em>{" "}
-                que faire après Droite. J2 en a donc {nf.cols.length} :{" "}
+                Une stratégie de J2 est un <strong>plan d'action complet</strong> : que faire après Gauche <em>et</em>{" "}
+                que faire après Droite. J2 en a donc {nf.cols.length} :{" "}
                 {nf.cols.map((c, i) => (
                   <span key={c.label}>
                     {i > 0 ? ", " : ""}
@@ -203,7 +203,7 @@ export function BaseGameLab() {
           {step === 1 ? (
             <>
               <p>
-                <strong>H1 : J2 est rationnel.</strong> Dans chaque sous-jeu final, il évite son action dominée :
+                <strong>H1 : J2 est rationnel.</strong> Dans chaque sous-jeu final, il évite son action dominée :
               </p>
               <ul className="my-1.5 space-y-0.5">
                 {j2Steps.map((s) => {
@@ -212,14 +212,14 @@ export function BaseGameLab() {
                   const lose = s.options.findIndex((_, i) => i !== s.chosen);
                   return (
                     <li key={s.nodeId}>
-                      après {via} : <Act p={1}>{nd.moves[s.chosen].action}</Act> &gt; <Act p={1}>{nd.moves[lose].action}</Act>{" "}
+                      après {via} : <Act p={1}>{nd.moves[s.chosen].action}</Act> &gt; <Act p={1}>{nd.moves[lose].action}</Act>{" "}
                       car {fmt(s.options[s.chosen].value[1])} &gt; {fmt(s.options[lose].value[1])}
                     </li>
                   );
                 })}
               </ul>
               <p className="mt-2 text-[12.5px] text-muted-foreground">
-                Les 4 plans de J2 (action après Gauche · action après Droite ; ✓ = meilleure action du sous-jeu) :
+                Les 4 plans de J2 (action après Gauche · action après Droite ; ✓ = meilleure action du sous-jeu) :
               </p>
               <div className="mt-1 grid grid-cols-2 gap-1.5">
                 {nf.cols.map((c, j) => {
@@ -252,8 +252,8 @@ export function BaseGameLab() {
                 })}
               </div>
               <p className="mt-2">
-                Seule <Act p={1}>{undominated.map(lab).join(", ")}</Act> n'est dominée par aucune autre : c'est la seule
-                stratégie non dominée de J2 (slide 27).
+                Seule <Act p={1}>{undominated.map(lab).join(", ")}</Act> n'est dominée par aucune autre : c'est la seule
+                stratégie non dominée de J2 (slide 27).
               </p>
             </>
           ) : null}
@@ -261,8 +261,8 @@ export function BaseGameLab() {
           {step === 2 ? (
             <>
               <p>
-                <strong>H2.1 : J1 pense que J2 est rationnel.</strong> Il anticipe <Act p={1}>{lab(biStrat)}</Act> et
-                remplace chaque sous-jeu par son issue (jeu réduit) :
+                <strong>H2.1 : J1 pense que J2 est rationnel.</strong> Il anticipe <Act p={1}>{lab(biStrat)}</Act> et
+                remplace chaque sous-jeu par son issue (jeu réduit) :
               </p>
               <ul className="my-1.5 space-y-0.5">
                 {j1Step.options.map((o, i) => (
@@ -278,11 +278,11 @@ export function BaseGameLab() {
                   .filter((_, i) => i !== j1Step.chosen)
                   .map((o) => fmt(o.value[0]))
                   .join(", ")}
-                ). ENPS : (<Act p={0}>{j1Choice}</Act>, <Act p={1}>{lab(biStrat)}</Act>), issue{" "}
+                ). ENPS : (<Act p={0}>{j1Choice}</Act>, <Act p={1}>{lab(biStrat)}</Act>), issue{" "}
                 <PayoffChip game={GAME} value={outcome.payoffs} />.
               </p>
               <p className="mt-2 text-[13px] text-muted-foreground">
-                Remarque : {lure.via} pourrait rapporter {fmt(lure.pay)} à J1, mais seulement si J2 jouait {lure.action},
+                Remarque : {lure.via} pourrait rapporter {fmt(lure.pay)} à J1, mais seulement si J2 jouait {lure.action},
                 une action dominée. Compter dessus, c'est supposer J2 irrationnel.
               </p>
             </>
@@ -292,7 +292,7 @@ export function BaseGameLab() {
             <>
               <p className="mb-2">
                 <strong>Premier round en classe</strong> (le jeu a été joué 2 fois). La théorie prédit 100 % pour chaque
-                comportement d'équilibre :
+                comportement d'équilibre :
               </p>
               <div className="space-y-3">
                 <div>
@@ -303,7 +303,7 @@ export function BaseGameLab() {
                     <Bar label="prédit (ENPS)" value={grown ? 1 : 0} color="#c7d2fe" />
                     <Bar label="observé" value={grown ? OBS.bc : 0} color={COL[1]} />
                   </div>
-                  <p className="mt-1 text-[13px] text-emerald-700">✓ H1 est largement vérifiée : les J2 sont rationnels.</p>
+                  <p className="mt-1 text-[13px] text-emerald-700">✓ H1 est largement vérifiée : les J2 sont rationnels.</p>
                 </div>
                 <div>
                   <div className="mb-1 text-[13px] font-semibold">
@@ -319,20 +319,20 @@ export function BaseGameLab() {
                         <span
                           className="absolute inset-y-[-3px] border-l-2 border-dashed border-foreground/60"
                           style={{ left: "50%" }}
-                          title="50 % : pile ou face"
+                          title="50 % : pile ou face"
                         />
                       }
                     />
-                    <p className="text-[12px] text-muted-foreground">Trait pointillé : 50 %, ce que donnerait un choix à pile ou face.</p>
+                    <p className="text-[12px] text-muted-foreground">Trait pointillé : 50 %, ce que donnerait un choix à pile ou face.</p>
                   </div>
                   <p className="mt-1 text-[13px] text-rose-700">
-                    ✗ H2.1 n'est pas vérifiée : seulement {pctFr(OBS.droite)} jouent {j1Choice}, à peu près comme un
+                    ✗ H2.1 n'est pas vérifiée : seulement {pctFr(OBS.droite)} jouent {j1Choice}, à peu près comme un
                     choix au hasard.
                   </p>
                 </div>
               </div>
               <p className="mt-2 text-[13px]">
-                Conclusion du slide 28 : les étudiants sont en grande majorité <strong>rationnels</strong>, mais
+                Conclusion du slide 28 : les étudiants sont en grande majorité <strong>rationnels</strong>, mais
                 n'anticipent pas que les autres le sont.
               </p>
             </>

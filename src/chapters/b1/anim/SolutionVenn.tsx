@@ -893,7 +893,7 @@ export function SolutionVenn() {
       title="Les trois solutions sur un même dessin : ESD ⊂ EN ⊂ PSS"
       subtitle={
         <>
-          Slide 37 : « un ESD est un EN, un EN est un PSS¹ ». Choisis un jeu : chaque profil (une case
+          Slide 37 : « un ESD est un EN, un EN est un PSS¹ ». Choisis un jeu : chaque profil (une case
           de la matrice) est rangé dans sa zone, calculée à partir de la matrice du slide.
         </>
       }
